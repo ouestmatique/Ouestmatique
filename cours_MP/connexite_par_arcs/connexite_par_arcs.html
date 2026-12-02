@@ -98,19 +98,23 @@ id="toc-définition-et-propriétés-usuelles"><span
 class="toc-section-number">1</span> Définition et propriétés
 usuelles</a>
 <ul>
+<li><a href="#définition-et-premières-propriétés"
+id="toc-définition-et-premières-propriétés"><span
+class="toc-section-number">1.1</span> Définition et premières
+propriétés</a></li>
 <li><a href="#liens-avec-la-convexité"
 id="toc-liens-avec-la-convexité"><span
-class="toc-section-number">1.1</span> Liens avec la convexité</a></li>
+class="toc-section-number">1.2</span> Liens avec la convexité</a></li>
 <li><a href="#image-dun-connexe-par-arcs-par-une-fonction-continue"
 id="toc-image-dun-connexe-par-arcs-par-une-fonction-continue"><span
-class="toc-section-number">1.2</span> Image d’un connexe par arcs par
+class="toc-section-number">1.3</span> Image d’un connexe par arcs par
 une fonction continue</a></li>
 <li><a href="#opérations-ensemblistes"
 id="toc-opérations-ensemblistes"><span
-class="toc-section-number">1.3</span> Opérations ensemblistes</a></li>
+class="toc-section-number">1.4</span> Opérations ensemblistes</a></li>
 <li><a href="#composantes-connexes-par-arcs"
 id="toc-composantes-connexes-par-arcs"><span
-class="toc-section-number">1.4</span> Composantes connexes par
+class="toc-section-number">1.5</span> Composantes connexes par
 arcs</a></li>
 </ul></li>
 <li><a href="#quelques-applications"
@@ -129,25 +133,30 @@ constantes</a></li>
 id="toc-lien-avec-la-différentielle"><span
 class="toc-section-number">2.3</span> Lien avec la
 différentielle</a></li>
+<li><a href="#quelques-exercices" id="toc-quelques-exercices"><span
+class="toc-section-number">2.4</span> Quelques exercices</a></li>
 </ul></li>
 </ul>
 </nav>
-<p>Dans tout le cours <span class="math inline">\(E\)</span> désigne un
+<p>Dans tout le cours, <span class="math inline">\(E\)</span> désigne un
 <span class="math inline">\(\mathbb{K}\)</span>-espace vectoriel normé,
 avec <span class="math inline">\(\mathbb{K}= \mathbb{R}\text{ ou
-}\mathbb{C}\)</span>, dont on note <span
+}\mathbb{C},\)</span> dont on note <span
 class="math inline">\(\left\|\cdot\right\|\)</span> la norme.</p>
 <h1 data-number="1" id="définition-et-propriétés-usuelles"><span
 class="header-section-number">1</span> Définition et propriétés
 usuelles</h1>
+<h2 data-number="1.1" id="définition-et-premières-propriétés"><span
+class="header-section-number">1.1</span> Définition et premières
+propriétés</h2>
 <div class="wdefi">
 <div class="webtextfigure">
 <div class="webtext">
-<p>Soit <span class="math inline">\(A \subset E\)</span>, on dit que
+<p>Soit <span class="math inline">\(A \subset E,\)</span> on dit que
 <span class="math inline">\(A\)</span> est connexe par arcs si <span
 class="math display">\[\begin{aligned}
-    &amp; \text{Pour tout} x,y \in E \varphi: [0,1] \to E \text{ telle
-que} \\
+    &amp; \text{Pour tout } x,y \in E, \\
+    &amp; \text{il existe } \varphi: [0,1] \to E \text{ telle que} \\
     &amp; \begin{array}{l}
 \varphi \text{ est continue,} \\
 \varphi(0) = x, \\
@@ -155,10 +164,10 @@ que} \\
 \varphi(\left[0,1\right]) \subset A.
 \end{array}
 \end{aligned}\]</span> Une telle fonction <span
-class="math inline">\(\varphi\)</span> est appelé un chemin (continu) de
+class="math inline">\(\varphi\)</span> est appelé un chemin continu de
 <span class="math inline">\(x\)</span> à <span
 class="math inline">\(y\)</span> dans <span
-class="math inline">\(A\)</span>.</p>
+class="math inline">\(A.\)</span></p>
 </div>
 <div class="webimg">
 <p><img src="connexe_par_arcs.png" alt="image" /></p>
@@ -171,14 +180,14 @@ class="math inline">\(A\)</span>.</p>
 </div>
 <div class="wdefi">
 <p><span id="def:rel_equiv_cpa" label="def:rel_equiv_cpa"></span> Soit
-<span class="math inline">\(A \subset E\)</span>, on considère la
+<span class="math inline">\(A \subset E,\)</span> on considère la
 relation <span class="math inline">\(\mathscr{R}_A\)</span> telle que
-pour <span class="math inline">\(x,y \in A\)</span>, <span
+pour <span class="math inline">\(x,y \in A,\)</span> <span
 class="math display">\[x\mathscr{R}_A y  \iff \text{ il existe un chemin
-de $x$ à $y$ dans $A$}\]</span></p>
+continu de $x$ à $y$ dans $A$}\]</span></p>
 </div>
 <div class="wprop">
-<p>Soit <span class="math inline">\(A \subset E\)</span>, <span
+<p>Soit <span class="math inline">\(A \subset E,\)</span> <span
 class="math inline">\(\mathscr{R}_A\)</span> est une relation
 d’équivalence.</p>
 </div>
@@ -187,77 +196,25 @@ d’équivalence.</p>
 <ul>
 <li><p><u><span class="math inline">\(\mathscr{R}_A\)</span> est
 réflexive</u>.</p>
-<p>Il existe un chemin de <span class="math inline">\(x\)</span> à <span
-class="math inline">\(x\)</span> donné par <span
+<p>Il existe un chemin continu de <span class="math inline">\(x\)</span>
+à <span class="math inline">\(x\)</span> donné par <span
 class="math inline">\(\begin{array}{lllll}
 \varphi &amp; : &amp; \left[0,1\right] &amp; \to &amp; E \\
    &amp;   &amp; t &amp; \mapsto &amp; x
 \end{array}
 .\)</span></p></li>
 <li><p><u><span class="math inline">\(\mathscr{R}_A\)</span> est
-symétrique</u>. S’il existe des chemins de <span
-class="math inline">\(x\)</span> à <span
-class="math inline">\(y\)</span> et de <span
-class="math inline">\(y\)</span> à <span
-class="math inline">\(z\)</span> dans <span
-class="math inline">\(A\)</span> alors il existe un chemin de <span
-class="math inline">\(x\)</span> à <span
-class="math inline">\(z\)</span> dans <span
-class="math inline">\(A\)</span>.</p>
-<p>En effet, soient <span class="math inline">\(\varphi\)</span> un
-chemin <span class="math inline">\(x\)</span> à <span
-class="math inline">\(y\)</span> dans <span
-class="math inline">\(A\)</span> et <span
-class="math inline">\(\psi\)</span> un chemin de <span
-class="math inline">\(y\)</span> à <span
-class="math inline">\(z\)</span> dans <span
-class="math inline">\(A\)</span>. Alors, on pose <span
-class="math inline">\(\begin{array}{lllll}
-\gamma &amp; : &amp; \left[0,1\right] &amp; \to &amp; E \\
-   &amp;   &amp; t &amp; \mapsto &amp; \begin{array}{ll}
-        \varphi(2t) &amp; \mbox{ si $t \in \left[0,\frac{1}{2}\right]$}
-\\
-        \psi\left(2t-1\right) &amp; \mbox{ si $t \in
-\left]\frac{1}{2},1\right]$} \\
-    \end{array}
-\end{array}\)</span></p>
-<div class="webtextfigure">
-<div class="webtext">
-<p>On remarque alors</p>
-<ul>
-<li><p><span class="math inline">\(\gamma\)</span> est continue car
-<span class="math inline">\(\varphi\)</span> et <span
-class="math inline">\(\psi\)</span> le sont avec <span
-class="math inline">\(\varphi(1) = \psi(0) = y,\)</span></p></li>
-<li><p><span class="math inline">\(\gamma(0) = \varphi(0) =
-x,\)</span></p></li>
-<li><p><span class="math inline">\(\gamma(1) = \psi(1) =
-z,\)</span></p></li>
-<li><p><span class="math inline">\(\gamma\left(\left[0,1\right]\right) =
-\varphi\left(\left[0,\frac{1}{2}\right]\right) \cup
-\psi\left(\left]\frac{1}{2},1\right]\right) \subset A.\)</span></p></li>
-</ul>
-<p>Donc <span class="math inline">\(\gamma\)</span> est un chemin de
-<span class="math inline">\(x\)</span> à <span
-class="math inline">\(z\)</span> dans <span
-class="math inline">\(A\)</span>.</p>
-</div>
-<div class="webimg">
-<p><img src="recollement_chemins.png" alt="image" /></p>
-</div>
-</div></li>
-<li><p><u><span class="math inline">\(\mathscr{R}_A\)</span> est
-transitive</u>. S’il existe un chemin de <span
+symétrique</u>. S’il existe un chemin continu de <span
 class="math inline">\(x\)</span> à <span
 class="math inline">\(y\)</span> dans <span
-class="math inline">\(A\)</span> alors il existe un chemin de <span
-class="math inline">\(y\)</span> à <span
+class="math inline">\(A\)</span> alors il existe un chemin continu de
+<span class="math inline">\(y\)</span> à <span
 class="math inline">\(x\)</span> dans <span
 class="math inline">\(A.\)</span></p>
 <p>En effet, soit <span class="math inline">\(\varphi\)</span> un chemin
-<span class="math inline">\(x\)</span> à <span
+continu <span class="math inline">\(x\)</span> à <span
 class="math inline">\(y\)</span> dans <span
-class="math inline">\(A\)</span>. Alors, on pose <span
+class="math inline">\(A.\)</span> Alors, on pose <span
 class="math inline">\(\begin{array}{lllll}
 \gamma &amp; : &amp; \left[0,1\right] &amp; \to &amp; E \\
    &amp;   &amp; t &amp; \mapsto &amp; \varphi(1-t)
@@ -275,24 +232,77 @@ x,\)</span></p></li>
 <li><p><span class="math inline">\(\gamma\left(\left[0,1\right]\right) =
 \varphi\left(\left[0,1\right]\right)  \subset A.\)</span></p></li>
 </ul>
-<p>Donc <span class="math inline">\(\gamma\)</span> est un chemin de
-<span class="math inline">\(y\)</span> à <span
+<p>Donc <span class="math inline">\(\gamma\)</span> est un chemin
+continu de <span class="math inline">\(y\)</span> à <span
 class="math inline">\(x\)</span> dans <span
-class="math inline">\(A\)</span>.</p>
+class="math inline">\(A.\)</span></p>
 </div>
 <div class="webimg">
 <p><img src="inversion_chemin.png" alt="image" /></p>
 </div>
 </div></li>
+<li><p><u><span class="math inline">\(\mathscr{R}_A\)</span> est
+transitive</u>. S’il existe des chemins continus de <span
+class="math inline">\(x\)</span> à <span
+class="math inline">\(y\)</span> et de <span
+class="math inline">\(y\)</span> à <span
+class="math inline">\(z\)</span> dans <span
+class="math inline">\(A\)</span> alors il existe un chemin continu de
+<span class="math inline">\(x\)</span> à <span
+class="math inline">\(z\)</span> dans <span
+class="math inline">\(A.\)</span></p>
+<p>En effet, soient <span class="math inline">\(\varphi\)</span> un
+chemin continu <span class="math inline">\(x\)</span> à <span
+class="math inline">\(y\)</span> dans <span
+class="math inline">\(A\)</span> et <span
+class="math inline">\(\psi\)</span> un chemin continu de <span
+class="math inline">\(y\)</span> à <span
+class="math inline">\(z\)</span> dans <span
+class="math inline">\(A.\)</span> Alors, on pose <span
+class="math inline">\(\begin{array}{lllll}
+\gamma &amp; : &amp; \left[0,1\right] &amp; \to &amp; E \\
+   &amp;   &amp; t &amp; \mapsto &amp; \begin{array}{ll}
+        \varphi(2t) &amp; \mbox{ si $t \in \left[0,\frac{1}{2}\right]$}
+\\
+        \psi\left(2t-1\right) &amp; \mbox{ si $t \in
+\left]\frac{1}{2},1\right]$} \\
+    \end{array}
+\end{array}\)</span></p>
+<div class="webtextfigure">
+<div class="webtext">
+<p>On remarque alors</p>
+<ul>
+<li><p><span class="math inline">\(\gamma\)</span> est continue car
+<span class="math inline">\(\varphi\)</span> et <span
+class="math inline">\(\psi\)</span> le sont avec aussi <span
+class="math inline">\(\gamma\left(\tfrac{1}{2}^-\right)= \varphi(1) = y
+= \psi(0) = \gamma\left(\tfrac{1}{2}^+\right),\)</span></p></li>
+<li><p><span class="math inline">\(\gamma(0) = \varphi(0) =
+x,\)</span></p></li>
+<li><p><span class="math inline">\(\gamma(1) = \psi(1) =
+z,\)</span></p></li>
+<li><p><span class="math inline">\(\gamma\left(\left[0,1\right]\right) =
+\varphi\left(\left[0,1\right]\right) \cup
+\psi\left(\left]1,1\right]\right) \subset A.\)</span></p></li>
+</ul>
+<p>Donc <span class="math inline">\(\gamma\)</span> est un chemin
+continu de <span class="math inline">\(x\)</span> à <span
+class="math inline">\(z\)</span> dans <span
+class="math inline">\(A.\)</span></p>
+</div>
+<div class="webimg">
+<p><img src="recollement_chemins.png" alt="image" /></p>
+</div>
+</div></li>
 </ul>
 </div>
-<h2 data-number="1.1" id="liens-avec-la-convexité"><span
-class="header-section-number">1.1</span> Liens avec la convexité</h2>
+<h2 data-number="1.2" id="liens-avec-la-convexité"><span
+class="header-section-number">1.2</span> Liens avec la convexité</h2>
 <div class="wprop">
 <p><span id="prop:cvx_donc_cpa" label="prop:cvx_donc_cpa"></span></p>
 <div class="webtextfigure">
 <div class="webtext">
-<p>Soit <span class="math inline">\(A \subset E\)</span>.</p>
+<p>Soit <span class="math inline">\(A \subset E.\)</span></p>
 <p><span class="math inline">\(A\)</span> convexe <span
 class="math inline">\(\Longrightarrow\)</span> <span
 class="math inline">\(A\)</span> connexe par arcs.</p>
@@ -311,8 +321,8 @@ class="math inline">\(A\)</span> connexe par arcs.</p>
 <ul>
 <li><p><span class="math inline">\(\varphi\)</span> est
 continue,</p></li>
-<li><p><span class="math inline">\(\varphi(0) = x\)</span>,</p></li>
-<li><p><span class="math inline">\(\varphi(1) = y\)</span>,</p></li>
+<li><p><span class="math inline">\(\varphi(0) = x,\)</span></p></li>
+<li><p><span class="math inline">\(\varphi(1) = y,\)</span></p></li>
 <li><p><span class="math inline">\(\varphi(\left[0,1\right]) =
 \left[x,y\right] \subset A.\)</span></p></li>
 </ul>
@@ -345,16 +355,16 @@ class="math inline">\(E\)</span> sont connexes par arcs.</p></li>
 <div class="webtextfigure">
 <div class="webtext">
 <p>Soit <span class="math inline">\(A \subset E\)</span> et <span
-class="math inline">\(a \in A\)</span>.</p>
+class="math inline">\(a \in A.\)</span></p>
 <ul>
 <li><p>On dit que <span class="math inline">\(A\)</span> est étoilé par
 rapport à <span class="math inline">\(a\)</span> si pour tout <span
-class="math inline">\(x \in A\)</span>, <span
+class="math inline">\(x \in A,\)</span> <span
 class="math inline">\(\left[a,x\right] \subset A.\)</span></p></li>
 <li><p>On dit que <span class="math inline">\(A\)</span> est étoilé s’il
 existe <span class="math inline">\(a \in A\)</span> tel que <span
 class="math inline">\(A\)</span> est étoilé par rapport à <span
-class="math inline">\(a\)</span>.</p></li>
+class="math inline">\(a.\)</span></p></li>
 </ul>
 </div>
 <div class="webimg">
@@ -375,33 +385,35 @@ points.</p>
 <div class="wproof">
 <p>Soit <span class="math inline">\(a \in A\)</span> tel que <span
 class="math inline">\(A\)</span> est étoilé par rapport à <span
-class="math inline">\(a\)</span>.</p>
-<p>Soit <span class="math inline">\(x \in A\)</span>, <span
+class="math inline">\(a.\)</span></p>
+<p>Soit <span class="math inline">\(x \in A,\)</span> <span
 class="math inline">\(\begin{array}{lllll}
 \varphi &amp; : &amp; \left[0,1\right] &amp; \to &amp; A \\
    &amp;   &amp; t &amp; \mapsto &amp; (1-t)a+tx
-\end{array}\)</span> est un chemin de <span
+\end{array}\)</span> est un chemin continu de <span
 class="math inline">\(a\)</span> à <span
 class="math inline">\(x\)</span> dans <span
-class="math inline">\(A\)</span>.</p>
+class="math inline">\(A.\)</span></p>
 <p>Comme <span class="math inline">\(\mathscr{R}_A\)</span> est une
-relation d’équivalence, cela implique qu’il existe une chemin dans <span
-class="math inline">\(A\)</span> entre chaque point de <span
-class="math inline">\(A\)</span>.</p>
+relation d’équivalence, cela implique qu’il existe une chemin continu
+dans <span class="math inline">\(A\)</span> entre chaque point de <span
+class="math inline">\(A.\)</span></p>
 <p>Précisément, soient <span class="math inline">\(x,y \in
-A\)</span>,</p>
+A,\)</span></p>
 <ol>
-<li><p>Il existe un chemin de <span class="math inline">\(a\)</span> à
-<span class="math inline">\(x\)</span> dans <span
-class="math inline">\(A\)</span>,</p></li>
-<li><p>Il existe un chemin de <span class="math inline">\(a\)</span> à
-<span class="math inline">\(y\)</span> dans <span
-class="math inline">\(A\)</span>,</p></li>
-<li><p>donc il existe un chemin de <span
+<li><p>Il existe un chemin continu de <span
+class="math inline">\(a\)</span> à <span
+class="math inline">\(x\)</span> dans <span
+class="math inline">\(A,\)</span></p></li>
+<li><p>Il existe un chemin continu de <span
+class="math inline">\(a\)</span> à <span
+class="math inline">\(y\)</span> dans <span
+class="math inline">\(A,\)</span></p></li>
+<li><p>donc il existe un chemin continu de <span
 class="math inline">\(x\)</span> à <span
 class="math inline">\(a\)</span> dans <span
 class="math inline">\(A\)</span> en retournant le premier,</p></li>
-<li><p>puis il existe il existe un chemin de <span
+<li><p>puis il existe il existe un chemin continu de <span
 class="math inline">\(x\)</span> à <span
 class="math inline">\(y\)</span> dans <span
 class="math inline">\(A\)</span> en recollant deux de ces
@@ -416,9 +428,9 @@ seulement s’il est convexe.</p>
 </div>
 <div class="wprop">
 <p><span id="prop:cpa_de_R" label="prop:cpa_de_R"></span> Soit <span
-class="math inline">\(A \subset \mathbb{R}\)</span>, <span
+class="math inline">\(A \subset \mathbb{R},\)</span> <span
 class="math display">\[A \text{ connexe par arcs } \iff A \text{
-convexe} \iff A \text{ est un intervalle de $\mathbb{R}$.}\]</span></p>
+convexe} \iff A \text{ est un intervalle de $\mathbb{R}.$}\]</span></p>
 </div>
 <div class="wproof">
 <p><span class="math inline">\((2. \iff 3.)\)</span> est une définition
@@ -430,23 +442,23 @@ data-reference="rappel:intervalle_De_R">[rappel:intervalle_De_R]</a>).</p>
 donné par la proposition <a href="#prop:cvx_donc_cpa"
 data-reference-type="ref"
 data-reference="prop:cvx_donc_cpa">[prop:cvx_donc_cpa]</a>.</p></li>
-<li><p><span class="math inline">\((1. \Longrightarrow 2.)\)</span>.
+<li><p><span class="math inline">\((1. \Longrightarrow 2.).\)</span>
 Soient <span class="math inline">\(A \subset \mathbb{R}\)</span> connexe
-par arcs et <span class="math inline">\(x,y \in A\)</span>, montrons
-<span class="math inline">\(\left[x,y\right] \subset A\)</span>.</p>
-<p>Par connexité par arcs de <span class="math inline">\(A\)</span>, il
+par arcs et <span class="math inline">\(x,y \in A,\)</span> montrons
+<span class="math inline">\(\left[x,y\right] \subset A.\)</span></p>
+<p>Par connexité par arcs de <span class="math inline">\(A,\)</span> il
 existe <span class="math inline">\(\varphi\)</span> continue telle que
 <span class="math inline">\(\varphi\)</span> est continue, <span
-class="math inline">\(\varphi(0) = x\)</span>, <span
-class="math inline">\(\varphi(1) = y\)</span>, <span
-class="math inline">\(\varphi\left[0,1\right] \subset A.\)</span></p>
+class="math inline">\(\varphi(0) = x,\)</span> <span
+class="math inline">\(\varphi(1) = y,\)</span> <span
+class="math inline">\(\varphi(\left[0,1\right]) \subset A.\)</span></p>
 <p>Or, comme <span class="math inline">\(\varphi\)</span> est continue,
 par théorème des valeurs intermédiaires, soit <span
-class="math inline">\(z \in \left[x,y\right]\)</span>, il existe <span
+class="math inline">\(z \in \left[x,y\right],\)</span> il existe <span
 class="math inline">\(s \in [0,1]\)</span> tel que <span
 class="math inline">\(z = \varphi(s) \in A.\)</span></p>
 <p>Donc <span class="math inline">\(\left[x,y\right] \subset
-A\)</span>.</p></li>
+A.\)</span></p></li>
 </ul>
 </div>
 <div class="wex">
@@ -459,49 +471,51 @@ car non convexes.</p>
 label="exoc:E_setminus_0_cpa"></span> Soit <span
 class="math inline">\((E,\left\|\cdot\right\|)\)</span> un espace
 vectoriel normé tel que <span class="math inline">\(\dim_{\mathbb{R}} E
-\geq 2\)</span>.</p>
+\geq 2.\)</span></p>
 <p>Montrer que <span class="math inline">\(E \setminus
 \left\{0\right\}\)</span> est connexe par arcs.</p>
 <details><summary>Corrigé</summary>
-<p>Soient <span class="math inline">\(x,y \in E\)</span>,</p>
+<p>Soient <span class="math inline">\(x,y \in E,\)</span></p>
 <ul>
 <li><p>Si <span class="math inline">\(0 \notin
-\left[x,y\right]\)</span>, <span
+\left[x,y\right],\)</span> <span
 class="math inline">\(\begin{array}{lllll}
 \varphi &amp; : &amp; \left[0,1\right] &amp; \to &amp; A \\
    &amp;   &amp; t &amp; \mapsto &amp; (1-t)x+ty
 \end{array}\)</span> est un chemin continu de <span
 class="math inline">\(x\)</span> à <span
 class="math inline">\(y\)</span> dans <span class="math inline">\(E
-\setminus \left\{0\right\}\)</span>.</p></li>
-<li><p>Si <span class="math inline">\(0 \in \left[x,y\right]\)</span>,
+\setminus \left\{0\right\}.\)</span></p></li>
+<li><p>Si <span class="math inline">\(0 \in \left[x,y\right],\)</span>
 il existe <span class="math inline">\(t \in \left[0,1\right]\)</span>
 tel que <span class="math inline">\((1-t)x+ty = 0.\)</span></p>
 <p>Comme <span class="math inline">\(1-t \neq 0\)</span> ou <span
-class="math inline">\(t \neq 0\)</span>, cela implique que <span
+class="math inline">\(t \neq 0,\)</span> cela implique que <span
 class="math inline">\((x,y)\)</span> est liée.</p>
 <p>On considère alors <span class="math inline">\(z \in E\)</span> tel
 que <span class="math inline">\((x,z)\)</span> est <span
 class="math inline">\(\mathbb{R}\)</span>-libre (<span
 class="math inline">\(\dim_{\mathbb{R}} E \geq 2\)</span>), ce qui
-implique <span class="math inline">\(0 \notin
-\left[x,z\right].\)</span></p>
-<p>Alors, on a aussi <span class="math inline">\((y,z)\)</span> libre,
-ce qui implique <span class="math inline">\(0 \notin
-\left[y,z\right].\)</span></p>
-<p>Par le cas précédent, il existe donc un chemin de <span
+implique <span class="math inline">\(0 \notin \left[x,z\right]\)</span>
+(par ce qui précède).</p>
+<p>Alors, on a aussi <span class="math inline">\((y,z)\)</span> libre
+(car <span class="math inline">\(\mathop{\mathrm{Vect}}(x) =
+\mathop{\mathrm{Vect}}(y)\)</span>), ce qui implique <span
+class="math inline">\(0 \notin \left[y,z\right]\)</span> comme
+précédemment.</p>
+<p>Par le cas précédent, il existe donc un chemin continu de <span
 class="math inline">\(x\)</span> à <span
-class="math inline">\(z\)</span>, puis un chemin de <span
+class="math inline">\(z,\)</span> puis un chemin continu de <span
 class="math inline">\(z\)</span> à <span
-class="math inline">\(y\)</span> donc un chemin de <span
+class="math inline">\(y\)</span> donc un chemin continu de <span
 class="math inline">\(x\)</span> à <span
-class="math inline">\(y\)</span>.</p></li>
+class="math inline">\(y.\)</span></p></li>
 </ul>
 </details>
 </div>
-<h2 data-number="1.2"
+<h2 data-number="1.3"
 id="image-dun-connexe-par-arcs-par-une-fonction-continue"><span
-class="header-section-number">1.2</span> Image d’un connexe par arcs par
+class="header-section-number">1.3</span> Image d’un connexe par arcs par
 une fonction continue</h2>
 <div class="wprop">
 <p><span id="prop:image_par_continue_cpa"
@@ -515,33 +529,35 @@ class="math inline">\(\mathbb{K}\)</span>-espace vectoriel normé.</p>
 class="math inline">\(f(A)\)</span> est connexe par arcs.</p>
 </div>
 <div class="wproof">
-<p>Soient <span class="math inline">\(x,y \in f(A)\)</span>, il existe
+<p>Soient <span class="math inline">\(x,y \in f(A),\)</span> il existe
 <span class="math inline">\(a,b \in A\)</span> tels que <span
 class="math inline">\(x=f(a)\)</span> et <span
 class="math inline">\(y=f(b).\)</span></p>
 <p>De plus, comme <span class="math inline">\(A\)</span> est connexe par
-arcs, il existe un chemin de <span class="math inline">\(a\)</span> à
-<span class="math inline">\(b\)</span> dans <span
-class="math inline">\(A\)</span>.</p>
+arcs, il existe <span class="math inline">\(\varphi\)</span> un chemin
+continu de <span class="math inline">\(a\)</span> à <span
+class="math inline">\(b\)</span> dans <span
+class="math inline">\(A.\)</span></p>
 <p>Alors, en considérant <span
 class="math inline">\(\begin{array}{lllll}
 \psi &amp; : &amp; \left[0,1\right] &amp; \to &amp; E \\
    &amp;   &amp; t &amp; \mapsto &amp; f(\varphi(t))
-\end{array}\)</span>, on a</p>
+\end{array}
+,\)</span> on a</p>
 <ul>
 <li><p><span class="math inline">\(\psi\)</span> est continue par
 composition,</p></li>
 <li><p><span class="math inline">\(\psi(0) = f(\varphi(0)) = f(a) =
-x\)</span>,</p></li>
+x,\)</span></p></li>
 <li><p><span class="math inline">\(\psi(1) = f(\varphi(1)) = f(b) =
-y\)</span>,</p></li>
+y,\)</span></p></li>
 <li><p><span class="math inline">\(\psi(\left[0,1\right]) =
 f(\varphi(\left[0,1\right])) \subset f(A)\)</span></p></li>
 </ul>
-<p>donc <span class="math inline">\(\psi\)</span> est un chemin de <span
-class="math inline">\(x\)</span> à <span
+<p>donc <span class="math inline">\(\psi\)</span> est un chemin continu
+de <span class="math inline">\(x\)</span> à <span
 class="math inline">\(y\)</span> dans <span
-class="math inline">\(A\)</span>.</p>
+class="math inline">\(f(A).\)</span></p>
 </div>
 <div class="wrem">
 <ul>
@@ -550,7 +566,7 @@ class="math inline">\(f(A)\)</span> n’est pas connexe par arcs alors
 <span class="math inline">\(A\)</span> n’est pas connexe par
 arcs.</p></li>
 <li><p>Soit <span class="math inline">\(f : x \in \mathbb{R}\mapsto x^2
-\in \mathbb{R}\)</span>.</p>
+\in \mathbb{R}.\)</span></p>
 <p>L’application <span class="math inline">\(f\)</span> est continue sur
 <span class="math inline">\(\mathbb{R}\)</span> et le singleton <span
 class="math inline">\(B = \{1\}\)</span> est connexe par arcs.
@@ -598,9 +614,9 @@ connexe par arcs car <span class="math inline">\(\det\)</span> est
 continue et <span class="math inline">\(\det(GL_n(\mathbb{R})) =
 \mathbb{R}^{+\star}\)</span> qui n’est pas continue par arcs.</p></li>
 <li><p>Soient <span class="math inline">\(a,b \in
-\mathbb{R}^{\star}\)</span>, <span class="math inline">\(A =
+\mathbb{R}^{\star},\)</span> <span class="math inline">\(A =
 \left\{(x,y) \in \mathbb{R}^2 / \frac{x^2}{a^2}+\frac{y^2}{b^2} =
-1\right\}\)</span> (qui est une ellipse) est continue.</p>
+1\right\}\)</span> (qui est une ellipse) est connexe par arcs.</p>
 <p>En effet, <span class="math inline">\(A = f(\mathbb{R})\)</span> avec
 <span class="math inline">\(\begin{array}{lllll}
 f &amp; : &amp; \mathbb{R} &amp; \to &amp; \mathbb{R}^2 \\
@@ -610,7 +626,7 @@ f &amp; : &amp; \mathbb{R} &amp; \to &amp; \mathbb{R}^2 \\
 </div>
 <div class="wexoc">
 <p><span id="exoc:sphere_cpa" label="exoc:sphere_cpa"></span> On suppose
-<span class="math inline">\(\dim_\mathbb{R}E \geq 2\)</span>.</p>
+<span class="math inline">\(\dim_\mathbb{R}E \geq 2.\)</span></p>
 <ol>
 <li><p>Montrer que <span class="math inline">\(S(0,1)\)</span> est
 connexe par arcs.</p></li>
@@ -645,8 +661,8 @@ est connexe par arcs.</p></li>
 </ol>
 </details>
 </div>
-<h2 data-number="1.3" id="opérations-ensemblistes"><span
-class="header-section-number">1.3</span> Opérations ensemblistes</h2>
+<h2 data-number="1.4" id="opérations-ensemblistes"><span
+class="header-section-number">1.4</span> Opérations ensemblistes</h2>
 <div class="wprop">
 <p>Soient <span class="math inline">\(E_1,\ldots,E_p\)</span> des <span
 class="math inline">\(\mathbb{K}\)</span>-espaces vectoriels normés et
@@ -667,13 +683,13 @@ par arcs } \\
 <div class="wproof">
 <p>Soient <span class="math inline">\(a = (a_1,\ldots,a_p) \in A_1
 \times \ldots \times A_p\)</span> et <span class="math inline">\(b =
-(b_1,\ldots,b_p) \in A_1 \times \ldots \times A_p\)</span>.</p>
+(b_1,\ldots,b_p) \in A_1 \times \ldots \times A_p.\)</span></p>
 <p>Alors, pour tout <span class="math inline">\(1 \leq j \leq
-p,\)</span> il existe un chemin <span
+p,\)</span> il existe un chemin continu <span
 class="math inline">\(\varphi_j\)</span> de <span
 class="math inline">\(a_j\)</span> à <span
 class="math inline">\(b_j\)</span> dans <span
-class="math inline">\(A_j\)</span>.</p>
+class="math inline">\(A_j.\)</span></p>
 <p>On considère alors <span class="math display">\[\begin{array}{lllll}
 \varphi &amp; : &amp; \left[0,1\right] &amp; \to &amp; E_1 \times \ldots
 \times E_p \\
@@ -685,13 +701,15 @@ class="math inline">\(A_j\)</span>.</p>
 <span class="math inline">\(p\)</span>-uplet de fonctions
 continues,</p></li>
 <li><p><span class="math inline">\(\varphi(0) =
-\left(\varphi_1(0),\ldots,\varphi_p(0)\right)= a\)</span>,</p></li>
+\left(\varphi_1(0),\ldots,\varphi_p(0)\right)= a,\)</span></p></li>
 <li><p><span class="math inline">\(\varphi(1) =
-\left(\varphi_1(1),\ldots,\varphi_p(1)\right)= b\)</span>,</p></li>
+\left(\varphi_1(1),\ldots,\varphi_p(1)\right)= b,\)</span></p></li>
 <li><p><span class="math inline">\(\varphi([0,1]) \subset
 \varphi_1([0,1]) \times \ldots \times \varphi_p([0,1]) \subset A_1
-\times \ldots \times A_p\)</span>.</p></li>
+\times \ldots \times A_p.\)</span></p></li>
 </ul>
+<p>Donc <span class="math inline">\(A_1 \times \ldots \times
+A_p\)</span> est connexe par arcs.</p>
 </div>
 <div class="wprop">
 <p>Soit <span class="math inline">\(\left(A_i\right){i \in I}\)</span>
@@ -705,24 +723,24 @@ par arcs.</p>
 <div class="webtextfigure">
 <div class="webtext">
 <p>Soient <span class="math inline">\(x,y \in \bigcup_{i \in I}
-A_i\)</span>, il existe <span class="math inline">\(i_1 \in I\)</span>
+A_i,\)</span> il existe <span class="math inline">\(i_1 \in I\)</span>
 tel que <span class="math inline">\(x \in A_{i_1}\)</span> et <span
 class="math inline">\(i_2 \in I\)</span> tel que <span
 class="math inline">\(y \in A_{i_2}.\)</span></p>
 <p>De plus, soit <span class="math inline">\(a \in \bigcap_{i \in I}
-A_i\)</span>, <span class="math inline">\(a \in A_{i_1}\)</span> qui est
-connexe par arcs donc il existe un chemin de <span
+A_i,\)</span> <span class="math inline">\(a \in A_{i_1}\)</span> qui est
+connexe par arcs donc il existe un chemin continu de <span
 class="math inline">\(x\)</span> à <span
 class="math inline">\(a\)</span> dans <span
 class="math inline">\(A_{i_1}\)</span> et <span class="math inline">\(a
 \in A_{i_2}\)</span> qui est connexe par arcs donc il existe un chemin
-de <span class="math inline">\(a\)</span> à <span
+continu de <span class="math inline">\(a\)</span> à <span
 class="math inline">\(y\)</span> dans <span
-class="math inline">\(A_{i_2}\)</span>.</p>
+class="math inline">\(A_{i_2}.\)</span></p>
 <p>On recollant ces deux chemins, on obtient un chemin de <span
 class="math inline">\(x\)</span> à <span
 class="math inline">\(y\)</span> dans <span
-class="math inline">\(\bigcup_{i \in I} A_i\)</span>.</p>
+class="math inline">\(\bigcup_{i \in I} A_i .\)</span></p>
 </div>
 <div class="webimg">
 <p><img src="union_connexes_par_arcs.png" alt="image" /></p>
@@ -740,7 +758,7 @@ class="math inline">\(\forall i \neq j \in I, A_i \cap A_j \neq
 <div class="center">
 <p><img src="intersections_deux_a_deux_non_vides.png" alt="image" /></p>
 </div></li>
-<li><p>ou si <span class="math inline">\(I = \mathbb{N}\)</span>,
+<li><p>ou si <span class="math inline">\(I = \mathbb{N},\)</span>
 « <span class="math inline">\(\forall i \in I, A_{i+1} \cap A_i \neq
 \emptyset\)</span> ».</p>
 <div class="center">
@@ -767,26 +785,26 @@ class="math inline">\(A\cap B\)</span> convexe donc connexe par
 arcs.</p></li>
 </ul>
 </div>
-<h2 data-number="1.4" id="composantes-connexes-par-arcs"><span
-class="header-section-number">1.4</span> Composantes connexes par
+<h2 data-number="1.5" id="composantes-connexes-par-arcs"><span
+class="header-section-number">1.5</span> Composantes connexes par
 arcs</h2>
 <div class="wdefi">
 <div class="webtextfigure">
 <div class="webtext">
-<p>Soit <span class="math inline">\(A \subset E\)</span>, les classes
+<p>Soit <span class="math inline">\(A \subset E,\)</span> les classes
 d’équivalences de la relation <span
 class="math inline">\(\mathscr{R}_A\)</span> (donnée dans la
 définition <a href="#def:rel_equiv_cpa" data-reference-type="ref"
 data-reference="def:rel_equiv_cpa">[def:rel_equiv_cpa]</a>) sont
-appelées les composantes connexes de <span
+appelées les composantes connexes par arcs de <span
 class="math inline">\(A\)</span> dans <span
 class="math inline">\((E,\left\|\cdot\right\|).\)</span> Pour <span
-class="math inline">\(x \in A\)</span>, on note alors <span
+class="math inline">\(x \in A,\)</span> on note alors <span
 class="math display">\[\begin{aligned}
-    {\mathrm{C}\ell}\left(x,A\right)
+    &amp; {\mathrm{C}\ell}\left(x,A\right) \\
     &amp; = \left\{y \in A / x\mathscr{R}_A y\right\} \\
-    &amp; = \left\{y \in A / \text{il existe un chemin de $x$ à $y$ dans
-$A$}\right\}
+    &amp; = \left\{y \in A / \text{il existe un chemin continu de $x$ à
+$y$ dans $A$}\right\}
         \end{aligned}\]</span> la composante connexe par arcs de <span
 class="math inline">\(x\)</span> dans <span
 class="math inline">\(A.\)</span></p>
@@ -810,26 +828,26 @@ class="math inline">\(\left(\left\{q\right\}\right)_{q \in
 </div>
 <div class="wrem">
 <ul>
-<li><p>Les classes de connexités par arcs de <span
+<li><p>Les composantes connexes par arcs de <span
 class="math inline">\(A\)</span> partitionnent <span
 class="math inline">\(A.\)</span></p></li>
 <li><p><span class="math inline">\(A\)</span> connexe par arcs <span
 class="math inline">\(\iff\)</span> <span
-class="math inline">\(A\)</span> possède une unique classe de connexité
+class="math inline">\(A\)</span> possède une unique composante connexe
 par arcs.</p></li>
 </ul>
 </div>
 <div class="wprop">
 <p><span id="prop:classe_cpa_cpa" label="prop:classe_cpa_cpa"></span>
-Soit <span class="math inline">\(x \in A\)</span>, <span
+Soit <span class="math inline">\(x \in A,\)</span> <span
 class="math inline">\({\mathrm{C}\ell}\left(x,A\right)\)</span> est la
 plus grande partie connexe par arcs de <span
 class="math inline">\(E\)</span> incluse dans <span
-class="math inline">\(A\)</span> est contenant <span
+class="math inline">\(A\)</span> et contenant <span
 class="math inline">\(x.\)</span> ie</p>
 <ol>
 <li><p><span class="math inline">\({\mathrm{C}\ell}\left(x,A\right)
-\subset A\)</span>,</p></li>
+\subset A,\)</span></p></li>
 <li><p><span
 class="math inline">\({\mathrm{C}\ell}\left(x,A\right)\)</span> est
 connexe par arcs,</p></li>
@@ -851,16 +869,16 @@ connexe par arcs.</p>
 <div class="wlem">
 <p><span id="lem:cl_est_cpa" label="lem:cl_est_cpa"></span> Soit <span
 class="math inline">\(y \in {\mathrm{C}\ell}\left(x,A\right)\)</span>
-tel qu’il existe un chemin <span class="math inline">\(\varphi : [0,1]
-\to E\)</span> dans <span class="math inline">\(A\)</span> de <span
-class="math inline">\(x\)</span> à <span
+tel qu’il existe un chemin continu <span class="math inline">\(\varphi :
+[0,1] \to E\)</span> dans <span class="math inline">\(A\)</span> de
+<span class="math inline">\(x\)</span> à <span
 class="math inline">\(y\)</span> ie <span
 class="math inline">\(\varphi\)</span> continue, <span
-class="math inline">\(\varphi(0) = x\)</span>, <span
+class="math inline">\(\varphi(0) = x,\)</span> <span
 class="math inline">\(\varphi(1) = y\)</span> et <span
-class="math inline">\(\varphi(\left[0,1\right]) \subset A\)</span>.</p>
+class="math inline">\(\varphi(\left[0,1\right]) \subset A.\)</span></p>
 <p>Alors, <span class="math inline">\(\varphi(\left[0,1\right]) \subset
-{\mathrm{C}\ell}\left(x,A\right)\)</span>.</p>
+{\mathrm{C}\ell}\left(x,A\right).\)</span></p>
 </div>
 <div class="wproof">
 <p>Soit <span class="math inline">\(b \in \varphi([0,1])\)</span> tel
@@ -873,45 +891,46 @@ class="math inline">\(t_0 \in \left[0,1\right].\)</span></p>
 <ul>
 <li><p><span class="math inline">\(\psi\)</span> est continue,</p></li>
 <li><p><span class="math inline">\(\psi(0) = \varphi(0) =
-x\)</span>,</p></li>
+x,\)</span></p></li>
 <li><p><span class="math inline">\(\psi(1) = \varphi(t_0) =
-b\)</span>,</p></li>
+b,\)</span></p></li>
 <li><p><span class="math inline">\(\psi([0,1]) \subset \varphi([0,1])
 \subset A\)</span></p></li>
 </ul>
-<p>donc c’est un chemin de <span class="math inline">\(x\)</span> à
-<span class="math inline">\(b\)</span> dans <span
-class="math inline">\(A\)</span>. On en déduit donc <span
+<p>donc c’est un chemin continu de <span
+class="math inline">\(x\)</span> à <span
+class="math inline">\(b\)</span> dans <span
+class="math inline">\(A.\)</span> On en déduit donc <span
 class="math inline">\(b \in
 {\mathrm{C}\ell}\left(x,A\right).\)</span></p>
 </div>
 <p>Soient <span class="math inline">\(y,z \in
-{\mathrm{C}\ell}\left(x,A\right)\)</span> alors il existe un chemin de
-<span class="math inline">\(y\)</span> à <span
+{\mathrm{C}\ell}\left(x,A\right)\)</span> alors il existe un chemin
+continu de <span class="math inline">\(y\)</span> à <span
 class="math inline">\(x\)</span> dans <span
-class="math inline">\(A\)</span> et un chemin de <span
+class="math inline">\(A\)</span> et un chemin continu de <span
 class="math inline">\(x\)</span> à <span
-class="math inline">\(x\)</span> dans <span
-class="math inline">\(z\)</span>.</p>
+class="math inline">\(z\)</span> dans <span
+class="math inline">\(A.\)</span></p>
 <p>Par le lemme <a href="#lem:cl_est_cpa" data-reference-type="ref"
 data-reference="lem:cl_est_cpa">[lem:cl_est_cpa]</a>, il s’agit de deux
-chemins dans <span
-class="math inline">\({\mathrm{C}\ell}\left(x,A\right)\)</span>. En les
-recollant, un obtient un chemin de <span
+chemins continus dans <span
+class="math inline">\({\mathrm{C}\ell}\left(x,A\right).\)</span> En les
+recollant, un obtient un chemin continu de <span
 class="math inline">\(y\)</span> à <span
 class="math inline">\(z\)</span> dans <span
 class="math inline">\({\mathrm{C}\ell}\left(x,A\right)\)</span> donc
 <span class="math inline">\({\mathrm{C}\ell}\left(x,A\right)\)</span>
 est connexe par arcs.</p></li>
 <li><p>Enfin, soit <span class="math inline">\(B\)</span> connexe par
-arcs tel que <span class="math inline">\(B \subset A\)</span> tel que
-<span class="math inline">\(x \in B\)</span>.</p>
-<p>Alors, pour tout <span class="math inline">\(b \in B\)</span>, il
-existe un chemin de <span class="math inline">\(b\)</span> à <span
-class="math inline">\(x\)</span> dans <span
+arcs tel que <span class="math inline">\(B \subset A\)</span> et <span
+class="math inline">\(x \in B.\)</span></p>
+<p>Alors, pour tout <span class="math inline">\(b \in B,\)</span> il
+existe un chemin continu de <span class="math inline">\(b\)</span> à
+<span class="math inline">\(x\)</span> dans <span
 class="math inline">\(B\)</span> donc dans <span
-class="math inline">\(A\)</span>, car <span class="math inline">\(B
-\subset A\)</span>.</p>
+class="math inline">\(A,\)</span> car <span class="math inline">\(B
+\subset A.\)</span></p>
 <p>On en déduit alors <span class="math inline">\(b \in
 {\mathrm{C}\ell}\left(x,A\right)\)</span> puis <span
 class="math inline">\(B \subset
@@ -919,53 +938,54 @@ class="math inline">\(B \subset
 </ol>
 </div>
 <div class="wrem">
-<p>Si <span class="math inline">\(E = \mathbb{R}\)</span>, <span
+<p>Si <span class="math inline">\(E = \mathbb{R},\)</span> <span
 class="math inline">\({\mathrm{C}\ell}\left(x,A\right)\)</span> est le
 plus grand intervalle <span class="math inline">\(I\)</span> tel que
 <span class="math inline">\(I \subset A\)</span> et <span
 class="math inline">\(x \in I.\)</span></p>
 </div>
 <div class="wex">
-<p>Dans <span class="math inline">\(E= \mathbb{R}\)</span>, <span
+<p>Dans <span class="math inline">\(E= \mathbb{R},\)</span> <span
 class="math inline">\({\mathrm{C}\ell}\left(1,\mathbb{R}\right) =
-\mathbb{R}\)</span>, <span
+\mathbb{R},\)</span> <span
 class="math inline">\({\mathrm{C}\ell}\left(1,\mathbb{R}^{\star}\right)
-= \mathbb{R}^{+\star}\)</span>, <span
+= \mathbb{R}^{+\star},\)</span> <span
 class="math inline">\({\mathrm{C}\ell}\left(1,\mathbb{Q}\right) =
 \left\{1\right\}.\)</span></p>
 </div>
 <div class="wexoc">
 <p>Soit <span class="math inline">\(A\)</span> un ouvert de <span
-class="math inline">\(E\)</span>.</p>
+class="math inline">\(E.\)</span></p>
 <p>Montrer que les composantes connexes par arcs de <span
 class="math inline">\(A\)</span> sont des ouverts de <span
-class="math inline">\(E\)</span>.</p>
+class="math inline">\(E.\)</span></p>
 <details><summary>Corrigé</summary>
-<p>Soit <span class="math inline">\(y \in
-{\mathrm{C}\ell}\left(x,A\right)\)</span>, <span class="math inline">\(y
-\in A\)</span> donc il existe <span class="math inline">\(r &gt;
+<p>Soit <span class="math inline">\(a \in
+{\mathrm{C}\ell}\left(x,A\right),\)</span> <span class="math inline">\(a
+\in A\)</span> ouvert donc il existe <span class="math inline">\(r &gt;
 0\)</span> tel que <span class="math inline">\(B(y,r) \subset
 A.\)</span></p>
-<p>Montrons qu’on a en fait <span class="math inline">\(B(a,r) \subset
+<p>Montrons qu’on a en fait <span class="math inline">\(B(y,r) \subset
 {\mathrm{C}\ell}\left(x,A\right).\)</span></p>
-<p>Soit <span class="math inline">\(z \in \mathscr{B}(a,r)\)</span>, il
-existe un chemin de <span class="math inline">\(y\)</span> à <span
-class="math inline">\(z\)</span> dans <span
-class="math inline">\(B(a,r)\)</span> (car <span
-class="math inline">\(B(a,r)\)</span> est convexe) donc dans <span
-class="math inline">\(A\)</span> (car <span class="math inline">\(B(a,r)
-\subset {\mathrm{C}\ell}\left(x,A\right) \subset A)\)</span>.</p>
+<p>Soit <span class="math inline">\(z \in \mathscr{B}(y,r),\)</span> il
+existe un chemin continu de <span class="math inline">\(y\)</span> à
+<span class="math inline">\(z\)</span> dans <span
+class="math inline">\(B(y,r)\)</span> (car <span
+class="math inline">\(B(y,r)\)</span> est convexe) donc dans <span
+class="math inline">\(A\)</span> (car <span class="math inline">\(B(y,r)
+\subset A).\)</span></p>
 <p>De plus, <span class="math inline">\(y \in
-{\mathrm{C}\ell}\left(x,A\right)\)</span> donc il existe un chemin de
-<span class="math inline">\(x\)</span> à <span
+{\mathrm{C}\ell}\left(x,A\right)\)</span> donc il existe un chemin
+continu de <span class="math inline">\(x\)</span> à <span
 class="math inline">\(y\)</span> dans <span
-class="math inline">\(A\)</span>.</p>
-<p>En recollant ces chemins, on obtient un chemin de <span
+class="math inline">\(A.\)</span></p>
+<p>En recollant ces chemins, on obtient un chemin continu de <span
 class="math inline">\(x\)</span> à <span
 class="math inline">\(z\)</span> dans <span
 class="math inline">\(A\)</span> donc <span class="math inline">\(z \in
 {\mathrm{C}\ell}\left(x,A\right)\)</span> puis <span
-class="math inline">\(B(y,r) \subset A.\)</span></p>
+class="math inline">\(B(y,r) \subset
+{\mathrm{C}\ell}\left(x,A\right).\)</span></p>
 </details>
 </div>
 <h1 data-number="2" id="quelques-applications"><span
@@ -979,7 +999,7 @@ id="thm:TVI" label="thm:TVI"></span> Soient <span
 class="math inline">\(A \subset E\)</span> connexe par arcs et <span
 class="math inline">\(f : E \to \mathbb{R}\)</span> continue alors <span
 class="math inline">\(f(A)\)</span> est un intervalle de <span
-class="math inline">\(\mathbb{R}\)</span>.</p>
+class="math inline">\(\mathbb{R}.\)</span></p>
 </div>
 <div class="wproof">
 <p>Par la proposition <a href="#prop:image_par_continue_cpa"
@@ -989,22 +1009,22 @@ data-reference="prop:image_par_continue_cpa">[prop:image_par_continue_cpa]</a>,
 par la proposition <a href="#prop:cpa_de_R" data-reference-type="ref"
 data-reference="prop:cpa_de_R">[prop:cpa_de_R]</a>, <span
 class="math inline">\(f(A)\)</span> est un intervalle de <span
-class="math inline">\(\mathbb{R}\)</span>.</p>
+class="math inline">\(\mathbb{R}.\)</span></p>
 </div>
 <div class="wcor">
 <p><span id="cor:signe_constant_continue_sur_cpa"
 label="cor:signe_constant_continue_sur_cpa"></span> Soient <span
 class="math inline">\(A \subset E\)</span> connexe par arcs et <span
 class="math inline">\(f : E \to \mathbb{R}\)</span> continue qui ne
-s’annule pas sur <span class="math inline">\(A\)</span>.</p>
+s’annule pas sur <span class="math inline">\(A.\)</span></p>
 <p>Alors, <span class="math inline">\(f\)</span> est de signe constant
-strict sur <span class="math inline">\(A\)</span>.</p>
+strict sur <span class="math inline">\(A.\)</span></p>
 </div>
 <div class="wproof">
 <p>Par le théorème <a href="#thm:TVI" data-reference-type="ref"
 data-reference="thm:TVI">[thm:TVI]</a>, <span
 class="math inline">\(f(A)\)</span> est un intervalle de <span
-class="math inline">\(\mathbb{R}\)</span>.</p>
+class="math inline">\(\mathbb{R}.\)</span></p>
 <p>De plus, <span class="math inline">\(0 \notin f(A)\)</span> donc
 <span class="math inline">\(f(A) \subset \mathbb{R}^{+\star}\)</span> ou
 <span class="math inline">\(f(A) \subset
@@ -1020,15 +1040,15 @@ class="math inline">\(f(1) &gt; 0\)</span> et <span
 class="math inline">\(f(-1) &lt; 0.\)</span></p>
 </div>
 <div class="wcor">
-<p>Soient <span class="math inline">\(A \subset E\)</span>, <span
+<p>Soient <span class="math inline">\(A \subset E,\)</span> <span
 class="math inline">\(f : E \to \mathbb{R}\)</span> continue qui ne
-s’annule pas sur <span class="math inline">\(A\)</span>.</p>
+s’annule pas sur <span class="math inline">\(A.\)</span></p>
 <p>Alors, <span class="math inline">\(f\)</span> est de signe constant
 strict sur chaque composante connexe par arcs de <span
-class="math inline">\(A\)</span>.</p>
+class="math inline">\(A.\)</span></p>
 </div>
 <div class="wproof">
-<p>Soit <span class="math inline">\(x \in A\)</span>, alors <span
+<p>Soit <span class="math inline">\(x \in A,\)</span> alors <span
 class="math inline">\(f_{\mid {\mathrm{C}\ell}\left(x,A\right)}\)</span>
 ne s’annule pas, est continue et <span
 class="math inline">\({\mathrm{C}\ell}\left(x,A\right)\)</span> est
@@ -1039,7 +1059,8 @@ le corollaire <a href="#cor:signe_constant_continue_sur_cpa"
 data-reference-type="ref"
 data-reference="cor:signe_constant_continue_sur_cpa">[cor:signe_constant_continue_sur_cpa]</a>,
 <span class="math inline">\(f_{\mid
-{\mathrm{C}\ell}\left(x,A\right)}\)</span> est de signe constant.</p>
+{\mathrm{C}\ell}\left(x,A\right)}\)</span> est de signe constant
+strict.</p>
 </div>
 <div class="wexoc">
 <p><span class="math inline">\(\quad\)</span></p>
@@ -1058,9 +1079,9 @@ sont à la même température.</p>
 <div class="webtext">
 <p>On modélise la Terre par une sphère de centre <span
 class="math inline">\(0\)</span> et de rayon <span
-class="math inline">\(R\)</span>, ie <span
+class="math inline">\(R,\)</span> ie <span
 class="math inline">\(S(0,R)\)</span> de <span
-class="math inline">\(\mathbb{R}^3\)</span>.</p>
+class="math inline">\(\mathbb{R}^3.\)</span></p>
 <p>Un endroit à la position <span class="math inline">\(x \in
 S(0,R)\)</span> est alors exactement opposé à l’endroit à la position
 <span class="math inline">\(-x \in S(0,R).\)</span></p>
@@ -1107,12 +1128,12 @@ f(x).\)</span></p>
 class="header-section-number">2.2</span> Applications localement
 constantes</h2>
 <div class="wdefi">
-<p>Soient <span class="math inline">\(A \subset E\)</span>, <span
+<p>Soient <span class="math inline">\(A \subset E,\)</span> <span
 class="math inline">\(F\)</span> un <span
 class="math inline">\(\mathbb{K}\)</span>-espace vectoriel normé et
-<span class="math inline">\(f : A \to F\)</span>.</p>
+<span class="math inline">\(f : A \to F.\)</span></p>
 <p>On dit que <span class="math inline">\(f\)</span> est localement
-constante si pour tout <span class="math inline">\(a \in A\)</span>, il
+constante si pour tout <span class="math inline">\(a \in A,\)</span> il
 existe <span class="math inline">\(r &gt; 0\)</span> tel que <span
 class="math inline">\(f_{\mid B(a,r) \cap A}\)</span> est constante.</p>
 </div>
@@ -1124,8 +1145,8 @@ class="math inline">\(\begin{array}{lllll}
 f &amp; : &amp; \mathbb{R}^{+\star} &amp; \to &amp; \mathbb{R} \\
    &amp;   &amp; x &amp; \mapsto &amp; \left\{
     \begin{array}{ll}
-        1 &amp; \mbox{ si $x &gt; 0$,} \\
-        -1 &amp; \mbox{ si $x &lt; 0$.}
+        1 &amp; \mbox{ si $x &gt; 0,$} \\
+        -1 &amp; \mbox{ si $x &lt; 0.$}
     \end{array}
     \right.
 \end{array}\)</span></p>
@@ -1133,7 +1154,7 @@ f &amp; : &amp; \mathbb{R}^{+\star} &amp; \to &amp; \mathbb{R} \\
 <div class="wprop">
 <p><span id="prop:localement_cste_donc_continue"
 label="prop:localement_cste_donc_continue"></span> Soient <span
-class="math inline">\(A \subset E\)</span>, <span
+class="math inline">\(A \subset E,\)</span> <span
 class="math inline">\(F\)</span> un <span
 class="math inline">\(\mathbb{K}\)</span>-espace vectoriel normé et
 <span class="math inline">\(f : A \to F\)</span> localement
@@ -1141,7 +1162,7 @@ constante.</p>
 <p>Alors, <span class="math inline">\(f\)</span> est continue.</p>
 </div>
 <div class="wproof">
-<p>Soit <span class="math inline">\(a \in A\)</span>, il existe <span
+<p>Soit <span class="math inline">\(a \in A,\)</span> il existe <span
 class="math inline">\(r &gt; 0\)</span> tel que <span
 class="math inline">\(f_{\mid B(a,r) \cap A }\)</span> est
 constante.</p>
@@ -1150,8 +1171,9 @@ constante.</p>
 que <span class="math inline">\(a_n \xrightarrow[n \to +\infty]{}
 a\)</span> alors il existe <span class="math inline">\(N \in
 \mathbb{N}\)</span> tel que pour tout <span class="math inline">\(n \geq
-N\)</span>, <span class="math inline">\(a_n \in B(a,r)\)</span>.</p>
-<p>On en déduit pour tout <span class="math inline">\(n \geq N\)</span>,
+N,\)</span> <span class="math inline">\(a_n \in B(a,r) \cap
+A.\)</span></p>
+<p>On en déduit pour tout <span class="math inline">\(n \geq N,\)</span>
 <span class="math inline">\(f(a_n) = f_{\mid B(a,r)  \cap A}(a_n) =
 f(a)\)</span> donc <span class="math inline">\(f(a_n) \xrightarrow[n \to
 +\infty]{} f(a).\)</span></p>
@@ -1167,13 +1189,13 @@ constante.</p>
 <p>Alors, <span class="math inline">\(f\)</span> est constante.</p>
 </div>
 <div class="wproof">
-<p>Soient <span class="math inline">\(a,b \in A\)</span>, montrons <span
+<p>Soient <span class="math inline">\(a,b \in A,\)</span> montrons <span
 class="math inline">\(f(a) = f(b).\)</span></p>
 <p>Comme <span class="math inline">\(A\)</span> est connexe par arcs, il
-existe un chemin <span class="math inline">\(\varphi\)</span> de <span
-class="math inline">\(a\)</span> à <span
+existe un chemin continu <span class="math inline">\(\varphi\)</span> de
+<span class="math inline">\(a\)</span> à <span
 class="math inline">\(b\)</span> dans <span
-class="math inline">\(A\)</span>.</p>
+class="math inline">\(A.\)</span></p>
 <p>On pose alors <span class="math inline">\(X = \left\{t \in [0,1] /
 f(\varphi(t)) = f(a)\right\}.\)</span></p>
 <p>On sait que <span class="math inline">\(X\)</span> est une partie non
@@ -1188,20 +1210,21 @@ f(a).\)</span></p>
 <p>En effet, il existe <span class="math inline">\(\left(t_n\right)_{n
 \geq 0}\)</span> une suite de <span class="math inline">\(X\)</span>
 telle que <span class="math inline">\(t_n \xrightarrow[n \to +\infty]{}
-t^\star\)</span>.</p>
+t^\star.\)</span></p>
 <p>De plus, par la proposition <a
 href="#prop:localement_cste_donc_continue" data-reference-type="ref"
 data-reference="prop:localement_cste_donc_continue">[prop:localement_cste_donc_continue]</a>,
 <span class="math inline">\(f\)</span> est continue donc <span
-class="math inline">\(f \circ \varphi\)</span> est continue et <span
-class="math inline">\(f(a) = f(\varphi(t_n)) \xrightarrow[n \to
-+\infty]{} f(\varphi(t^\star)).\)</span></p></li>
+class="math inline">\(f \circ \varphi\)</span> est continue et</p>
+<p><span class="math inline">\(f(a) \underbrace{=}_{t_n \in X}
+f(\varphi(t_n)) \xrightarrow[n \to +\infty]{}
+f(\varphi(t^\star)).\)</span></p></li>
 <li><p>Montrons maintenant <span class="math inline">\(t^\star =
-1\)</span>.</p>
+1.\)</span></p>
 <div class="webtextfigure">
 <div class="webtext">
 <p>Par l’absurde, si <span class="math inline">\(t^\star &lt;
-1\)</span>, comme <span class="math inline">\(f\)</span> est localement
+1,\)</span> comme <span class="math inline">\(f\)</span> est localement
 constante, il existe <span class="math inline">\(r &gt; 0\)</span> tel
 que <span class="math inline">\(f_{\mid B(\varphi(t^\star),r)  \cap
 A}\)</span> est constante égale à <span
@@ -1212,13 +1235,13 @@ class="math inline">\(\eta &gt; 0\)</span> tel que pour tout <span
 class="math inline">\(t \in \left]t-\eta,t+\eta\right[ \cap
 \left[0,1\right], \varphi(t) \in B(\varphi(t^\star),r) \cap
 A.\)</span></p>
-<p>Comme <span class="math inline">\(t^\star &lt; 1\)</span>, il existe
+<p>Comme <span class="math inline">\(t^\star &lt; 1,\)</span> il existe
 donc <span class="math inline">\(\widehat{t} \in
 \left]t-\eta,t+\eta\right[ \cap \left[0,1\right]\)</span> tel que <span
 class="math inline">\(f(\varphi(\widehat{t})) =
-f_{B(\varphi(t^\star),r)  \cap A} = f(a)\)</span> et <span
-class="math inline">\(\widehat{t} &gt; t^\star.\)</span></p>
-<p>Cela est contradictoire cat <span class="math inline">\(t^\star =
+f_{B(\varphi(t^\star),r)  \cap A}(\varphi(\widehat{t})) = f(a)\)</span>
+et <span class="math inline">\(\widehat{t} &gt; t^\star.\)</span></p>
+<p>Cela est contradictoire car <span class="math inline">\(t^\star =
 \sup X.\)</span></p>
 </div>
 <div class="webimg">
@@ -1237,10 +1260,10 @@ class="math inline">\(\mathbb{K}\)</span>-espace vectoriel normé et
 constante.</p>
 <p>Alors, <span class="math inline">\(f\)</span> est constante sur
 chaque composante connexe par arcs de <span
-class="math inline">\(A\)</span>.</p>
+class="math inline">\(A.\)</span></p>
 </div>
 <div class="wproof">
-<p>Soit <span class="math inline">\(x \in A\)</span>, alors <span
+<p>Soit <span class="math inline">\(x \in A,\)</span> alors <span
 class="math inline">\(f_{\mid {\mathrm{C}\ell}\left(x,A\right)}\)</span>
 est localement constante et <span
 class="math inline">\({\mathrm{C}\ell}\left(x,A\right)\)</span> est
@@ -1257,7 +1280,7 @@ data-reference="prop:localement_constante_sur_cpa">[prop:localement_constante_su
 class="header-section-number">2.3</span> Lien avec la
 différentielle</h2>
 <div class="wprop">
-<p>Soit <span class="math inline">\(U \subset E\)</span> un ouvert
+<p>Soient <span class="math inline">\(U \subset E\)</span> un ouvert
 connexe par arcs et <span class="math inline">\(f: U \to F\)</span> avec
 <span class="math inline">\(F\)</span> un <span
 class="math inline">\(\mathbb{K}\)</span>-espace vectoriel normé alors
@@ -1274,13 +1297,13 @@ data-reference-type="ref"
 data-reference="prop:localement_constante_sur_cpa">[prop:localement_constante_sur_cpa]</a>,
 il suffit de montrer que <span class="math inline">\(f\)</span> est
 localement constante.</p>
-<p>Or, soit <span class="math inline">\(a \in U\)</span>, comme <span
+<p>Or, soit <span class="math inline">\(a \in U,\)</span> comme <span
 class="math inline">\(U\)</span> est ouvert, il existe <span
 class="math inline">\(r &gt; 0\)</span> tel que <span
-class="math inline">\(B(a,r) \subset U\)</span>.</p>
-<p>De plus, soit <span class="math inline">\(x \in B(a,r)\)</span>,
+class="math inline">\(B(a,r) \subset U.\)</span></p>
+<p>De plus, soit <span class="math inline">\(x \in B(a,r),\)</span>
 <span class="math inline">\(\left[a,x\right] \subset B(a,r) \subset
-U\)</span>. Enfin, <span class="math inline">\(df = 0\)</span> donc
+U.\)</span> Enfin, <span class="math inline">\(df = 0\)</span> donc
 <span class="math inline">\(f\)</span> est de classe <span
 class="math inline">\(\mathscr{C}^1\)</span> et par inégalité des
 accroissements finis, <span
@@ -1294,20 +1317,22 @@ constante.</p>
 data-reference-type="ref"
 data-reference="prop:localement_constante_sur_cpa">[prop:localement_constante_sur_cpa]</a>,
 <span class="math inline">\(f\)</span> est constante sur <span
-class="math inline">\(U\)</span>.</p></li>
+class="math inline">\(U.\)</span></p></li>
 </ul>
 </div>
 <div class="wrem">
 <p>Si <span class="math inline">\(U\)</span> est juste un ouvert de
-<span class="math inline">\(E\)</span>, <span
+<span class="math inline">\(E,\)</span> <span
 class="math display">\[\begin{array}{ll}
-        f \text{ constante sur chaque composante connexe de $U$} \iff
-&amp; \text{$f$ est différentiable sur $U$ et }  \\
-        &amp; \forall x \in U, df(x) = 0.
+          \text{$f$ est différentiable sur $U$ et } &amp; \iff f \text{
+constante sur chaque composante connexe de $U$} \\
+         \forall x \in U, df(x) = 0. &amp;
     \end{array}\]</span></p>
 </div>
+<h2 data-number="2.4" id="quelques-exercices"><span
+class="header-section-number">2.4</span> Quelques exercices</h2>
 <div class="wexoc">
-<p>Soit <span class="math inline">\(A \subset E\)</span>, on dit que
+<p>Soit <span class="math inline">\(A \subset E,\)</span> on dit que
 <span class="math inline">\(A\)</span> est connexe si les seules parties
 à la fois ouvertes et fermées de <span class="math inline">\(A\)</span>
 sont <span class="math inline">\(A\)</span> et <span
@@ -1315,17 +1340,17 @@ class="math inline">\(\emptyset.\)</span></p>
 <p>Montrer que si <span class="math inline">\(A\)</span> est connexe par
 arcs alors <span class="math inline">\(A\)</span> est connexe.</p>
 <details><summary>Corrigé</summary>
-<p>Soit <span class="math inline">\(B \subset A\)</span>, non vide telle
+<p>Soit <span class="math inline">\(B \subset A,\)</span> non vide telle
 que <span class="math inline">\(B\)</span> est à la fois ouverte et
-fermée de <span class="math inline">\(A\)</span>, montrons que <span
+fermée de <span class="math inline">\(A,\)</span> montrons que <span
 class="math inline">\(B = A.\)</span></p>
 <p>On considère <span class="math inline">\(b \in B\)</span> et <span
-class="math inline">\(a \in A\)</span>. Comme <span
+class="math inline">\(a \in A.\)</span> Comme <span
 class="math inline">\(A\)</span> est connexe par arcs, il existe un
-chemin <span class="math inline">\(\varphi\)</span> de <span
+chemin continu <span class="math inline">\(\varphi\)</span> de <span
 class="math inline">\(b\)</span> à <span
 class="math inline">\(a\)</span> dans <span
-class="math inline">\(A\)</span>.</p>
+class="math inline">\(A.\)</span></p>
 <p>On pose alors <span class="math inline">\(X = \left\{t \in [0,1] /
 \varphi(t)  \in B\right\}.\)</span></p>
 <p>On sait que <span class="math inline">\(X\)</span> est une partie non
@@ -1340,36 +1365,37 @@ B.\)</span></p>
 <p>En effet, il existe <span class="math inline">\(\left(t_n\right)_{n
 \geq 0}\)</span> une suite de <span class="math inline">\(X\)</span>
 telle que <span class="math inline">\(t_n \xrightarrow[n \to +\infty]{}
-t^\star\)</span>.</p>
+t^\star.\)</span></p>
 <p>De plus, <span class="math inline">\(\varphi\)</span> est continue et
 <span class="math inline">\(\varphi(t_n) \xrightarrow[n \to +\infty]{}
 \varphi(t^\star).\)</span></p>
 <p>Or, <span class="math inline">\(\left(\varphi(t_n)\right)_{n \geq
-0}\)</span> est une suite de <span class="math inline">\(B\)</span> donc
-<span class="math inline">\(\varphi(t^\star) \in \overline{A} =
-B\)</span> (<span class="math inline">\(B\)</span> est fermée).</p></li>
+0}\)</span> est une suite de <span class="math inline">\(B\)</span> (car
+<span class="math inline">\(t_n \in X\)</span>) donc <span
+class="math inline">\(\varphi(t^\star) \in \overline{B} = B\)</span>
+(<span class="math inline">\(B\)</span> est fermée).</p></li>
 <li><p>Montrons maintenant <span class="math inline">\(t^\star =
-1\)</span>.</p>
+1.\)</span></p>
 <div class="webtextfigure">
 <div class="webtext">
 <p>Par l’absurde, si <span class="math inline">\(t^\star &lt;
-1\)</span>, comme <span class="math inline">\(B\)</span> est un ouvert
-de <span class="math inline">\(A\)</span>, il existe <span
+1,\)</span> comme <span class="math inline">\(B\)</span> est un ouvert
+de <span class="math inline">\(A,\)</span> il existe <span
 class="math inline">\(r &gt; 0\)</span> tel que <span
 class="math inline">\(B(\varphi(t^\star),r ) \cap  A \subset
-B\)</span>.</p>
+B.\)</span></p>
 <p>De plus, <span class="math inline">\(\varphi\)</span> est continue en
 <span class="math inline">\(t^\star\)</span> donc il existe <span
 class="math inline">\(\eta &gt; 0\)</span> tel que pour tout <span
 class="math inline">\(t \in \left]t-\eta,t+\eta\right[ \cap
 \left[0,1\right], \varphi(t) \in
 B(\varphi(t^\star),r)\cap  A.\)</span></p>
-<p>Comme <span class="math inline">\(t^\star &lt; 1\)</span>, il existe
+<p>Comme <span class="math inline">\(t^\star &lt; 1,\)</span> il existe
 donc <span class="math inline">\(\widehat{t} \in
 \left]t-\eta,t+\eta\right[ \cap \left[0,1\right]\)</span> tel que <span
 class="math inline">\(\varphi(\widehat{t}) \in B\)</span> et <span
 class="math inline">\(\widehat{t} &gt; t^\star.\)</span></p>
-<p>Cela est contradictoire cat <span class="math inline">\(t^\star =
+<p>Cela est contradictoire car <span class="math inline">\(t^\star =
 \sup X.\)</span></p>
 </div>
 <div class="webimg">
@@ -1378,15 +1404,15 @@ class="math inline">\(\widehat{t} &gt; t^\star.\)</span></p>
 </div></li>
 </ul>
 <p>On en déduit <span class="math inline">\(t^\star = 1\)</span> donc
-<span class="math inline">\(a = \varphi(1) \in B\)</span>.</p>
+<span class="math inline">\(a = \varphi(1) \in B.\)</span></p>
 <p>Donc <span class="math inline">\(B = A\)</span> et <span
-class="math inline">\(A\)</span> est connexe par arcs.</p>
+class="math inline">\(A\)</span> est connexe.</p>
 </details>
 </div>
 <div class="wexoc">
 <p>Soit <span class="math inline">\(f : I \to \mathbb{R}\)</span>
 continue avec <span class="math inline">\(I\)</span> un intervalle de
-<span class="math inline">\(\mathbb{R}\)</span>.</p>
+<span class="math inline">\(\mathbb{R}.\)</span></p>
 <p>Montrer que <span class="math inline">\(f\)</span> injective <span
 class="math inline">\(\Longrightarrow\)</span> <span
 class="math inline">\(f\)</span> strictement monotone.</p>
@@ -1411,8 +1437,8 @@ arcs.</p>
 A\)</span> et <span class="math inline">\(\lambda \in
 \left[0,1\right]\)</span> alors <span
 class="math inline">\((1-\lambda)(t_1,s_1)+\lambda
-(t_2,s_2)=\left((1-\lambda)t_1+\lambda s_2, (1-\lambda)t_1+\lambda
-t_2\right)\)</span></p>
+(t_2,s_2)=\left((1-\lambda)t_1+\lambda t_2, (1-\lambda)s_1+\lambda
+s_2\right)\)</span></p>
 <p>et <span class="math display">\[(1-\lambda)t_1+\lambda t_2 &lt;
 (1-\lambda)s_1+\lambda s_2\]</span> car <span class="math inline">\(t_1
 &lt; s_1, t_2 &lt; s_2\)</span> et <span class="math inline">\(\lambda
@@ -1428,7 +1454,7 @@ g &amp; : &amp; A &amp; \to &amp; \mathbb{R} \\
 class="math inline">\(f\)</span> l’est donc <span
 class="math inline">\(g(A)\)</span> est connexe par arcs dans <span
 class="math inline">\(\mathbb{R}\)</span> donc est un intervalle de
-<span class="math inline">\(\mathbb{R}\)</span>.</p>
+<span class="math inline">\(\mathbb{R}.\)</span></p>
 <p>Du fait que <span class="math inline">\(f\)</span> est injective,
 <span class="math inline">\(0 \notin g(A)\)</span> donc <span
 class="math inline">\(g(A) \subset \mathbb{R}^{+\star}\text{ ou
@@ -1457,7 +1483,7 @@ monotone.</p>
 <li><p><span class="math inline">\(\mathcal{S}_n^{+}(\mathbb{R}) =
 \left\{A \in \mathcal{S}_n(\mathbb{R}) / \forall x \in \mathbb{R}^n,
 \langle x , Ax\rangle  \geq 0\right\}\)</span> ?</p></li>
-<li><p><span class="math inline">\(\mathcal{S}_n^{+}(\mathbb{R}) =
+<li><p><span class="math inline">\(\mathcal{S}_n^{++}(\mathbb{R}) =
 \left\{A \in \mathcal{S}_n(\mathbb{R}) / \forall x \in \mathbb{R}^n,
 \langle x , Ax\rangle  &gt; 0\right\}\)</span> ?</p></li>
 <li><p><span class="math inline">\(O_n(\mathbb{R})\)</span> ?</p></li>
@@ -1480,10 +1506,10 @@ arcs.</p></li>
 class="math inline">\(\mathcal{S}_n^{+}(\mathbb{R})\)</span> est convexe
 car pour <span class="math inline">\(A,B \in
 \mathcal{S}_n^{+}(\mathbb{R})\)</span> et <span
-class="math inline">\(\lambda \in [0,1]\)</span>, <span
+class="math inline">\(\lambda \in [0,1],\)</span> <span
 class="math inline">\((1-\lambda)A+\lambda B \in
 \mathcal{S}_n(\mathbb{R})\)</span> et pour tout <span
-class="math inline">\(x \in \mathbb{R}^n\)</span>, <span
+class="math inline">\(x \in \mathbb{R}^n,\)</span> <span
 class="math display">\[\langle x , \left((1-\lambda)A+\lambda B
 \right)x\rangle  = \underbrace{(1-\lambda)}_{\geq 0} \underbrace{\langle
 x , Ax\rangle }_{\geq 0}+ \underbrace{\lambda}_{\geq
@@ -1497,10 +1523,10 @@ par arcs.</p></li>
 class="math inline">\(\mathcal{S}_n^{++}(\mathbb{R})\)</span> est
 convexe car pour <span class="math inline">\(A,B \in
 \mathcal{S}_n^{++}(\mathbb{R})\)</span> et <span
-class="math inline">\(\lambda \in [0,1]\)</span>, <span
+class="math inline">\(\lambda \in [0,1],\)</span> <span
 class="math inline">\((1-\lambda)A+\lambda B \in
 \mathcal{S}_n(\mathbb{R})\)</span> et pour tout <span
-class="math inline">\(x \in \mathbb{R}^n\)</span>, <span
+class="math inline">\(x \in \mathbb{R}^n,\)</span> <span
 class="math display">\[\begin{aligned}
      \langle x , \left((1-\lambda)A+\lambda B \right)x\rangle  =
 \underbrace{(1-\lambda)}_{\geq 0} \underbrace{\langle x , Ax\rangle
@@ -1518,10 +1544,10 @@ class="math inline">\(\det(O_n(\mathbb{R})) =
 \left\{-1,1\right\}\)</span> qui n’est pas connexe par arcs donc <span
 class="math inline">\(O_n(\mathbb{R})\)</span> n’est pas connexe par
 arcs.</p></li>
-<li><p>Soit <span class="math inline">\(A \in SO_n(\mathbb{R})\)</span>,
-il <span class="math inline">\(P \in O_n(\mathbb{R})\)</span> et <span
-class="math inline">\(\theta_1,\ldots,\theta_k \in \mathbb{R}\)</span>
-tels que <span class="math display">\[P^TAP
+<li><p>Soit <span class="math inline">\(A \in SO_n(\mathbb{R}),\)</span>
+il existe <span class="math inline">\(P \in O_n(\mathbb{R})\)</span> et
+<span class="math inline">\(\theta_1,\ldots,\theta_k \in
+\mathbb{R}\)</span> tels que <span class="math display">\[P^TAP
             =
             \begin{pmatrix}
                 \begin{array}{c|}
@@ -1553,10 +1579,10 @@ class="math display">\[\varphi(t) = \begin{pmatrix}
 <p>On constate que</p>
 <ul>
 <li><p><span class="math inline">\(\varphi\)</span> est continue.</p>
-<p>En effet, pour <span class="math inline">\(1 \leq j \leq k\)</span>,
+<p>En effet, pour <span class="math inline">\(1 \leq j \leq k,\)</span>
 <span class="math inline">\(t \in [0,1] \mapsto \cos(t\theta_j)\)</span>
 et <span class="math inline">\(t \in [0,1] \mapsto
-\sin(t\theta_j)\)</span> sont continues par compositions donc <span
+\sin(t\theta_j)\)</span> sont continues par composition donc <span
 class="math inline">\(t \in [0,1] \mapsto R_{t \theta_j}\)</span> est
 continue car chacune de ses composantes le sont.</p>
 <p>De plus, <span class="math inline">\(A_j \in
@@ -1592,16 +1618,17 @@ dimension finie).</p>
             \end{pmatrix}\)</span> est continue par composition.</p>
 <p>Donc finalement, <span class="math inline">\(\varphi\)</span> est
 continue par produit de fonctions continues.</p></li>
-<li><p><span class="math inline">\(\varphi(0) = I_n\)</span>, <span
-class="math inline">\(\varphi(1) = A\)</span>,</p></li>
+<li><p><span class="math inline">\(\varphi(0) = I_n,\)</span> <span
+class="math inline">\(\varphi(1) = A,\)</span></p></li>
 <li><p>et <span class="math inline">\(\varphi([0,1]) \subset
 SO_n(\mathbb{R}).\)</span></p></li>
 </ul>
-<p>Donc chaque élément est relié par un chemin à <span
+<p>Donc chaque élément est relié par un chemin continu à <span
 class="math inline">\(I_n\)</span> donc <span
 class="math inline">\(SO_n(\mathbb{R})\)</span> est connexe par
 arcs.</p></li>
-<li><p><span class="math inline">\(\begin{array}{lllll}
+<li><p>On introduit</p>
+<p><span class="math inline">\(\begin{array}{lllll}
 f &amp; : &amp; SO_n(\mathbb{R}) &amp; \to &amp;
 \mathscr{M}_{n}(\mathbb{R}) \\
    &amp;   &amp; A &amp; \mapsto &amp; \begin{pmatrix}
@@ -1610,7 +1637,8 @@ f &amp; : &amp; SO_n(\mathbb{R}) &amp; \to &amp;
          &amp; &amp; \ddots &amp; \\
          &amp;(0) &amp; &amp; 1
      \end{pmatrix}A
-\end{array}\)</span> est continue car linéaire en dimension finie.</p>
+\end{array}\)</span> qui est continue car linéaire en dimension
+finie.</p>
 <p>Montrons que <span class="math inline">\(f(SO_n(\mathbb{R})) =
 O_n^-(\mathbb{R}).\)</span> On note <span class="math inline">\(C =
 \begin{pmatrix}
@@ -1622,7 +1650,7 @@ O_n^-(\mathbb{R}).\)</span> On note <span class="math inline">\(C =
 <ul>
 <li><p><span class="math inline">\(f(SO_n(\mathbb{R})) \subset
 O_n^-(\mathbb{R})\)</span> car si <span class="math inline">\(A \in
-SO_n(\mathbb{R})\)</span>, <span class="math inline">\(CA \in
+SO_n(\mathbb{R}),\)</span> <span class="math inline">\(CA \in
 O_n(\mathbb{R})\)</span> car <span
 class="math inline">\(O_n(\mathbb{R})\)</span> est un groupe et <span
 class="math inline">\(C,A \in O_n(\mathbb{R}).\)</span></p>
@@ -1632,8 +1660,8 @@ O^-_n(\mathbb{R})\)</span> car <span class="math inline">\(\det CA =
 <p>donc <span class="math inline">\(f(A) \in
 O_n^-(\mathbb{R}).\)</span></p></li>
 <li><p><span class="math inline">\(f(SO_n(\mathbb{R})) \supset
-O_n^-(\mathbb{R})\)</span>.</p>
-<p>Soit <span class="math inline">\(B \in O_n^-(\mathbb{R})\)</span>,
+O_n^-(\mathbb{R}).\)</span></p>
+<p>Soit <span class="math inline">\(B \in O_n^-(\mathbb{R}),\)</span>
 <span class="math inline">\(CB \in O_n(\mathbb{R})\)</span> car <span
 class="math inline">\(O_n(\mathbb{R})\)</span> est un groupe et <span
 class="math inline">\(C,B \in O_n(\mathbb{R}).\)</span></p>
@@ -1648,7 +1676,7 @@ f(SO_n(\mathbb{R})).\)</span></p></li>
 connexe par arcs par la question précédente, on en déduit que <span
 class="math inline">\(O_n^-(\mathbb{R})\)</span> est connexe par
 arcs.</p></li>
-<li><p>Soit <span class="math inline">\(A \in GL_n(\mathbb{C})\)</span>,
+<li><p>Soit <span class="math inline">\(A \in GL_n(\mathbb{C}),\)</span>
 <span class="math inline">\(A\)</span> est trigonalisable donc il existe
 <span class="math inline">\(P \in GL_n(\mathbb{C})\)</span> tel que
 <span class="math display">\[A = P\begin{pmatrix}
@@ -1666,10 +1694,11 @@ arcs.</p></li>
 connexe par arcs (voir l’exercice <a href="#exoc:E_setminus_0_cpa"
 data-reference-type="ref"
 data-reference="exoc:E_setminus_0_cpa">[exoc:E_setminus_0_cpa]</a>).</p>
-<p>Donc pour tout <span class="math inline">\(1 \leq j \leq p\)</span>,
-il existe un chemin <span class="math inline">\(\varphi_j\)</span> de
-<span class="math inline">\(b_{jj} \in \mathbb{C}^\star\)</span> à <span
-class="math inline">\(1 \in \mathbb{C}^\star\)</span>.</p>
+<p>Donc pour tout <span class="math inline">\(1 \leq j \leq p,\)</span>
+il existe un chemin continu <span
+class="math inline">\(\varphi_j\)</span> de <span
+class="math inline">\(b_{jj} \in \mathbb{C}^\star\)</span> à <span
+class="math inline">\(1 \in \mathbb{C}^\star.\)</span></p>
 <p>On pose alors <span class="math inline">\(\begin{array}{lllll}
 \varphi &amp; : &amp; [0,1] &amp; \to &amp; GL_n(\mathbb{C}) \\
    &amp;   &amp; t &amp; \mapsto &amp; P\begin{pmatrix}
@@ -1685,14 +1714,14 @@ class="math inline">\(1 \in \mathbb{C}^\star\)</span>.</p>
 <li><p>Par composition, <span class="math inline">\(\varphi\)</span> est
 continue.</p></li>
 <li><p><span class="math inline">\(\varphi(0) = A, \varphi(1) =
-I_n\)</span>.</p></li>
+I_n.\)</span></p></li>
 <li><p>Pour tout <span class="math inline">\(t \in [0,1],\)</span> <span
 class="math inline">\(\det \varphi(t) = \prod_{j=1}^n
 \underbrace{\varphi_j(t)}_{\in \mathbb{C}^\star} \neq 0\)</span> donc
 <span class="math inline">\(\varphi(t) \in
-\mathbb{C}^\star.\)</span></p></li>
+GL_n(\mathbb{C}).\)</span></p></li>
 </ul>
-<p>Donc chaque élément est relié par un chemin à <span
+<p>Donc chaque élément est relié par un chemin continu à <span
 class="math inline">\(I_n\)</span> donc <span
 class="math inline">\(GL_n(\mathbb{C})\)</span> est connexe par
 arcs.</p></li>
@@ -1701,9 +1730,7 @@ class="math inline">\(\det(GL_n(\mathbb{R})) =
 \mathbb{R}^{\star}\)</span> qui n’est pas connexe par arcs donc <span
 class="math inline">\(GL_n(\mathbb{R})\)</span> n’est pas connexe par
 arcs.</p></li>
-<li><p>Montrons que <span
-class="math inline">\(GL_n^+(\mathbb{R})\)</span> est connexe par arcs
-comme image continue d’un produit d’ensembles connexes par arcs.</p>
+<li><p>On commence par un lemme.</p>
 <div class="wlem">
 <p><strong>(Décomposition <span
 class="math inline">\((Q,R)\)</span>)</strong> <span
@@ -1711,63 +1738,63 @@ id="lem:decomposition_QR" label="lem:decomposition_QR"></span> Soit
 <span class="math inline">\(\mathcal{T}_n^{++}(\mathbb{R})\)</span>
 l’ensemble des matrices triangulaires supérieures à coefficients
 diagonaux strictement positifs. Démontrons que pour toute <span
-class="math inline">\(A \in GL_n(\mathbb{R})\)</span>, il existe un
+class="math inline">\(A \in GL_n(\mathbb{R}),\)</span> il existe un
 unique couple <span class="math inline">\((Q,R) \in O_n(\mathbb{R})
 \times \mathcal{T}_n^{++}(\mathbb{R})\)</span> tel que <span
-class="math inline">\(A = QR\)</span>.</p>
+class="math inline">\(A = QR.\)</span></p>
 </div>
 <div class="wproof">
 <ul>
 <li><p>(Existence). Notons <span class="math inline">\(\mathcal{C} =
 (C_1,\ldots,C_n)\)</span> la famille des colonnes de <span
-class="math inline">\(A\)</span>. Comme <span class="math inline">\(A
-\in GL_n(\mathbb{R})\)</span>, <span
+class="math inline">\(A.\)</span> Comme <span class="math inline">\(A
+\in GL_n(\mathbb{R}),\)</span> <span
 class="math inline">\(\mathcal{C}\)</span> est une base de <span
-class="math inline">\(\mathbb{R}^n\)</span>. On l’orthonormalise en
+class="math inline">\(\mathbb{R}^n.\)</span> On l’orthonormalise en
 <span class="math inline">\(\mathcal{E} = (v_1,\ldots,v_n)\)</span> pour
 le produit scalaire canonique en utilisant l’algorithme de Gram-Schmidt
 tel que</p>
 <ul>
 <li><p><span class="math inline">\(v_1 =
 \frac{1}{\left\|v&#39;_1\right\|}v&#39;_1\)</span> avec <span
-class="math inline">\(v&#39;_1 = C_1\)</span>,</p></li>
-<li><p>Pour tout <span class="math inline">\(k \geq 2\)</span>, <span
+class="math inline">\(v&#39;_1 = C_1,\)</span></p></li>
+<li><p>Pour tout <span class="math inline">\(k \geq 2,\)</span> <span
 class="math inline">\(v_k = \frac{1}{\left\|v&#39;_k\right\|}
 v&#39;_k\)</span> avec <span class="math inline">\(v&#39;_k = C_k -
 P_{F_{k-1}}(C_k)\)</span> et <span class="math inline">\(F_{k-1} =
-\mathop{\mathrm{Vect}}(C_1,\ldots,C_{k-1})\)</span>.</p></li>
+\mathop{\mathrm{Vect}}(C_1,\ldots,C_{k-1}).\)</span></p></li>
 </ul>
 <p>Soit <span class="math inline">\(Q\)</span> la matrice dont les
-colonnes sont <span class="math inline">\(v_1,\ldots,v_n\)</span>. Comme
+colonnes sont <span class="math inline">\(v_1,\ldots,v_n.\)</span> Comme
 <span class="math inline">\(\mathcal{E}\)</span> est une base
 orthonormée, on a <span class="math inline">\(Q \in
-O_n(\mathbb{R})\)</span>.</p>
+O_n(\mathbb{R}).\)</span></p>
 <p>De plus, par construction de l’algorithme, la matrice de passage
 <span class="math inline">\(P = P_{\mathcal{C},\mathcal{E}}\)</span> de
 <span class="math inline">\(\mathcal{C}\)</span> à <span
 class="math inline">\(\mathcal{E}\)</span> s’écrit sous la forme <span
 class="math display">\[P = \begin{pmatrix}
     \frac{1}{\left\|v&#39;_1\right\|} &amp;  &amp; &amp;  &amp;  \\
-     &amp; \ddots &amp;  &amp; (*) &amp;  \\
+     &amp; \ddots &amp;  &amp; ?? &amp;  \\
      &amp;  &amp; \ddots &amp;  &amp;  \\
      &amp; (0) &amp;  &amp; \ddots &amp;  \\
      &amp; &amp;  &amp;  &amp; \frac{1}{\left\|v&#39;_n\right\|} \\
 \end{pmatrix}\]</span> qui est triangulaire supérieure à coefficients
 diagonaux strictement positifs. En notant <span
 class="math inline">\(\mathcal{B}_0\)</span> la base canonique de <span
-class="math inline">\(\mathbb{R}^n\)</span>, la formule de changement de
+class="math inline">\(\mathbb{R}^n,\)</span> la formule de changement de
 base donne <span class="math inline">\(A = P_{\mathcal{B}_0,\mathcal{C}}
 = P_{\mathcal{B}_0,\mathcal{E}} P_{\mathcal{E},\mathcal{C}} = Q
-P^{-1}\)</span>.</p>
+P^{-1}.\)</span></p>
 <p>L’inverse d’une matrice triangulaire supérieure à diagonale
 strictement positive l’étant également, on conclut en posant <span
 class="math inline">\(R = P^{-1} \in
 \mathcal{T}_n^{++}(\mathbb{R})\)</span> que <span
-class="math inline">\(A = QR\)</span>.</p></li>
+class="math inline">\(A = QR.\)</span></p></li>
 <li><p>(Unicité). Supposons que <span class="math inline">\(A\)</span>
-se décompose en <span class="math inline">\(Q_1 R_1 = Q_2 R_2\)</span>.
+se décompose en <span class="math inline">\(Q_1 R_1 = Q_2 R_2.\)</span>
 On a alors <span class="math inline">\(M = Q_2^{-1} Q_1 = R_2 R_1^{-1}
-\in O_n(\mathbb{R}) \cap \mathcal{T}_n^{++}(\mathbb{R})\)</span>.</p>
+\in O_n(\mathbb{R}) \cap \mathcal{T}_n^{++}(\mathbb{R}).\)</span></p>
 <p>Comme <span class="math inline">\(M\)</span> est triangulaire
 supérieure, <span class="math inline">\(M^T\)</span> est triangulaire
 inférieure et <span class="math inline">\(M^{-1}\)</span> est
@@ -1777,13 +1804,13 @@ O_n(\mathbb{R})\)</span>) impose alors que <span
 class="math inline">\(M\)</span> est diagonale. De plus, <span
 class="math inline">\(M^T M = I_n\)</span> donne <span
 class="math inline">\(m_{jj}^2 = 1\)</span> pour tout <span
-class="math inline">\(j \in \left[1,n\right]\)</span>, et comme les
+class="math inline">\(j \in \left[1,n\right],\)</span> et comme les
 coefficients diagonaux de <span class="math inline">\(M \in
 \mathcal{T}_n^{++}(\mathbb{R})\)</span> sont strictement positifs, on a
-<span class="math inline">\(m_{jj} = 1\)</span>.</p>
-<p>Ainsi <span class="math inline">\(M = I_n\)</span>, ce qui conclut
+<span class="math inline">\(m_{jj} = 1.\)</span></p>
+<p>Ainsi <span class="math inline">\(M = I_n,\)</span> ce qui conclut
 que <span class="math inline">\(R_1 = R_2\)</span> et <span
-class="math inline">\(Q_1 = Q_2\)</span>.</p></li>
+class="math inline">\(Q_1 = Q_2.\)</span></p></li>
 </ul>
 </div>
 <p><u>Connexité par arcs.</u> On considère l’application <span
@@ -1791,26 +1818,28 @@ class="math inline">\(\begin{array}{lllll}
 f &amp; : &amp; SO_n(\mathbb{R}) \times \mathcal{T}_n^{++}(\mathbb{R})
 &amp; \to &amp; GL_n^+(\mathbb{R}) \\
    &amp;   &amp; (Q,R) &amp; \mapsto &amp; QR
-\end{array}\)</span>.</p>
+\end{array}
+.\)</span></p>
 <p>Elle est bien définie car si <span class="math inline">\((Q,R) \in
-SO_n(\mathbb{R}) \times \mathcal{T}_n^{++}(\mathbb{R})\)</span>, alors
+SO_n(\mathbb{R}) \times \mathcal{T}_n^{++}(\mathbb{R}),\)</span> alors
 <span class="math inline">\(\det(QR) = (\det Q)(\det R) = 1 \times
-\prod_{j=1}^n r_{jj} &gt; 0\)</span>, donc <span
-class="math inline">\(QR \in GL_n^+(\mathbb{R})\)</span>. Elle est de
+\prod_{j=1}^n r_{jj} &gt; 0,\)</span> donc <span
+class="math inline">\(QR \in GL_n^+(\mathbb{R}).\)</span> Elle est de
 plus continue par produit matriciel (application bilinéaire en dimension
 finie).</p>
 <p>Montrons que <span class="math inline">\(f\)</span> est surjective.
-Soit <span class="math inline">\(A \in GL_n^+(\mathbb{R})\)</span>. Par
+Soit <span class="math inline">\(A \in GL_n^+(\mathbb{R}).\)</span> Par
 le lemme <a href="#lem:decomposition_QR" data-reference-type="ref"
 data-reference="lem:decomposition_QR">[lem:decomposition_QR]</a>, <span
 class="math inline">\(A = QR\)</span> avec <span class="math inline">\(Q
 \in O_n(\mathbb{R})\)</span> et <span class="math inline">\(R \in
-\mathcal{T}_n^{++}(\mathbb{R})\)</span>. Comme <span
-class="math inline">\(\det A &gt; 0\)</span> et <span
-class="math inline">\(\det R &gt; 0\)</span>, on a <span
-class="math inline">\(\det Q &gt; 0\)</span>, d’où <span
+\mathcal{T}_n^{++}(\mathbb{R}).\)</span> Comme <span
+class="math inline">\(\det A &gt; 0\)</span> (<span
+class="math inline">\(A \in GL_n^+(\mathbb{R})\)</span>) et <span
+class="math inline">\(\det R = \prod_{j=1}^n r_{jj} &gt; 0,\)</span> on
+a <span class="math inline">\(\det Q &gt; 0,\)</span> d’où <span
 class="math inline">\(Q \in SO_n(\mathbb{R})\)</span> et <span
-class="math inline">\(A = f(Q,R)\)</span>.</p>
+class="math inline">\(A = f(Q,R).\)</span></p>
 <p>Enfin, <span class="math inline">\(SO_n(\mathbb{R})\)</span> est
 connexe par arcs (question 5) et <span
 class="math inline">\(\mathcal{T}_n^{++}(\mathbb{R})\)</span> est
@@ -1820,7 +1849,8 @@ class="math inline">\(SO_n(\mathbb{R}) \times
 image <span class="math inline">\(GL_n^+(\mathbb{R}) =
 f(SO_n(\mathbb{R}) \times \mathcal{T}_n^{++}(\mathbb{R}))\)</span> l’est
 aussi.</p></li>
-<li><p><span class="math inline">\(\begin{array}{lllll}
+<li><p>On introduit</p>
+<p><span class="math inline">\(\begin{array}{lllll}
 f &amp; : &amp; GL_n^+(\mathbb{R}) &amp; \to &amp;
 \mathscr{M}_{n}(\mathbb{R}) \\
    &amp;   &amp; A &amp; \mapsto &amp; \begin{pmatrix}
@@ -1829,7 +1859,8 @@ f &amp; : &amp; GL_n^+(\mathbb{R}) &amp; \to &amp;
          &amp; &amp; \ddots &amp; \\
          &amp;(0) &amp; &amp; 1
      \end{pmatrix}A
-\end{array}\)</span> est continue car linéaire en dimension finie.</p>
+\end{array}\)</span> qui est continue car linéaire en dimension
+finie.</p>
 <p>Montrons que <span class="math inline">\(f(GL_n^+(\mathbb{R})) =
 GL_n^-(\mathbb{R}).\)</span> On note <span class="math inline">\(C =
 \begin{pmatrix}
@@ -1841,7 +1872,7 @@ GL_n^-(\mathbb{R}).\)</span> On note <span class="math inline">\(C =
 <ul>
 <li><p><span class="math inline">\(f(GL_n^+(\mathbb{R})) \subset
 GL_n^-(\mathbb{R})\)</span> car si <span class="math inline">\(A \in
-GL_n^+(\mathbb{R})\)</span>, <span class="math inline">\(CA \in
+GL_n^+(\mathbb{R}),\)</span> <span class="math inline">\(CA \in
 GL_n(\mathbb{R})\)</span> car <span
 class="math inline">\(GL_n(\mathbb{R})\)</span> est un groupe et <span
 class="math inline">\(C,A \in GL_n(\mathbb{R}).\)</span></p>
@@ -1851,14 +1882,14 @@ GL_n^-(\mathbb{R})\)</span> car <span class="math inline">\(\det CA =
 <p>donc <span class="math inline">\(f(A) \in
 GL_n^-(\mathbb{R}).\)</span></p></li>
 <li><p><span class="math inline">\(f(GL_n^+(\mathbb{R})) \supset
-GL_n^-(\mathbb{R})\)</span>.</p>
-<p>Soit <span class="math inline">\(B \in GL_n^-(\mathbb{R})\)</span>,
+GL_n^-(\mathbb{R}).\)</span></p>
+<p>Soit <span class="math inline">\(B \in GL_n^-(\mathbb{R}),\)</span>
 <span class="math inline">\(CB \in GL_n(\mathbb{R})\)</span> car <span
 class="math inline">\(GL_n(\mathbb{R})\)</span> est un groupe et <span
 class="math inline">\(C,B \in GL_n(\mathbb{R}).\)</span></p>
 <p>On a même <span class="math inline">\(CB \in
 GL_n^+(\mathbb{R})\)</span> car <span class="math inline">\(\det CB=
-(\det C)(\det B) = -1\det B &gt; 0\)</span></p>
+(\det C)(\det B) = -\det B &gt; 0\)</span></p>
 <p>Enfin, <span class="math inline">\(f \left(CB\right) = C^2B =
 B\)</span> donc <span class="math inline">\(B \in
 f(GL_n^+(\mathbb{R})).\)</span></p></li>

@@ -129,11 +129,11 @@ id="toc-matrices-orthogonales"><span
 class="toc-section-number">3.2</span> Matrices orthogonales</a></li>
 </ul></li>
 <li><a
-href="#etude-du-groupe-spécial-orthogonal-smathcaloeso_nmathbbr-et-mathcalo-eo_n-mathbbr"
-id="toc-etude-du-groupe-spécial-orthogonal-smathcaloeso_nmathbbr-et-mathcalo-eo_n-mathbbr"><span
+href="#etude-du-groupe-spécial-orthogonal-smathcaloeso_nmathbbr-et-de-mathcalo-eo_n-mathbbr"
+id="toc-etude-du-groupe-spécial-orthogonal-smathcaloeso_nmathbbr-et-de-mathcalo-eo_n-mathbbr"><span
 class="toc-section-number">4</span> Etude du groupe spécial orthogonal
 <span class="math inline">\(S\mathcal{O}(E)/SO_n(\mathbb{R})\)</span> et
-<span
+de <span
 class="math inline">\(\mathcal{O}^{-}(E)/O_n^{-}(\mathbb{R})\)</span></a>
 <ul>
 <li><a href="#introduction" id="toc-introduction"><span
@@ -329,19 +329,15 @@ class="math inline">\(\det(AB) = \det(A)\det(B) = 1.\)</span></p></li>
 class="math inline">\(\det(A^{-1}) = \frac{1}{\det A} =
 1.\)</span></p></li>
 </ol></li>
-<li><p>Pour <span class="math inline">\(n=3\)</span>, <span
-class="math inline">\(-I_3 \in O_3^{-1}(\mathbb{R})\)</span> mais <span
-class="math inline">\((-I_3)^2 = I_3 \notin
-O_3^{-1}(\mathbb{R})\)</span> donc <span
-class="math inline">\(O_3^{-1}(\mathbb{R})\)</span> n’est pas un
-groupe.</p></li>
+<li><p><span class="math inline">\(I_n \notin
+O_n^-(\mathbb{R}).\)</span></p></li>
 </ul>
 </div>
 </div>
 <div class="wprop">
 <p><strong>(Produit scalaire et transposition)</strong> Soit <span
 class="math inline">\(A \in \mathscr{M}_{n,p}(\mathbb{R})\)</span> alors
-en considérant les produits scalaires canonique <span
+en considérant les produits scalaires canoniques <span
 class="math inline">\(\langle \cdot,\cdot\rangle _n\)</span> sur <span
 class="math inline">\(\mathbb{R}^n\)</span> et <span
 class="math inline">\(\langle \cdot,\cdot\rangle _p\)</span> sur <span
@@ -447,7 +443,7 @@ v&#39;_k\)</span> avec <span class="math inline">\(v&#39;_k = e_k -
 P_{F_{k-1}}(e_k)\)</span> avec <span class="math inline">\(F_{k-1} =
 \mathop{\mathrm{Vect}}(e_1,\ldots,e_{k-1})\)</span>.</p></li>
 </ul>
-<p>On a donc la matrice de passage <span class="math inline">\(P =
+<p>On a alors la matrice de passage <span class="math inline">\(P =
 P_{\mathscr{B}_0,\mathscr{B}}\)</span> de <span
 class="math inline">\(\mathscr{B}_0\)</span> à <span
 class="math inline">\(\mathscr{B}\)</span> qui s’écrit sous la forme
@@ -648,7 +644,7 @@ orthonormée de <span class="math inline">\(A^\perp\)</span>, on obtient
 une base orthonormée <span class="math inline">\(\mathscr{B}=
 (\mathscr{B}_A,\mathscr{B}_{A^\perp})\)</span> de <span
 class="math inline">\(E\)</span> et <span
-class="math display">\[\mathscr{M}_{p_A}(\mathscr{B})   =
+class="math display">\[\mathscr{M}_{\mathscr{B}}(p_A)   =
 \begin{pmatrix}
   I_r &amp; 0_{r,\, n-r} \\
   0_{n-r,\, r} &amp; 0_{n-r}
@@ -679,7 +675,7 @@ class="math inline">\(r = \dim A\)</span> donc <span
 class="math inline">\(p_A \in \mathcal{S}(E)\)</span>.</p>
 <p>De même, avec <span class="math inline">\(s_A\)</span> la symétrie
 orthogonale sur <span class="math inline">\(A\)</span>, <span
-class="math display">\[\mathscr{M}_{s_A}(\mathscr{B})   =
+class="math display">\[\mathscr{M}_{\mathscr{B}}(s_A)   =
 \begin{pmatrix}
   I_r &amp; 0_{r,\, n-r} \\
   0_{n-r,\, r} &amp; -I_{n-r}
@@ -871,16 +867,16 @@ s &amp; : &amp; E &amp; \to &amp; E \\
 ,\)</span> la symétrie sur <span class="math inline">\(A\)</span>
 parallèlement à <span class="math inline">\(B.\)</span></p>
 <p>Alors, <span class="math display">\[\begin{aligned}
-    p \in \mathcal{S}(E) \iff B = A^T \text{ ie }\text{($p$ est la
-projection orthogonale sur $A$} \\
-    s \in \mathcal{S}(E) \iff B = A^T \text{ ie }\text{($s$ est la
-symétrie orthogonale sur $A$.} \\
+    p \in \mathcal{S}(E) &amp; \iff B = A^T \text{ ie }\text{($p$ est la
+projection orthogonale sur $A$),} \\
+    s \in \mathcal{S}(E) &amp; \iff B = A^T \text{ ie }\text{($s$ est la
+symétrie orthogonale sur $A$).} \\
     \end{aligned}\]</span></p>
 </div>
 <div class="wproof">
 <ul>
-<li><p>Les <span class="math inline">\((\Longrightarrow)\)</span> on été
-traités dans l’exemple <a href="#ex:proj_sym_ortho_sont_sym"
+<li><p>Les <span class="math inline">\((\Longrightarrow)\)</span> ont
+été traités dans l’exemple <a href="#ex:proj_sym_ortho_sont_sym"
 data-reference-type="ref"
 data-reference="ex:proj_sym_ortho_sont_sym">[ex:proj_sym_ortho_sont_sym]</a>.</p></li>
 <li><p>Concernant <span
@@ -952,7 +948,7 @@ class="math display">\[\forall x \in F, \langle x , f(y)\rangle  =
 0\]</span> ie <span class="math inline">\(f(y) \in F^\perp.\)</span></p>
 </div>
 <div class="wrem">
-<p>Soit <span class="math inline">\(f \in \mathcal{S}(E)\)</span> et
+<p>Soient <span class="math inline">\(f \in \mathcal{S}(E)\)</span> et
 <span class="math inline">\(H\)</span> un hyperplan de <span
 class="math inline">\(E\)</span> tel que <span class="math inline">\(H =
 a^\perp\)</span> (avec <span class="math inline">\(a \neq
@@ -988,7 +984,10 @@ g &amp; : &amp; F &amp; \to &amp; F \\
 \end{array}
 \in \mathscr{L}(F)\)</span> l’induit par <span
 class="math inline">\(f\)</span> sur <span
-class="math inline">\(F\)</span>.</p>
+class="math inline">\(F\)</span> qui est dans <span
+class="math inline">\(\mathcal{S}(F)\)</span> par la proposition <a
+href="#prop:induit_sym" data-reference-type="ref"
+data-reference="prop:induit_sym">[prop:induit_sym]</a>.</p>
 <p>En considérant une base <u>orthonormée</u> <span
 class="math inline">\(\mathscr{B}= (e_1,e_2)\)</span> de <span
 class="math inline">\(F\)</span>, par la proposition <a
@@ -1020,7 +1019,7 @@ label="exoc:droite_plan_stable_R_endo"></span> On suppose <span
 class="math inline">\(\mathbb{K}= \mathbb{R}.\)</span> Soit <span
 class="math inline">\(f \in \mathscr{L}(E)\)</span> tel que <span
 class="math inline">\(\mathop{\mathrm{Ann}}(f) \neq
-\left\{0\right\}\)</span> montrer que <span
+\left\{0\right\}\)</span>. Montrer que <span
 class="math inline">\(f\)</span> admet au moins une droite ou un plan
 stable.</p>
 <div class="wrem">
@@ -1060,9 +1059,7 @@ est non injectif et soit <span class="math inline">\(x \in
 class="math inline">\(x\)</span> est un vecteur propre de <span
 class="math inline">\(f\)</span> et <span
 class="math inline">\(\mathop{\mathrm{Vect}}(x)\)</span> une droite
-stable par <span class="math inline">\(f\)</span> (par la proposition <a
-href="#prop:vecteur_propre_droite_stable" data-reference-type="ref"
-data-reference="prop:vecteur_propre_droite_stable">[prop:vecteur_propre_droite_stable]</a>).</p></li>
+stable par <span class="math inline">\(f\)</span>.</p></li>
 <li><p>Si <span class="math inline">\(\deg(P_j(f)) = 2,\)</span> soit
 <span class="math inline">\(x \in \mathop{\mathrm{Ker}}(P_j(f))
 \setminus\left\{0\right\},\)</span> montrons que <span
@@ -1106,29 +1103,6 @@ class="math inline">\(F\)</span> qui est un plan de <span
 class="math inline">\(E.\)</span></p></li>
 </ul></li>
 </ul>
-<div class="wrem">
-<p>On peut même montrer qu’aucun <span
-class="math inline">\(P_j(f)\)</span> n’est injectif.</p>
-<p>En effet, sinon, par l’absurde, <span
-class="math inline">\(\mathop{\mathrm{Ker}}(P_j(f)) =
-\left\{0\right\}\)</span> et <span
-class="math display">\[\begin{aligned}
-            \mu_f(f) = 0
-            &amp; \Longrightarrow P_1(f) \circ \ldots\circ
-P_{j-1}(f)  \circ P_j(f)\circ P_{j+1}(f)  \circ  \ldots \circ P_k(f) = 0
-\\
-            &amp; \Longrightarrow P_j(f) \circ P_1(f) \circ \ldots \circ
-P_{j-1}(f) \circ P_{j+1}(f) \circ \ldots  \circ P_k(f) \\
-            &amp; \Longrightarrow \mathop{\mathrm{Im}}\left(P_1(f) \circ
-\ldots \circ P_{j-1}(f) \circ P_{j+1}(f) \circ \ldots  \circ
-P_k(f)\right) \subset \mathop{\mathrm{Ker}}(P_j(f)) = \left\{0\right\}
-\\
-            &amp; \Longrightarrow P_1(f) \circ \ldots \circ P_{j-1}(f)
-\circ P_{j+1}(f) \circ \ldots  \circ P_k(f) = 0
-            \end{aligned}\]</span> ce qui est absurde car <span
-class="math inline">\(\deg( P_1 \circ \ldots \circ P_{j-1}P_{j+1}\ldots
-P_k) = \deg(\mu_f) - \deg(P_j) &lt; \deg(\mu_f)\)</span></p>
-</div>
 </details>
 </div>
 <div class="wthm">
@@ -1481,10 +1455,9 @@ class="math inline">\(\mathscr{C}_n\)</span> et <span
 class="math inline">\(\mathscr{B}\)</span> sont orthonormées et <span
 class="math display">\[P^{-1}AP = P^TAP =
 \mathscr{M}_{\mathscr{B}}(f)\]</span> est diagonale.</p></li>
-<li><p><span class="math inline">\((3. \Longrightarrow
-1.).\)</span>.</p>
+<li><p><span class="math inline">\((3. \Longrightarrow 1.).\)</span></p>
 <p><span class="math inline">\(D = P^TAP\)</span> est diagonale donc
-<span class="math inline">\(D^T=D = \left(P^TAP\right)^T =
+<span class="math inline">\(D^T=D \iff  \left(P^TAP\right)^T =
 P^TA\left(P^{T}\right)^T = P^TA^TP\)</span>.</p>
 <p>Ce qui donne <span class="math inline">\(P^TAP = P^TA^TP \iff
 A=A^T\)</span> car <span class="math inline">\(P\)</span> est inversible
@@ -1544,7 +1517,8 @@ est la multiplicité de <span class="math inline">\(a-b\)</span>).</p>
 <p>On sait aussi que <span class="math inline">\(\chi_A\)</span> s’écrit
 sous la forme <span class="math inline">\(\chi_A
 =  (X-(a-b))^{n-1}(X-\lambda)\)</span> avec <span
-class="math inline">\(\lambda \in \mathbb{K}.\)</span></p>
+class="math inline">\(\lambda \in \mathbb{K}\)</span> car il est scindé
+(<span class="math inline">\(A\)</span> diagonalisable).</p>
 <p>Enfin, comme <span class="math inline">\(A\)</span> est
 diagonalisable, elle est semblable à <span
 class="math inline">\(\begin{pmatrix}
@@ -1564,8 +1538,8 @@ a+(n-1)b.\)</span></p>
 orthonormée des sous-espaces propres associées.</p>
 <ul>
 <li><p><u>Base orthonormée de <span
-class="math inline">\(\mathop{\mathrm{Ker}}\left(A-(a-b)I_n\right)\)</span></u>.</p></li>
-<li><p>Soit <span class="math inline">\(x =\begin{pmatrix}
+class="math inline">\(\mathop{\mathrm{Ker}}\left(A-(a-b)I_n\right)\)</span></u>.</p>
+<p>Soit <span class="math inline">\(x =\begin{pmatrix}
     x_1 \\ \vdots \\ x_n
 \end{pmatrix} \in \mathbb{R}^n\)</span>, <span
 class="math display">\[\begin{aligned}
@@ -1577,9 +1551,9 @@ canonique) <span class="math inline">\(x_1+\ldots+x_n = 0\)</span>. On
 construit directement une famille orthogonale <span
 class="math inline">\((v_1, \ldots, v_{n-1})\)</span> de <span
 class="math inline">\(\mathop{\mathrm{Ker}}\left(A-(a-b)I_n\right)\)</span>
-en posant, pour tout <span class="math inline">\(k \in [\![racket 1, n-1
-]\!]racket\)</span> : <span class="math display">\[v_1 = \begin{pmatrix}
-1 \\ -1 \\ 0 \\ \vdots \\ 0 \end{pmatrix},
+en posant, pour tout <span class="math inline">\(k \in [\![ 1, n-1
+]\!]\)</span> : <span class="math display">\[v_1 = \begin{pmatrix} 1 \\
+-1 \\ 0 \\ \vdots \\ 0 \end{pmatrix},
 v_2 = \begin{pmatrix} 1 \\ 1 \\ -2 \\ \vdots \\ 0
 \end{pmatrix},  \ldots,
 v_k = \begin{pmatrix} 1 \\ \vdots \\ 1 \\ -k \\ 0 \\ \vdots \\ 0
@@ -1591,8 +1565,8 @@ class="math inline">\(k\)</span> premières composantes, <span
 class="math inline">\(-k\)</span> sur la <span
 class="math inline">\((k+1)\)</span>-ième et <span
 class="math inline">\(0\)</span> ensuite).</p>
-<p>Pour tout <span class="math inline">\(k \in [\![racket 1, n-1
-]\!]racket\)</span>, la somme des coordonnées de <span
+<p>Pour tout <span class="math inline">\(k \in [\![ 1, n-1
+]\!]\)</span>, la somme des coordonnées de <span
 class="math inline">\(v_k\)</span> vaut <span class="math inline">\(k
 \times 1 - k = 0\)</span>, donc <span class="math inline">\(v_k \in
 \mathop{\mathrm{Ker}}\left(A-(a-b)I_n\right)\)</span>. De plus, pour
@@ -1668,8 +1642,10 @@ class="math inline">\(\mathcal{O}(E)\)</span> l’ensemble des isométries
 linéaires de <span class="math inline">\(E.\)</span></p>
 </div>
 <div class="wex">
-<p>Soit <span class="math inline">\(\lambda \in \mathbb{R}\)</span>,
-<span class="math display">\[f = \lambda \mathop{\mathrm{Id}}\in
+<p><span id="ex:homo_ortho_Est_PmId"
+label="ex:homo_ortho_Est_PmId"></span> Soit <span
+class="math inline">\(\lambda \in \mathbb{R}\)</span>, <span
+class="math display">\[f = \lambda \mathop{\mathrm{Id}}\in
 \mathcal{O}(E) \iff \lambda = \pm 1.\]</span></p>
 </div>
 <div class="wprop">
@@ -1753,13 +1729,14 @@ forme <span class="math inline">\(f(x)\)</span> avec <span
 class="math inline">\(x \in B\)</span>, on en déduit que <span
 class="math inline">\(f(B) \perp f(A)\)</span>.</p></li>
 <li><p>Montrons d’abord que <span class="math inline">\(f\)</span> est
-injective. Soit <span class="math inline">\(x \in \ker(f)\)</span>, on a
-<span class="math inline">\(f(x) = 0_E\)</span>. Par définition de <span
+injective. Soit <span class="math inline">\(x \in
+\mathop{\mathrm{Ker}}(f)\)</span>, on a <span class="math inline">\(f(x)
+= 0_E\)</span>. Par définition de <span
 class="math inline">\(\mathcal{O}(E)\)</span>, il vient <span
 class="math inline">\(\left\|x\right\| = \left\|f(x)\right\| =
 \left\|0_E\right\| = 0\)</span>, d’où <span class="math inline">\(x =
-0_E\)</span>. Ainsi <span class="math inline">\(\ker(f) =
-\{0_E\}\)</span>, donc <span class="math inline">\(f\)</span> est
+0_E\)</span>. Ainsi <span class="math inline">\(\mathop{\mathrm{Ker}}(f)
+= \{0_E\}\)</span>, donc <span class="math inline">\(f\)</span> est
 injective. Comme <span class="math inline">\(f\)</span> est un
 endomorphisme en dimension finie, <span class="math inline">\(f\)</span>
 est bijective, c’est-à-dire <span class="math inline">\(f \in
@@ -1835,7 +1812,7 @@ orthogonale sur <span class="math inline">\(A\)</span>, par Pythagore,
         \text{ et }\left\|s_A(x)\right\|^2 &amp; =
 \left\|p_A(x)\right\|^2 + \left\|-p_{A^\perp}(x)\right\|^2 =
 \left\|p_A(x)\right\|^2 + \left\|p_{A^\perp}(x)\right\|^2 \\
-                \end{aligned}\]</span> donc <span
+                \end{aligned}\]</span> puis <span
 class="math inline">\(\left\|s_A(x)\right\| =
 \left\|x\right\|.\)</span></p></li>
 <li><p><span class="math inline">\((\Longrightarrow).\)</span></p>
@@ -1881,9 +1858,11 @@ class="math inline">\(E\)</span>.</p>
 </div>
 </div>
 <div class="wprop">
-<p>Soient <span class="math inline">\(f \in \mathscr{L}(E)\)</span> et
-<span class="math inline">\(\mathscr{B}= (e_1,\ldots,e_n)\)</span> une
-base orthonormée de <span class="math inline">\(E\)</span>.</p>
+<p><span id="prop:ortho_BOn_en_bon"
+label="prop:ortho_BOn_en_bon"></span> Soient <span
+class="math inline">\(f \in \mathscr{L}(E)\)</span> et <span
+class="math inline">\(\mathscr{B}= (e_1,\ldots,e_n)\)</span> une base
+orthonormée de <span class="math inline">\(E\)</span>.</p>
 <p>Alors, <span class="math display">\[f \in \mathcal{O}(E) \iff
 f(\mathscr{B}) \text{ est une base orthonormée de $E$.}\]</span></p>
 </div>
@@ -1950,7 +1929,10 @@ est orthonormée.}
 class="math inline">\(AA^T\)</span> sont <span
 class="math inline">\(\sum_{k=1}^n a_{ik}a_{kj}\)</span> pour <span
 class="math inline">\(1 \leq i,j \leq n\)</span>.</p>
-<p>Donc <span class="math display">\[\begin{aligned}
+<p>Donc par la proposition <a href="#prop:ortho_BOn_en_bon"
+data-reference-type="ref"
+data-reference="prop:ortho_BOn_en_bon">[prop:ortho_BOn_en_bon]</a>,
+<span class="math display">\[\begin{aligned}
         f \in \mathcal{O}(E)
         &amp; \iff \forall 1 \leq i,j \leq n, \langle f(e_i) ,
 f(e_j)\rangle  = \left\{
@@ -1986,7 +1968,7 @@ class="math inline">\(\mathscr{B}&#39;\)</span> une famille de vecteurs
 <span class="math inline">\(E\)</span> de cardinal <span
 class="math inline">\(n\)</span>. Alors, <span
 class="math display">\[\mathscr{B}&#39; \text{ est une base orthonormée
-de $E$ } \iff \mathscr{M}_{\mathscr{B}&#39;}(\mathscr{B}) \in
+de $E$ } \iff \mathscr{M}_{\mathscr{B}}(\mathscr{B}&#39;) \in
 O_n(\mathbb{R})\]</span></p>
 </div>
 <div class="wproof">
@@ -1996,15 +1978,17 @@ que <span class="math inline">\(f(\mathscr{B}) =
 car <span class="math inline">\(\mathscr{B}\)</span> est une base de
 <span class="math inline">\(E\)</span>.</p>
 <p>Alors, <span
-class="math inline">\(\mathscr{M}_{\mathscr{B}&#39;}(\mathscr{B}) =
-\mathscr{M}_{f(\mathscr{B})}(\mathscr{B})=
-\mathscr{M}_{\mathscr{B}}(f)\)</span> et par le corollaire <a
-href="#cor:isom_matrice_ortho" data-reference-type="ref"
+class="math inline">\(\mathscr{M}_{\mathscr{B}}(\mathscr{B}&#39;) =
+\mathscr{M}_{\mathscr{B}}(f(\mathscr{B}))=
+\mathscr{M}_{\mathscr{B}}(f)\)</span> et par la proposition <a
+href="#prop:ortho_BOn_en_bon" data-reference-type="ref"
+data-reference="prop:ortho_BOn_en_bon">[prop:ortho_BOn_en_bon]</a> et le
+corollaire <a href="#cor:isom_matrice_ortho" data-reference-type="ref"
 data-reference="cor:isom_matrice_ortho">[cor:isom_matrice_ortho]</a>,
 <span class="math display">\[\mathscr{B}&#39;=f(\mathscr{B}) \text{ est
 une base orthonormée de $E$ }
     \iff \mathscr{M}_{\mathscr{B}}(f) =
-\mathscr{M}_{\mathscr{B}&#39;}(\mathscr{B}) \in
+\mathscr{M}_{\mathscr{B}}(\mathscr{B}&#39;) \in
 O_n(\mathbb{R})\]</span></p>
 </div>
 <div class="wprop">
@@ -2052,7 +2036,7 @@ class="math inline">\(f(x) \perp F\)</span> ie <span
 class="math inline">\(f(x) \in F^\perp.\)</span></p>
 </div>
 <div class="wrem">
-<p>Soit <span class="math inline">\(f \in \mathcal{O}(E)\)</span> et
+<p>Soient <span class="math inline">\(f \in \mathcal{O}(E)\)</span> et
 <span class="math inline">\(H\)</span> un hyperplan de <span
 class="math inline">\(E\)</span> tel que <span class="math inline">\(H =
 a^\perp\)</span> (avec <span class="math inline">\(a \neq
@@ -2092,57 +2076,64 @@ class="math inline">\(\mathop{\mathrm{Ker}}(f-\mathop{\mathrm{Id}})
 </ul>
 </div>
 <div class="wprop">
-<p>Soit <span class="math inline">\(f \in \mathcal{O}(E)\)</span>,</p>
-<p><span class="math display">\[f \text{ diagonalisable } \iff f \in
-\mathcal{S}(E) \cap \mathcal{O}(E) \iff f \text{ est une symétrie
-orthogonale.}\]</span></p>
+<p><span id="prop:ortho_diago" label="prop:ortho_diago"></span> Soit
+<span class="math inline">\(f \in \mathcal{O}(E)\)</span>, <span
+class="math display">\[f \text{ diagonalisable } \iff f \text{ est une
+symétrie orthogonale.}\]</span></p>
 </div>
 <div class="wproof">
-<p>On montre <span class="math inline">\((1 \Longrightarrow 3)\)</span>,
-<span class="math inline">\((3 \Longrightarrow 2)\)</span> puis <span
-class="math inline">\((2 \Longrightarrow 1)\)</span>.</p>
 <ul>
-<li><p><u><span class="math inline">\((1 \Longrightarrow
-3)\)</span></u>. Supposons <span class="math inline">\(f\)</span>
-diagonalisable.</p>
+<li><p><u><span class="math inline">\((\Longrightarrow)\)</span></u>.
+Supposons <span class="math inline">\(f\)</span> diagonalisable.</p>
 <p>Comme <span class="math inline">\(f \in \mathcal{O}(E)\)</span>, la
-proposition précédente assure que <span
-class="math inline">\(\mathop{\mathrm{Sp}}(f) \subset \left\{-1,
-1\right\}\)</span> et que <span
+proposition <a href="#prop:sep_ortho_ortho" data-reference-type="ref"
+data-reference="prop:sep_ortho_ortho">[prop:sep_ortho_ortho]</a> assure
+que <span class="math inline">\(\mathop{\mathrm{Sp}}(f) \subset
+\left\{-1, 1\right\}\)</span> et que <span
 class="math inline">\(\mathop{\mathrm{Ker}}(f-\mathop{\mathrm{Id}})
 \perp \mathop{\mathrm{Ker}}(f+\mathop{\mathrm{Id}})\)</span>.</p>
 <p>Puisque <span class="math inline">\(f\)</span> est diagonalisable,
 <span class="math inline">\(E\)</span> est la somme directe de ses
-sous-espaces propres, qui sont donc supplémentaires orthogonaux, <span
-class="math display">\[E = \mathop{\mathrm{Ker}}(f-\mathop{\mathrm{Id}})
+sous-espaces propres, qui sont donc supplémentaires orthogonaux, ie
+<span class="math display">\[E =
+\mathop{\mathrm{Ker}}(f-\mathop{\mathrm{Id}})
 {\underset{}{\oplus^\perp}}
 \mathop{\mathrm{Ker}}(f+\mathop{\mathrm{Id}}).\]</span> Ainsi, <span
 class="math inline">\(f\)</span> coïncide avec la symétrie orthogonale
 par rapport à <span
 class="math inline">\(\mathop{\mathrm{Ker}}(f-\mathop{\mathrm{Id}})\)</span>.</p></li>
-<li><p><u><span class="math inline">\((3 \Longrightarrow
-2)\)</span></u>. Supposons que <span class="math inline">\(f\)</span>
-est une symétrie orthogonale.</p>
-<p>D’après l’exemple <a href="#ex:proj_sym_ortho_sont_sym"
+<li><p><u><span class="math inline">\((\Longleftarrow)\)</span></u>. Si
+<span class="math inline">\(f\)</span> est une symétrie orthogonale.
+D’après l’exemple <a href="#ex:proj_sym_ortho_sont_sym"
+data-reference-type="ref"
+data-reference="ex:proj_sym_ortho_sont_sym">[ex:proj_sym_ortho_sont_sym]</a>,
+toute symétrie orthogonale est un endomorphisme symétrique donc par le
+théorème spectral, <span class="math inline">\(f\)</span> est
+diagonalisable (en base orthonormée).</p></li>
+</ul>
+</div>
+<div class="wcor">
+<p><span class="math inline">\(\mathcal{S}(E) \cap
+\mathcal{O}(E)\)</span> est l’ensemble des symétries orthogonales.</p>
+</div>
+<div class="wproof">
+<p>D’abord, si <span class="math inline">\(f \in \mathcal{S}(E) \cap
+\mathcal{O}(E)\)</span>, <span class="math inline">\(f\)</span> est
+diagonalisable par le théorème spectral donc <span
+class="math inline">\(f\)</span> est une symétrie orthogonale par la
+proposition <a href="#prop:ortho_diago" data-reference-type="ref"
+data-reference="prop:ortho_diago">[prop:ortho_diago]</a>.</p>
+<p>Ensuite, si <span class="math inline">\(f\)</span> est une symétrie
+orthogonale. D’après l’exemple <a href="#ex:proj_sym_ortho_sont_sym"
 data-reference-type="ref"
 data-reference="ex:proj_sym_ortho_sont_sym">[ex:proj_sym_ortho_sont_sym]</a>,
 toute symétrie orthogonale est un endomorphisme symétrique, d’où <span
-class="math inline">\(f \in \mathcal{S}(E)\)</span>. Comme on a déjà
-<span class="math inline">\(f \in \mathcal{O}(E)\)</span> par hypothèse,
-on obtient <span class="math inline">\(f \in \mathcal{S}(E) \cap
-\mathcal{O}(E)\)</span>.</p></li>
-<li><p><u><span class="math inline">\((2 \Longrightarrow
-1)\)</span></u>. Supposons <span class="math inline">\(f \in
-\mathcal{S}(E) \cap \mathcal{O}(E)\)</span>.</p>
-<p>En particulier, <span class="math inline">\(f \in
-\mathcal{S}(E)\)</span>, donc le théorème spectral assure que <span
-class="math inline">\(f\)</span> est diagonalisable (dans une base
-orthonormée).</p></li>
-</ul>
-</div>
-<div class="wrem">
-<p><span class="math inline">\(\mathcal{S}(E) \cap
-\mathcal{O}(E)\)</span> est l’ensemble des matrices orthogonales.</p>
+class="math inline">\(f \in \mathcal{S}(E)\)</span>. De plus, par la
+proposition <a href="#prop:sym_ortho_sont_ortho"
+data-reference-type="ref"
+data-reference="prop:sym_ortho_sont_ortho">[prop:sym_ortho_sont_ortho]</a>,
+on a aussi <span class="math inline">\(f \in
+\mathcal{O}(E).\)</span></p>
 </div>
 <div class="wexoc">
 <p>Soit <span class="math inline">\(f : E \to E\)</span> tel que <span
@@ -2252,10 +2243,11 @@ data-reference="prop:widehat_ortho">[prop:widehat_ortho]</a> qui donne
 \mathcal{O}(\mathbb{R}^n).\)</span></p>
 </div>
 <h1 data-number="4"
-id="etude-du-groupe-spécial-orthogonal-smathcaloeso_nmathbbr-et-mathcalo-eo_n-mathbbr"><span
+id="etude-du-groupe-spécial-orthogonal-smathcaloeso_nmathbbr-et-de-mathcalo-eo_n-mathbbr"><span
 class="header-section-number">4</span> Etude du groupe spécial
 orthogonal <span
-class="math inline">\(S\mathcal{O}(E)/SO_n(\mathbb{R})\)</span> et <span
+class="math inline">\(S\mathcal{O}(E)/SO_n(\mathbb{R})\)</span> et de
+<span
 class="math inline">\(\mathcal{O}^{-}(E)/O_n^{-}(\mathbb{R})\)</span></h1>
 <h2 data-number="4.1" id="introduction"><span
 class="header-section-number">4.1</span> Introduction</h2>
@@ -2337,55 +2329,12 @@ class="math inline">\(-f \in \mathcal{O}^-(E)\)</span>.</p></li>
 <h2 data-number="4.2" id="orientation-dun-espace-euclidien"><span
 class="header-section-number">4.2</span> Orientation d’un espace
 euclidien</h2>
-<p>Soit <span class="math inline">\((E,\left(\cdot \mid
-\cdot\right))\)</span> un espace euclidien de dimension <span
-class="math inline">\(2\)</span> et <span
-class="math inline">\(\mathscr{B}= (e_1,e_2),\mathscr{B}&#39; =
-(e&#39;_1,e&#39;_2)\)</span> deux bases orthonormées de <span
-class="math inline">\(E\)</span>.</p>
-<div class="webtextfigure">
-<div class="webtext">
-<p>Dans ce premier cas, on dit que les bases sont orientées dans le même
-sens.</p>
-<p>Remarquons qu’alors, en considérant <span class="math inline">\(P =
-P_{\mathscr{B},\mathscr{B}&#39;}\)</span>, la matrice de passage de
-<span class="math inline">\(\mathscr{B}\)</span> à <span
-class="math inline">\(\mathscr{B}&#39;\)</span>, <span
-class="math inline">\(P\)</span> est une matrice de rotation de mesure
-d’angle <span class="math inline">\(\theta\)</span> et <span
-class="math inline">\(\det(P) = 1 &gt; 0\)</span>.</p>
-</div>
-<div class="webimg">
-<p><img src="orientation_base_meme_sens.png" alt="image" /></p>
-</div>
-</div>
-<div class="webtextfigure">
-<div class="webtext">
-<p>Dans ce second cas, on dit que les bases sont orientées dans le même
-sens.</p>
-<p>Remarquons qu’alors, en considérant <span class="math inline">\(P =
-P_{\mathscr{B},\mathscr{B}&#39;}\)</span>, la matrice de passage de
-<span class="math inline">\(\mathscr{B}\)</span> à <span
-class="math inline">\(\mathscr{B}&#39;\)</span>, <span
-class="math inline">\(P\)</span> ne peut pas être une matrice de
-rotation; on a beau essayé de faire tourner <span
-class="math inline">\(e&#39;_1\)</span> pour tomber sur <span
-class="math inline">\(e_1\)</span>, <span
-class="math inline">\(e&#39;_2\)</span> ne retombe pas sur <span
-class="math inline">\(e&#39;_2\)</span> simultanément. Pn a donc <span
-class="math inline">\(P \in O_2^-(\mathbb{R})\)</span> et <span
-class="math inline">\(\det(P) = -1 &lt; 0\)</span>.</p>
-</div>
-<div class="webimg">
-<p><img src="orientation_base_sens_diff.png" alt="image" /></p>
-</div>
-</div>
 <div class="wdefi">
 <p>On considère la relation d’équivalence <span
-class="math inline">\(\mathscr{R}\)</span> sur les bases de <span
+class="math inline">\(\mathcal{R}\)</span> sur les bases de <span
 class="math inline">\(E\)</span> telle que pour deux bases <span
 class="math inline">\(\mathscr{B},\mathscr{B}&#39;\)</span>, <span
-class="math display">\[\mathscr{B}\mathscr{R}\mathscr{B}&#39; \iff
+class="math display">\[{\mathscr{B}}\mathcal{R}{\mathscr{B}&#39;} \iff
 {\det}_{\mathscr{B}}(\mathscr{B}&#39;) &gt; 0.\]</span> On dit alors que
 <span class="math inline">\(\mathscr{B}\)</span> et <span
 class="math inline">\(\mathscr{B}&#39;\)</span> ont même
@@ -2399,9 +2348,9 @@ de <span class="math inline">\(E\)</span>, <span
 class="math display">\[{\det}_{\mathscr{B}_0}(\mathscr{B}) =
 {\det}_{\mathscr{B}_1}(\mathscr{B}){\det}_{\mathscr{B}_0}(\mathscr{B}_1)\]</span>
 donc <span
-class="math inline">\(\mathscr{B}\mathscr{R}\mathscr{B}_0\)</span> ou
-<span
-class="math inline">\(\mathscr{B}\mathscr{R}\mathscr{B}_1.\)</span></p>
+class="math inline">\({\mathscr{B}}\mathcal{R}{\mathscr{B}_0}\)</span>
+ou <span
+class="math inline">\({\mathscr{B}}\mathcal{R}{\mathscr{B}_1}.\)</span></p>
 <p>Orienter un espace euclidien <span class="math inline">\(E\)</span>,
 c’est choisir une base <span
 class="math inline">\(\mathscr{B}_0\)</span> de <span
@@ -2605,20 +2554,52 @@ proposition~{\color{PropCol}3.29}}\\
 </div>
 <h3 data-number="4.3.2" id="mesure-dangle"><span
 class="header-section-number">4.3.2</span> Mesure d’angle</h3>
+<div class="wprop">
+<p><span id="prop:vers_mesure_angle"
+label="prop:vers_mesure_angle"></span> Soient <span
+class="math inline">\(E\)</span> un plan euclidien orienté et <span
+class="math inline">\(e_1 \in E \setminus \left\{0\right\}\)</span> un
+vecteur unitaire.</p>
+<p>Alors, il existe un unique vecteur <span class="math inline">\(e_2
+\in E\)</span> tel que <span class="math inline">\((e_1,e_2)\)</span>
+soit une base directe de <span class="math inline">\(E\)</span>.</p>
+</div>
+<div class="wproof">
+<p>Comme <span class="math inline">\(\dim E = 2\)</span> et <span
+class="math inline">\(e_1 \neq 0\)</span>, la droite <span
+class="math inline">\(\mathop{\mathrm{Vect}}(e_1)\)</span> admet un
+unique supplémentaire orthogonal <span
+class="math inline">\(\mathop{\mathrm{Vect}}(e_1)^\perp\)</span> qui est
+également une droite vectorielle, donc de la forme <span
+class="math inline">\(\mathop{\mathrm{Vect}}(w)\)</span> avec <span
+class="math inline">\(w \neq 0\)</span>.</p>
+<p>Cette droite possède exactement deux vecteurs unitaires opposés, à
+savoir <span class="math inline">\(u =
+\frac{w}{\left\|w\right\|}\)</span> et <span
+class="math inline">\(-u\)</span>. Les bases orthonormées de <span
+class="math inline">\(E\)</span> dont le premier vecteur est <span
+class="math inline">\(e_1\)</span> sont donc exactement <span
+class="math inline">\((e_1, u)\)</span> et <span
+class="math inline">\((e_1, -u)\)</span>.</p>
+<p>Comme ces deux bases ont des déterminants opposés (<span
+class="math inline">\(\det(e_1, -u) = -\det(e_1, u) \neq 0\)</span>),
+l’une et une seule d’entre elles est directe.</p>
+</div>
 <div class="wdefi">
-<p>Soit <span class="math inline">\(E\)</span> un plan euclidien orienté
-Soient <span class="math inline">\(u,v \in E \setminus
+<p>Soient <span class="math inline">\(E\)</span> un plan euclidien
+orienté et <span class="math inline">\(u,v \in E \setminus
 \left\{0\right\}\)</span> deux vecteurs non nuls.</p>
 <p>On définit les vecteurs unitaires associés <span
 class="math inline">\(e_1 = \frac{u}{\left\|u\right\|}\)</span> et <span
 class="math inline">\(e&#39;_1 =
 \frac{v}{\left\|v\right\|}\)</span>.</p>
-<p>Il existe alors un unique vecteur <span class="math inline">\(e_2 \in
-E\)</span> (respectivement <span class="math inline">\(e&#39;_2 \in
-E\)</span>) tel que <span class="math inline">\(\mathscr{B}=
+<p>Soient <span class="math inline">\(e_2,e&#39;_2\)</span> les uniques
+vecteurs tels que <span class="math inline">\(\mathscr{B}=
 (e_1,e_2)\)</span> et <span class="math inline">\(\mathscr{B}&#39; =
 (e&#39;_1,e&#39;_2)\)</span> soient deux bases orthonormées directes de
-<span class="math inline">\(E\)</span>.</p>
+<span class="math inline">\(E\)</span>(proposiiton <a
+href="#prop:vers_mesure_angle" data-reference-type="ref"
+data-reference="prop:vers_mesure_angle">[prop:vers_mesure_angle]</a>).</p>
 <p>La matrice de passage <span
 class="math inline">\(P_{\mathscr{B},\mathscr{B}&#39;}\)</span>
 appartient à <span class="math inline">\(SO_2(\mathbb{R})\)</span>.
@@ -2658,6 +2639,33 @@ scalaire, <span class="math display">\[\langle u , v\rangle  =
 <h3 data-number="4.3.3" id="version-endomorphisme"><span
 class="header-section-number">4.3.3</span> Version endomorphisme</h3>
 <div class="wprop">
+<p><span id="prop:dim_2_sans_orientation"
+label="prop:dim_2_sans_orientation"></span> Soit <span
+class="math inline">\(E\)</span> un plan euclidien et <span
+class="math inline">\(f \in S\mathcal{O}(E).\)</span> Soit <span
+class="math inline">\(\mathscr{B}\)</span> une base orthonormée de <span
+class="math inline">\(E\)</span>.</p>
+<p>Alors, il existe <span class="math inline">\(\theta \in
+\mathbb{R}\)</span> telle que <span
+class="math display">\[\mathscr{M}_{\mathscr{B}}(f) = R_\theta =
+\begin{pmatrix}
+            \cos(\theta) &amp; -\sin(\theta) \\
+            \sin(\theta) &amp; \cos(\theta)
+        \end{pmatrix}.\]</span></p>
+</div>
+<div class="wproof">
+<p><span class="math inline">\(\mathscr{M}_{\mathscr{B}}(f) \in
+SO_2(\mathbb{R})\)</span> donc par la proposition <a
+href="#prop:description_0_2(R)" data-reference-type="ref"
+data-reference="prop:description_0_2(R)">[prop:description_0_2(R)]</a>,
+il existe <span class="math inline">\(\theta \in \mathbb{R}\)</span> tel
+que <span class="math display">\[\mathscr{M}_{\mathscr{B}}(f) = R_\theta
+= \begin{pmatrix}
+            \cos(\theta) &amp; -\sin(\theta) \\
+            \sin(\theta) &amp; \cos(\theta)
+        \end{pmatrix}.\]</span></p>
+</div>
+<div class="wcor">
 <p>Soit <span class="math inline">\(E\)</span> un plan euclidien orienté
 et <span class="math inline">\(f \in S\mathcal{O}(E).\)</span></p>
 <p>Alors, il existe <span class="math inline">\(\theta \in
@@ -2677,11 +2685,10 @@ class="math inline">\(\theta\)</span>.</p>
 </div>
 <div class="wproof">
 <p>Soit <span class="math inline">\(\mathscr{B}\)</span> une base
-orthonormée directe de <span class="math inline">\(E\)</span> alors
-<span class="math inline">\(\mathscr{M}_{\mathscr{B}}(f) \in
-SO_2(\mathbb{R})\)</span> donc par la proposition <a
-href="#prop:description_0_2(R)" data-reference-type="ref"
-data-reference="prop:description_0_2(R)">[prop:description_0_2(R)]</a>,
+orthonormée directe de <span class="math inline">\(E\)</span> alors par
+la proposition <a href="#prop:dim_2_sans_orientation"
+data-reference-type="ref"
+data-reference="prop:dim_2_sans_orientation">[prop:dim_2_sans_orientation]</a>,
 il existe <span class="math inline">\(\theta \in \mathbb{R}\)</span> tel
 que <span class="math display">\[\mathscr{M}_{\mathscr{B}}(f) = R_\theta
 = \begin{pmatrix}
@@ -2692,7 +2699,7 @@ que <span class="math display">\[\mathscr{M}_{\mathscr{B}}(f) = R_\theta
 class="math inline">\(\mathscr{B}&#39;\)</span> une autre base
 orthonormée directe de <span class="math inline">\(E\)</span> alors
 <span class="math inline">\(P = P_{\mathscr{B},\mathscr{B}&#39;} \in
-\O_2(\mathbb{R})\)</span> (car les bases orthonormées) et <span
+O_2(\mathbb{R})\)</span> (car les bases orthonormées) et <span
 class="math inline">\(\det P &gt; 0\)</span> (car les bases sont de même
 sens) donc <span class="math inline">\(P \in
 SO_2(\mathbb{R}).\)</span></p>
@@ -2818,7 +2825,7 @@ class="math display">\[\mathscr{M}_{\mathscr{B}}(f) = \begin{pmatrix}
 class="math inline">\(\chi_f = X^2-1 = (X-1)(X+1)\)</span> donc</p>
 <ul>
 <li><p><span class="math inline">\(\mathop{\mathrm{Sp}}(f) =
-\left\{—1,1\right\}\)</span>,</p></li>
+\left\{-1,1\right\}\)</span>,</p></li>
 <li><p><span class="math inline">\(E =
 \mathop{\mathrm{Ker}}(f-\mathop{\mathrm{Id}})\oplus
 \mathop{\mathrm{Ker}}(f+\mathop{\mathrm{Id}})\)</span> par le lemme des
@@ -2848,7 +2855,7 @@ class="math inline">\(\mathop{\mathrm{Ker}}(f+\mathop{\mathrm{Id}}).\)</span></p
 </ul>
 </div>
 <div class="wrem">
-<p>On a donc <span class="math inline">\(O_2^{-1}(\mathbb{R}) =
+<p>On a donc <span class="math inline">\(O_2^{-}(\mathbb{R}) =
 \left\{P^T \begin{pmatrix}
             1 &amp; 0 \\
             0 &amp; -1
@@ -2889,12 +2896,12 @@ class="math inline">\(\theta\)</span> une mesure de l’angle orienté
 <span class="math inline">\((a,b)\)</span>, de sorte que <span
 class="math display">\[P_{\mathscr{B},\mathscr{B}&#39;} = R_\theta =
 \begin{pmatrix} \cos(\theta) &amp; -\sin(\theta) \\ \sin(\theta) &amp;
-\cos(\theta) \end{pmatrix}.\]</span></p>
+\cos(\theta) \end{pmatrix}\]</span> (par définition de l’angle
+orienté).</p>
 <p><u>Expression matricielle dans la base <span
 class="math inline">\(\mathscr{B}\)</span>.</u> Par construction, <span
-class="math inline">\(e_1\)</span> dirige l’axe de <span
-class="math inline">\(f\)</span> et <span class="math inline">\(e_2 \in
-e_1^\perp\)</span>, donc <span
+class="math inline">\(e_1\)</span> et <span class="math inline">\(e_2
+\in e_1^\perp\)</span>, donc <span
 class="math inline">\(\mathscr{M}_{\mathscr{B}}(f) = \begin{pmatrix} 1
 &amp; 0 \\ 0 &amp; -1 \end{pmatrix}\)</span>. De même, <span
 class="math inline">\(\mathscr{M}_{\mathscr{B}&#39;}(g) =
@@ -3063,7 +3070,11 @@ E\)</span>.</p>
 <ul>
 <li><p><u>Initialisation.</u> Pour <span
 class="math inline">\(n=1\)</span>, <span class="math inline">\(f = \pm
-\mathop{\mathrm{Id}}_E\)</span>.</p>
+\mathop{\mathrm{Id}}_E\)</span> (par l’exemple <a
+href="#ex:homo_ortho_Est_PmId" data-reference-type="ref"
+data-reference="ex:homo_ortho_Est_PmId">[ex:homo_ortho_Est_PmId]</a> et
+comme en dimension <span class="math inline">\(1\)</span>, tout
+endomorphisme est une homothétie).</p>
 <p>Pour <span class="math inline">\(n=2\)</span>, par la partie
 précédente, il existe une base <span
 class="math inline">\(\mathscr{B}\)</span> orthonormée de <span
@@ -3071,7 +3082,8 @@ class="math inline">\(E\)</span> telle que <span
 class="math display">\[\mathscr{M}_{\mathscr{B}}(f)
         = \left\{
         \begin{array}{ll}
-            R_\theta &amp; \mbox{ si $f \in S\mathcal{O}(E)$,} \\
+            R_\theta \text{ avec }\theta \in \mathbb{R}&amp; \mbox{ si
+$f \in S\mathcal{O}(E)$,} \\
             \begin{pmatrix}
                 1 &amp; 0 \\
                 0 &amp; -1
@@ -3090,12 +3102,6 @@ class="math inline">\(f\)</span> admet une droite ou un plan stable
 href="#exoc:droite_plan_stable_R_endo" data-reference-type="ref"
 data-reference="exoc:droite_plan_stable_R_endo">[exoc:droite_plan_stable_R_endo]</a>
 du cours de réduction.</p>
-<p>Alors, <span class="math inline">\(\mathop{\mathrm{Vect}}(a)\)</span>
-est stable par <span class="math inline">\(f\)</span> et par la
-proposition <a href="#prop:stabilite_perp_sym" data-reference-type="ref"
-data-reference="prop:stabilite_perp_sym">[prop:stabilite_perp_sym]</a>,
-l’hyperplan <span class="math inline">\(H = a^\perp\)</span> est stable
-par <span class="math inline">\(f\)</span>.</p>
 <ul>
 <li><p>Si <span class="math inline">\(F\)</span> est une droite alors
 <span class="math inline">\(F = \mathop{\mathrm{Vect}}(a)\)</span> avec
@@ -3284,10 +3290,10 @@ class="math display">\[\begin{aligned}
             \text{ ou }
             = &amp; \begin{pmatrix}
             \begin{array}{c|}
-                \begin{pmatrix}
+                \begin{array}{cc}
                 1 &amp; 0 \\
                 0 &amp; -1
-            \end{pmatrix} \\
+            \end{array} \\
                 \hline
                 \end{array}
 &amp;&amp;&amp;&amp;&amp;&amp;&amp;&amp;&amp; \\
@@ -3331,7 +3337,7 @@ orthonormée $\mathscr{B}$ de $E$ telle que
 $\mathscr{M}_{\mathscr{B}}(f)$ est} \\
             &amp; \text{diagonale par blocs avec des blocs de la forme
 $\boxed{R_\theta}$ avec $\theta \in \mathbb{R}$ et $\boxed{1}$.} \\
-            \text{ ie }&amp;
+             &amp; \text{ ie }
             \mathscr{M}_{\mathscr{B}}(f)
             =
             \begin{pmatrix}
@@ -3416,8 +3422,8 @@ class="math inline">\(1\)</span> sur la diagonale et <span
 class="math inline">\(1 \in \mathop{\mathrm{Sp}}(f).\)</span></p></li>
 <li><p><span class="math inline">\(\det(-f) = (-1)^n \det f = 1\)</span>
 donc <span class="math inline">\(-f \in S\mathcal{O}(E)\)</span> et par
-le cas précédent, <span class="math inline">\(-1 \in
-\mathop{\mathrm{Sp}}(f) \iff -1 \in
+le cas précédent, <span class="math inline">\(1 \in
+\mathop{\mathrm{Sp}}(-f) \iff -1 \in
 \mathop{\mathrm{Sp}}(f)\)</span>.</p></li>
 </ul>
 </div>
@@ -3558,15 +3564,15 @@ class="math inline">\(E\)</span> tels que <span class="math inline">\(P
 par <span class="math inline">\(w\)</span>. Alors, soient <span
 class="math inline">\(\mathscr{B},\mathscr{B}&#39;\)</span> deux bases
 de <span class="math inline">\(P\)</span>, <span
-class="math display">\[\mathscr{M}_{\mathscr{B},w}(\mathscr{B}&#39;,w) =
-\left(
+class="math display">\[\mathscr{M}_{(\mathscr{B},w)}(\mathscr{B}&#39;,w)
+= \left(
         \begin{array}{c|c}
             \mathscr{M}_{\mathscr{B}}(\mathscr{B}&#39;) &amp; 0 \\
             \hline
             0 &amp; 1
         \end{array}
     \right)\]</span> et <span
-class="math inline">\(\det{}_{\mathscr{B},w}(\mathscr{B}&#39;,w) =
+class="math inline">\(\det{}_{(\mathscr{B},w)}(\mathscr{B}&#39;,w) =
 \det{}_{\mathscr{B}}(\mathscr{B}&#39;).\)</span></p>
 <p>Donc <span class="math display">\[(\mathscr{B},w) \text{ et
 }(\mathscr{B}&#39;,w) \text{ sont de même sens dans $E$}
@@ -3753,7 +3759,7 @@ class="math inline">\(D\)</span>, qu’on appelle le demi-tour d’axe <span
 class="math inline">\(D\)</span>.</p></li>
 <li><p><span class="math inline">\(\mathop{\mathrm{Tr}}(f) = 1+2\cos
 \theta\)</span>,</p></li>
-<li><p><span class="math inline">\(\langle v , (u)\rangle  = \sin
+<li><p><span class="math inline">\(\langle v , f(u)\rangle  = \sin
 \theta.\)</span></p></li>
 <li><p>Le cas <span class="math inline">\(f =
 \mathop{\mathrm{Id}}\)</span> s’écrit aussi <span
@@ -3794,8 +3800,9 @@ class="math display">\[\mathscr{M}_{\mathscr{B}}(f)
             \right).\]</span></p>
 </div>
 <div class="wproof">
-<p><span class="math inline">\(\det(-f) = (-1)^3 \det f = 1\)</span>
-donc <span class="math inline">\(-f \in S\mathcal{O}(E)\)</span>.</p>
+<p>On a <span class="math inline">\(\det(-f) = (-1)^3 \det f =
+1\)</span> donc <span class="math inline">\(-f \in
+S\mathcal{O}(E)\)</span>.</p>
 <p>Donc par la proposition <a href="#prop:SOE_dim3"
 data-reference-type="ref"
 data-reference="prop:SOE_dim3">[prop:SOE_dim3]</a>,</p>
@@ -3915,8 +3922,12 @@ base orthonormée directe de <span class="math inline">\(E\)</span> alors
 <span class="math inline">\(\det{}_{\mathscr{B}}\mathscr{B}&#39; = \det
 P_{\mathscr{B},\mathscr{B}&#39;} = 1\)</span> car <span
 class="math inline">\(P_{\mathscr{B},\mathscr{B}&#39;} \in
+O_n(\mathbb{R})\)</span> et <span class="math inline">\(\det
+P_{\mathscr{B},\mathscr{B}&#39;} =
+\det{}_{\mathscr{B}}(\mathscr{B}&#39;) &gt; 0\)</span> donc <span
+class="math inline">\(P_{\mathscr{B},\mathscr{B}&#39;} \in
 SO_n(\mathbb{R}).\)</span></p>
-<p>Donc <span
+<p>On en déduit <span
 class="math inline">\(\det{}_{\mathscr{B}&#39;}(u_1,\ldots,u_n)
             =
             \det{}_{\mathscr{B}&#39;}(\mathscr{B})  \det{}_{\mathscr{B}}(u_1,\ldots,u_n)
@@ -3987,7 +3998,7 @@ vecteurs de <span class="math inline">\(E\)</span> alors</p>
 <div class="wprop">
 <p>Soit <span class="math inline">\((u_1,\ldots,u_n)\)</span> une
 famille de <span class="math inline">\(E\)</span> alors <span
-class="math display">\[\left[u_1,\ldots,u_n\right] \leq
+class="math display">\[\left|\left[u_1,\ldots,u_n\right]\right| \leq
 \left\|u_1\right\| \ldots \left\|u_n\right\|.\]</span></p>
 <p>De plus, il y a égalité si et seulement si <span
 class="math inline">\(\left\{
@@ -4011,7 +4022,7 @@ seulement s’il existe <span class="math inline">\(1 \leq j \leq
 n\)</span> tel que <span class="math inline">\(u_j =
 0.\)</span></p></li>
 <li><p>Sinon, <span class="math inline">\((u_1,\ldots,u_n)\)</span> est
-une base orthonormée de <span class="math inline">\(E\)</span> et on
+une base de <span class="math inline">\(E\)</span> et on
 l’orthonormalise en une base <span
 class="math inline">\(\mathscr{B}&#39; = (e_1,\ldots,e_n)\)</span>
 orthonormée de <span class="math inline">\(E\)</span>.</p>
@@ -4020,7 +4031,7 @@ orthonormée de <span class="math inline">\(E\)</span>.</p>
 class="math inline">\((e_1,\ldots,e_n)\)</span> à <span
 class="math inline">\((u_1,\ldots,u_n)\)</span> est triangulaire
 supérieure telle que <span class="math display">\[A =
-\mathscr{M}_{\mathscr{B}&#39;}((u_1,\ldots,u_n)) = \begin{pmatrix}
+\mathscr{M}_{\mathscr{B}&#39;}(u_1,\ldots,u_n) = \begin{pmatrix}
     a_{11} &amp; a_{12} &amp; \ldots &amp; \ldots &amp; a_{1n} \\
      &amp; a_{22} &amp; \ddots &amp; \ddots &amp; a_{2n} \\
      &amp;  &amp; \ddots &amp; \ddots &amp; \vdots \\
@@ -4108,6 +4119,7 @@ class="math inline">\(\mathcal{P}\)</span> vaut <span
 class="math display">\[\left[u_1,w\right] =
 \left\|u_1\right\|\left\|w\right\|\]</span> car <span
 class="math inline">\((u_1,w)\)</span> est orthogonale.</p>
+<p>Sur le dessin ci-dessous, les aires vertes et bleues sont égales.</p>
 <div class="center">
 <p><img src="aire_parallelogramme_determinant.png" alt="image" /></p>
 </div></li>
@@ -4154,6 +4166,7 @@ produit de l’aire de la base <span
 class="math inline">\(\mathcal{P}_{12}\)</span> engendrée par <span
 class="math inline">\((u_1, u_2)\)</span> par la hauteur <span
 class="math inline">\(\left\|w\right\|\)</span>.</p>
+<p>Sur le dessin ci-dessous, les volumes vert et violets sont égaux.</p>
 <div class="center">
 <p><img src="volume_parallelepipede_pave_droit_3d.png"
 alt="image" /></p>
