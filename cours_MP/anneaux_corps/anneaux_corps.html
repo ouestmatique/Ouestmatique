@@ -5086,46 +5086,50 @@ supports disjoints de longueurs <span class="math inline">\(\ell_1,
 <span class="math inline">\([\![ 1, 10 ]\!],\)</span> la somme des
 longueurs vérifie <span class="math inline">\(\ell_1 + \dots + \ell_s
 \leq 10.\)</span></p>
-<p>On cherche donc à maximiser <span
+<p>L’ordre de <span class="math inline">\(\tau\)</span> vaut <span
+class="math inline">\(\mathrm{ppcm}(\ell_1, \dots, \ell_s)\)</span>. On
+cherche donc à maximiser <span
 class="math inline">\(\mathrm{ppcm}(\ell_1, \dots, \ell_s)\)</span> sous
 la contrainte <span class="math inline">\(\ell_1 + \dots + \ell_s \leq
-10.\)</span> On peut se restreindre au cas où les <span
+10\)</span>.</p>
+<p>On peut se restreindre au cas où les <span
 class="math inline">\(\ell_i\)</span> sont premiers entre eux deux à
-deux (quitte à remplacer un cycle par un autre plus court en retirant
-les facteurs premiers redondants) et de somme exactement égale à <span
-class="math inline">\(10\)</span> (en ajoutant éventuellement des points
-fixes). Étudions les décompositions possibles de <span
-class="math inline">\(10\)</span> maximisant ce produit.</p>
+deux : en effet, si deux longueurs <span
+class="math inline">\(\ell_i\)</span> et <span
+class="math inline">\(\ell_j\)</span> partagent un facteur premier <span
+class="math inline">\(p\)</span> (avec une puissance supérieure ou égale
+dans <span class="math inline">\(\ell_j\)</span>), remplacer <span
+class="math inline">\(\ell_i\)</span> par <span
+class="math inline">\(\ell_i / p\)</span> laisse le <span
+class="math inline">\(\mathrm{ppcm}\)</span> inchangé tout en diminuant
+la somme (ce qui permet d’allonger un autre cycle). Dès lors, on a
+simplement : <span class="math display">\[\mathrm{ppcm}(\ell_1, \dots,
+\ell_s) = \ell_1 \times \dots \times \ell_s.\]</span></p>
+<p>On cherche donc le produit maximal d’entiers <span
+class="math inline">\(\geq 2\)</span>, premiers entre eux deux à deux,
+de somme <span class="math inline">\(\leq 10\)</span> :</p>
 <ul>
-<li><p>Avec deux cycles, les sommes possibles sont <span
+<li><p><strong>1 cycle :</strong> au plus <span
+class="math inline">\(10\)</span>, d’ordre <span
+class="math inline">\(10\)</span>.</p></li>
+<li><p><strong>2 cycles :</strong> <span
 class="math inline">\(7+3=10\)</span> (ordre <span
-class="math inline">\(21\)</span>) et <span
-class="math inline">\(5+5\)</span> (ordre <span
-class="math inline">\(5\)</span>).</p></li>
-<li><p>Avec trois cycles, la décomposition <span
-class="math inline">\(5+3+2 = 10\)</span> donne des longueurs premières
-entre elles deux à deux, d’ordre <span class="math inline">\(5 \times 3
-\times 2 = 30.\)</span> Les autres triplets donnent au plus <span
-class="math inline">\(24\)</span> (pour <span
-class="math inline">\(4+3+3,\)</span> soit <span
-class="math inline">\(\mathrm{ppcm}(4,3)=12\)</span>) ou <span
-class="math inline">\(20\)</span> (pour <span
-class="math inline">\(5+4+1\)</span>).</p></li>
-<li><p>Avec quatre cycles ou plus, la somme minimale d’entiers <span
-class="math inline">\(\geq 2\)</span> est <span
-class="math inline">\(2+2+2+2 = 8,\)</span> et la seule configuration
-utile est <span class="math inline">\(3+3+2+2=10\)</span> d’ordre <span
-class="math inline">\(6,\)</span> ou <span
-class="math inline">\(4+3+2+1=10\)</span> d’ordre <span
-class="math inline">\(12.\)</span></p></li>
+class="math inline">\(21\)</span>), <span
+class="math inline">\(5+4=9\)</span> (ordre <span
+class="math inline">\(20\)</span>) ou <span
+class="math inline">\(7+2=9\)</span> (ordre <span
+class="math inline">\(14\)</span>).</p></li>
+<li><p><strong>3 cycles :</strong> la seule configuration possible est
+<span class="math inline">\(5+3+2=10\)</span>, d’ordre <span
+class="math inline">\(5 \times 3 \times 2 = 30\)</span>.</p></li>
+<li><p><strong>4 cycles ou plus :</strong> impossible, car la somme
+minimale vaut déjà <span class="math inline">\(2+3+5+7 = 17 &gt;
+10\)</span>.</p></li>
 </ul>
 <p>L’ordre maximal d’un élément de <span
-class="math inline">\(\mathcal{S}_{10}\)</span> est donc <span
-class="math inline">\(30,\)</span> atteint par exemple pour le produit
-d’un <span class="math inline">\(5\)</span>-cycle, d’un <span
-class="math inline">\(3\)</span>-cycle et d’une transposition à supports
-disjoints, comme <span
-class="math inline">\((1\;2\;3\;4\;5)(6\;7\;8)(9\;10).\)</span></p>
+class="math inline">\(\mathfrak{S}_{10}\)</span> est donc <span
+class="math inline">\(30\)</span>, atteint par exemple pour <span
+class="math inline">\((1\;2\;3\;4\;5)(6\;7\;8)(9\;10)\)</span>.</p>
 <div class="wrem">
 <p>Le corollaire <a href="#cor:inegalite_ordre_ordre"
 data-reference-type="ref"
@@ -5940,7 +5944,12 @@ class="math inline">\(f\)</span> est définie sans ambiguité. Soient
 {\mathrm{C}\ell}_{nm}\left(\ell\right),\)</span> on a <span
 class="math inline">\(nm | k-\ell\)</span> et et on a donc aussi <span
 class="math inline">\(n|k-\ell\)</span> et <span
-class="math inline">\(m|k-\ell.\)</span> On en déduit que <span
+class="math inline">\(m|k-\ell\)</span> puis <span
+class="math inline">\(f(k) = \left({\mathrm{C}\ell}_{n}\left(k\right),
+{\mathrm{C}\ell}_{m}\left(k\right)\right) =
+\left({\mathrm{C}\ell}_{n}\left(\ell\right),
+{\mathrm{C}\ell}_{m}\left(\ell\right)\right) = f(\ell)\)</span> On en
+déduit que <span
 class="math inline">\(f({\mathrm{C}\ell}_{nm}\left(k\right))\)</span> ne
 dépend pas du représentant de la classe choisie donc <span
 class="math inline">\(f\)</span> est définie de façon
