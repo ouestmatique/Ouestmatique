@@ -4201,7 +4201,9 @@ class="math inline">\(\dim \mathop{\mathrm{Ker}}(A-\lambda I_n) = 1 &lt;
 n = \text{ multiplicité de $\lambda.$}\)</span></p>
 </div>
 <div class="wexoc">
-<p>Soient <span class="math inline">\(E\)</span> un <span
+<p><span id="exoc:caract_vp_semisimple"
+label="exoc:caract_vp_semisimple"></span> Soient <span
+class="math inline">\(E\)</span> un <span
 class="math inline">\(\mathbb{K}\)</span>-espace vectoriel de dimension
 <span class="math inline">\(n \in \mathbb{N},\)</span> <span
 class="math inline">\(f \in \mathscr{L}(E)\)</span> et <span
@@ -5902,6 +5904,31 @@ data-reference="prop:critere_diago_trigo_polynome_minimal">[prop:critere_diago_t
 class="math inline">\(\mathbb{C}[X]\)</span> et annule <span
 class="math inline">\(A.\)</span></p></li>
 </ul>
+</div>
+<div class="wexoc">
+<p>Soit <span class="math inline">\(G\)</span> un sous-groupe fini de
+<span class="math inline">\(GL_n(\mathbb{C})\)</span> de cardinal <span
+class="math inline">\(k\)</span>, montrer que tout élément de <span
+class="math inline">\(G\)</span> est diagonalisable de spectre inclus
+dans <span class="math inline">\(\mathbb{U}_k = \left\{\text{ racines
+$k$-ièmes de l&#39;unité}\right\}.\)</span></p>
+<details><summary>Corrigé</summary>
+<p>Par théorème de Lagrange, soit <span class="math inline">\(g \in G,
+g^k = \mathop{\mathrm{Id}}\)</span> donc <span
+class="math inline">\(X^k-1\)</span> annule <span
+class="math inline">\(g\)</span>.</p>
+<p>Or, <span class="math inline">\(X^k-1\)</span> est scindé dans <span
+class="math inline">\(\mathbb{C}[X]\)</span> donc <span
+class="math inline">\(g\)</span> est diagonalisable (par la
+proposition <a href="#prop:critere_diago_trigo_polynome_minimal"
+data-reference-type="ref"
+data-reference="prop:critere_diago_trigo_polynome_minimal">[prop:critere_diago_trigo_polynome_minimal]</a>)
+et <span class="math inline">\(\mathop{\mathrm{Sp}}(g) \subset
+\left\{\text{ racines de $X^k-1$}\right\} =  \left\{\text{ racines
+$k$-ièmes de l&#39;unité}\right\}\)</span> (par la proposition <a
+href="#prop:vp_polynome_annulateur" data-reference-type="ref"
+data-reference="prop:vp_polynome_annulateur">[prop:vp_polynome_annulateur]</a>).</p>
+</details>
 </div>
 <div class="wprop">
 <p>Soit <span class="math inline">\(A \in
@@ -9178,6 +9205,187 @@ cette base, <span class="math display">\[P^{-1}(A-\alpha I_3)P =
 I_3\)</span> est nilpotent d’indice <span
 class="math inline">\(3.\)</span></p></li>
 </ul></li>
+</ul>
+</details>
+</div>
+<div class="wexoc">
+<p><strong>(Retour sur l’exercice <a href="#exoc:caract_vp_semisimple"
+data-reference-type="ref"
+data-reference="exoc:caract_vp_semisimple">[exoc:caract_vp_semisimple]</a>)</strong>
+Soient <span class="math inline">\(E\)</span> un <span
+class="math inline">\(\mathbb{K}\)</span>-espace vectoriel de dimension
+<span class="math inline">\(n \in \mathbb{N}^{\star},\)</span> <span
+class="math inline">\(f \in \mathscr{L}(E)\)</span> et <span
+class="math inline">\(\lambda \in \mathop{\mathrm{Sp}}(f).\)</span>
+Redémontrer sans calcul matriciel l’équivalence des assertions suivantes
+: <span class="math display">\[\begin{aligned}
+    &amp; 1. \quad \dim
+\mathop{\mathrm{Ker}}(f-\lambda\mathop{\mathrm{Id}}) = \text{ ordre de
+multiplicité de $\lambda$} \\
+    &amp; 2. \quad E =
+\mathop{\mathrm{Ker}}(f-\lambda\mathop{\mathrm{Id}}) \oplus
+\mathop{\mathrm{Im}}(f-\lambda\mathop{\mathrm{Id}})\\
+    &amp; 3. \quad \lambda \text{ est racine simple de $\mu_f.$}
+    \end{aligned}\]</span></p>
+<details><summary>Corrigé</summary>
+<p>Notons <span class="math inline">\(\alpha \in
+\mathbb{N}^{\star}\)</span> l’ordre de multiplicité de <span
+class="math inline">\(\lambda\)</span> dans <span
+class="math inline">\(\chi_f.\)</span> On écrit donc <span
+class="math display">\[\chi_f = (X-\lambda)^\alpha Q \text{ avec }Q \in
+\mathbb{K}[X] \text{ et }Q(\lambda) \neq 0.\]</span> En particulier,
+<span class="math inline">\((X-\lambda)^\alpha \wedge Q = 1.\)</span>
+Par le théorème de Cayley-Hamilton (<span
+class="math inline">\(\chi_f(f) = 0\)</span>) et le lemme des noyaux
+(lemme <a href="#lem:noyaux" data-reference-type="ref"
+data-reference="lem:noyaux">[lem:noyaux]</a>), on dispose de la
+décomposition en somme directe : <span class="math display">\[E =
+\mathop{\mathrm{Ker}}(f-\lambda\mathop{\mathrm{Id}})^\alpha \oplus
+\mathop{\mathrm{Ker}}Q(f).\]</span> De plus, <span
+class="math inline">\(\mathop{\mathrm{Ker}}Q(f)\)</span> est stable par
+<span class="math inline">\(f\)</span> (car <span
+class="math inline">\(f\)</span> et <span
+class="math inline">\(Q(f)\)</span> commutent, rappel <a
+href="#rappel:commute_donc_Ker_Stable" data-reference-type="ref"
+data-reference="rappel:commute_donc_Ker_Stable">[rappel:commute_donc_Ker_Stable]</a>).
+En notant <span class="math inline">\(\begin{array}{lllll}
+g &amp; : &amp; \mathop{\mathrm{Ker}}Q(f) &amp; \to &amp;
+\mathop{\mathrm{Ker}}Q(f) \\
+   &amp;   &amp; x &amp; \mapsto &amp; f(x)
+\end{array}\)</span> l’endomorphisme induit par <span
+class="math inline">\(f\)</span> sur <span
+class="math inline">\(\mathop{\mathrm{Ker}}Q(f),\)</span> on a <span
+class="math inline">\(Q(g) = 0\)</span> et <span
+class="math inline">\(Q(\lambda) \neq 0,\)</span> donc <span
+class="math inline">\(\lambda \notin \mathop{\mathrm{Sp}}(g)\)</span>
+(proposition <a href="#prop:vp_polynome_annulateur"
+data-reference-type="ref"
+data-reference="prop:vp_polynome_annulateur">[prop:vp_polynome_annulateur]</a>).
+Ainsi, <span class="math inline">\(\chi_g(\lambda) \neq 0.\)</span> Par
+la proposition <a href="#prop:polynome_caract_induit_divise"
+data-reference-type="ref"
+data-reference="prop:polynome_caract_induit_divise">[prop:polynome_caract_induit_divise]</a>
+(ou la formule par blocs de la proposition <a
+href="#prop:vers_polynome_caract_endo" data-reference-type="ref"
+data-reference="prop:vers_polynome_caract_endo">[prop:vers_polynome_caract_endo]</a>),
+<span class="math inline">\(\chi_f =
+\chi_{f_{|\mathop{\mathrm{Ker}}(f-\lambda\mathop{\mathrm{Id}})^\alpha}}\,\chi_g.\)</span>
+Comme <span
+class="math inline">\(f_{|\mathop{\mathrm{Ker}}(f-\lambda\mathop{\mathrm{Id}})^\alpha}\)</span>
+est quasi-nilpotent associé à <span
+class="math inline">\(\lambda,\)</span> son polynôme caractéristique
+vaut <span class="math inline">\((X-\lambda)^{\dim
+\mathop{\mathrm{Ker}}(f-\lambda\mathop{\mathrm{Id}})^\alpha}\)</span>
+(corollaire <a href="#cor:quasi_nilpotent_endo"
+data-reference-type="ref"
+data-reference="cor:quasi_nilpotent_endo">[cor:quasi_nilpotent_endo]</a>),
+d’où par unicité de la factorisation dans <span
+class="math inline">\(\mathbb{K}[X]\)</span> : <span
+class="math display">\[\dim
+\mathop{\mathrm{Ker}}(f-\lambda\mathop{\mathrm{Id}})^\alpha =
+\alpha.\]</span> On démontre maintenant <span class="math inline">\((1.
+\Longrightarrow 3.),\)</span> <span class="math inline">\((3.
+\Longrightarrow 2.)\)</span> puis <span class="math inline">\((2.
+\Longrightarrow 1.).\)</span></p>
+<ul>
+<li><p><span class="math inline">\((1. \Longrightarrow 3.).\)</span> On
+suppose <span class="math inline">\(\dim
+\mathop{\mathrm{Ker}}(f-\lambda\mathop{\mathrm{Id}}) =
+\alpha.\)</span></p>
+<p>Comme <span
+class="math inline">\(\mathop{\mathrm{Ker}}(f-\lambda\mathop{\mathrm{Id}})
+\subset
+\mathop{\mathrm{Ker}}(f-\lambda\mathop{\mathrm{Id}})^\alpha\)</span> et
+que ces deux sous-espaces ont même dimension <span
+class="math inline">\(\alpha,\)</span> on a l’égalité <span
+class="math inline">\(\mathop{\mathrm{Ker}}(f-\lambda\mathop{\mathrm{Id}})
+=
+\mathop{\mathrm{Ker}}(f-\lambda\mathop{\mathrm{Id}})^\alpha.\)</span></p>
+<p>La décomposition précédente devient donc <span
+class="math display">\[E =
+\mathop{\mathrm{Ker}}(f-\lambda\mathop{\mathrm{Id}}) \oplus
+\mathop{\mathrm{Ker}}Q(f) =
+\mathop{\mathrm{Ker}}\left((f-\lambda\mathop{\mathrm{Id}})\circ
+Q(f)\right)\]</span> par le lemme des noyaux (lemme <a
+href="#lem:noyaux" data-reference-type="ref"
+data-reference="lem:noyaux">[lem:noyaux]</a>, puisque <span
+class="math inline">\(X-\lambda \wedge Q = 1\)</span>).</p>
+<p>Ainsi, le polynôme <span class="math inline">\((X-\lambda)Q\)</span>
+annule <span class="math inline">\(f,\)</span> donc <span
+class="math inline">\(\mu_f \mid (X-\lambda)Q.\)</span> Or, <span
+class="math inline">\(\lambda \in \mathop{\mathrm{Sp}}(f)\)</span> donc
+<span class="math inline">\(\mu_f(\lambda) = 0\)</span> (proposition <a
+href="#prop:vp_polynome_annulateur" data-reference-type="ref"
+data-reference="prop:vp_polynome_annulateur">[prop:vp_polynome_annulateur]</a>),
+et <span class="math inline">\(Q(\lambda) \neq 0.\)</span> On en déduit
+que <span class="math inline">\(\lambda\)</span> est racine simple de
+<span class="math inline">\(\mu_f.\)</span></p></li>
+<li><p><span class="math inline">\((3. \Longrightarrow 2.).\)</span> On
+suppose que <span class="math inline">\(\lambda\)</span> est racine
+simple de <span class="math inline">\(\mu_f.\)</span> On peut alors
+écrire <span class="math display">\[\mu_f = (X-\lambda)R \text{ avec }R
+\in \mathbb{K}[X] \text{ et }R(\lambda) \neq 0.\]</span> On a donc <span
+class="math inline">\(X-\lambda \wedge R = 1,\)</span> et comme <span
+class="math inline">\(\mu_f(f) = 0,\)</span> le lemme des noyaux donne :
+<span class="math display">\[E =
+\mathop{\mathrm{Ker}}(f-\lambda\mathop{\mathrm{Id}}) \oplus
+\mathop{\mathrm{Ker}}R(f).\]</span> Montrons que <span
+class="math inline">\(\mathop{\mathrm{Ker}}R(f) =
+\mathop{\mathrm{Im}}(f-\lambda\mathop{\mathrm{Id}})\)</span> par double
+inclusion :</p>
+<ul>
+<li><p><span class="math inline">\((\supset).\)</span> Pour tout <span
+class="math inline">\(x \in E,\)</span> <span
+class="math inline">\(R(f)\left((f-\lambda\mathop{\mathrm{Id}})(x)\right)
+= \mu_f(f)(x) = 0,\)</span> donc <span
+class="math inline">\(\mathop{\mathrm{Im}}(f-\lambda\mathop{\mathrm{Id}})
+\subset \mathop{\mathrm{Ker}}R(f).\)</span></p></li>
+<li><p><span class="math inline">\((\subset).\)</span> Par égalité de
+Bézout, il existe <span class="math inline">\(U,V \in
+\mathbb{K}[X]\)</span> tels que <span class="math inline">\(U(X-\lambda)
++ VR = 1.\)</span> Pour tout <span class="math inline">\(x \in
+\mathop{\mathrm{Ker}}R(f),\)</span> on a alors : <span
+class="math display">\[x =
+U(f)\left((f-\lambda\mathop{\mathrm{Id}})(x)\right) +
+V(f)\left(\underbrace{R(f)(x)}_{=0}\right) =
+(f-\lambda\mathop{\mathrm{Id}})\left(U(f)(x)\right) \in
+\mathop{\mathrm{Im}}(f-\lambda\mathop{\mathrm{Id}})\]</span> car <span
+class="math inline">\(U(f)\)</span> et <span
+class="math inline">\(f-\lambda\mathop{\mathrm{Id}}\)</span>
+commutent.</p></li>
+</ul>
+<p>On obtient finalement <span class="math inline">\(E =
+\mathop{\mathrm{Ker}}(f-\lambda\mathop{\mathrm{Id}}) \oplus
+\mathop{\mathrm{Im}}(f-\lambda\mathop{\mathrm{Id}}).\)</span></p></li>
+<li><p><span class="math inline">\((2. \Longrightarrow 1.).\)</span> On
+suppose <span class="math inline">\(E =
+\mathop{\mathrm{Ker}}(f-\lambda\mathop{\mathrm{Id}}) \oplus
+\mathop{\mathrm{Im}}(f-\lambda\mathop{\mathrm{Id}}).\)</span></p>
+<p>Montrons que <span
+class="math inline">\(\mathop{\mathrm{Ker}}(f-\lambda\mathop{\mathrm{Id}})^2
+= \mathop{\mathrm{Ker}}(f-\lambda\mathop{\mathrm{Id}}).\)</span>
+L’inclusion <span class="math inline">\(\supset\)</span> est claire.
+Réciproquement, soit <span class="math inline">\(x \in
+\mathop{\mathrm{Ker}}(f-\lambda\mathop{\mathrm{Id}})^2\)</span> ; alors
+<span class="math inline">\((f-\lambda\mathop{\mathrm{Id}})(x) \in
+\mathop{\mathrm{Ker}}(f-\lambda\mathop{\mathrm{Id}}) \cap
+\mathop{\mathrm{Im}}(f-\lambda\mathop{\mathrm{Id}}) =
+\left\{0\right\},\)</span> donc <span class="math inline">\(x \in
+\mathop{\mathrm{Ker}}(f-\lambda\mathop{\mathrm{Id}}).\)</span></p>
+<p>Par le rappel <a href="#rappel:iteres_noyaux"
+data-reference-type="ref"
+data-reference="rappel:iteres_noyaux">[rappel:iteres_noyaux]</a>, la
+suite des noyaux itérés <span
+class="math inline">\(\left(\mathop{\mathrm{Ker}}(f-\lambda\mathop{\mathrm{Id}})^k\right)_{k
+\in \mathbb{N}}\)</span> stationne dès le rang <span
+class="math inline">\(1.\)</span> En particulier (puisque <span
+class="math inline">\(\alpha \geq 1\)</span>), <span
+class="math display">\[\mathop{\mathrm{Ker}}(f-\lambda\mathop{\mathrm{Id}})^\alpha
+= \mathop{\mathrm{Ker}}(f-\lambda\mathop{\mathrm{Id}}).\]</span> En
+passant aux dimensions, on conclut que <span class="math inline">\(\dim
+\mathop{\mathrm{Ker}}(f-\lambda\mathop{\mathrm{Id}}) = \dim
+\mathop{\mathrm{Ker}}(f-\lambda\mathop{\mathrm{Id}})^\alpha =
+\alpha.\)</span></p></li>
 </ul>
 </details>
 </div>

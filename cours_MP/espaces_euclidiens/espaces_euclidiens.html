@@ -2173,6 +2173,86 @@ f(y)\rangle   \\
         \end{aligned}\]</span></p>
 </details>
 </div>
+<div class="wexoc">
+<p>Soit <span class="math inline">\(G\)</span> un sous-groupe fini de
+<span class="math inline">\(\mathrm{GL}(E)\)</span>, avec <span
+class="math inline">\(E\)</span> un <span
+class="math inline">\(\mathbb{R}\)</span>-espace vectoriel de dimension
+finie. Montrer qu’il existe un produit scalaire sur <span
+class="math inline">\(E\)</span> pour lequel tous les éléments de <span
+class="math inline">\(G\)</span> sont des isométries.</p>
+<details><summary>Corrigé</summary>
+<p>Comme <span class="math inline">\(E\)</span> est un <span
+class="math inline">\(\mathbb{R}\)</span>-espace vectoriel de dimension
+finie, il existe un produit scalaire quelconque sur <span
+class="math inline">\(E\)</span>, que l’on note <span
+class="math inline">\(\langle \cdot , \cdot\rangle _0\)</span> (par
+exemple le produit scalaire canonique dans une base fixée de <span
+class="math inline">\(E\)</span>) et on note <span
+class="math inline">\(\left\|\cdot\right\|_0\)</span> la norme
+associée.</p>
+<p>Le groupe <span class="math inline">\(G\)</span> étant fini, on peut
+définir une application <span class="math inline">\(\varphi\)</span> sur
+<span class="math inline">\(E \times E\)</span> en moyennant le produit
+scalaire <span class="math inline">\(\langle \cdot , \cdot\rangle
+_0\)</span>, en posant pour tous <span class="math inline">\(x, y \in
+E\)</span> <span class="math display">\[\varphi\left(x, y\right) =
+\sum_{g \in G} \langle g\left(x\right) , g\left(y\right)\rangle
+_0.\]</span> Vérifions que <span class="math inline">\(\varphi\)</span>
+définit un produit scalaire sur <span
+class="math inline">\(E\)</span>.</p>
+<ul>
+<li><p><u>Bilinéarité et symétrie.</u> Pour chaque <span
+class="math inline">\(g \in G\)</span>, l’application <span
+class="math inline">\(\left(x, y\right) \mapsto \langle g\left(x\right)
+, g\left(y\right)\rangle _0\)</span> est bilinéaire et symétrique par
+linéarité de <span class="math inline">\(g\)</span> et bilinéarité
+symétrique de <span class="math inline">\(\langle \cdot , \cdot\rangle
+_0\)</span>. Par somme finie, <span
+class="math inline">\(\varphi\)</span> est donc une forme bilinéaire
+symétrique sur <span class="math inline">\(E\)</span>.</p></li>
+<li><p><u>Positivité et caractère défini.</u> Pour tout <span
+class="math inline">\(x \in E\)</span>, on a <span
+class="math inline">\(\varphi\left(x, x\right) = \sum_{g \in G}
+\left\|g\left(x\right)\right\|_0^2 \ge 0\)</span>, donc <span
+class="math inline">\(\varphi\)</span> est positive. De plus, si <span
+class="math inline">\(\varphi\left(x, x\right) = 0\)</span>, alors cette
+somme de termes positifs ou nuls a tous ses termes nuls, d’où <span
+class="math inline">\(\left\|g\left(x\right)\right\|_0 = 0\)</span> pour
+tout <span class="math inline">\(g \in G\)</span>. En particulier, pour
+<span class="math inline">\(g = \mathrm{id}_{E} \in G\)</span>, il vient
+<span class="math inline">\(\left\|x\right\|_0 = 0\)</span>, soit <span
+class="math inline">\(x = 0_E\)</span>. Ainsi, <span
+class="math inline">\(\varphi\)</span> est définie positive.</p></li>
+</ul>
+<p>Montrons enfin que tout élément <span class="math inline">\(h \in
+G\)</span> est une isométrie pour le produit scalaire <span
+class="math inline">\(\varphi\)</span>. Soient <span
+class="math inline">\(h \in G\)</span> et <span class="math inline">\(x,
+y \in E\)</span>. On a <span
+class="math display">\[\varphi\left(h\left(x\right),
+h\left(y\right)\right) = \sum_{g \in G} \langle \left(g \circ
+h\right)\left(x\right) , \left(g \circ h\right)\left(y\right)\rangle
+_0.\]</span> Or, comme <span class="math inline">\(G\)</span> est un
+groupe, l’application de translation à droite <span
+class="math inline">\(g \mapsto g \circ h\)</span> est une bijection de
+<span class="math inline">\(G\)</span> sur <span
+class="math inline">\(G\)</span> (de réciproque <span
+class="math inline">\(g \mapsto g \circ h^{-1}\)</span>). En effectuant
+le changement d’indice <span class="math inline">\(u = g \circ
+h\)</span> dans la somme finie, on obtient <span
+class="math display">\[\varphi\left(h\left(x\right),
+h\left(y\right)\right) = \sum_{u \in G} \langle u\left(x\right) ,
+u\left(y\right)\rangle _0 = \varphi\left(x, y\right).\]</span> Ainsi,
+chaque élément <span class="math inline">\(h \in G\)</span> conserve le
+produit scalaire <span class="math inline">\(\varphi\)</span>, ce qui
+prouve par la proposition <a href="#prop:isom_conserve_pdscal"
+data-reference-type="ref"
+data-reference="prop:isom_conserve_pdscal">[prop:isom_conserve_pdscal]</a>,
+que chaque élément de <span class="math inline">\(G\)</span> est une
+isométrie pour ce produit scalaire.</p>
+</details>
+</div>
 <h2 data-number="3.2" id="matrices-orthogonales"><span
 class="header-section-number">3.2</span> Matrices orthogonales</h2>
 <div class="wprop">
@@ -2941,6 +3021,59 @@ rotation d’angle <span class="math inline">\(2\theta\)</span>.</p>
 </div>
 </details>
 </div>
+<div class="wexoc">
+<p>Soit <span class="math inline">\(E\)</span> un plan euclidien.</p>
+<p>Déterminer les ordres des éléments du groupe <span
+class="math inline">\(\mathcal{O}(E).\)</span></p>
+<details><summary>Corrigé</summary>
+<ul>
+<li><p>Si <span class="math inline">\(f \in \mathcal{O}^-(E)\)</span>,
+par ce qui précède, <span class="math inline">\(f\)</span>e st une
+réflexion donc une symétrie et <span class="math inline">\(f^2 =
+\mathop{\mathrm{Id}}.\)</span></p>
+<p>De plus, <span class="math inline">\(f \neq
+\mathop{\mathrm{Id}}\)</span> donc <span
+class="math inline">\(o\left(f\right) = 2.\)</span></p></li>
+<li><p>Si <span class="math inline">\(f \in S\mathcal{O}(E)\)</span>,
+par ce qui précède, soit <span
+class="math inline">\(\mathscr{B}\)</span> une base orthonormée de <span
+class="math inline">\(E\)</span>, il existe <span
+class="math inline">\(\theta \in \mathbb{R}\)</span> tel que <span
+class="math display">\[\mathscr{M}_{\mathscr{B}}(f) =  R_\theta =
+\begin{pmatrix} \cos(\theta) &amp; -\sin(\theta) \\ \sin(\theta) &amp;
+\cos(\theta) \end{pmatrix}.\]</span> De plus, pour <span
+class="math inline">\(k \in \mathbb{N}^{\star}\)</span>, <span
+class="math display">\[\mathscr{M}_{\mathscr{B}}(f^k) =  R_{k\theta} =
+\begin{pmatrix} \cos(k\theta) &amp; -\sin(k\theta) \\ \sin(k\theta)
+&amp; \cos(k\theta) \end{pmatrix}\]</span> et on en déduit <span
+class="math display">\[f^k = \mathop{\mathrm{Id}}\iff \exists \ell \in
+\mathbb{Z}/ k\theta = 2\ell \pi.\]</span> Donc</p>
+<ul>
+<li><p>Si <span class="math inline">\(\frac{\theta}{2\pi} \notin
+\mathbb{Q}\)</span>, <span class="math inline">\(o(f) =
++\infty.\)</span></p></li>
+<li><p>Si <span class="math inline">\(\theta = 0\)</span>, <span
+class="math inline">\(o(f) = 1.\)</span></p></li>
+<li><p>Si <span class="math inline">\(\frac{\theta}{2\pi} \in
+\mathbb{Q}^\star\)</span>, il existe <span class="math inline">\(p \in
+\mathbb{N}^{\star}, q \in \mathbb{Z}^{\star}\)</span> tels que <span
+class="math inline">\(p \wedge q =1\)</span> et <span
+class="math inline">\(\frac{\theta}{2\pi} = \frac{p}{q} \iff \theta =
+2\pi \frac{p}{q}.\)</span></p>
+<p>On a alors <span class="math display">\[\begin{aligned}
+                 f^k = \mathop{\mathrm{Id}}
+                 &amp; \iff \exists \ell \in \mathbb{Z}/  k\theta =
+2k\pi \frac{p}{q} = 2\ell \pi \\
+                 &amp; \iff \exists \ell \in \mathbb{Z}/ k p = q\ell \\
+                 &amp; \iff q |k p \\
+                 &amp; \iff q|k  \text{ par théorème de Gauss car $p
+\wedge q =1$.}
+            \end{aligned}\]</span> Donc <span class="math inline">\(o(f)
+= q.\)</span></p></li>
+</ul></li>
+</ul>
+</details>
+</div>
 <h2 data-number="4.4" id="en-dimension-n"><span
 class="header-section-number">4.4</span> En dimension <span
 class="math inline">\(n\)</span></h2>
@@ -3426,6 +3559,108 @@ le cas précédent, <span class="math inline">\(1 \in
 \mathop{\mathrm{Sp}}(-f) \iff -1 \in
 \mathop{\mathrm{Sp}}(f)\)</span>.</p></li>
 </ul>
+</div>
+<div class="wexoc">
+<p>Si <span class="math inline">\(E\)</span> euclidien, montrer que les
+réflexions engendrent le groupe <span
+class="math inline">\(\mathcal{O}\left(E\right)\)</span> (une réflexion
+de <span class="math inline">\(E\)</span> est une symétrie orthogonale
+par rapport à un hyperplan de <span
+class="math inline">\(E\)</span>).</p>
+<details><summary>Corrigé</summary>
+<p>Soit <span class="math inline">\(f \in
+\mathcal{O}\left(E\right)\)</span>. D’après le théorème <a
+href="#thm:ortho_dim_n" data-reference-type="ref"
+data-reference="thm:ortho_dim_n">[thm:ortho_dim_n]</a>, il existe une
+base orthonormée <span class="math inline">\(\mathscr{B}\)</span> de
+<span class="math inline">\(E\)</span> dans laquelle <span
+class="math display">\[\mathscr{M}_{\mathscr{B}}(f) = \begin{pmatrix}
+\boxed{R_{\theta_1}} &amp; &amp; &amp; &amp; &amp; &amp; &amp; &amp; \\
+&amp; \ddots &amp; &amp; &amp; &amp; (0) &amp; &amp; &amp; \\
+&amp; &amp; \boxed{R_{\theta_k}} &amp; &amp; &amp; &amp; &amp; &amp; \\
+&amp; &amp; &amp; \boxed{1} &amp; &amp; &amp; &amp; &amp; \\
+&amp; &amp; &amp; &amp; \ddots &amp; &amp; &amp; &amp; \\
+&amp; &amp; &amp; &amp; &amp; \boxed{1} &amp; &amp; &amp; \\
+&amp; (0) &amp; &amp; &amp; &amp; &amp; \boxed{-1} &amp; &amp; \\
+&amp; &amp; &amp; &amp; &amp; &amp; &amp; \ddots &amp; \\
+&amp; &amp; &amp; &amp; &amp; &amp; &amp; &amp; \boxed{-1}
+\end{pmatrix}.\]</span> Chaque bloc de <span
+class="math inline">\(\mathscr{M}_{\mathscr{B}}(f)\)</span> peut
+s’obtenir à l’aide de matrices de réflexion.</p>
+<ul>
+<li><p><u>Pour un bloc <span
+class="math inline">\(\boxed{-1}\)</span>.</u> La matrice obtenue en
+remplaçant les autres blocs par l’identité est <span
+class="math display">\[S = \begin{pmatrix}
+\boxed{I_2} &amp; &amp; &amp; &amp; &amp; &amp; &amp; &amp; \\
+&amp; \ddots &amp; &amp; &amp; &amp; (0) &amp; &amp; &amp; \\
+&amp; &amp; \boxed{I_2} &amp; &amp; &amp; &amp; &amp; &amp; \\
+&amp; &amp; &amp; \boxed{1} &amp; &amp; &amp; &amp; &amp; \\
+&amp; &amp; &amp; &amp; \ddots &amp; &amp; &amp; &amp; \\
+&amp; &amp; &amp; &amp; &amp; \boxed{-1} &amp; &amp; &amp; \\
+&amp; (0) &amp; &amp; &amp; &amp; &amp; \boxed{1} &amp; &amp; \\
+&amp; &amp; &amp; &amp; &amp; &amp; &amp; \ddots &amp; \\
+&amp; &amp; &amp; &amp; &amp; &amp; &amp; &amp; \boxed{1}
+\end{pmatrix}.\]</span> Dans la base orthonormée <span
+class="math inline">\(\mathscr{B}\)</span>, <span
+class="math inline">\(S\)</span> est la matrice de la symétrie
+orthogonale par rapport à l’hyperplan engendré par les vecteurs de <span
+class="math inline">\(\mathscr{B}\)</span> correspondant aux valeurs
+propres <span class="math inline">\(1\)</span>. C’est donc la matrice
+d’une réflexion.</p></li>
+<li><p><u>Pour un bloc <span
+class="math inline">\(\boxed{R_\theta}\)</span>.</u> En dimension <span
+class="math inline">\(2\)</span>, on vérifie par le calcul que <span
+class="math display">\[R_\theta = \begin{pmatrix} \cos\theta &amp;
+-\sin\theta \\ \sin\theta &amp; \cos\theta \end{pmatrix} =
+\begin{pmatrix} \cos\theta &amp; \sin\theta \\ \sin\theta &amp;
+-\cos\theta \end{pmatrix} \begin{pmatrix} 1 &amp; 0 \\ 0 &amp; -1
+\end{pmatrix} = S_\theta S_0.\]</span> Les matrices <span
+class="math inline">\(S_\theta\)</span> et <span
+class="math inline">\(S_0\)</span> sont symétriques orthogonales donc
+des symétries orthogonales par rapport à une droite. En les insérant
+dans des matrices diagonales par blocs complétées par des blocs <span
+class="math inline">\(\boxed{I_2}\)</span> et <span
+class="math inline">\(\boxed{1}\)</span>, on écrit <span
+class="math display">\[\begin{pmatrix}
+\boxed{I_2} &amp; &amp; &amp; &amp; \\
+&amp; \ddots &amp; &amp; (0) &amp; \\
+&amp; &amp; \boxed{R_\theta} &amp; &amp; \\
+&amp; (0) &amp; &amp; \ddots &amp; \\
+&amp; &amp; &amp; &amp; \boxed{1}
+\end{pmatrix}
+=
+\begin{pmatrix}
+\boxed{I_2} &amp; &amp; &amp; &amp; \\
+&amp; \ddots &amp; &amp; (0) &amp; \\
+&amp; &amp; \boxed{S_\theta} &amp; &amp; \\
+&amp; (0) &amp; &amp; \ddots &amp; \\
+&amp; &amp; &amp; &amp; \boxed{1}
+\end{pmatrix}
+\begin{pmatrix}
+\boxed{I_2} &amp; &amp; &amp; &amp; \\
+&amp; \ddots &amp; &amp; (0) &amp; \\
+&amp; &amp; \boxed{S_0} &amp; &amp; \\
+&amp; (0) &amp; &amp; \ddots &amp; \\
+&amp; &amp; &amp; &amp; \boxed{1}
+\end{pmatrix}.\]</span> Chacune des deux matrices de droite admet dans
+la base orthonormée <span class="math inline">\(\mathscr{B}\)</span> un
+sous-espace propre de dimension <span
+class="math inline">\(\mathop{\mathrm{dim}}\left(E\right) - 1\)</span>
+associé à <span class="math inline">\(1\)</span> et une droite propre
+orthogonale associée à <span class="math inline">\(-1\)</span>. Ce sont
+donc deux matrices de réflexion.</p></li>
+</ul>
+<p>Comme des matrices diagonales par blocs de même découpage dont les
+blocs actifs sont situés à des endroits différents commutent, <span
+class="math inline">\(\mathscr{M}_{\mathscr{B}}(f)\)</span> est le
+produit de toutes les matrices de réflexion construites ci-dessus pour
+chacun des blocs <span
+class="math inline">\(\boxed{R_{\theta_i}}\)</span> et chacun des blocs
+<span class="math inline">\(\boxed{-1}\)</span>. Par isomorphisme via la
+base orthonormée <span class="math inline">\(\mathscr{B}\)</span>, <span
+class="math inline">\(f\)</span> est donc un produit de réflexions.</p>
+</details>
 </div>
 <h3 data-number="4.4.2" id="version-matricielle-1"><span
 class="header-section-number">4.4.2</span> Version matricielle</h3>
