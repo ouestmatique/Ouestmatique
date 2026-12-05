@@ -5722,6 +5722,11 @@ class="math inline">\(\overline{7},\)</span> <span
 class="math inline">\(\overline{8}\)</span> et <span
 class="math inline">\(\overline{13}\)</span> sont d’ordre <span
 class="math inline">\(4.\)</span></p>
+<div class="wrem">
+<p><span
+class="math inline">\(U\left({\mathbb{Z}}/{15\mathbb{Z}}\right)\)</span>
+n’est donc pas cyclique.</p>
+</div>
 </details>
 </div>
 <div class="wprop">
@@ -5758,11 +5763,22 @@ class="math display">\[\begin{aligned}
         &amp; \iff \mathrm{ppcm}\left(o(a),o(b)\right) |k.
     \end{aligned}\]</span></p>
 <p>Donc <span class="math inline">\(o((a,b)) =
-\mathrm{ppcm}\left(o(a),o(b)\right)\)</span> et <span
-class="math display">\[\text{$(a,b)$ génère $G \times H$ $\iff$
+\mathrm{ppcm}\left(o(a),o(b)\right)\)</span> par le corollaire <a
+href="#cor:ordre_fini_divise" data-reference-type="ref"
+data-reference="cor:ordre_fini_divise">[cor:ordre_fini_divise]</a> et
+<span class="math display">\[\text{$(a,b)$ génère $G \times H$ $\iff$
 $o((a,b)) = \mathrm{ppcm}\left(o(a),o(b)\right) = \left|G \times
 H\right| =nm.$ }\]</span></p>
-<p>Montrons que Or,</p>
+<p>Montrons que</p>
+<p><span class="math inline">\((a,b)\)</span> génère <span
+class="math inline">\(G \times H\)</span> <span
+class="math inline">\(\iff\)</span> <span
+class="math inline">\(a\)</span> génère <span
+class="math inline">\(G\)</span> et <span
+class="math inline">\(b\)</span> génère <span
+class="math inline">\(H\)</span> ie <span class="math inline">\(o(a) =
+n,\)</span> <span class="math inline">\(o(b) = m.\)</span></p>
+<p>Or,</p>
 <ul>
 <li><p>(<span class="math inline">\(\Longleftarrow\)</span>). Si <span
 class="math inline">\(o(a) = n,\)</span> <span
@@ -5770,7 +5786,6 @@ class="math inline">\(o(b) = m,\)</span> comme <span
 class="math inline">\(n \wedge m=1,\)</span> <span
 class="math inline">\(\mathrm{ppcm}\left(o(a),o(b)\right) = nm\)</span>
 donc <span class="math inline">\((a,b)\)</span> génère <span
-class="math inline">\((a,b)\)</span> génère <span
 class="math inline">\(G \times H.\)</span></p></li>
 <li><p><span class="math inline">\((\Longrightarrow).\)</span> Si <span
 class="math inline">\((a,b)\)</span> génère <span
@@ -5890,9 +5905,9 @@ class="math display">\[o(z) = d \iff z \text{ engendre }
 \mathbb{U}_d.\]</span> Or, les générateurs de <span
 class="math inline">\(\mathbb{U}_d\)</span> sont exactement les éléments
 de la forme <span class="math inline">\(e^{\frac{2ik\pi}{d}}\)</span>
-avec <span class="math inline">\(k \in [\![racket 0, d-1
-]\!]racket\)</span> premier avec <span class="math inline">\(d.\)</span>
-Par définition de l’indicatrice d’Euler, il y a donc <span
+avec <span class="math inline">\(k \in [\![ 0, d-1 ]\!]\)</span> premier
+avec <span class="math inline">\(d.\)</span> Par définition de
+l’indicatrice d’Euler, il y a donc <span
 class="math inline">\(\varphi(d)\)</span> éléments d’ordre <span
 class="math inline">\(d\)</span> dans <span
 class="math inline">\(\mathbb{U}_n.\)</span></p>
