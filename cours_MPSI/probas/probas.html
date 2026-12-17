@@ -1536,7 +1536,7 @@ A_i)\mathbb{P}(A_i)}{\sum_{k=1}^n \mathbb{P}(A \mid A_k)
     \end{array}\]</span></p>
 </div>
 <div class="wproof">
-<p>D’abord, le formule des probabilités totales peut être réécrite telle
+<p>D’abord, la formule des probabilités totales peut être réécrite telle
 que</p>
 <p><span class="math display">\[\mathbb{P}(A) = \sum_{k=1}^n
 \mathbb{P}(A\cap  A_k) =  \sum_{k=1}^n
@@ -2452,7 +2452,7 @@ Bienaymé-Tchebychev</h3>
 class="math inline">\((\Omega,\mathbb{P})\)</span> un espace probabilisé
 et <span class="math inline">\(X\)</span> une variable aléatoire à
 valeurs réelles.</p>
-<p>Soient <span class="math inline">\(\alpha \in
+<p>Soit <span class="math inline">\(\alpha \in
 \mathbb{R}^{+\star}\)</span> alors <span
 class="math display">\[\mathbb{P}(\left|X-\mathbb{E}(X)\right|\geq
 \alpha) \leq \frac{V(X)}{\alpha^2}.\]</span></p>
@@ -2609,7 +2609,9 @@ par</p>
 p^kq^{n-k}\)</span>. Ceci constitue une loi binomiale, qui modélise
 l’apparition de succès (Pile) ou d’échec (Face) dans une suite de <span
 class="math inline">\(n\)</span> expériences <em>indépendantes</em>.
-Cela sera formalisé dans la suite du cours.</p>
+Cela sera formalisé dans la suite du cours (proposition <a
+href="#prop:Bernoulli_vers_binomiale" data-reference-type="ref"
+data-reference="prop:Bernoulli_vers_binomiale">[prop:Bernoulli_vers_binomiale]</a>).</p>
 <div class="wdefi">
 <p>Soit <span class="math inline">\(X : \Omega \to \mathbb{R}\)</span>,
 <span class="math inline">\(p \in ]0,1[\)</span> et <span
@@ -3321,12 +3323,13 @@ class="math display">\[\begin{aligned}
     \end{aligned}\]</span></p>
 </div>
 <div class="wprop">
-<p>Soient <span class="math inline">\((\Omega,\mathbb{P})\)</span> un
-espace probabilisé, <span class="math inline">\(n \in
-\mathbb{N}^{\star}, \geq 2\)</span> et <span
-class="math inline">\(X_1,\ldots,X_n\)</span> des variables aléatoires
-mutuellement indépendantes telles que pour tout <span
-class="math inline">\(1 \leq i \leq n, X_i \sim
+<p><span id="prop:Bernoulli_vers_binomiale"
+label="prop:Bernoulli_vers_binomiale"></span> Soient <span
+class="math inline">\((\Omega,\mathbb{P})\)</span> un espace
+probabilisé, <span class="math inline">\(n \in \mathbb{N}^{\star}, \geq
+2\)</span> et <span class="math inline">\(X_1,\ldots,X_n\)</span> des
+variables aléatoires mutuellement indépendantes telles que pour tout
+<span class="math inline">\(1 \leq i \leq n, X_i \sim
 \mathscr{B}(p)\)</span>.</p>
 <p>Alors, <span class="math inline">\(S = X_1+\ldots+X_n \sim
 \mathscr{B}(n,p)\)</span>.</p>
