@@ -122,10 +122,12 @@ Bernoulli</a></li>
 id="toc-la-probabilité-binomiale"><span
 class="toc-section-number">1.4.3</span> La probabilité
 binomiale</a></li>
-<li><a href="#loi-de-poisson" id="toc-loi-de-poisson"><span
-class="toc-section-number">1.4.4</span> Loi de Poisson</a></li>
-<li><a href="#loi-géométrique" id="toc-loi-géométrique"><span
-class="toc-section-number">1.4.5</span> Loi géométrique</a></li>
+<li><a href="#probabilité-géométrique"
+id="toc-probabilité-géométrique"><span
+class="toc-section-number">1.4.4</span> Probabilité géométrique</a></li>
+<li><a href="#probabilité-de-poisson"
+id="toc-probabilité-de-poisson"><span
+class="toc-section-number">1.4.5</span> Probabilité de Poisson</a></li>
 </ul></li>
 <li><a href="#probabilité-conditionnelle"
 id="toc-probabilité-conditionnelle"><span
@@ -215,21 +217,18 @@ class="toc-section-number">3.2</span> Espérance de variables aléatoires
 réelles</a></li>
 <li><a href="#théorème-de-transfert"
 id="toc-théorème-de-transfert"><span
-class="toc-section-number">3.3</span> Théorème de transfert</a>
-<ul>
+class="toc-section-number">3.3</span> Théorème de transfert</a></li>
 <li><a href="#linéarité-de-lespérance"
 id="toc-linéarité-de-lespérance"><span
-class="toc-section-number">3.3.1</span> Linéarité de
-l’espérance</a></li>
-</ul></li>
+class="toc-section-number">3.4</span> Linéarité de l’espérance</a></li>
 <li><a href="#croissance-de-lespérance"
 id="toc-croissance-de-lespérance"><span
-class="toc-section-number">3.4</span> Croissance de l’espérance</a></li>
+class="toc-section-number">3.5</span> Croissance de l’espérance</a></li>
 <li><a href="#inégalité-de-markov" id="toc-inégalité-de-markov"><span
-class="toc-section-number">3.5</span> Inégalité de Markov</a></li>
+class="toc-section-number">3.6</span> Inégalité de Markov</a></li>
 <li><a href="#espérance-et-indépendance"
 id="toc-espérance-et-indépendance"><span
-class="toc-section-number">3.6</span> Espérance et indépendance</a></li>
+class="toc-section-number">3.7</span> Espérance et indépendance</a></li>
 </ul></li>
 <li><a href="#moments-dordre-n-dune-variable-aléatoire"
 id="toc-moments-dordre-n-dune-variable-aléatoire"><span
@@ -278,7 +277,7 @@ class="math inline">\(\Omega\)</span> un ensemble et <span
 class="math inline">\(A \subset \Omega,\)</span> on note <span
 class="math inline">\(\overline{A} = \Omega \setminus A\)</span> le
 complémentaire de <span class="math inline">\(A\)</span> dans <span
-class="math inline">\(\Omega.\)</span> (on a <span
+class="math inline">\(\Omega\)</span> (on a <span
 class="math inline">\(\overline{\overline{A}} = A\)</span>).</p>
 <p>Soit <span class="math inline">\(\left(A_i\right)_{i\in I}\)</span>
 une famille de sous-ensembles de <span
@@ -332,8 +331,8 @@ class="math inline">\(A.\)</span></p></li>
 </div>
 <div class="wrem">
 <ul>
-<li><p>Contrairement à l’esprit du cours de MPSI, les singletons <span
-class="math inline">\(\left(\omega\right)\)</span> pour <span
+<li><p>Les singletons <span
+class="math inline">\(\left\{\omega\right\}\)</span> pour <span
 class="math inline">\(\omega \in \Omega\)</span> ne sont pas forcément
 dans <span class="math inline">\(\mathcal{T}.\)</span></p></li>
 <li><p>Si <span class="math inline">\(A,B \in \mathcal{T},\)</span>
@@ -425,7 +424,7 @@ I}\)</span> est un système complet d’événements si</p>
 <li><p><span class="math inline">\(\bigcup_{i \in I} A_i =
 \Omega,\)</span></p></li>
 <li><p><span class="math inline">\(\forall i \neq j \in I, A_i \cap A_j
-= \emptyset.\)</span></p></li>
+= \emptyset\)</span> (2 à 2 disjoints).</p></li>
 </ol>
 </div>
 <div class="wex">
@@ -455,7 +454,7 @@ probabilisable, on appelle probabilité sur <span
 class="math inline">\((\Omega,\mathcal{T})\)</span> toute application
 <span class="math display">\[\begin{array}{lllll}
 \mathbb{P} &amp; : &amp; \mathcal{T} &amp; \to &amp; \left[0,1\right] \\
-   &amp;   &amp; A &amp; \mapsto &amp; P(A)
+   &amp;   &amp; A &amp; \mapsto &amp; \mathbb{P}(A)
 \end{array}\]</span> telle que</p>
 <ol>
 <li><p><span class="math inline">\(\mathbb{P}(\Omega) =
@@ -465,7 +464,7 @@ class="math inline">\(\left(A_{i}\right)_{i \in I}\)</span> de <span
 class="math inline">\(\mathcal{T}\)</span> avec <span
 class="math inline">\(I\)</span> fini ou dénombrable telle que pour tout
 <span class="math inline">\(i \neq j \in I, A_i \cap A_j =
-\emptyset\)</span> alors <span
+\emptyset\)</span> (2 à 2 disjoints) alors <span
 class="math inline">\(\left(\mathbb{P}(A_i)\right)_{i \in I}\)</span>
 est sommable et <span class="math display">\[\sum_{i \in
 I}\mathbb{P}\left(A_i\right) = \mathbb{P}\Big(\bigcup_{i \in I}
@@ -482,7 +481,7 @@ class="math inline">\((\Omega,\mathcal{T},\mathbb{P})\)</span> un espace
 probabilisé. Alors,</p>
 <ul>
 <li><p>Pour tout <span class="math inline">\(A \in \mathcal{T},\)</span>
-<span class="math inline">\(\mathbb{P}\left(\overline{A}\right)
+<span class="math inline">\(\mathbb{P}(\overline{A})
 =1-\mathbb{P}(A),\)</span></p></li>
 <li><p><span class="math inline">\(\mathbb{P}(\emptyset) =
 0,\)</span></p></li>
@@ -527,18 +526,16 @@ donc <span class="math inline">\(\mathbb{P}\left(\overline{A}\right)
 =1-\mathbb{P}(A).\)</span></p></li>
 <li><p>Par le point précédent, <span
 class="math inline">\(\mathbb{P}(\emptyset) =
-1-\mathbb{P}\left(\overline{\emptyset}\right) = 1-\mathbb{P}(\Omega) =
+1-\mathbb{P}(\overline{\emptyset}) = 1-\mathbb{P}(\Omega) =
 1-1=0.\)</span></p></li>
-<li><p><span class="math inline">\(B = \Omega \cap B = \left(A \cup
-\overline{A}\right) \cap B = \left(A \cap B\right) \cup
-\left(\overline{A} \cap B\right)\)</span> avec <span
-class="math inline">\(\left(A \cap B\right) \cap \left(\overline{A} \cap
-B\right) \subset A \cap \overline{A} = \emptyset\)</span> donc par le
-deuxième point de la définition <a href="#def:proba"
+<li><p><span class="math inline">\(B = \Omega \cap B = (A \cup
+\overline{A}) \cap B = \left(A \cap B\right) \cup (\overline{A} \cap
+B)\)</span> avec <span class="math inline">\(\left(A \cap B\right) \cap
+(\overline{A} \cap B) \subset A \cap \overline{A} = \emptyset\)</span>
+donc par le deuxième point de la définition <a href="#def:proba"
 data-reference-type="ref" data-reference="def:proba">[def:proba]</a>,
 <span class="math display">\[\mathbb{P}\left(A \cap
-B\right)+\mathbb{P}\left(\overline{A} \cap B\right) =
-\mathbb{P}(B).\]</span></p>
+B\right)+\mathbb{P}(\overline{A} \cap B) = \mathbb{P}(B).\]</span></p>
 <p>Enfin, <span class="math inline">\(A \subset B\)</span> donc <span
 class="math inline">\(A \cap B = A\)</span> et <span
 class="math inline">\(\overline{A} \cap B = B \setminus A\)</span> et on
@@ -611,7 +608,7 @@ sont deux à deux disjoints. Soient <span class="math inline">\(n,m \in
 n,\)</span> <span class="math inline">\(\omega \in B_m = A_m \setminus
 A_{m-1}\)</span> et <span class="math inline">\(\omega \in B_n = A_n
 \setminus A_{n-1},\)</span> ce qui est contradictoire car <span
-class="math inline">\(A_n \subset A_{m-1}\)</span> par croissance de
+class="math inline">\(A_m \subset A_{n-1}\)</span> par croissance de
 <span class="math inline">\(\left(A_n\right)_{n \geq 0}.\)</span> Donc
 les <span class="math inline">\(B_n\)</span> sont deux à deux disjoints
 et par le deuxième point de la définition <a href="#def:proba"
@@ -626,7 +623,7 @@ data-reference-type="ref" data-reference="def:proba">[def:proba]</a>
 \geq 1,\)</span> <span class="math inline">\(B_n = A_n\setminus
 A_{n-1}\)</span> donc par le troisième point qui précède, <span
 class="math inline">\(\mathbb{P}(A_{n}) = \mathbb{P}(A_{n-1}) +
-+Prob(B_n) \iff Prob(B_n) = \mathbb{P}(A_{n}) -
++\mathbb{P}(B_n) \iff \mathbb{P}(B_n) = \mathbb{P}(A_{n}) -
 \mathbb{P}(A_{n-1})\)</span> puis <span
 class="math display">\[\begin{aligned}
             \mathbb{P}\Big(\bigcup_{n \geq 0} A_n\Big)
@@ -641,8 +638,9 @@ télescopage,} \\
 <li><p>Si <span class="math inline">\(\left(A_n\right)_{n \geq
 0}\)</span> est une suite décroissante de <span
 class="math inline">\(\mathcal{T}\)</span> alors <span
-class="math inline">\(\left(\overline{A_n}\right)\)</span> est une suite
-croissante de <span class="math inline">\(\mathcal{T}\)</span> car <span
+class="math inline">\(\left(\overline{A_n}\right)_{n \geq 0}\)</span>
+est une suite croissante de <span
+class="math inline">\(\mathcal{T}\)</span> car <span
 class="math inline">\(A_{n+1} \subset A_n \Longrightarrow
 \overline{A_{n}} \subset \overline{A_{n+1}}.\)</span></p>
 <p>Donc par le point précédent, <span
@@ -712,7 +710,7 @@ B\right).\)</span></p>
 <p><img src="A_union_B_preuve_prob.png" alt="image" /></p>
 </div>
 </div>
-<p>Finalement, on obtient finalement <span
+<p>Finalement, on obtient <span
 class="math inline">\(\mathbb{P}\left(B\setminus (A\cap B)\right) =
 \mathbb{P}(B)-\mathbb{P}\left(A \cap B\right)\)</span> puis <span
 class="math display">\[\mathbb{P}(A\cup B) =
@@ -815,7 +813,7 @@ class="math inline">\(I\)</span> fini ou dénombrable.</p>
 <p>Alors, <span class="math display">\[\mathbb{P}\Big(\bigcup_{i \in I}
 A_i\Big) \leq \sum_{i \in I} \mathbb{P}(A_i)\]</span> avec
 éventuellement <span class="math inline">\(\sum_{i \in I}
-\mathbb{P}(A_i)\)</span> si <span
+\mathbb{P}(A_i) = +\infty\)</span> si <span
 class="math inline">\(\left(\mathbb{P}\left(A_i\right)\right)_{i \in
 I}\)</span> n’est pas sommable.</p>
 </div>
@@ -905,13 +903,21 @@ class="math inline">\(A\)</span> est négligeable,</p></li>
 <li><p>Si <span class="math inline">\(A \subset B,\)</span> <span
 class="math inline">\(A\)</span> est presque sûr <span
 class="math inline">\(\Longrightarrow\)</span> <span
-class="math inline">\(B\)</span> est presque sûr,</p></li>
+class="math inline">\(B\)</span> est presque sûr</p>
+<p>(car <span class="math inline">\(\mathbb{P}(A) \leq
+\mathbb{P}(B)\)</span> par la proposition <a
+href="#prop:lim_croissante_probas" data-reference-type="ref"
+data-reference="prop:lim_croissante_probas">[prop:lim_croissante_probas]</a>),</p></li>
 <li><p>Si <span class="math inline">\(A \subset B,\)</span> <span
 class="math inline">\(B\)</span> est négligeable <span
 class="math inline">\(\Longrightarrow\)</span> <span
-class="math inline">\(A\)</span> est négligeable,</p></li>
+class="math inline">\(A\)</span> est négligeable</p>
+<p>(car <span class="math inline">\(\mathbb{P}(A) \leq
+\mathbb{P}(B)\)</span> par la proposition <a
+href="#prop:lim_croissante_probas" data-reference-type="ref"
+data-reference="prop:lim_croissante_probas">[prop:lim_croissante_probas]</a>),,</p></li>
 <li><p>Soit <span class="math inline">\(\left(A_i\right)_{i \in
-I}\)</span> une famille d’éléments négligeables avec <span
+I}\)</span> une famille d’événements négligeables avec <span
 class="math inline">\(I\)</span> fini ou dénombrable alors <span
 class="math inline">\(\bigcup_{i \in I} A_i\)</span> est négligeable car
 par la proposition <a href="#prop:prob_union_leq_somme_probs"
@@ -924,7 +930,7 @@ A_i\)</span> est aussi négligeable (<span
 class="math inline">\(\bigcap_{i \in I} A_i\subset
 A_i\)</span>).</p></li>
 <li><p>Soit <span class="math inline">\(\left(A_i\right)_{i \in
-I}\)</span> une famille d’éléments presque sûrs avec <span
+I}\)</span> une famille d’événements presque sûrs avec <span
 class="math inline">\(I\)</span> fini ou dénombrable alors <span
 class="math inline">\(\bigcap_{i \in I} A_i\)</span> est presque sûr car
 alors les <span class="math inline">\(\left(\overline{A_i}\right)_{i \in
@@ -934,18 +940,21 @@ class="math inline">\(\bigcup_{i \in I} \overline{A_i} =
 class="math inline">\(\bigcap_{i \in I} A_i\)</span> est presque
 sûr.</p>
 <p>Evidemment, <span class="math inline">\(\bigcup_{i \in I}
-A_i\)</span> est aussi presque (<span class="math inline">\(\bigcup_{i
-\in I} A_i\supset A_i\)</span>).</p></li>
+A_i\)</span> est aussi presque sûr (<span
+class="math inline">\(\bigcup_{i \in I} A_i\supset
+A_i\)</span>).</p></li>
 <li><p>Si <span class="math inline">\(A\)</span> est négligeable, <span
 class="math inline">\(\mathbb{P}(A \cup B) = \mathbb{P}(B)\)</span> car
 <span class="math inline">\(\mathbb{P}(A) = 0\)</span> et <span
-class="math inline">\(\mathbb{P}(A \cap B) \subset \mathbb{P}(B) =
-0.\)</span></p></li>
+class="math inline">\(\mathbb{P}(A \cap B) \leq \mathbb{P}(B) =
+0\)</span> donc <span class="math inline">\(\mathbb{P}(A\cup B) =
+0+\mathbb{P}(B)+0.\)</span></p></li>
 <li><p>Si <span class="math inline">\(A\)</span> est presque sûr, <span
 class="math inline">\(\mathbb{P}(A \cap B) = \mathbb{P}(B)\)</span> car
 <span class="math inline">\(1 = \mathbb{P}(A \cup B)
 =\mathbb{P}(A)+\mathbb{P}(B) -\mathbb{P}(A\cap B) =1+\mathbb{P}(B)
--\mathbb{P}(A\cap B).\)</span></p></li>
+-\mathbb{P}(A\cap B) \iff \mathbb{P}(A \cap B) =
+\mathbb{P}(B).\)</span></p></li>
 </ul>
 </div>
 <h2 data-number="1.3"
@@ -1045,8 +1054,8 @@ Cette probabilité est appelée la <u>probabilité/loi uniforme</u>.</p>
 <h3 data-number="1.4.2" id="la-probabilité-de-bernoulli"><span
 class="header-section-number">1.4.2</span> La probabilité de
 Bernoulli</h3>
-<p>Soit <span class="math inline">\(p \in [0,1]\)</span> et <span
-class="math inline">\(\Omega = \left\{0,1\right\}\)</span> par le
+<p>Soient <span class="math inline">\(p \in [0,1]\)</span> et <span
+class="math inline">\(\Omega = \left\{0,1\right\}\)</span>. Par le
 théorème <a href="#thm:construction_proba_dnb" data-reference-type="ref"
 data-reference="thm:construction_proba_dnb">[thm:construction_proba_dnb]</a>,
 on peut considérer la probabilité <span
@@ -1063,20 +1072,20 @@ class="math inline">\(\mathscr{B}(p).\)</span></p>
 <div class="wrappel">
 <p><strong>(Voir le cours de MPSI)</strong> Une loi de Bernoulli sert à
 modéliser une expérience à deux issues (un succès et un échec) comme un
-lancer de pièce dont on cherche à déterminer la probabilité d’obtenir
-pile ou face.</p>
+lancer de pièce (éventuellement truquée) dont on cherche à déterminer la
+probabilité d’obtenir pile ou face.</p>
 </div>
 <h3 data-number="1.4.3" id="la-probabilité-binomiale"><span
 class="header-section-number">1.4.3</span> La probabilité binomiale</h3>
-<p>Soit <span class="math inline">\(p \in [0,1]\)</span> et <span
-class="math inline">\(\Omega = \left\{0,1,\ldots,n\right\}\)</span> par
+<p>Soient <span class="math inline">\(p \in [0,1]\)</span> et <span
+class="math inline">\(\Omega = \left\{0,1,\ldots,n\right\}\)</span>. Par
 le théorème <a href="#thm:construction_proba_dnb"
 data-reference-type="ref"
 data-reference="thm:construction_proba_dnb">[thm:construction_proba_dnb]</a>,
 on peut considérer la probabilité <span
 class="math inline">\(\mathbb{P}\)</span> sur <span
 class="math inline">\(\left(\Omega,\mathscr{P}(\Omega)\right)\)</span>
-telle que pour <span class="math inline">\(k \in \Omega\)</span> <span
+telle que pour <span class="math inline">\(k \in \Omega,\)</span> <span
 class="math display">\[\mathbb{P}(\left\{k\right\}) = \binom{n}{k}p^k
 (1-p)^{n-k}.\]</span> (on vérifie avec le binôme de Newton que <span
 class="math inline">\(\sum_{k=0}^n\binom{n}{k}p^k (1-p)^{n-k} =
@@ -1092,16 +1101,63 @@ class="math inline">\(p\)</span> (voir la proposition <a
 href="#prop:Bernoulli_vers_binomiale" data-reference-type="ref"
 data-reference="prop:Bernoulli_vers_binomiale">[prop:Bernoulli_vers_binomiale]</a>).</p>
 </div>
-<h3 data-number="1.4.4" id="loi-de-poisson"><span
-class="header-section-number">1.4.4</span> Loi de Poisson</h3>
-<p>Soit <span class="math inline">\(\lambda \in \mathbb{R}^{+}\)</span>
-et <span class="math inline">\(\Omega = \mathbb{N}\)</span> par le
+<h3 data-number="1.4.4" id="probabilité-géométrique"><span
+class="header-section-number">1.4.4</span> Probabilité géométrique</h3>
+<p>Soient <span class="math inline">\(p \in \left]0,1\right]\)</span> et
+<span class="math inline">\(\Omega = \mathbb{N}^{\star}\)</span>. Par le
 théorème <a href="#thm:construction_proba_dnb" data-reference-type="ref"
 data-reference="thm:construction_proba_dnb">[thm:construction_proba_dnb]</a>,
 on peut considérer la probabilité <span
 class="math inline">\(\mathbb{P}\)</span> sur <span
 class="math inline">\(\left(\Omega,\mathscr{P}(\Omega)\right)\)</span>
-telle que pour <span class="math inline">\(k \in \Omega\)</span> <span
+telle que pour <span class="math inline">\(k \in \Omega\)</span>, <span
+class="math display">\[\mathbb{P}(\left\{k\right\}) =
+(1-p)^{k-1}p.\]</span> (On vérifie <span
+class="math inline">\(\sum_{k=1}^{+\infty} (1-p)^{k-1}p =
+\frac{p}{1-(1-p)} = 1\)</span>).</p>
+<p>Cette probabilité est appelée la <u>probabilité/loi géométrique</u>
+de paramètre <span class="math inline">\(p\)</span> notée <span
+class="math inline">\(\mathscr{G}(p)\)</span></p>
+<div class="wrem">
+<p><span id="rem:geom_tps_attente" label="rem:geom_tps_attente"></span>
+On considère une pièce truquée donnant <span
+class="math inline">\(\begin{array}{lll}
+    &amp;\text{Pile } &amp; \text{avec la probabilité $p \in ]0,1[$} \\
+    \text{ et }&amp; \text{Face } &amp; \text{avec la probabilité
+$q=1-p$} \\
+\end{array}.\)</span></p>
+<p>On lance la pièce indéfiniment jusqu’à l’obtention du premier Pile.
+On note <span class="math inline">\(\Omega = \mathbb{N}^{\star}\)</span>
+l’univers des issues possibles, où chaque entier <span
+class="math inline">\(k \in \mathbb{N}^{\star}\)</span> représente
+l’obtention du premier "Pile" au <span
+class="math inline">\(k\)</span>-ième lancer (soit <span
+class="math inline">\(k-1\)</span> "Face" suivis d’un "Pile").</p>
+<p>Alors la loi qui modélise cette situation est la loi géométrique de
+paramètre <span class="math inline">\(p\)</span> telle que <span
+class="math display">\[\mathbb{P}(\left\{k\right\}) =
+\underbrace{(1-p)^{k-1}}_{\text{$k-1$
+Face}}\underbrace{p}_{\text{Pile}}\]</span> pour tout <span
+class="math inline">\(k \in \mathbb{N}^{\star}.\)</span> Autrement dit,
+la loi géométrique de paramètre <span class="math inline">\(p\)</span>
+qui modélise le temps d’attente du premier succès dans une suite
+d’expériences <em>indépendantes</em> de loi de Bernoulli <span
+class="math inline">\(\mathscr{B}(p).\)</span> On formalise ce point
+dans la proposition <a href="#prop:lien_geom_Bernoulli"
+data-reference-type="ref"
+data-reference="prop:lien_geom_Bernoulli">[prop:lien_geom_Bernoulli]</a>.</p>
+</div>
+<h3 data-number="1.4.5" id="probabilité-de-poisson"><span
+class="header-section-number">1.4.5</span> Probabilité de Poisson</h3>
+<p>Soient <span class="math inline">\(\lambda \in
+\mathbb{R}^{+}\)</span> et <span class="math inline">\(\Omega =
+\mathbb{N}\)</span>. Par le théorème <a
+href="#thm:construction_proba_dnb" data-reference-type="ref"
+data-reference="thm:construction_proba_dnb">[thm:construction_proba_dnb]</a>,
+on peut considérer la probabilité <span
+class="math inline">\(\mathbb{P}\)</span> sur <span
+class="math inline">\(\left(\Omega,\mathscr{P}(\Omega)\right)\)</span>
+telle que pour <span class="math inline">\(k \in \Omega,\)</span> <span
 class="math display">\[\mathbb{P}(\left\{k\right\}) = e^{-\lambda}
 \frac{\lambda^k}{k!}.\]</span> (on vérifie <span
 class="math inline">\(\sum_{k=0}^{+\infty} e^{-\lambda}
@@ -1121,51 +1177,6 @@ class="math inline">\(\mathbb{P}\left(X=0\right) = e^{-\lambda}
 \underset{\lambda\to 0}{\sim} 1\)</span> (et la probabilité d’observer
 au moins deux événements est négligeable devant <span
 class="math inline">\(\lambda\)</span>).</p>
-</div>
-<h3 data-number="1.4.5" id="loi-géométrique"><span
-class="header-section-number">1.4.5</span> Loi géométrique</h3>
-<p>Soit <span class="math inline">\(p \in \left]0,1\right[\in
-\mathbb{R}^{+}\)</span> et <span class="math inline">\(\Omega =
-\mathbb{N}^{\star}\)</span> par le théorème <a
-href="#thm:construction_proba_dnb" data-reference-type="ref"
-data-reference="thm:construction_proba_dnb">[thm:construction_proba_dnb]</a>,
-on peut considérer la probabilité <span
-class="math inline">\(\mathbb{P}\)</span> sur <span
-class="math inline">\(\left(\Omega,\mathscr{P}(\Omega)\right)\)</span>
-telle que pour <span class="math inline">\(k \in \Omega\)</span> <span
-class="math display">\[\mathbb{P}(\left\{k\right\}) =
-(1-p)^{k-1}p.\]</span> (On vérifie <span
-class="math inline">\(\sum_{k=1}^{+\infty} (1-p)^{k-1}p =
-\frac{p}{1-(1-p)} = 1\)</span>).</p>
-<p>Cette probabilité est appelée la <u>probabilité/loi géométrique</u>
-de paramètre <span class="math inline">\(p\)</span> notée <span
-class="math inline">\(\mathscr{G}(p)\)</span></p>
-<div class="wrem">
-<p><span id="rem:geom_tps_attente" label="rem:geom_tps_attente"></span>
-On considère une pièce truquée donnant <span
-class="math inline">\(\begin{array}{ll}
-    \text{Pile } &amp; \text{avec la probabilité $p \in ]0,1[$} \\
-    \text{ et }\text{Face } &amp; \text{avec la probabilité $q=1-p$} \\
-\end{array}.\)</span></p>
-<p>On lance la pièce indéfiniment jusqu’à l’obtention du premier Pile.
-On note <span class="math inline">\(\Omega = \mathbb{N}^{\star}\)</span>
-l’univers des issues possibles, où chaque entier <span
-class="math inline">\(k \in \mathbb{N}^{\star}\)</span> représente
-l’obtention du premier "Pile" au <span
-class="math inline">\(k\)</span>-ième lancer (soit <span
-class="math inline">\(k-1\)</span> "Face" suivis d’un "Pile").</p>
-<p>Alors la loi qui modélise cette situation est la loi géométrique de
-paramètre <span class="math inline">\(p\)</span> telle que <span
-class="math inline">\(\mathbb{P}(\left\{k\right\}) =
-(1-p)^{k-1}p\)</span> pour tout <span class="math inline">\(k \in
-\mathbb{N}^{\star}.\)</span> Autrement dit, la loi géométrique de
-paramètre <span class="math inline">\(p\)</span> qui modélise le temps
-d’attente du premier succès dans une suite d’expériences
-<em>indépendantes</em> de loi de Bernoulli <span
-class="math inline">\(\mathscr{B}(p).\)</span> On détaille ce point dans
-la proposition <a href="#prop:lien_geom_Bernoulli"
-data-reference-type="ref"
-data-reference="prop:lien_geom_Bernoulli">[prop:lien_geom_Bernoulli]</a>.</p>
 </div>
 <h2 data-number="1.5" id="probabilité-conditionnelle"><span
 class="header-section-number">1.5</span> Probabilité conditionnelle</h2>
@@ -1195,9 +1206,10 @@ class="math inline">\(A \cap B \subset B.\)</span> Ensuite,</p>
 \frac{\mathbb{P}(\Omega \cap B)}{\mathbb{P}(B)}
 =  \frac{\mathbb{P}(B)}{\mathbb{P}(B)} = 1.\)</span></p></li>
 <li><p>Soit <span class="math inline">\(\left(A_{i}\right)_{i \in
-I}\)</span> de <span class="math inline">\(\mathcal{T}\)</span> avec
-<span class="math inline">\(I\)</span> fini ou dénombrable telle que
-pour tout <span class="math inline">\(i \neq j \in I, A_i \cap A_j =
+I}\)</span> une famille de <span
+class="math inline">\(\mathcal{T}\)</span> avec <span
+class="math inline">\(I\)</span> fini ou dénombrable telle que pour tout
+<span class="math inline">\(i \neq j \in I, A_i \cap A_j =
 \emptyset.\)</span></p>
 <p>Alors, les <span class="math inline">\(A_i \cap B\)</span> pour <span
 class="math inline">\(i \in I\)</span> demeurent deux à deux disjoints
@@ -1257,9 +1269,9 @@ I}\mathbb{P}_B\left(A_i\right).\)</span></p></li>
 </ul></li>
 <li><p>On a <span class="math inline">\(\mathbb{P}_A(B) \neq
 \mathbb{P}_B(A)\)</span> en général.</p></li>
-<li><p>Si <span class="math inline">\(B\)</span> est négligeable, <span
+<li><p>Si <span class="math inline">\(A\)</span> est négligeable, <span
 class="math inline">\(\mathbb{P}_B(A) = 0.\)</span></p></li>
-<li><p>Si <span class="math inline">\(B\)</span> est presque sûr,<span
+<li><p>Si <span class="math inline">\(A\)</span> est presque sûr,<span
 class="math inline">\(\mathbb{P}_B(A) = 1.\)</span></p></li>
 <li><p>Si <span class="math inline">\(A \subset B,\)</span> <span
 class="math inline">\(\mathbb{P}_B(A) = 1.\)</span></p></li>
@@ -1388,8 +1400,10 @@ class="math display">\[\mathbb{P}\left(A\right)= \sum_{i \in I}
 class="math inline">\((\Omega,\mathcal{T},\mathbb{P})\)</span> un espace
 probabilisé et <span class="math inline">\(\left(A_i\right)_{i \in
 I}\)</span> un système complet d’événements (avec <span
-class="math inline">\(I\)</span> fini ou dénombrable). Alors, soient
-<span class="math inline">\(A \in \mathcal{T}\)</span> tel que <span
+class="math inline">\(I\)</span> fini ou dénombrable) tel que <span
+class="math inline">\(\mathbb{P}(A_i) \neq 0\)</span> pour tout <span
+class="math inline">\(i \in I.\)</span> Alors, soient <span
+class="math inline">\(A \in \mathcal{T}\)</span> tel que <span
 class="math inline">\(\mathbb{P}(A) \neq 0\)</span> et <span
 class="math inline">\(i \in I,\)</span> <span
 class="math display">\[\mathbb{P}(A_i \mid A)  = \frac{\mathbb{P}(A\mid
@@ -1530,7 +1544,7 @@ class="math inline">\(\overline{B}\)</span> sont indépendants.</p></li>
 <ul>
 <li><p><span class="math inline">\(B = \left(\overline{A} \cap B\right)
 \cup \left(A \cap B\right)\)</span> avec <span
-class="math inline">\(\left(\overline{A} \cap B\right) \cup \left(A \cap
+class="math inline">\(\left(\overline{A} \cap B\right) \cap \left(A \cap
 B\right) \subset A \cap \overline{A} = \emptyset\)</span> donc</p>
 <p><span class="math inline">\(\mathbb{P}(B) = \mathbb{P}(\overline{A}
 \cap B) + \mathbb{P}(A \cap B) = \mathbb{P}(\overline{A} \cap B)
@@ -1617,6 +1631,14 @@ class="math inline">\(A_2 = \left\{\omega_1,\omega_3\right\}\)</span> et
 \mathbb{P}\left(\left\{\omega_2\right\}\right) = \frac{1}{4} \\
         \mathbb{P}(A_2 \cap A_3) &amp; =
 \mathbb{P}\left(\left\{\omega_3\right\}\right) = \frac{1}{4} \\
+    \end{aligned}\]</span> et <span
+class="math display">\[\begin{aligned}
+        \mathbb{P}(A_1 ) \mathbb{P}(A_2) &amp; = \frac{1}{2}\frac{1}{2}
+= \frac{1}{4} \\
+        \mathbb{P}(A_1 ) \mathbb{P}(A_3) &amp; =
+\frac{1}{2}\frac{1}{2}  = \frac{1}{4} \\
+        \mathbb{P}(A_2) \mathbb{P}(A_3) &amp; = \frac{1}{2}\frac{1}{2} =
+\frac{1}{4} \\
     \end{aligned}\]</span> donc les événements sont deux à deux
 indépendants mais <span class="math display">\[\mathbb{P}(A_1 \cap A_2
 \cap A_3) = \mathbb{P}(\emptyset) = 0\]</span> donc les événements ne
@@ -1672,8 +1694,8 @@ label="lem:mutuellement_indeps"></span> Soient <span
 class="math inline">\(A_1,\ldots,A_n\)</span> une famille d’événements
 mutuellement indépendants de <span
 class="math inline">\(\mathcal{T}\)</span> alors <span
-class="math inline">\(B_1=\overline{A_1},\ldots,B_n=A_n\)</span> sont
-mutuellement indépendants.</p>
+class="math inline">\(B_1=\overline{A_1},B_2=A_2,\ldots,B_n=A_n\)</span>
+sont mutuellement indépendants.</p>
 </div>
 <div class="wproof">
 <p>Soit <span class="math inline">\(J \subset [\![ 1,n ]\!]\)</span> qui
@@ -1682,17 +1704,18 @@ class="math display">\[\mathbb{P}\Big(\bigcap_{j \in J} B_j\Big) =
 \prod_{j \in J} \mathbb{P}\left(B_j\right).\]</span></p>
 <p>On a alors deux cas.</p>
 <ul>
-<li><p>Si <span class="math inline">\(1 \not in J,\)</span> <span
+<li><p>Si <span class="math inline">\(1 \notin J,\)</span> <span
 class="math display">\[\mathbb{P}\Big(\bigcap_{j \in J} B_j\Big)
 =\mathbb{P}\Big(\bigcap_{j \in J} A_j\Big) = \prod_{j \in J}
 \mathbb{P}\left(A_j\right) = \prod_{j \in J}
-\mathbb{P}\left(B_j\right).\]</span></p></li>
+\mathbb{P}\left(B_j\right)\]</span> par mutuelle indépendance des <span
+class="math inline">\(A_j\)</span>.</p></li>
 <li><p>Si <span class="math inline">\(1 \in J,\)</span> <span
 class="math display">\[\begin{aligned}
 &amp; \mathbb{P}\Big(\bigcap_{j \in J} B_j\Big)\\
-&amp; = \mathbb{P}\Big(B_1 \bigcap_{j \in J \setminus \left\{1\right\}}
-B_j\Big)  \\
-&amp; = \mathbb{P}\Big(\overline{A_1} \bigcap_{j \in J \setminus
+&amp; = \mathbb{P}\Big(B_1 \cap \bigcap_{j \in J \setminus
+\left\{1\right\}} B_j\Big)  \\
+&amp; = \mathbb{P}\Big(\overline{A_1} \cap \bigcap_{j \in J \setminus
 \left\{1\right\}} A_j\Big) \\
 &amp; = \mathbb{P}\Big(\bigcap_{j \in J \setminus \left\{1\right\}}
 A_j\Big)-\mathbb{P}\Big({A_1} \bigcap_{j \in J \setminus
@@ -1728,20 +1751,20 @@ class="math inline">\(A_i\)</span> n’importe pas).</p>
 <p>Donc soit <span class="math inline">\(J =
 \left\{j_1,\ldots,j_n\right\}\subset I,\)</span> les événements <span
 class="math inline">\(\left(A_j\right)_{j \in J}\)</span> sont
-mutuellement indépendants. Donc</p>
+mutuellement indépendants et</p>
 <ul>
 <li><p><span class="math inline">\(B_{j_1},\ldots,A_{j_n}\)</span> sont
 mutuellement indépendants en appliquant le lemme <a
 href="#lem:mutuellement_indeps" data-reference-type="ref"
 data-reference="lem:mutuellement_indeps">[lem:mutuellement_indeps]</a>
-au premier événemenent si <span class="math inline">\(B_{j_1} =
+au premier événement si <span class="math inline">\(B_{j_1} =
 \overline{A_{j_1}},\)</span></p></li>
 <li><p><span
 class="math inline">\(B_{j_1},B_{j_2},\ldots,A_{j_n}\)</span> sont
 mutuellement indépendants en appliquant le lemme <a
 href="#lem:mutuellement_indeps" data-reference-type="ref"
 data-reference="lem:mutuellement_indeps">[lem:mutuellement_indeps]</a>
-au premier événemenent si <span class="math inline">\(B_{j_2} =
+au deuxième événement si <span class="math inline">\(B_{j_2} =
 \overline{A_{j_2}},\)</span></p></li>
 <li><p><span class="math inline">\(\vdots\)</span></p></li>
 <li><p><span
@@ -1749,12 +1772,12 @@ class="math inline">\(B_{j_1},B_{j_2},\ldots,B_{j_n}\)</span> sont
 mutuellement indépendants en appliquant le lemme <a
 href="#lem:mutuellement_indeps" data-reference-type="ref"
 data-reference="lem:mutuellement_indeps">[lem:mutuellement_indeps]</a>
-au premier événemenent si <span class="math inline">\(B_{j_n} =
-\overline{A_{j_n}}.\)</span></p></li>
+au <span class="math inline">\(n\)</span>-ième événement si <span
+class="math inline">\(B_{j_n} = \overline{A_{j_n}}.\)</span></p></li>
 </ul>
 <p>On a donc <span class="math display">\[\mathbb{P}\Big(\bigcap_{j \in
 J} B_j\Big) = \prod_{j \in J} \mathbb{P}\left(B_j\right).\]</span> et
-les événements <span class="math inline">\(\left(B_j\right)_{j\in
+les événements <span class="math inline">\(\left(B_i\right)_{i\in
 I}\)</span> sont mutuellement indépendants.</p>
 </div>
 <div class="wprop">
@@ -1786,7 +1809,8 @@ class="math display">\[\begin{aligned}
 A_i\Big)
         &amp;  =  \mathbb{P}\Big(\bigcap_{i \in I_1 \cup I_2} A_i\Big)
 \\
-        &amp; = \prod_{i \in I_1 \cup I_2} \mathbb{P}(A_i) \\
+        &amp; = \prod_{i \in I_1 \cup I_2} \mathbb{P}(A_i) \text{ par
+indépendance}\\
         &amp; = \prod_{i \in I_1 } \mathbb{P}(A_i) \prod_{i \in  I_2}
 \mathbb{P}(A_i) \\
         &amp; = \mathbb{P}\Big(\bigcap_{i \in I_1}
@@ -1906,7 +1930,7 @@ class="math display">\[(X=x) = X^{-1}\left(\left\{x\right\}\right) =
 \left\{\omega \in \Omega / X(\omega) = x\right\} \in
 \mathcal{T},\]</span></p></li>
 <li><p>Soit <span class="math inline">\(A\subset X(\Omega),\)</span> on
-notet</p>
+note</p>
 <p><span class="math display">\[(X\in A) = X^{-1}\left(A\right)
 =  \bigcup_{x \in A} (X=x) = \bigcup_{x \in \underbrace{A \cap
 X(\Omega)}_{\substack{\text{fini ou} \\ \text{dénombrable}}}} (X=x) \in
@@ -1915,10 +1939,7 @@ X(\Omega)}_{\substack{\text{fini ou} \\ \text{dénombrable}}}} (X=x) \in
 <span class="math inline">\(x \in \mathbb{R},\)</span> on note <span
 class="math inline">\((X \leq x) = X^{-1}\left(]-\infty,x]\right) \in
 \mathcal{T},\)</span> <span class="math inline">\((X \geq x) =
-X^{-1}\left([x,+\infty[\right) \in T\)</span> et <span
-class="math inline">\((X \in I) = X^{-1}\left(I\right) \in T\)</span>
-pour <span class="math inline">\(I\)</span> un intervalle de <span
-class="math inline">\(\mathbb{R}.\)</span></p></li>
+X^{-1}\left([x,+\infty[\right) \in \mathcal{T}.\)</span></p></li>
 </ul>
 </div>
 <div class="wrem">
@@ -1930,8 +1951,12 @@ X(\Omega)}\)</span> est sommable et <span class="math inline">\(\sum_{x
 \in X(\Omega)} \mathbb{P}(X=x) = \mathbb{P}(\Omega) =
 1.\)</span></p></li>
 <li><p>Soit <span class="math inline">\(A \subset E\)</span> alors <span
-class="math display">\[\mathbb{P}(X \in A) =  \sum_{x \in  \underbrace{A
-\cap X(\Omega)}_{\substack{\text{fini ou} \\
+class="math display">\[\mathbb{P}(X \in A)
+        = \mathbb{P}\Big(\bigcup_{x \in A} (X=x)\Big)
+         = \mathbb{P}\Big(\bigcup_{x \in \underbrace{A \cap
+X(\Omega)}_{\substack{\text{fini ou} \\ \text{dénombrable}}}} (X=x)\Big)
+        =  \sum_{x \in  \underbrace{A \cap
+X(\Omega)}_{\substack{\text{fini ou} \\
 \text{dénombrable}}}}\mathbb{P}(X=x).\]</span></p></li>
 </ul>
 </div>
@@ -1944,9 +1969,9 @@ probabilisé et <span class="math inline">\(X\)</span> une variable
 aléatoire discrète, à valeurs dans <span
 class="math inline">\(E.\)</span></p>
 <p>Soit <span class="math inline">\(F\)</span> un ensemble non vide et
-<span class="math inline">\(f:E\to E&#39;,\)</span></p>
+<span class="math inline">\(f:E\to F,\)</span></p>
 <p>Alors, <span class="math inline">\(Y = f\circ X : \Omega \to
-E&#39;\)</span> est une variable aléatoire notée <span
+F\)</span> est une variable aléatoire notée <span
 class="math inline">\(f(X)\)</span> et appelée variable aléatoire image
 de <span class="math inline">\(X\)</span> par <span
 class="math inline">\(f.\)</span></p>
@@ -1961,8 +1986,9 @@ class="math display">\[\begin{aligned}
             (f(X)=y)
             &amp; = \left\{w \in \Omega / f(X(\omega)) = y\right\} \\
             &amp; = \left\{w \in \Omega / X(\omega) \in
-f^{-1}(y)\right\} \\
-            &amp; = (X \in f^{-1}\left\{y\right\}) \in \mathcal{T}.
+f^{-1}\left(\left\{y\right\}\right)\right\} \\
+            &amp; = (X \in f^{-1}\left(\left\{y\right\}\right)) \in
+\mathcal{T}.
         \end{aligned}\]</span></p></li>
 </ol>
 </div>
@@ -2014,9 +2040,9 @@ fini ou dénombrable.</p></li>
 \ldots \times E_n,\)</span> <span class="math display">\[\begin{aligned}
                 \left(X =(x_1,\ldots,x_n)\right)
                 &amp; = \left\{\omega \in \Omega /
-(X_1(\omega),\ldots,X_n(\Omega)) = (x_1,\ldots,x_n)\right\} \\
+(X_1(\omega),\ldots,X_n(\omega)) = (x_1,\ldots,x_n)\right\} \\
                 &amp; = \left\{\omega \in \Omega / \forall 1 \leq j \leq
-n, X_j(\Omega) = x_j\right\} \\
+n, X_j(\omega) = x_j\right\} \\
                 &amp; = \bigcap_{j=1}^n \underbrace{(X_j=x_j)}_{\in
 \mathcal{T}} \in \mathcal{T}
             \end{aligned}\]</span></p></li>
@@ -2089,7 +2115,7 @@ x_n)
 </ul>
 <p>Donc par la proposition <a href="#prop:vad_image"
 data-reference-type="ref"
-data-reference="prop:vad_image">[prop:vad_image]</a>, ce sont trois
+data-reference="prop:vad_image">[prop:vad_image]</a>, ce sont quatre
 variables aléatoires discrètes.</p>
 </div>
 <h2 data-number="2.4" id="loi-dune-variable-aléatoire"><span
@@ -2192,7 +2218,8 @@ label="prop:sim_donc_fonctions_de_sim"></span> Soient <span
 class="math inline">\((\Omega,\mathcal{T},\mathbb{P})\)</span> un espace
 probabilisé et <span class="math inline">\(X : \Omega \to E,\)</span>
 <span class="math inline">\(Y : \Omega \to E\)</span> deux variables
-aléatoires discrètes.</p>
+aléatoires discrètes telles que <span class="math inline">\(X \sim
+Y\)</span>.</p>
 <p>Soit <span class="math inline">\(f : E \to F\)</span> une fonction
 quelconque alors <span class="math inline">\(f(X)\sim f(Y).\)</span></p>
 </div>
@@ -2281,7 +2308,8 @@ class="math inline">\(D\)</span> est purement diagonale.</p></li>
 </ul>
 </div>
 <div class="wprop">
-<p>Soient <span
+<p><span id="prop:couple_conjoite_vers_marginale"
+label="prop:couple_conjoite_vers_marginale"></span> Soient <span
 class="math inline">\((\Omega,\mathcal{T},\mathbb{P})\)</span> un espace
 probabilisé, <span class="math inline">\(X_1 : \Omega \to E,\)</span> et
 <span class="math inline">\(X_2 : \Omega \to E\)</span> deux variables
@@ -2302,8 +2330,8 @@ class="math inline">\(\mathbb{P}_{X_1}\)</span> qui est déterminée par
 class="math inline">\(\left(\mathbb{P}_{X_1}(\left\{x\right\})\right)_{x
 \in X_1(\Omega)}.\)</span></p>
 <p>Or, pour <span class="math inline">\(x \in X_1(\Omega),\)</span>
-comme <span class="math inline">\(\left(X_2=x_2\right)_{(x_2,\ldots,x_n)
-\in X_2(\Omega)}\)</span> est un système complet d’événements (<span
+comme <span class="math inline">\(\left(X_2=x_2\right)_{x_2 \in
+X_2(\Omega)}\)</span> est un système complet d’événements (<span
 class="math inline">\(X_2(\Omega)\)</span> est fini ou dénombrable),
 <span class="math display">\[\begin{aligned}
         \mathbb{P}_{X_1}(\left\{x\right\})
@@ -2313,7 +2341,9 @@ class="math inline">\(X_2(\Omega)\)</span> est fini ou dénombrable),
         &amp; = \sum_{x_2 \in X_2(\Omega)}
 \mathbb{P}\left(X_1=x,X_2=x_2\right)  \\
         &amp; = \sum_{x_2 \in X_2(\Omega)}
-\mathbb{P}\left(X_1=x,X_2=x_2\right) \\
+\mathbb{P}\left(X=(x,x_2)\right) \\
+        &amp; = \mathbb{P}\Big(X \in \bigcup_{x_2 \in
+X_2(\Omega)}(x,x_2)\Big)\\
         &amp; = \mathbb{P}_X(\left\{x\right\} \times X_2(\Omega)).
     \end{aligned}\]</span></p>
 </div>
@@ -2340,13 +2370,11 @@ m.\)</span></p>
 déterminée par les nombres <span class="math inline">\(P_{k\ell} =
 \mathbb{P}((X=x_k)\cap (Y=y_\ell))\)</span> pour <span
 class="math inline">\(1\leq k \leq n\)</span> et <span
-class="math inline">\(1 \leq \ell \leq m,\)</span> que l’on note parfois
-aussi <span
-class="math inline">\(\mathbb{P}(X=x_k,Y=y_\ell).\)</span></p>
+class="math inline">\(1 \leq \ell \leq m.\)</span></p>
 <p>De plus, <span class="math inline">\(\Omega= \bigcup_{\ell=1}^m
-(Y=\ell)\)</span> et ces événements sont disjoints donc pour <span
+(Y=y_\ell)\)</span> et ces événements sont disjoints donc pour <span
 class="math inline">\(1 \leq k \leq n,\)</span> <span
-class="math inline">\((X=x_k) = \bigcup_{\ell=1}^m \left((Y=\ell)\cap
+class="math inline">\((X=x_k) = \bigcup_{\ell=1}^m \left((Y=y_\ell)\cap
 (X=x_k)\right)\)</span> et <span class="math inline">\(\mathbb{P}(X=x_k)
 = \sum_{\ell=1}^m P_{k\ell}.\)</span></p>
 <p>De même, pour <span class="math inline">\(1 \leq \ell \leq
@@ -2379,9 +2407,11 @@ x_n &amp; P_{n1} &amp; \ldots &amp; P_{n\ell} &amp; \ldots &amp; P_{nm}
 \end{array}\]</span></p>
 </div>
 <div class="wrem">
-<p>On a <span class="math inline">\(Z(\Omega) \subset X(\Omega) \times
-Y(\Omega)\)</span> mais en général <span class="math inline">\(Z(\Omega)
-\neq X(\Omega) \times Y(\Omega).\)</span></p>
+<ul>
+<li><p>On a <span class="math inline">\(Z(\Omega) \subset X(\Omega)
+\times Y(\Omega)\)</span> mais en général <span
+class="math inline">\(Z(\Omega) \neq X(\Omega) \times
+Y(\Omega).\)</span></p>
 <p>En effet, soient <span class="math inline">\(x \in X(\Omega)\)</span>
 et <span class="math inline">\(y \in Y(\Omega),\)</span> il existe <span
 class="math inline">\(\omega \in \Omega\)</span> tel que <span
@@ -2392,12 +2422,16 @@ class="math inline">\(Y(\omega&#39;) = y.\)</span></p>
 l’existence de <span class="math inline">\(\omega \in \Omega\)</span>
 tel que <span class="math inline">\(X(\omega) = x\)</span> ET <span
 class="math inline">\(Y(\omega)=y\)</span> (ainsi, <span
-class="math inline">\(Z(\omega) = (x,y)\)</span>).</p>
-<p><span class="math inline"><span class="icon-warning">⚠️</span></span>
-Comme illustré ci-dessus, la loi de <span class="math inline">\(Z =
-(X,Y)\)</span> donne celle de <span class="math inline">\(X\)</span> et
-de <span class="math inline">\(Y.\)</span> Un fait, étonnant au premier
-abord, est qu’en revanche les lois individuelles de <span
+class="math inline">\(Z(\omega) = (x,y)\)</span>).</p></li>
+<li><p><span
+class="math inline"><span class="icon-warning">⚠️</span></span> Par la
+proposition <a href="#prop:couple_conjoite_vers_marginale"
+data-reference-type="ref"
+data-reference="prop:couple_conjoite_vers_marginale">[prop:couple_conjoite_vers_marginale]</a>,
+la loi de <span class="math inline">\(Z = (X,Y)\)</span> donne celle de
+<span class="math inline">\(X\)</span> et de <span
+class="math inline">\(Y.\)</span> Un fait, étonnant au premier abord,
+est qu’en revanche les lois individuelles de <span
 class="math inline">\(X\)</span> et de <span
 class="math inline">\(Y\)</span> ne donnent pas la loi de <span
 class="math inline">\(Z.\)</span></p>
@@ -2434,9 +2468,10 @@ class="math inline">\((X_2,Y_2).\)</span> En fait, la loi de <span
 class="math inline">\((X,Y)\)</span> ne dépend pas seulement des lois
 individuelles de <span class="math inline">\(X\)</span> et <span
 class="math inline">\(Y\)</span> mais aussi de leur dépendance (via
-<span class="math inline">\(P_{k\ell} = \mathbb{P}((X=x_k)\cap
-(Y=y_\ell))\)</span>).</p>
-</div>
+<span class="math inline">\(P_{k\ell} =
+\mathbb{P}(X=x_k,Y=y_\ell)\)</span>).</p>
+</div></li>
+</ul>
 </div>
 <h3 data-number="2.5.2" id="n-uplets-de-variables-aléatoires"><span
 class="header-section-number">2.5.2</span> <span
@@ -2515,9 +2550,8 @@ X_2(\Omega)\times \ldots \times X_n(\Omega)}
         &amp; = \sum_{(x_2,\ldots,x_n) \in X_2(\Omega)\times \ldots
 \times X_n(\Omega)} \mathbb{P}\left(X_1=x,X_2=x_2,\ldots,X_n=x_n\right)
 \\
-        &amp; = \sum_{(x_2,\ldots,x_n) \in X_2(\Omega)\times \ldots
-\times X_n(\Omega)} \mathbb{P}\left(X_1=x,X_2=x_2,\ldots,X_n=x_n\right)
-\\
+        &amp; = \mathbb{P}\Big(X \in \bigcup_{(x_2,\ldots,x_n) \in
+X_2(\Omega)\times \ldots \times X_n(\Omega)} (x,x_1,\ldots,x_n)\Big) \\
         &amp; = \mathbb{P}_X(\left\{x\right\} \times X_2(\Omega) \times
 \ldots \times X_n(\Omega)).
     \end{aligned}\]</span></p>
@@ -2651,8 +2685,8 @@ X_1(\Omega) \\ x_2 \in A_2 \cap X_2(\Omega)}}(X_1=x_1,X_2=x_2)\Big) \\
             &amp; = \sum_{\substack{ x_1 \in A_1 \cap X_1(\Omega) \\ x_2
 \in A_2 \cap X_2(\Omega)}}\mathbb{P}(X_1=x_1,X_2=x_2) \\
             &amp; = \sum_{\substack{ x_1 \in A_1 \cap X_1(\Omega) \\ x_2
-\in A_2 \cap X_2(\Omega)}}\mathbb{P}(X_1=x_1,X_2=x_2) \text{ par
-indépendance de $X_1$ et $X_2$}\\
+\in A_2 \cap X_2(\Omega)}}\mathbb{P}(X_1=x_1)\mathbb{P}(X_2=x_2) \text{
+par indépendance de $X_1$ et $X_2$}\\
             &amp; = \Big(\sum_{x_1 \in A_1 \cap
 X_1(\Omega)}\mathbb{P}(X_1=x_1) \Big)\Big(\sum_{x_2 \in A_2 \cap
 X_2(\Omega)}\mathbb{P}(X_2=x_2)\Big) \\
@@ -2754,7 +2788,7 @@ indépendants</p>
 famille telle que <span class="math inline">\(x_j \in E_j\)</span> pour
 <span class="math inline">\(j \in I,\)</span> <span
 class="math display">\[\mathbb{P}\Big( \bigcap_{j \in J} (X_j=x_j)\Big)
-= \prod_{j \in J} \mathbb{P}\left(X_j=x_jj\right).\]</span></p></li>
+= \prod_{j \in J} \mathbb{P}\left(X_j=x_j\right).\]</span></p></li>
 </ul>
 </div>
 <div class="wrem">
@@ -2766,52 +2800,64 @@ mais la réciproque est fausse.</p>
 <p>Soient <span
 class="math inline">\((\Omega,\mathcal{T},\mathbb{P})\)</span> un espace
 probabilisé et <span class="math inline">\(\left(X_i: \Omega \to
-E_i\right)_{i \in I}\)</span> une famille de variables aléatoires.</p>
+E_i\right)_{i \in I}\)</span> une famille de variables aléatoires
+discrètes.</p>
 <p>Alors, <span class="math display">\[\begin{aligned}
-        \left(X_i\right)_{i \in I} \text{mutuellement indépendantes }
-\iff &amp; \text{pour tout $J \subset I$ fini } \\
-        &amp; \text{ et $\left(A_j\right)_{j \in J}$ une famille
+        \left(X_i\right)_{i \in I} \text{ mutuellement indépendantes }
+\iff &amp; \text{ pour tout $J \subset I$ fini } \\
+        &amp; \text{ et toute famille $\left(A_j\right)_{j \in J}$
 d&#39;ensembles} \\
-        &amp; \text{telle que $A_j \subset E_j$ pour $j \in J,$} \\
-        &amp; \mathbb{P}\Big( \bigcap_{j \in J} (X_j\in A_j)\Big) =
-\prod_{j \in J} \mathbb{P}\left(X_j\in A_j\right)
+        &amp; \text{ telle que $A_j \subset E_j$ pour tout $j \in J$,}
+\\
+        &amp; \mathbb{P}\Big( \bigcap_{j \in J} (X_j \in A_j)\Big) =
+\prod_{j \in J} \mathbb{P}\left(X_j \in A_j\right).
     \end{aligned}\]</span></p>
 </div>
 <div class="wproof">
 <ul>
 <li><p><span class="math inline">\((\Longleftarrow).\)</span> Il suffit
-de considérer <span
-class="math inline">\(A_j=\left\{x_j\right\}\)</span> avec <span
-class="math inline">\(x_j \in E_j\)</span> pour <span
-class="math inline">\(j \in J.\)</span></p></li>
-<li><p>Soit <span class="math inline">\(\left(A_j\right)_{j \in
-J}\)</span> une famille d’ensembles telle que <span
-class="math inline">\(A_j \subset E_j\)</span> pour <span
-class="math inline">\(j \in J.\)</span> <span
+de considérer <span class="math inline">\(A_j =
+\left\{x_j\right\}\)</span> avec <span class="math inline">\(x_j \in
+E_j\)</span> pour tout <span class="math inline">\(j \in
+J\)</span>.</p></li>
+<li><p><span class="math inline">\((\Longrightarrow).\)</span> Soient
+<span class="math inline">\(J \subset I\)</span> fini et <span
+class="math inline">\(\left(A_j\right)_{j \in J}\)</span> une famille
+d’ensembles telle que <span class="math inline">\(A_j \subset
+E_j\)</span> pour tout <span class="math inline">\(j \in J\)</span>.</p>
+<p>Comme <span class="math inline">\(J\)</span> est fini, notons <span
+class="math inline">\(J = \left\{j_1, \dots, j_n\right\}\)</span> (avec
+<span class="math inline">\(n = \mathop{\mathrm{card}}J\)</span> et les
+<span class="math inline">\(j_k\)</span> deux à deux distincts) et
+posons <span class="math inline">\(B_{j_k} = A_{j_k} \cap
+X_{j_k}(\Omega)\)</span> pour tout <span class="math inline">\(k \in
+\left\{1, \dots, n\right\}\)</span>. On a alors : <span
+class="math display">\[\bigcap_{j \in J} (X_j \in A_j)
+             = \bigcap_{k=1}^{n} (X_{j_k} \in A_{j_k})
+             = \bigcup_{\substack{x_1 \in B_{j_1} \\ \dots \\ x_n \in
+B_{j_n}}} \bigcap_{k=1}^{n} (X_{j_k} = x_k).\]</span> Les variables
+aléatoires étant discrètes, chaque <span
+class="math inline">\(B_{j_k}\)</span> est fini ou dénombrable. Il
+s’agit donc d’une réunion finie ou dénombrable d’événements deux à deux
+disjoints. Par indépendance mutuelle des <span
+class="math inline">\(X_j\)</span>, <span
 class="math display">\[\begin{aligned}
-            \bigcap_{j \in J} \left(X_j \in A_j\right)
-            &amp; = \bigcup_{{x_j \in A_j}} \bigcap_{j \in J} (X_j =
-x_j) \\
-            &amp; = \bigcup_{{x_j \in A_j \cap X_j(\Omega)}} \bigcap_{j
-\in J} (X_j = x_j)
-        \end{aligned}\]</span></p>
-<p>Ceci étant une réunion finie ou dénombrable d’événements disjoints,
-en posant <span class="math inline">\(B_j = A_j \cap
-X_j(\Omega)\)</span> pour tout <span class="math inline">\(j \in
-J,\)</span> on a <span class="math display">\[\begin{aligned}
-    \mathbb{P}\left(\bigcap_{j \in J} (X_j \in A_j)\right)
-    &amp; = \mathbb{P}\Big( \bigcup_{{x_j \in B_j}} \bigcap_{j \in J}
-(X_j = x_j) \Big) \\
-    &amp; = \sum_{{x_j \in B_j}} \mathbb{P}\Big( \bigcap_{j \in J} (X_j
-= x_j) \Big) \\
-    &amp; = \sum_{{x_j \in B_j}} \prod_{j \in J} \mathbb{P}(X_j = x_j)
-\quad \text{par indépendance des } X_j \\
-    &amp; = \prod_{j \in J} \Big( \sum_{x_j \in B_j} \mathbb{P}(X_j =
-x_j) \Big) \\
-    &amp; = \prod_{j \in J} \mathbb{P}\Big( \bigcup_{x_j \in B_j} (X_j =
-x_j) \Big) \\
-    &amp; = \prod_{j \in J} \mathbb{P}\left(X_j \in A_j\right).
-\end{aligned}\]</span></p></li>
+            \mathbb{P}\Big(\bigcap_{j \in J} (X_j \in A_j)\Big)
+            &amp; = \mathbb{P}\Big( \bigcup_{\substack{x_1 \in B_{j_1}
+\\ \dots \\ x_n \in B_{j_n}}} \bigcap_{k=1}^{n} (X_{j_k} = x_k) \Big) \\
+            &amp; = \sum_{x_1 \in B_{j_1}} \cdots \sum_{x_n \in B_{j_n}}
+\mathbb{P}\Big( \bigcap_{k=1}^{n} (X_{j_k} = x_k) \Big) \\
+            &amp; = \sum_{x_1 \in B_{j_1}} \cdots \sum_{x_n \in B_{j_n}}
+\prod_{k=1}^{n} \mathbb{P}(X_{j_k} = x_k) \\
+            &amp; = \prod_{k=1}^{n} \Big( \sum_{x_k \in B_{j_k}}
+\mathbb{P}(X_{j_k} = x_k) \Big) \\
+            &amp; = \prod_{k=1}^{n} \mathbb{P}\Big( \bigcup_{x_k \in
+B_{j_k}} (X_{j_k} = x_k) \Big) \\
+            &amp; = \prod_{k=1}^{n} \mathbb{P}\left(X_{j_k} \in
+A_{j_k}\right) = \prod_{j \in J} \mathbb{P}\left(X_j \in A_j\right),
+        \end{aligned}\]</span> l’interversion somme/produit étant
+justifiée par le fait que <span class="math inline">\(n\)</span> est
+fini et que tous les termes sont positifs.</p></li>
 </ul>
 </div>
 <div class="wprop">
@@ -2820,24 +2866,25 @@ label="prop:fonct_de_mut_indep_est_mut_indep"></span> Soient <span
 class="math inline">\((\Omega,\mathcal{T},\mathbb{P})\)</span> un espace
 probabilisé et <span class="math inline">\(\left(X_i: \Omega \to
 E_i\right)_{i \in I}\)</span> une famille de variables aléatoires
-mutuellement indépendantes.</p>
+discrètes mutuellement indépendantes.</p>
 <p>Soit <span class="math inline">\(\left(f_i : E_i \to F_i\right)_{i
-\in I}\)</span> une famille de fonction alors les variables <span
+\in I}\)</span> une famille de fonctions alors les variables <span
 class="math inline">\(\left(f_i(X_i)\right)_{i \in I}\)</span> sont
 mutuellement indépendantes.</p>
 </div>
 <div class="wproof">
 <p>Soit <span class="math inline">\(J \subset I\)</span> fini et <span
-class="math inline">\(\left(B_j\right)_{j \in J}\)</span> une famille
-d’ensembles telle que <span class="math inline">\(B_j \subset
-F_j\)</span> pour <span class="math inline">\(j \in J.\)</span> Alors,
-<span class="math display">\[\begin{aligned}
-        \mathbb{P}\Big( \bigcap_{j \in J} (f_j(X_j)\in B_j)\Big)
+class="math inline">\(\left(y_j\right)_{j \in J}\)</span> une famille
+telle que <span class="math inline">\(y_j \in F_j\)</span> pour <span
+class="math inline">\(j \in J.\)</span> Alors, <span
+class="math display">\[\begin{aligned}
+        \mathbb{P}\Big( \bigcap_{j \in J} (f_j(X_j)= y_j)\Big)
         &amp; = \mathbb{P}\Big( \bigcap_{j \in J} (X_j\in
-f_j^{-1}(B_j))\Big) \\
-        &amp; =  \prod_{j \in J} \mathbb{P}(X_j\in f_j^{-1}(B_j))
-\text{par indépendance des $X_j$} \\
-        &amp; =  \prod_{j \in J} \mathbb{P}\left(f_j(X_j)\in B_j\right).
+f_j^{-1}\left(\left\{y_j\right\}\right))\Big) \\
+        &amp; =  \prod_{j \in J} \mathbb{P}(X_j\in
+f_j^{-1}\left(\left\{y_j\right\}\right)) \text{ par indépendance des
+$X_j$} \\
+        &amp; =  \prod_{j \in J} \mathbb{P}\left(f_j(X_j)=y_j\right).
     \end{aligned}\]</span></p>
 </div>
 <div class="wprop">
@@ -2883,7 +2930,7 @@ data-reference="prop:decouper_mutuellement_indep">[prop:decouper_mutuellement_in
 <p>Donc <span class="math inline">\(X_1 \times \ldots \times X_p =
 f(X_1,\ldots,X_p)\)</span> et <span
 class="math inline">\(X_{p+1}+\ldots+X_n =
-f(X_{p+1},\ldots,X_n)\)</span> sont indépendantes par la proposition <a
+g(X_{p+1},\ldots,X_n)\)</span> sont indépendantes par la proposition <a
 href="#prop:fonct_de_mut_indep_est_mut_indep" data-reference-type="ref"
 data-reference="prop:fonct_de_mut_indep_est_mut_indep">[prop:fonct_de_mut_indep_est_mut_indep]</a>,
 avec <span class="math inline">\(f : (x_1,\ldots,x_p) E_1\times E_p
@@ -2969,7 +3016,7 @@ class="math inline">\(X \sim \mathscr{B}(n,p).\)</span></p></li>
 <li><p>Soit <span class="math inline">\(p \in \left]0,1\right],\)</span>
 <span class="math inline">\(X(\Omega) = \mathbb{N}^{\star}\)</span> (qui
 est dénombrable) et <span class="math display">\[\forall k \in
-\mathbb{N}^{\star}, \mathbb{P}(X=k) = (1-p)^{k-1}.\]</span> <span
+\mathbb{N}^{\star}, \mathbb{P}(X=k) = p(1-p)^{k-1}.\]</span> <span
 class="math inline">\(\mathbb{P}_X\)</span> est alors une loi
 géométrique de paramètre <span class="math inline">\(p\)</span> et on
 note <span class="math inline">\(X \sim
@@ -2980,7 +3027,7 @@ class="math inline">\(X(\Omega) = \mathbb{N}^{\star}\cup
 \left\{+\infty\right\}\)</span> (qui est dénombrable comme union finie
 d’une partie dénombrable et d’une partie finie) et <span
 class="math display">\[\forall k \in \mathbb{N}^{\star}, \mathbb{P}(X=k)
-= (1-p)^{k-1} \text{ et }\mathbb{P}(X=+\infty) = 0.\]</span> On verra
+= p(1-p)^{k-1} \text{ et }\mathbb{P}(X=+\infty) = 0.\]</span> On verra
 l’utilisation de ceci dans des exemples concrets (voir, par exemple, la
 proposition <a href="#prop:lien_geom_Bernoulli"
 data-reference-type="ref"
@@ -3116,9 +3163,10 @@ class="math inline">\(\left(X_n\right)_{n \geq 1},\)</span> <span
 class="math display">\[\mathbb{P}(T=k) = \mathbb{P}(X_1=0)\ldots
 \mathbb{P}(X_{k-1}=0) \mathbb{P}(X_k=1) =
 (1-p)^{k-1}p.\]</span></p></li>
-<li><p>Enfin, <span class="math display">\[(T=+\infty)  = \overline{T =
-+\infty} = \bigcup_{k \in \mathbb{N}^{\star}} (T = k)\in
-\mathcal{T}\]</span> et <span class="math display">\[\begin{aligned}
+<li><p>Enfin, <span class="math display">\[(T=+\infty)  =
+\overline{\left(T = +\infty\right)} = \bigcup_{k \in \mathbb{N}^{\star}}
+(T = k)\in \mathcal{T}\]</span> et <span
+class="math display">\[\begin{aligned}
         \mathbb{P}(T=+\infty)
         &amp; = 1-\mathbb{P}\left(\overline{T = +\infty}\right) \\
         &amp; = 1- \mathbb{P}\Big(\bigcup_{k \in \mathbb{N}^{\star}} (T
@@ -3189,25 +3237,34 @@ class="math display">\[\mathbb{P}(X_n = k) \xrightarrow[n \to +\infty]{}
 e^{-\lambda}\frac{\lambda^k}{k!}.\]</span></p>
 </div>
 <div class="wrem">
-<p><strong>(Approximation par la loi de Poisson et événements
-rares)</strong> <span id="rem:approx_Poisson_binomiale"
-label="rem:approx_Poisson_binomiale"></span> Lorsque <span
-class="math inline">\(n\)</span> est grand et <span
-class="math inline">\(p_n \approx \frac{\lambda}{n}\)</span> est très
-petit, la loi binomiale <span
-class="math inline">\(\mathscr{B}(n,p_n)\)</span> s’approche par la loi
-<span class="math inline">\(\mathscr{P}(\lambda).\)</span> Cela explique
-la remarque <a href="#rem:Poisson_rares" data-reference-type="ref"
-data-reference="rem:Poisson_rares">[rem:Poisson_rares]</a> : sur <span
-class="math inline">\(n\)</span> essais indépendants où un événement
-rare a une probabilité <span class="math inline">\(p_n \approx
-\frac{\lambda}{n}\)</span> de se produire, la probabilité qu’il
-n’apparaisse pas vaut <span class="math inline">\(\mathbb{P}(X_n = 0) =
-\left(1 - \frac{\lambda}{n}\right)^n \xrightarrow[n \to +\infty]{}
-e^{-\lambda},\)</span> et la probabilité d’observer <span
-class="math inline">\(k\)</span> apparitions vaut bien <span
-class="math inline">\(\mathbb{P}(X_n = k) \approx
-e^{-\lambda}\frac{\lambda^k}{k!}.\)</span></p>
+<p><strong>(De la loi binomiale à la loi de Poisson : modéliser les
+événements rares)</strong> <span id="rem:approx_Poisson_binomiale"
+label="rem:approx_Poisson_binomiale"></span> Cette proposition explique
+pourquoi la loi de Poisson est naturellement celle des
+<strong>événements rares</strong> (voir remarque <a
+href="#rem:Poisson_rares" data-reference-type="ref"
+data-reference="rem:Poisson_rares">[rem:Poisson_rares]</a>).</p>
+<p>Imaginons un phénomène aléatoire comptant le nombre de succès sur
+<span class="math inline">\(n\)</span> essais indépendants, modélisé par
+une loi binomiale <span class="math inline">\(X_n \sim
+\mathscr{B}(n,p_n)\)</span>. On veut observer un événement très rare
+(donc <span class="math inline">\(p_n\)</span> est très petit), mais sur
+un très grand nombre d’essais (donc <span
+class="math inline">\(n\)</span> est très grand), de sorte qu’il se
+produise quand même un nombre moyen raisonnable <span
+class="math inline">\(\lambda = np_n\)</span> de fois.</p>
+<p>À la limite, lorsque <span class="math inline">\(n \to
++\infty\)</span>, la loi binomiale se stabilise vers la loi de Poisson
+<span class="math inline">\(\mathscr{P}(\lambda)\)</span> : la
+probabilité d’observer <span class="math inline">\(k\)</span>
+apparitions tend vers <span
+class="math inline">\(e^{-\lambda}\frac{\lambda^k}{k!}\)</span>.</p>
+<p>On peut ainsi voir la loi de Poisson <span
+class="math inline">\(\mathscr{P}(\lambda)\)</span> comme la « version
+limite  » d’une loi binomiale lorsque les essais deviennent infiniment
+nombreux et individuellement presque impossibles, tout en gardant une
+moyenne d’apparitions <span class="math inline">\(\lambda\)</span>
+fixée.</p>
 </div>
 <div class="wprop">
 <p><span id="prop:loi_geom_sans_memoire"
@@ -3463,7 +3520,7 @@ que <span class="math inline">\(\left(A_i\right)_{i \in I}\)</span> est
 une famille d’événements mutuellement indépendants.</p>
 <p>Soient <span class="math inline">\(J \subset I\)</span> fini et <span
 class="math inline">\(\left(x_j\right)_{j \in J}\)</span> une famille
-d’éléments de <span class="math inline">\(\left\{0,1\right\}.\)</span>
+d’événements de <span class="math inline">\(\left\{0,1\right\}.\)</span>
 Pour chaque <span class="math inline">\(j \in J,\)</span> on note <span
 class="math display">\[B_j = \begin{cases} A_j &amp; \text{si } x_j = 1,
 \\ \overline{A_j} &amp; \text{si } x_j = 0. \end{cases}\]</span> Par
@@ -3759,7 +3816,7 @@ Y(\Omega)}\)</span> est sommable.</p>
 <p>De plus, pour <span class="math inline">\(y \in Y(\Omega),\)</span>
 <span class="math display">\[(Y=y) = (Y=y)\cap \Omega = (Y=y)\cap
 \bigcup_{x \in X(\Omega)}(X=x) =  \bigcup_{x \in
-X(\Omega)}\left((X=x,Y=y)\right)\]</span> qui est une union finie ou
+X(\Omega)}\left(X=x,Y=y\right)\]</span> qui est une union finie ou
 dénombrable. Donc <span class="math display">\[\begin{aligned}
         \mathbb{E}(Y)
          &amp; = \sum_{y \in Y(\Omega)} y \mathbb{P}(Y=y) \\
@@ -3831,7 +3888,7 @@ p.\]</span></p></li>
 \mathscr{B}(n,p),\)</span> pour rappel, pour <span
 class="math inline">\(k \geq 1,\)</span> <span class="math display">\[k
 \binom{n}{k} = k \frac{n!}{k!(n-k)!} = \frac{n!}{(k-1)!(n-k)!} =
-n\frac{(n-1)!}{k-1)!(n-1-(k-1))!} = n \binom{n-1}{k-1}.\]</span> donc
+n\frac{(n-1)!}{(k-1)!(n-1-(k-1))!} = n \binom{n-1}{k-1}.\]</span> donc
 <span class="math display">\[\begin{aligned}
             \mathbb{E}(X)
             &amp; = \sum_{k=0}^n k \binom{n}{k} p^k (1-p)^{n-k} \\
@@ -3851,8 +3908,10 @@ class="math inline">\(\sum_{k \geq 0} x^k\)</span> est une série entière
 de rayon de convergence <span class="math inline">\(1\)</span> et de
 somme <span class="math inline">\(\frac{1}{1-x}\)</span> pour <span
 class="math inline">\(x \in \left]-1,1\right[.\)</span></p>
-<p>En dérivant, on a donc <span class="math inline">\(\frac{1}{(1-x)^2}
-= \sum_{k \geq 1} k x^{k-1}.\)</span></p>
+<p>En dérivant, on a donc pour <span class="math inline">\(x \in
+\left]-1,1\right[,\)</span> <span
+class="math inline">\(\frac{1}{(1-x)^2} = \sum_{k \geq 1} k
+x^{k-1}.\)</span></p>
 <p>Comme <span class="math inline">\(1-p &lt; 1,\)</span> on en déduit
 <span class="math display">\[\mathbb{E}(X) = \frac{p}{(1-(1-p))^2} =
 \frac{1}{p}.\]</span></p></li>
@@ -3918,14 +3977,25 @@ class="math display">\[\begin{aligned}
     &amp;\iff \sum_{n \geq 0} x_n \mathbb{P}(X=x_n) \text{ converge
 absolument.}
         \end{aligned}\]</span></p></li>
-<li><p>Si <span class="math inline">\(X\)</span> est constante presque
+</ul>
+</div>
+<div class="wprop">
+<p>Soient <span
+class="math inline">\((\Omega,\mathcal{T},\mathbb{P})\)</span> un espace
+probabilisé et <span class="math inline">\(X\)</span> une variable
+aléatoire discrète à valeurs dans <span
+class="math inline">\(\mathbb{R}.\)</span></p>
+<p>Si <span class="math inline">\(X\)</span> est constante presque
 sûrement (ie <span class="math inline">\(\mathbb{P}(X=\lambda) =
 1\)</span> avec <span class="math inline">\(\lambda \in
 \mathbb{R}\)</span>) alors <span class="math inline">\(X\)</span> est
 d’espérance finie avec <span class="math inline">\(\mathbb{E}(X) =
-\lambda \mathbb{P}(X=\lambda) + \sum_{x \neq \lambda \in X(\Omega)}
-x\mathbb{P}(X=x) = \lambda.\)</span></p></li>
-</ul>
+\lambda\)</span>.</p>
+</div>
+<div class="wproof">
+<p><span class="math inline">\(\mathbb{E}(X) = \lambda
+\mathbb{P}(X=\lambda) + \sum_{\substack{x \in X(\Omega) \\ x \neq
+\lambda}} x\underbrace{\mathbb{P}(X=x)}_{=0} = \lambda.\)</span></p>
 </div>
 <div class="wprop">
 <p><span id="prop:esp_d&#39;une_bornee"
@@ -4039,7 +4109,8 @@ class="math inline">\(\left(y\mathbb{P}(X=x)\right)_{\substack{x \in
 X(\Omega)\\ f(x) = y}}\)</span> est sommable de somme <span
 class="math display">\[\sum_{\substack{x \in X(\Omega)\\ f(x) = y}}
 \left|y\right|\mathbb{P}(X=x) \leq \sum_{x \in X(\Omega)}
-\left|y\right|\mathbb{P}(X=x)\leq  \left|y\right|.\]</span> Donc <span
+\left|y\right|\mathbb{P}(X=x)= \left|y\right|\sum_{x \in X(\Omega)}
+\mathbb{P}(X=x)=  \left|y\right|.\]</span> Donc <span
 class="math display">\[\begin{aligned}
         &amp; \left(f(x)\mathbb{P}(X=x)\right)_{x \in X(\Omega)} \text{
 est sommable} \\
@@ -4078,8 +4149,8 @@ X(\Omega)}\)</span> est sommable avec dans ce cas, <span
 class="math inline">\(\mathbb{E}(X^3) = \sum_{x \in X(\Omega)} x^3
 \mathbb{P}(X=x).\)</span></p>
 </div>
-<h3 data-number="3.3.1" id="linéarité-de-lespérance"><span
-class="header-section-number">3.3.1</span> Linéarité de l’espérance</h3>
+<h2 data-number="3.4" id="linéarité-de-lespérance"><span
+class="header-section-number">3.4</span> Linéarité de l’espérance</h2>
 <div class="wprop">
 <p><strong>(Linéarité de l’espérance)</strong> Soient <span
 class="math inline">\((\Omega,\mathcal{T},\mathbb{P})\)</span> un espace
@@ -4122,7 +4193,10 @@ class="math display">\[\mathbb{P}(X_1=x_1) = \mathbb{P}\Big(\bigcup_{x_2
 \in X_2(\Omega)} (X_1=x_1,X_2=x_2)\Big) = \sum_{x_2 \in X_2(\Omega)}
 \mathbb{P}(X_1=x_1,X_2=x_2).\]</span> donc <span
 class="math inline">\(\left(x_1\mathbb{P}(X_1=x_1,X_2=x_2)\right)_{\substack{x_1
-\in X_1(\Omega)\\ x_2\in X_2(\Omega)}}\)</span> est sommable.</p>
+\in X_1(\Omega)\\ x_2\in X_2(\Omega)}}\)</span> est sommable de somme
+<span class="math display">\[\sum_{\substack{x_1 \in X_1(\Omega)\\
+x_2\in X_2(\Omega)}}x_1\mathbb{P}(X_1=x_1,X_2=x_2) = \sum_{x_1 \in
+X_1(\Omega)}x_1\mathbb{P}(X_1=x_1) = \mathbb{E}(X_1).\]</span></p>
 <p>De même, en échangeant les rôles de <span
 class="math inline">\(X_1\)</span> et <span
 class="math inline">\(X_2,\)</span> <span
@@ -4148,8 +4222,9 @@ x_2\right)\mathbb{P}(X_1=x_1,X_2=x_2).\]</span></p>
 \times X_2(\Omega)\right)\setminus X(\Omega),\)</span> <span
 class="math inline">\(\left\{\omega \in \Omega / X(\omega) =
 (X_1(\omega),X_2(\omega)) = (x_1,x_2)\right\} = \emptyset\)</span> donc
-<span class="math inline">\(\mathbb{P}(X_1=x_1,X_2=x_2) = 0\)</span> et
-donc <span class="math display">\[\begin{aligned}
+<span class="math inline">\(\mathbb{P}(X_1=x_1,X_2=x_2) =
+0\)</span>.</p>
+<p>On en déduit <span class="math display">\[\begin{aligned}
     &amp;   \mathbb{E}\left(\lambda X_1 +\mu X_2\right) \\
      =&amp; \sum_{(x_1,x_2) \in X(\Omega)}\left(\lambda x_1+\mu
 x_2\right)\mathbb{P}(X_1=x_1,X_2=x_2)\\
@@ -4192,6 +4267,21 @@ class="math inline">\(X = \sum_{j=1}^n X_j \sim
 class="math inline">\(\mathbb{E}(X) = \sum_{j=1}^n \mathbb{E}(X_j) =
 \sum_{j=1}^n p = np.\)</span></p></li>
 </ul>
+</div>
+<div class="wdefi">
+<p>Soient <span
+class="math inline">\((\Omega,\mathcal{T},\mathbb{P})\)</span> un espace
+probabilisé et <span class="math inline">\(X\)</span> une variable
+aléatoire à valeurs réelles. On dit que <span
+class="math inline">\(X\)</span> est centrée si <span
+class="math inline">\(\mathbb{E}(X) = 0.\)</span></p>
+</div>
+<div class="wrem">
+<p>Soit <span class="math inline">\(X\)</span> d’espérance finie alors
+<span class="math inline">\(X-\mathbb{E}(X)\)</span> est centrée car
+<span class="math inline">\(\mathbb{E}(X-\mathbb{E}(X)) = \mathbb{E}(X)
+- \mathbb{E}(\underbrace{\mathbb{E}(X)}_{\text{constante}}) =
+\mathbb{E}(X) - \mathbb{E}(X) = 0.\)</span></p>
 </div>
 <div class="wexoc">
 <p><span id="exoc:crible_Poincare" label="exoc:crible_Poincare"></span>
@@ -4253,23 +4343,8 @@ l&#39;espérance} \\
     \end{aligned}\]</span></p>
 </details>
 </div>
-<div class="wdefi">
-<p>Soient <span
-class="math inline">\((\Omega,\mathcal{T},\mathbb{P})\)</span> un espace
-probabilisé et <span class="math inline">\(X\)</span> une variable
-aléatoire à valeurs réelles. On dit que <span
-class="math inline">\(X\)</span> est centrée si <span
-class="math inline">\(\mathbb{E}(X) = 0.\)</span></p>
-</div>
-<div class="wrem">
-<p>Soit <span class="math inline">\(X\)</span> d’espérance finie alors
-<span class="math inline">\(X-\mathbb{E}(X)\)</span> est centrée car
-<span class="math inline">\(\mathbb{E}(X-\mathbb{E}(X)) = \mathbb{E}(X)
-- \mathbb{E}(\underbrace{\mathbb{E}(X)}_{\text{constante}}) =
-\mathbb{E}(X) - \mathbb{E}(X) = 0.\)</span></p>
-</div>
-<h2 data-number="3.4" id="croissance-de-lespérance"><span
-class="header-section-number">3.4</span> Croissance de l’espérance</h2>
+<h2 data-number="3.5" id="croissance-de-lespérance"><span
+class="header-section-number">3.5</span> Croissance de l’espérance</h2>
 <div class="wprop">
 <p><span id="prop:esp_De_abs_X" label="prop:esp_De_abs_X"></span> Soient
 <span class="math inline">\((\Omega,\mathcal{T},\mathbb{P})\)</span> un
@@ -4284,15 +4359,15 @@ class="math display">\[X \text{ d&#39;espérance finie} \iff
 <p>On a <span class="math display">\[\begin{aligned}
         \left|X\right| \text{ d&#39;espérance finie}
         &amp; \iff \left(\left|x\right|\mathbb{P}(X=x)\right)_{x \in
-X(\Omega)} \text{ par le théorème de transfert} \\
+X(\Omega)} \text{ est sommable par le théorème de transfert} \\
         &amp; \iff \left(x\mathbb{P}(X=x)\right)_{x \in X(\Omega)}
 \text{ est sommable} \\
         &amp; \iff X \text{ d&#39;espérance finie}.
     \end{aligned}\]</span> De plus, dans ce cas, par le théorème de
-transfert, <span class="math display">\[\mathbb{E}(\left|X\right|) =
-\sum_{x \in X(\Omega)}\left|x\right|\mathbb{P}(X=x) \geq \left| \sum_{x
-\in X(\Omega)}{x}\mathbb{P}(X=x)\right| =
-\left|\mathbb{E}(X)\right|.\]</span></p>
+transfert, <span class="math display">\[\left|\mathbb{E}(X)\right|=
+\left| \sum_{x \in X(\Omega)}{x}\mathbb{P}(X=x)\right| \leq  \sum_{x \in
+X(\Omega)}\left|x\right|\mathbb{P}(X=x) =
+\mathbb{E}(\left|X\right|).\]</span></p>
 </div>
 <div class="wprop">
 <p><strong>(Croissance de l’espérance)</strong> Soient <span
@@ -4318,12 +4393,12 @@ class="math inline">\(Y-X\)</span> d’espérance finie par linéarité.</p>
 <p>De plus, <span class="math inline">\(\mathbb{E}(Y) = \mathbb{E}(X)
 \iff \mathbb{E}(Y-X) = 0\)</span> avec toujours <span
 class="math inline">\(Y-X \geq 0\)</span> donc <span
-class="math inline">\(\mathbb{E}(Y-X) = 0 \iff Y-X = 0\)</span> (par la
-proposition <a href="#prop:esperance_positive_nulle"
+class="math inline">\(\mathbb{E}(Y-X) = 0 \iff Y-X = 0\)</span> presque
+sûrement (par la proposition <a href="#prop:esperance_positive_nulle"
 data-reference-type="ref"
 data-reference="prop:esperance_positive_nulle">[prop:esperance_positive_nulle]</a>)
-presque sûrement <span class="math inline">\(\iff\)</span> <span
-class="math inline">\(X = Y\)</span> presque sûrement.</p>
+<span class="math inline">\(\iff\)</span> <span class="math inline">\(X
+= Y\)</span> presque sûrement.</p>
 </div>
 <div class="wrem">
 <ul>
@@ -4333,17 +4408,19 @@ alors <span class="math inline">\(X\)</span> est d’espérance
 finie.</p></li>
 <li><p><span class="math inline">\(\left|\mathbb{E}(X)\right| =
 \mathbb{E}\left(\left|X\right|\right) \iff \mathbb{E}(X) = \pm
-\mathbb{E}\left(\left|X\right|\right).\)</span></p>
-<p>Alors, <span class="math inline">\(\mathbb{E}(X) =
+\mathbb{E}\left(\left|X\right|\right).\)</span> On a donc deux cas</p>
+<ol>
+<li><p><span class="math inline">\(\mathbb{E}(X) =
 \mathbb{E}\left(\left|X\right|\right)\iff
 \mathbb{E}\underbrace{\left(\left|X\right|-X\right)}_{\geq 0} = 0  \iff
 X = \left|X\right|\)</span> presque sûrement <span
-class="math inline">\(\iff X \geq 0\)</span> presque sûrement</p>
-<p>puis <span class="math inline">\(\mathbb{E}(X) =
+class="math inline">\(\iff X \geq 0\)</span> presque sûrement,</p></li>
+<li><p><span class="math inline">\(\mathbb{E}(X) =
 -\mathbb{E}\left(\left|X\right|\right)\iff
 \mathbb{E}\underbrace{\left(\left|X\right|+X\right)}_{\geq 0} = 0  \iff
 X = -\left|X\right|\)</span> presque sûrement <span
-class="math inline">\(\iff X \leq 0\)</span> presque sûrement.</p>
+class="math inline">\(\iff X \leq 0\)</span> presque sûrement.</p></li>
+</ol>
 <p>Donc finalement, <span
 class="math inline">\(\left|\mathbb{E}(X)\right| =
 \mathbb{E}\left(\left|X\right|\right) \iff\)</span> <span
@@ -4353,16 +4430,16 @@ constant.</p></li>
 X^+ &amp; : &amp; \Omega &amp; \to &amp; \mathbb{R} \\
    &amp;   &amp; X &amp; \mapsto &amp; \left\{
             \begin{array}{ll}
-                X(\omega) &amp; \mbox{ si $X(\Omega) \geq 0$} \\
-                0 &amp; \mbox{ si $X(\Omega) &lt; 0$} \\
+                X(\omega) &amp; \mbox{ si $X(\omega) \geq 0$} \\
+                0 &amp; \mbox{ si $X(\omega) &lt; 0$} \\
             \end{array}
             \right.
 \end{array}\)</span> et <span class="math inline">\(\begin{array}{lllll}
 X^- &amp; : &amp; \Omega &amp; \to &amp; \mathbb{R} \\
    &amp;   &amp; X &amp; \mapsto &amp; \left\{
             \begin{array}{ll}
-                0 &amp; \mbox{ si $X(\Omega) \geq 0$} \\
-                -X(\omega) &amp; \mbox{ si $X(\Omega) &lt; 0$} \\
+                0 &amp; \mbox{ si $X(\omega) \geq 0$} \\
+                -X(\omega) &amp; \mbox{ si $X(\omega) &lt; 0$} \\
             \end{array}
             \right.
 \end{array}\)</span> comme habituellement alors on a toujours</p>
@@ -4396,8 +4473,8 @@ class="math inline">\(\begin{array}{llll}
 \end{array}\)</span> y est une semi-norme.</p></li>
 </ul>
 </div>
-<h2 data-number="3.5" id="inégalité-de-markov"><span
-class="header-section-number">3.5</span> Inégalité de Markov</h2>
+<h2 data-number="3.6" id="inégalité-de-markov"><span
+class="header-section-number">3.6</span> Inégalité de Markov</h2>
 <div class="wprop">
 <p><strong>(Inégalité de Markov)</strong> Soient <span
 class="math inline">\((\Omega,\mathcal{T},\mathbb{P})\)</span> un espace
@@ -4429,11 +4506,11 @@ x \mathbb{P}(X=x)}_{\geq 0} \\
 <ul>
 <li><p>On a donc <span class="math display">\[\begin{aligned}
             &amp; \mathbb{P}(X&gt;a) \leq \mathbb{P}(X \geq a) \leq
-\frac{\mathbb{E}(x)}{a} \\
+\frac{\mathbb{E}(X)}{a} \\
             \text{ et }&amp;\mathbb{P}(X &lt; a) = 1-\mathbb{P}(X \geq
-a) \geq 1-\frac{\mathbb{E}(x)}{a} \\
+a) \geq 1-\frac{\mathbb{E}(X)}{a} \\
             \text{puis } &amp; \mathbb{P}(X \leq  a) \geq \mathbb{P}(X
-&lt; a) \geq 1-\frac{\mathbb{E}(x)}{a}.
+&lt; a) \geq 1-\frac{\mathbb{E}(X)}{a}.
         \end{aligned}\]</span></p></li>
 <li><p>Si <span class="math inline">\(Y\)</span> est à valeurs réelles
 quelconques (pas forcément positives) alors on a <span
@@ -4447,13 +4524,13 @@ valeurs positives, <span
 class="math display">\[\mathbb{P}(\left|X-\mathbb{E}(X)\right| \geq a)
 \leq \frac{\mathbb{E}(\left|X-\mathbb{E}(X)\right|)}{a}\]</span> puis
 pour finir, comme <span class="math inline">\(e^X\)</span> est à valeurs
-positives <span class="math display">\[\mathbb{P}(X \geq a) =
+positives, <span class="math display">\[\mathbb{P}(X \geq a) =
 \mathbb{P}(e^X \geq e^a) \leq
 \frac{\mathbb{E}(e^X)}{e^a}.\]</span></p></li>
 </ul>
 </div>
-<h2 data-number="3.6" id="espérance-et-indépendance"><span
-class="header-section-number">3.6</span> Espérance et indépendance</h2>
+<h2 data-number="3.7" id="espérance-et-indépendance"><span
+class="header-section-number">3.7</span> Espérance et indépendance</h2>
 <div class="wprop">
 <p><span id="prop:esp_Deux_indeps" label="prop:esp_Deux_indeps"></span>
 Soient <span
@@ -4482,11 +4559,11 @@ finie} \\
 \left(f(x_1,x_2)\mathbb{P}((X_1,X_2)=(x_1,x_2))\right)_{(x_1,x_2) \in
 X(\Omega)} \text{ est sommable} \\
          \iff &amp;
-\Big(\left(x_1x_2\right)\mathbb{P}(X_1=x_1,X_2=x_2)\Big)_{(x_1,x_2) \in
-X(\Omega)} \text{ est sommable}  \\
+\Big({x_1x_2}\mathbb{P}(X_1=x_1,X_2=x_2)\Big)_{(x_1,x_2) \in X(\Omega)}
+\text{ est sommable}  \\
          \iff &amp;
-\Big(\left(x_1x_2\right)\mathbb{P}(X_1=x_1)\mathbb{P}(X_2=x_2)\Big)_{(x_1,x_2)
-\in X(\Omega)} \text{ est sommable} \\
+\Big({x_1x_2}\mathbb{P}(X_1=x_1)\mathbb{P}(X_2=x_2)\Big)_{(x_1,x_2) \in
+X(\Omega)} \text{ est sommable} \\
         &amp; \left(\text{$\mathbb{P}(X_1=x_1,X_2=x_2) =
 \mathbb{P}(X_1=x_1)\mathbb{P}(X_2=x_2)$ par indépendance}.\right)
     \end{aligned}\]</span></p>
@@ -4528,8 +4605,8 @@ X(\Omega)}x_1x_2\underbrace{\mathbb{P}(X_1=x_1)\mathbb{P}(X_2=x_2)}_{=0}
      = &amp; \sum_{(x_1,x_2) \in X_1(\Omega)\times X_2(\Omega)}x_1
 x_2\mathbb{P}(X_1=x_1)\mathbb{P}(X_2=x_2) \\
      = &amp; \Big(\sum_{x_1 \in
-X_1(\Omega)}\mathbb{P}(X_1=x_1)\Big)\Big(\sum_{x_2\in X_2(\Omega)} x_2
-\mathbb{P}(X_2=x_2)\Big) \\
+X_1(\Omega)}x_1\mathbb{P}(X_1=x_1)\Big)\Big(\sum_{x_2\in X_2(\Omega)}
+x_2 \mathbb{P}(X_2=x_2)\Big) \\
      = &amp; \mathbb{E}(X_1)\mathbb{E}(X_2).
     \end{aligned}\]</span></p>
 </div>
@@ -4551,9 +4628,9 @@ class="math inline">\(n.\)</span></p>
 class="math inline">\(n=2,\)</span> ce cas a été montré avec la
 proposition <a href="#prop:esp_Deux_indeps" data-reference-type="ref"
 data-reference="prop:esp_Deux_indeps">[prop:esp_Deux_indeps]</a>.</p></li>
-<li><p>Soit <span class="math inline">\(n \in \mathbb{N}^{\star}, \geq
-3,\)</span> supposons le résultat vrai pour <span
-class="math inline">\(n-1\)</span> variables et considérons <span
+<li><p><u>Hérédité.</u> Soit <span class="math inline">\(n \in
+\mathbb{N}^{\star}, \geq 3,\)</span> supposons le résultat vrai pour
+<span class="math inline">\(n-1\)</span> variables et considérons <span
 class="math inline">\(X_1,\ldots,X_n\)</span> une famille de variables
 aléatoires réelles discrètes mutuellement indépendantes.</p>
 <p>Alors, par hypothèse de récurrence <span class="math inline">\(X_1
@@ -4571,7 +4648,7 @@ class="math inline">\(X_n\)</span> sont indépendantes par la
 proposition <a href="#prop:fonct_de_mut_indep_est_mut_indep"
 data-reference-type="ref"
 data-reference="prop:fonct_de_mut_indep_est_mut_indep">[prop:fonct_de_mut_indep_est_mut_indep]</a>,
-avec <span class="math inline">\(f : (x_1,\ldots,x_{n-1})
+avec <span class="math inline">\(f : (x_1,\ldots,x_{n-1}) \in
 \mathbb{R}^{n-1} \mapsto x_1 \ldots x_{n-1}.\)</span></p>
 <p>On en déduit donc par le cas <span class="math inline">\(n=2\)</span>
 (proposition <a href="#prop:esp_Deux_indeps" data-reference-type="ref"
@@ -4589,7 +4666,7 @@ proposition <a href="#prop:esp_Deux_indeps" data-reference-type="ref"
 data-reference="prop:esp_Deux_indeps">[prop:esp_Deux_indeps]</a> est
 fausse au sens où <span class="math inline">\(\mathbb{E}(X_1X_2) =
 \mathbb{E}(X_1)\mathbb{E}(X_2) \centernot{\Longrightarrow} X_1\)</span>
-et <span class="math inline">\(X_2\)</span> indépendantes. La bonne
+et <span class="math inline">\(X_2\)</span> sont indépendantes. La bonne
 condition est que <span class="math inline">\(X_1,X_2\)</span> soient
 non corrélées (voir la remarque <a href="#rem:produit_esp_cov"
 data-reference-type="ref"
@@ -4599,8 +4676,9 @@ data-reference="rem:produit_esp_cov">[rem:produit_esp_cov]</a>).</p>
 class="math inline">\(X_2\)</span> de lois prescrites ci-dessous (voir
 l’exemple <a href="#ex:proba_couple_forme_tableau"
 data-reference-type="ref"
-data-reference="ex:proba_couple_forme_tableau">[ex:proba_couple_forme_tableau]</a>).
-<span class="math display">\[\begin{array}{|c|c|c|c|c|}
+data-reference="ex:proba_couple_forme_tableau">[ex:proba_couple_forme_tableau]</a>
+pour l’explication du tableau). <span
+class="math display">\[\begin{array}{|c|c|c|c|c|}
 \hline
 X_1 \setminus X_2 &amp; -1 &amp;0  &amp; 1 &amp; \text{Loi de } X_1 \\
 \hline
@@ -4620,7 +4698,7 @@ X_1 \setminus X_2 &amp; -1 &amp;0  &amp; 1 &amp; \text{Loi de } X_1 \\
 <li><p><span class="math inline">\(\left(X_1X_2 = 0\right) = (X_1 = 0)
 \cup (X_1=1,X_2 = 0)\)</span> et ces deux ensembles sont disjoints donc
 <span class="math inline">\(\mathbb{P}(X_1X_2=0) =
-\frac{1}{2}+\frac{1}{2} = 0\)</span> et <span
+\frac{1}{2}+\frac{1}{2} = 1\)</span> et <span
 class="math inline">\(X_1X_2=0\)</span> presque sûrement donc <span
 class="math inline">\(\mathbb{E}(X_1X_2) = 0.\)</span></p></li>
 </ul>
@@ -4680,7 +4758,7 @@ reprenant les calculs précédents, pour <span class="math inline">\(N \in
 \mathbb{N}^{\star},\)</span> <span class="math display">\[\sum_{n=1}^N n
 \mathbb{P}(X=n)= \sum_{n=1}^N \mathbb{P}(X \geq n)-N\mathbb{P}(X \geq
 N+1).\]</span> Or, <span class="math display">\[N\mathbb{P}(X \geq N+1)
-= N\mathbb{P}\Big(\bigcup{n=N+1}^{+\infty}(X=n)\Big) =
+= N\mathbb{P}\Big(\bigcup_{n=N+1}^{+\infty}(X=n)\Big) =
 \sum_{n=N+1}^{+\infty} N\mathbb{P}(X=n) \leq \sum_{n=N+1}^{+\infty}
 n\mathbb{P}(X=n).\]</span> Or, par hypothèse, <span
 class="math inline">\(\sum_{n \geq 1} n\mathbb{P}(X = n)\)</span>
@@ -4818,8 +4896,8 @@ class="math inline">\(j.\)</span></p>
 <p>Soit <span class="math inline">\(n \in \mathbb{N}^{\star},\)</span>
 on pose <span
 class="math display">\[\mathscr{L}^n(\Omega,\mathcal{T},\mathbb{P}) =
-\left\{X : \Omega \to \mathbb{R}\text{ variable aléatoire qui admet un
-moment d&#39;ordre $n$}\right\}.\]</span></p>
+\left\{X : \Omega \to \mathbb{R}\text{ variable aléatoire discrète qui
+admet un moment d&#39;ordre $n$}\right\}.\]</span></p>
 </div>
 <div class="wrem">
 <p>La proposition <a href="#prop:inclusions_L_j"
@@ -4870,7 +4948,8 @@ class="math inline">\(\lambda X+\mu Y \in
 </div>
 <div class="wprop">
 <p>Soit <span
-class="math inline">\((\Omega,\mathcal{T},\mathbb{P})\)</span></p>
+class="math inline">\((\Omega,\mathcal{T},\mathbb{P})\)</span> un espace
+probabilisé.</p>
 <ul>
 <li><p><span class="math inline">\(\begin{array}{llll}
   &amp; \mathscr{L}^2(\Omega,\mathcal{T},\mathbb{P}) \times
@@ -5005,7 +5084,7 @@ variance de <span class="math inline">\(X,\)</span> <span
 class="math display">\[\mathop{\mathrm{V}}(X) =
 \mathbb{E}\left[\left(X-\mathbb{E}(X)\right)^2\right] \in
 \mathbb{R}^{+}.\]</span> On appelle écart-type de <span
-class="math inline">\(X\)</span> <span class="math display">\[\sigma(X)
+class="math inline">\(X,\)</span> <span class="math display">\[\sigma(X)
 = \sqrt{\mathop{\mathrm{V}}(X)}.\]</span></p>
 </div>
 <div class="wrem">
@@ -5077,8 +5156,8 @@ class="math inline">\(\lambda,\mu \in \mathbb{R},\)</span></p>
 <ul>
 <li><p><span class="math display">\[\begin{aligned}
             \mathop{\mathrm{V}}(\lambda X+\mu)
-             = \mathbb{E}\left[\left(\lambda X+\mu-\mathbb{E}(\lambda
-X+\mu)\right)^2\right] \\     
+            &amp; = \mathbb{E}\left[\left(\lambda
+X+\mu-\mathbb{E}(\lambda X+\mu)\right)^2\right] \\        
             &amp; = \mathbb{E}\left[\left(\lambda X+\mu-\lambda
 \mathbb{E}(X)-\mu)\right)^2\right] \\
             &amp; = \lambda^2\mathbb{E}\left[\left(
@@ -5148,9 +5227,6 @@ class="math inline">\(\left(X-\mathbb{E}(X)\right)\left(Y-\mathbb{E}(Y)\right)
 \in \mathscr{L}^1(\Omega,\mathcal{T},\mathbb{P}).\)</span></p></li>
 <li><p><span class="math inline">\(\mathop{\mathrm{Cov}}(Y,X) =
 \mathop{\mathrm{Cov}}(X,Y).\)</span></p></li>
-<li><p>Soient <span class="math inline">\(\mu,\mu&#39; \in
-\mathbb{R},\)</span> <span
-class="math inline">\(\mathop{\mathrm{Cov}}(X+\mu,Y+\mu&#39;)=\mathop{\mathrm{Cov}}(X,Y).\)</span></p></li>
 <li><p><span class="math inline">\(\mathop{\mathrm{Cov}}(X,X) =
 \mathop{\mathrm{V}}(X).\)</span></p></li>
 <li><p>Si <span class="math inline">\(X\)</span> ou <span
@@ -5271,8 +5347,8 @@ data-reference-type="ref"
 data-reference="prop:variance_nulle">[prop:variance_nulle]</a>, on a
 <span class="math display">\[\mathop{\mathrm{Cov}}(X,X) =
 \mathop{\mathrm{V}}(X) = 0 \iff X \text{ est constante presque
-sûrement,}\]</span> ce qui n’implique évidemment pas <span
-class="math inline">\(X = 0.\)</span></p>
+sûrement,}\]</span> ce qui n’implique pas <span class="math inline">\(X
+= 0.\)</span></p>
 </div>
 <div class="wprop">
 <p>Soient <span class="math inline">\(X,Y \in
@@ -5419,8 +5495,8 @@ donc <span class="math inline">\(\mathop{\mathrm{V}}(X+Y) =
 Soient <span class="math inline">\(X_1,\ldots,X_n\in
 \mathscr{L}^2(\Omega,\mathcal{T},\mathbb{P})\)</span> alors <span
 class="math display">\[\mathop{\mathrm{V}}(X_1+\ldots+X_n) =
-\mathop{\mathrm{V}}(X_1)+\ldots+\mathop{\mathrm{V}}(X_n)+2\sum_{i &lt;
-j} \mathop{\mathrm{Cov}}(X_i,X_j).\]</span></p>
+\mathop{\mathrm{V}}(X_1)+\ldots+\mathop{\mathrm{V}}(X_n)+2\sum_{1 \leq i
+&lt; j \leq n} \mathop{\mathrm{Cov}}(X_i,X_j).\]</span></p>
 </div>
 <div class="wproof">
 <p><span class="math display">\[\begin{aligned}
@@ -5432,8 +5508,8 @@ j} \mathop{\mathrm{Cov}}(X_i,X_j).\]</span></p>
 }\mathop{\mathrm{Cov}}(X_i,X_i)+\sum_{1 \leq i \neq j \leq n
 }\mathop{\mathrm{Cov}}(X_i,X_j) \\
         &amp; =
-\mathop{\mathrm{V}}(X_1)+\ldots+\mathop{\mathrm{V}}(X_n)+2\sum_{i &lt;
-j} \mathop{\mathrm{Cov}}(X_i,X_j).
+\mathop{\mathrm{V}}(X_1)+\ldots+\mathop{\mathrm{V}}(X_n)+2\sum_{1 \leq i
+&lt; j \leq n} \mathop{\mathrm{Cov}}(X_i,X_j).
     \end{aligned}\]</span></p>
 </div>
 <div class="wrem">
@@ -5590,8 +5666,11 @@ class="math display">\[\begin{aligned}
 class="math inline">\(1\)</span> et de somme <span
 class="math inline">\(\frac{1}{1-x}\)</span> pour <span
 class="math inline">\(x \in \left]-1,1\right[.\)</span></p>
-<p>En dérivant, on a donc <span class="math inline">\(\frac{1}{(1-x)^2}
-= \sum_{k \geq 1} k x^{k-1}\)</span> puis en redérivant, <span
+<p>En dérivant, on a donc pour <span class="math inline">\(x \in
+\left]-1,1\right[,\)</span> <span
+class="math inline">\(\frac{1}{(1-x)^2} = \sum_{k \geq 1} k
+x^{k-1}\)</span> puis en redérivant, toujours pour <span
+class="math inline">\(x \in \left]-1,1\right[,\)</span> <span
 class="math inline">\(\frac{2}{(1-x)^3} = \sum_{k \geq 2} k(k-1)
 x^{k-2}.\)</span> On en déduit <span
 class="math display">\[\mathbb{E}(X(X-1) = p(1-p)\sum_{k=2}^{+\infty}
@@ -5608,8 +5687,8 @@ class="math display">\[\begin{aligned}
 =   \frac{2-p}{p^2}-\frac{1}{p^2} = \frac{1-p}{p^2}.
     \end{aligned}\]</span></p></li>
 <li><p>Si <span class="math inline">\(X \sim
-\mathscr{P}(\lambda),\)</span></p></li>
-<li><p><span class="math display">\[\begin{aligned}
+\mathscr{P}(\lambda),\)</span> <span
+class="math display">\[\begin{aligned}
         \mathbb{E}(X(X-1)
         &amp; = e^{-\lambda}\sum_{k=0}^{+\infty} k(k-1)
 \frac{\lambda^k}{k!} \\
@@ -5772,8 +5851,10 @@ class="math inline">\(\left[0,1\right].\)</span></p></li>
 <div class="wproof">
 <p><span class="math inline">\(\sum_{n \geq 0} \mathbb{P}(X=n)\)</span>
 est absolument convergente de somme <span
-class="math inline">\(1\)</span> donc son rayon de convergence est <span
-class="math inline">\(\geq 1.\)</span></p>
+class="math inline">\(1\)</span> donc <span
+class="math inline">\(\sum_{n \geq 0} \mathbb{P}(X=n)z^n\)</span> est de
+rayon de convergence est <span class="math inline">\(\geq
+1.\)</span></p>
 <p>Le cours sur les séries entières donne ensuite le caractère <span
 class="math inline">\(\mathscr{C}^\infty\)</span> sur <span
 class="math inline">\(\left]-1,1\right[\)</span> avec l’expression
@@ -5825,9 +5906,8 @@ class="math inline">\((\Omega,\mathcal{T},\mathbb{P})\)</span> un espace
 probabilisé et <span class="math inline">\(X : \Omega \to
 \mathbb{N},\)</span> <span class="math inline">\(Y : \Omega \to
 \mathbb{N}\)</span> deux variables aléatoires discrètes à valeurs
-entières telles que <span class="math inline">\(X \sim Y.\)</span></p>
-<p>Alors, <span class="math inline">\(X \sim Y \iff  \forall t \in
-\left[-1,1\right].\)</span></p>
+entières.</p>
+<p>Alors, <span class="math inline">\(X \sim Y \iff G_X=G_Y\)</span></p>
 </div>
 <div class="wproof">
 <ul>
@@ -5876,9 +5956,7 @@ le cas contraire, <span class="math inline">\(f&#39;(t) \xrightarrow[t
 \to 1^-]{} +\infty.\)</span></p></li>
 <li><p>Montrer que <span class="math display">\[f \text{ est deux fois
 dérivable en $1$} \iff \sum_{n \geq 0}n(n-1)a_n \text{ converge} \iff
-\sum_{n \geq 0}n^2 a_n \text{ converge}\]</span> et que dans le cas
-contraire, <span class="math inline">\(f&#39;&#39;(t) \xrightarrow[t \to
-1^-]{} +\infty.\)</span></p></li>
+\sum_{n \geq 0}n^2 a_n \text{ converge.}\]</span></p></li>
 </ol>
 <details><summary>Corrigé</summary>
 <ol>
@@ -5981,11 +6059,11 @@ a_n\)</span> implique celle de <span class="math inline">\(\sum_{n \geq
 class="math inline">\(f&#39;.\)</span> Pour tout <span
 class="math inline">\(t \in \left]-1,1\right[,\)</span> <span
 class="math display">\[f&#39;(t) = \sum_{n=1}^{+\infty} na_n t^{n-1} =
-\sum_{m=0}^{+\infty} b_m t^m\]</span> en posant <span
-class="math inline">\(b_m = (m+1)a_{m+1} \geq 0.\)</span> Remarquons que
-<span class="math inline">\(\sum_{m \geq 0} b_m = \sum_{n \geq 1}
-na_n\)</span> et <span class="math display">\[\sum_{m \geq 0} m b_m =
-\sum_{m \geq 0} m(m+1)a_{m+1} = \sum_{n \geq 2} n(n-1)a_n.\]</span> On
+\sum_{m=0}^{+\infty} b_n t^n\]</span> en posant <span
+class="math inline">\(b_n = (n+1)a_{n+1} \geq 0.\)</span> Remarquons que
+<span class="math inline">\(\sum_{n \geq 0} b_n = \sum_{n \geq 1}
+na_n\)</span> et <span class="math display">\[\sum_{n \geq 0} n b_n =
+\sum_{n \geq 0} n(n+1)a_{n+1} = \sum_{n \geq 2} n(n-1)a_n.\]</span> On
 obtient donc directement l’équivalence :</p>
 <ul>
 <li><p><span class="math inline">\((\Longleftarrow).\)</span> Si <span
@@ -6018,13 +6096,7 @@ class="math inline">\(1,\)</span> la question 2 appliquée à <span
 class="math inline">\(f&#39;\)</span> assure alors que <span
 class="math inline">\(\sum_{n \geq 0} nb_n = \sum_{n \geq 2}
 n(n-1)a_n\)</span> converge.</p></li>
-</ul>
-<p>Enfin, dans le cas contraire où <span class="math inline">\(\sum_{n
-\geq 0} n(n-1)a_n\)</span> diverge : si <span
-class="math inline">\(\sum_{n \geq 0} na_n\)</span> converge, la
-question 2 appliquée à <span class="math inline">\(f&#39;\)</span> donne
-directement <span class="math inline">\(f&#39;&#39;(t) \xrightarrow[t
-\to 1^-]{} +\infty.\)</span></p></li>
+</ul></li>
 </ol>
 <div class="wrem">
 <p><strong>(Cas où la suite <span
@@ -6098,9 +6170,8 @@ class="math inline">\(G_X&#39;(1) = \sum_{n = 1}^{+\infty} n
 </div>
 <div class="wrem">
 <p>En fait, on a toujours <span class="math inline">\(G_X&#39;(t)
-\xrightarrow[t \to 1]{} \mathbb{E}(X)\)</span> car toujours par
-l’exercice <a href="#exoc:vers_Derivee_et_esp_generatrice"
-data-reference-type="ref"
+\xrightarrow[t \to 1]{} \mathbb{E}(X)\)</span> car par l’exercice <a
+href="#exoc:vers_Derivee_et_esp_generatrice" data-reference-type="ref"
 data-reference="exoc:vers_Derivee_et_esp_generatrice">[exoc:vers_Derivee_et_esp_generatrice]</a>,
 dans le cas fini, <span class="math inline">\(G_X\)</span> est de classe
 <span class="math inline">\(\mathscr{C}^1\)</span> sur <span
@@ -6141,7 +6212,7 @@ théorème de transfert.</p>
 </div>
 <div class="wrem">
 <p>Dans ce cas, on a donc <span class="math inline">\(G&#39;&#39;_X(1) =
-\mathbb{E}(X^2)-\mathbb{E}(X)\)</span> donc <span
+\mathbb{E}(X^2)-\mathbb{E}(X)\)</span> puis <span
 class="math inline">\(\mathop{\mathrm{V}}(X) =
 \mathbb{E}(X^2)-(\mathbb{E}(X))^2
 =G&#39;&#39;_X(1)+G_X&#39;(1)-\left(G_X&#39;(1)\right)^2.\)</span></p>
@@ -6151,9 +6222,10 @@ class="math inline">\(\mathop{\mathrm{V}}(X) =
 label="prop:produit_mut_indep_gene"></span> Soient <span
 class="math inline">\((\Omega,\mathcal{T},\mathbb{P})\)</span> un espace
 probabilisé et <span class="math inline">\(X_1 : \Omega \to
-\mathbb{N},\)</span> …, <span class="math inline">\(X_n : \Omega \to
-\mathbb{N}\)</span> des variables aléatoires discrètes à valeurs
-entières qui sont mutuellement indépendantes.</p>
+\mathbb{N},\)</span> <span class="math inline">\(\ldots\)</span>, <span
+class="math inline">\(X_n : \Omega \to \mathbb{N}\)</span> des variables
+aléatoires discrètes à valeurs entières qui sont mutuellement
+indépendantes.</p>
 <p>Alors, <span class="math display">\[G_{X_1+\ldots+X_n} = G_{X_1}
 \times \ldots \times G_{X_n}.\]</span></p>
 </div>
@@ -6256,7 +6328,7 @@ pt \sum_{n \geq 0}  ((1-p)t)^{n}\)</span> converge pour <span
 class="math inline">\(\left|(1-p)t\right| &lt; 1 \iff t &lt;
 \frac{1}{1-p}\)</span> et de plus, <span class="math display">\[\forall
 t \in \left]-\frac{1}{1-p},\frac{1}{1-p}\right[, G_X(t) =  pt \sum_{n =
-0}^{+\infty}  ((1-p)t)^{n}  \frac{tp}{1-t(1-p)}.\]</span></p></li>
+0}^{+\infty}  ((1-p)t)^{n}=  \frac{tp}{1-t(1-p)}.\]</span></p></li>
 <li><p>Pour <span class="math inline">\(t \in \mathbb{R},\)</span> <span
 class="math display">\[G_X(t) = \sum_{n=0}^{+\infty} \mathbb{P}(X=n)t^n
 = e^{-\lambda}\sum_{n=0}^{+\infty} \frac{(\lambda t)^n}{n!} =
@@ -6313,7 +6385,8 @@ data-reference="prop:var_vad_usuelles">[prop:var_vad_usuelles]</a>).</p></li>
 <div class="wexoc">
 <p>Soient <span
 class="math inline">\((\Omega,\mathcal{T},\mathbb{P})\)</span> un espace
-probabilisé et <span class="math inline">\(X_1,\)</span> …, <span
+probabilisé et <span class="math inline">\(X_1,\)</span> <span
+class="math inline">\(\ldots\)</span>, <span
 class="math inline">\(X_n\)</span> des variables aléatoires mutuellement
 indépendantes telles que <span class="math inline">\(X_j \sim
 \mathscr{P}(\lambda_j)\)</span> pour <span class="math inline">\(1 \leq
@@ -6323,10 +6396,15 @@ j \leq n\)</span> avec <span class="math inline">\(\lambda_j \in
 <li><p>Déterminer la loi de <span class="math inline">\(S =
 X_1+\ldots+X_n.\)</span></p></li>
 <li><p>En déduire le binôme de Newton généralisé (formule du multinôme)
-: <span class="math display">\[\forall k \in \mathbb{N}, \forall
-x_1,\ldots,x_n \in \mathbb{C}, \left(x_1 + \ldots + x_n\right)^k =
-\sum_{\substack{(k_1,\ldots,k_n)\in\mathbb{N}^n \\ k_1+\ldots+k_n=k}}
-\frac{k!}{k_1! \cdots k_n!} \prod_{j=1}^{n} x_j^{k_j}.\]</span></p></li>
+: <span class="math display">\[\begin{aligned}
+            &amp; \forall k \in \mathbb{N}, \forall x_1,\ldots,x_n \in
+\mathbb{C}, \\
+            &amp; \left(x_1 + \ldots + x_n\right)^k =
+\sum_{\substack{(k_1,\ldots,k_n)\in\mathbb{N}^n \\
+k_1+\ldots+k_n=k}}\binom{k}{k_1} \binom{k-k_1}{k_2} \cdots \binom{k -
+k_1-\ldots-k_{n-1}}{k_n}
+\prod_{j=1}^{n} x_j^{k_j}.
+        \end{aligned}\]</span></p></li>
 </ol>
 <details><summary>Corrigé</summary>
 <ol>
@@ -6420,7 +6498,16 @@ k \in \mathbb{N}, \forall x_1,\ldots,x_n \in \mathbb{C}, \left(x_1 +
 \ldots + x_n\right)^k = \sum_{\substack{(k_1,\ldots,k_n)\in\mathbb{N}^n
 \\ k_1+\ldots+k_n=k}} \frac{k!}{k_1! \cdots k_n!} \prod_{j=1}^{n}
 x_j^{k_j}.\]</span></p></li>
-</ul></li>
+</ul>
+<p>Il reste à remarquer que pour <span
+class="math inline">\((k_1,\ldots,k_n)\in\mathbb{N}^n\)</span> tels que
+<span class="math inline">\(k_1+\ldots+k_n=k\)</span>, on a <span
+class="math display">\[\binom{k}{k_1} \binom{k-k_1}{k_2} \cdots \binom{k
+- k_1-\ldots-k_{n-1}}{k_n}
+= \frac{k!}{k_1!(k-k_1)!} \cdot \frac{(k-k_1)!}{k_2!(k-k_1-k_2)!} \cdots
+\frac{k_n!}{k_n!\,0!}
+= \frac{k!}{k_1! \cdots k_n!}\]</span> (car <span
+class="math inline">\(k - k_1-\ldots-k_{n-1} = k_n\)</span>).</p></li>
 </ol>
 </details>
 </div>
@@ -6429,11 +6516,12 @@ x_j^{k_j}.\]</span></p></li>
 class="math inline">\((\Omega,\mathcal{T},\mathbb{P})\)</span> un espace
 probabilisé, <span class="math inline">\(r \in
 \mathbb{N}^{\star}\)</span> et <span class="math inline">\(X_1,\)</span>
-…, <span class="math inline">\(X_r\)</span> des variables aléatoires
-mutuellement indépendantes telles que <span class="math inline">\(X_j
-\sim \mathscr{B}(n_j, p)\)</span> pour <span class="math inline">\(1
-\leq j \leq r,\)</span> avec <span class="math inline">\(n_1,\ldots,n_r
-\in \mathbb{N}^{\star}\)</span> et <span class="math inline">\(p \in
+<span class="math inline">\(\ldots\)</span>, <span
+class="math inline">\(X_r\)</span> des variables aléatoires mutuellement
+indépendantes telles que <span class="math inline">\(X_j \sim
+\mathscr{B}(n_j, p)\)</span> pour <span class="math inline">\(1 \leq j
+\leq r,\)</span> avec <span class="math inline">\(n_1,\ldots,n_r \in
+\mathbb{N}^{\star}\)</span> et <span class="math inline">\(p \in
 \left]0,1\right[.\)</span></p>
 <ol>
 <li><p>Déterminer la loi de <span class="math inline">\(S =
@@ -6611,6 +6699,21 @@ class="math inline">\(S_n\)</span> s’éloigne de l’espérance théorique
 <span class="math inline">\(\mathbb{E}(X)\)</span> de plus d’un seuil
 <span class="math inline">\(\varepsilon &gt; 0\)</span> fixé, aussi
 petit soit-il.</p></li>
+<li><p>Plus généralement, pour une suite de variables aléatoires
+discrètes <span class="math inline">\(\left(Y_n\right)_{n \geq
+1}\)</span> et une variable aléatoire <span
+class="math inline">\(Y\)</span> définies sur <span
+class="math inline">\((\Omega,\mathcal{T},\mathbb{P}),\)</span> si pour
+tout <span class="math inline">\(\varepsilon &gt; 0,\)</span> <span
+class="math display">\[\mathbb{P}\Big(\left|Y_n - Y\right| \geq
+\varepsilon\Big) \xrightarrow[n \to +\infty]{} 0,\]</span> on dit que la
+suite <span class="math inline">\(\left(Y_n\right)_{n \geq 1}\)</span>
+<u>converge en probabilité</u> vers <span
+class="math inline">\(Y.\)</span> La loi faible des grands nombres
+affirme donc que la moyenne empirique <span
+class="math inline">\(\left(S_n\right)_{n \geq 1}\)</span> converge en
+probabilité vers la variable constante égale à <span
+class="math inline">\(\mathbb{E}(X).\)</span></p></li>
 <li><p><u>Attention au sophisme du joueur.</u> La loi faible des grands
 nombres ne signifie pas que le hasard « compense  » les écarts passés
 pour rétablir l’équilibre, mais seulement que ces écarts finissent par
@@ -6651,10 +6754,7 @@ former la moyenne empirique <span class="math inline">\(M_n =
 \frac{S_n}{n}\)</span>) que l’écart-type <span
 class="math inline">\(\sigma(M_n) =
 \frac{\sigma(X_1)}{\sqrt{n}}\)</span> tend vers <span
-class="math inline">\(0\)</span> : un retard initial de <span
-class="math inline">\(20\)</span> rouges devient négligeable sur <span
-class="math inline">\(100\,000\)</span> lancers, sans qu’il n’ait besoin
-d’être compensé.</p>
+class="math inline">\(0\)</span>.</p>
 <p>Cette confusion est illustrée par la célèbre soirée du 18 août 1913
 au casino de Monte-Carlo : la bille est tombée sur le noir <span
 class="math inline">\(26\)</span> fois de suite. Dès le <span
@@ -6665,21 +6765,6 @@ ainsi perdu des sommes considérables. La roulette étant sans mémoire, la
 probabilité d’obtenir rouge reste à chaque coup exactement égale à <span
 class="math inline">\(\frac{18}{37},\)</span> indépendamment de la série
 précédente.</p></li>
-<li><p>Plus généralement, pour une suite de variables aléatoires
-discrètes <span class="math inline">\(\left(Y_n\right)_{n \geq
-1}\)</span> et une variable aléatoire <span
-class="math inline">\(Y\)</span> définies sur <span
-class="math inline">\((\Omega,\mathcal{T},\mathbb{P}),\)</span> si pour
-tout <span class="math inline">\(\varepsilon &gt; 0,\)</span> <span
-class="math display">\[\mathbb{P}\Big(\left|Y_n - Y\right| \geq
-\varepsilon\Big) \xrightarrow[n \to +\infty]{} 0,\]</span> on dit que la
-suite <span class="math inline">\(\left(Y_n\right)_{n \geq 1}\)</span>
-<u>converge en probabilité</u> vers <span
-class="math inline">\(Y.\)</span> La loi faible des grands nombres
-affirme donc que la moyenne empirique <span
-class="math inline">\(\left(S_n\right)_{n \geq 1}\)</span> converge en
-probabilité vers la variable constante égale à <span
-class="math inline">\(\mathbb{E}(X).\)</span></p></li>
 </ul>
 </div>
 </body>
