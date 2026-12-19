@@ -213,48 +213,116 @@ par exemple le cas avec <span class="math inline">\(A =
 </ul>
 </div>
 <div class="wprop">
-<p><span id="prop:caract_borneinf_borne_sup_eps"
-label="prop:caract_borneinf_borne_sup_eps"></span></p>
+<p><strong>(Caractérisation de la borne supérieure et
+inférieure)</strong> <span id="prop:caract_borneinf_borne_sup_eps"
+label="prop:caract_borneinf_borne_sup_eps"></span> Soit <span
+class="math inline">\(A\)</span> une partie non vide de <span
+class="math inline">\(\mathbb{R}\)</span>.</p>
 <ul>
-<li><p>Soit <span class="math inline">\(A\)</span> une partie non vide
-et majorée de <span class="math inline">\(\mathbb{R}.\)</span> <span
-class="math display">\[\forall \varepsilon &gt; 0, \exists a \in A
-\text{ tel que }\sup A - \varepsilon &lt; a \leq \sup
-A.\]</span></p></li>
-<li><p>Soit <span class="math inline">\(A\)</span> une partie non vide
-et minorée de <span class="math inline">\(\mathbb{R}.\)</span> <span
-class="math display">\[\forall \varepsilon &gt; 0, \exists a \in A
-\text{ tel que }\inf  A \leq  a &lt; \inf
-A+\varepsilon.\]</span></p></li>
+<li><p>Soit <span class="math inline">\(M \in \mathbb{R}\)</span>. On a
+<span class="math inline">\(M = \sup A\)</span> si et seulement si :</p>
+<ol>
+<li><p><span class="math inline">\(M\)</span> est un majorant de <span
+class="math inline">\(A\)</span> (i.e. <span
+class="math inline">\(\forall a \in A, \, a \leq M\)</span>),</p></li>
+<li><p><span class="math inline">\(\forall \varepsilon &gt; 0, \exists a
+\in A \text{ tel que }M - \varepsilon &lt; a \leq M\)</span>.</p></li>
+</ol></li>
+<li><p>Soit <span class="math inline">\(m \in \mathbb{R}\)</span>. On a
+<span class="math inline">\(m = \inf A\)</span> si et seulement si :</p>
+<ol>
+<li><p><span class="math inline">\(m\)</span> est un minorant de <span
+class="math inline">\(A\)</span> (i.e. <span
+class="math inline">\(\forall a \in A, \, m \leq a\)</span>),</p></li>
+<li><p><span class="math inline">\(\forall \varepsilon &gt; 0, \exists a
+\in A \text{ tel que }m \leq a &lt; m + \varepsilon\)</span>.</p></li>
+</ol></li>
 </ul>
 </div>
 <div class="wproof">
-<p>Dans la première propriété, on a simplement traduit le fait que <span
-class="math inline">\(\sup A\)</span> est un majorant de <span
-class="math inline">\(A,\)</span> et que c’est le plus petit de ces
-majorants (ie un élément strictement plus petit ne peut être un majorant
-de <span class="math inline">\(A\)</span>). La propriété pour la borne
-inférieure s’obtient similairement.</p>
+<p>Traitons le cas de la borne supérieure (celui de la borne inférieure
+est analogue).</p>
+<ul>
+<li><p>(<span class="math inline">\(\Longrightarrow\)</span>) Si <span
+class="math inline">\(M = \sup A\)</span>, alors <span
+class="math inline">\(M\)</span> est par définition un majorant de <span
+class="math inline">\(A\)</span>, ce qui donne (1). De plus, pour tout
+<span class="math inline">\(\varepsilon &gt; 0\)</span>, on a <span
+class="math inline">\(M - \varepsilon &lt; M = \sup A\)</span>, donc
+<span class="math inline">\(M - \varepsilon\)</span> n’est pas un
+majorant de <span class="math inline">\(A\)</span> (car <span
+class="math inline">\(\sup A\)</span> est le plus petit des majorants).
+Il existe donc <span class="math inline">\(a \in A\)</span> tel que
+<span class="math inline">\(M - \varepsilon &lt; a\)</span>, ce qui
+donne (2).</p></li>
+<li><p>(<span class="math inline">\(\Longleftarrow\)</span>)
+Réciproquement, supposons que <span class="math inline">\(M\)</span>
+vérifie (1) et (2). D’après (1), <span class="math inline">\(M\)</span>
+est un majorant de <span class="math inline">\(A\)</span> (donc <span
+class="math inline">\(A\)</span> est majorée et <span
+class="math inline">\(\sup A\)</span> existe). Montrons que <span
+class="math inline">\(M\)</span> est le plus petit des majorants : soit
+<span class="math inline">\(M&#39; \in \mathbb{R}\)</span> tel que <span
+class="math inline">\(M&#39; &lt; M\)</span>. Posons <span
+class="math inline">\(\varepsilon = M - M&#39; &gt; 0\)</span>. D’après
+(2), il existe <span class="math inline">\(a \in A\)</span> tel que
+<span class="math inline">\(M&#39; = M - \varepsilon &lt; a\)</span>.
+Ainsi, <span class="math inline">\(M&#39;\)</span> n’est pas un majorant
+de <span class="math inline">\(A\)</span>. Par contraposition, tout
+majorant de <span class="math inline">\(A\)</span> est supérieur ou égal
+à <span class="math inline">\(M\)</span>, donc <span
+class="math inline">\(M = \sup A\)</span>.</p></li>
+</ul>
 </div>
 <div class="wcor">
+<p><strong>(Caractérisation alternative)</strong> Soit <span
+class="math inline">\(A\)</span> une partie non vide de <span
+class="math inline">\(\mathbb{R}\)</span>.</p>
 <ul>
-<li><p>Soit <span class="math inline">\(A\)</span> une partie non vide
-et majorée de <span class="math inline">\(\mathbb{R}.\)</span> <span
-class="math display">\[\forall \alpha &lt; \sup A, \exists a \in A
-\text{ tel que }\alpha &lt; a \leq \sup A.\]</span></p></li>
-<li><p>Soit <span class="math inline">\(A\)</span> une partie non vide
-et minorée de <span class="math inline">\(\mathbb{R}.\)</span> <span
-class="math display">\[\forall \alpha &gt; \inf A, \exists a \in A
-\text{ tel que }\inf  A \leq  a &lt; \alpha.\]</span></p></li>
+<li><p>Soit <span class="math inline">\(M \in \mathbb{R}\)</span>. On a
+<span class="math inline">\(M = \sup A\)</span> si et seulement si :</p>
+<ol>
+<li><p><span class="math inline">\(\forall a \in A, \, a \leq
+M\)</span>,</p></li>
+<li><p><span class="math inline">\(\forall \alpha &lt; M, \exists a \in
+A \text{ tel que }\alpha &lt; a \leq M\)</span>.</p></li>
+</ol></li>
+<li><p>Soit <span class="math inline">\(m \in \mathbb{R}\)</span>. On a
+<span class="math inline">\(m = \inf A\)</span> si et seulement si :</p>
+<ol>
+<li><p><span class="math inline">\(\forall a \in A, \, m \leq
+a\)</span>,</p></li>
+<li><p><span class="math inline">\(\forall \alpha &gt; m, \exists a \in
+A \text{ tel que }m \leq a &lt; \alpha\)</span>.</p></li>
+</ol></li>
 </ul>
 </div>
 <div class="wproof">
-<p>Il suffit d’utiliser la proposition <a
+<p>Traitons le cas de la borne supérieure (celui de la borne inférieure
+est similaire). On se ramène à la proposition <a
 href="#prop:caract_borneinf_borne_sup_eps" data-reference-type="ref"
 data-reference="prop:caract_borneinf_borne_sup_eps">[prop:caract_borneinf_borne_sup_eps]</a>
-avec <span class="math inline">\(\varepsilon = \sup A - \alpha\)</span>
-puis <span class="math inline">\(\varepsilon = \alpha - \inf
-A.\)</span></p>
+: la condition (1) est identique, il suffit donc de montrer
+l’équivalence entre les conditions (2).</p>
+<ul>
+<li><p>Si <span class="math inline">\(\forall \varepsilon &gt; 0,
+\exists a \in A \text{ tel que }M - \varepsilon &lt; a \leq M\)</span>,
+alors pour tout <span class="math inline">\(\alpha &lt; M\)</span>, en
+posant <span class="math inline">\(\varepsilon = M - \alpha &gt;
+0\)</span>, il existe <span class="math inline">\(a \in A\)</span> tel
+que <span class="math inline">\(\alpha = M - \varepsilon &lt; a \leq
+M\)</span>.</p></li>
+<li><p>Réciproquement, si <span class="math inline">\(\forall \alpha
+&lt; M, \exists a \in A \text{ tel que }\alpha &lt; a \leq M\)</span>,
+alors pour tout <span class="math inline">\(\varepsilon &gt; 0\)</span>,
+en posant <span class="math inline">\(\alpha = M - \varepsilon &lt;
+M\)</span>, il existe <span class="math inline">\(a \in A\)</span> tel
+que <span class="math inline">\(M - \varepsilon = \alpha &lt; a \leq
+M\)</span>.</p></li>
+</ul>
+<p>Pour la borne inférieure, on fait le même changement de variable avec
+<span class="math inline">\(\varepsilon = \alpha - m\)</span> et <span
+class="math inline">\(\alpha = m + \varepsilon\)</span>.</p>
 </div>
 <div class="wprop">
 <p><span id="prop:borne_sequentielle"
@@ -314,7 +382,7 @@ cas).</p>
 <div class="wdefi">
 <p>Soient <span class="math inline">\(A,B\)</span> deux ensembles de
 <span class="math inline">\(\mathbb{R}\)</span> et <span
-class="math inline">\(a,b \lambda \in \mathbb{R}\)</span>.</p>
+class="math inline">\(a,b, \lambda \in \mathbb{R}\)</span>.</p>
 <ul>
 <li><p><span class="math inline">\(A+b = \left\{a+b / a \in
 A\right\},\)</span></p></li>
@@ -401,7 +469,10 @@ Réciproquement, pour tout <span class="math inline">\(\varepsilon &gt;
 class="math inline">\(a &gt; \sup A - \frac{\varepsilon}{2}\)</span> et
 <span class="math inline">\(b &gt; \sup B -
 \frac{\varepsilon}{2},\)</span> donc <span class="math inline">\(a+b
-&gt; \sup A + \sup B - \varepsilon.\)</span></p></li>
+&gt; \sup A + \sup B - \varepsilon\)</span> et on conclut avec la
+proposition <a href="#prop:caract_borneinf_borne_sup_eps"
+data-reference-type="ref"
+data-reference="prop:caract_borneinf_borne_sup_eps">[prop:caract_borneinf_borne_sup_eps]</a>.</p></li>
 <li><p><span class="math inline">\(\sup B\)</span> majore <span
 class="math inline">\(B\)</span> donc majore <span
 class="math inline">\(A\)</span> car <span class="math inline">\(A
@@ -515,8 +586,8 @@ supérieure/inférieure dans l’inégalité ».</p>
 </div>
 <div class="wprop">
 <p>Soient <span class="math inline">\(f: Y \to \mathbb{R}\)</span> et
-<span class="math inline">\(\varphi : X \to \mathbb{R}.\)</span> Alors
-<span class="math display">\[\sup_{x \in X} f(\varphi(x)) = \sup_{y \in
+<span class="math inline">\(\varphi : X \to Y.\)</span> Alors <span
+class="math display">\[\sup_{x \in X} f(\varphi(x)) = \sup_{y \in
 \varphi(X)} f(y).\]</span></p>
 </div>
 <div class="wproof">
@@ -737,7 +808,7 @@ class="math inline">\(-\infty\)</span>).</p></li>
 class="math inline">\(\overline{\mathbb{R}}\)</span> est qu’elles ont
 toujours un sens, que la partie <span class="math inline">\(A\)</span>
 (ou la fonction <span class="math inline">\(f\)</span>) soit bornée ou
-pas. De plus, le caractère majoré (resp. minoré) équivaut simplement au
+non. De plus, le caractère majoré (resp. minoré) équivaut simplement au
 fait que la borne supérieure (resp. inférieure) soit finie.</p></li>
 </ul>
 </div>
@@ -756,8 +827,8 @@ forme</p>
 <li><p><span class="math inline">\(I = [a,+\infty[\)</span> ou <span
 class="math inline">\(I = ]a,+\infty[\)</span> avec <span
 class="math inline">\(a \in \mathbb{R}\)</span>,</p></li>
-<li><p><span class="math inline">\(I = -]\infty,b]\)</span> ou <span
-class="math inline">\(I = -]\infty,b[\)</span> avec <span
+<li><p><span class="math inline">\(I = ]-\infty,b]\)</span> ou <span
+class="math inline">\(I = ]-\infty,b[\)</span> avec <span
 class="math inline">\(b \in \mathbb{R}\)</span>,</p></li>
 <li><p><span class="math inline">\(I = [a,b]\)</span> ou <span
 class="math inline">\(I = [a,b[\)</span> ou <span
@@ -776,11 +847,18 @@ class="math inline">\(\mathbb{R}.\)</span></p>
 class="header-section-number">2.1</span> Théorème des valeurs
 intermédiaires</h2>
 <div class="wthm">
-<p><strong>(Théorème des valeurs intermédiaires)</strong> Si <span
-class="math inline">\(f\)</span> est une fonction continue d’un
-intervalle <span class="math inline">\(I\)</span> de <span
+<p><strong>(Théorème des valeurs intermédiaires)</strong></p>
+<div class="webtextfigure">
+<div class="webtext">
+<p>Si <span class="math inline">\(f\)</span> est une fonction continue
+d’un intervalle <span class="math inline">\(I\)</span> de <span
 class="math inline">\(\mathbb{R}\)</span> à valeurs réelles, alors <span
 class="math inline">\(f(I)\)</span> est un intervalle.</p>
+</div>
+<div class="webimg">
+<p><img src="TVI.png" alt="image" /></p>
+</div>
+</div>
 </div>
 <div class="wrem">
 <ul>
@@ -797,13 +875,14 @@ avec <span class="math inline">\(x_1\)</span> et <span
 class="math inline">\(x_2\)</span> dans <span
 class="math inline">\(I\)</span>), alors toutes les valeurs entre <span
 class="math inline">\(y_1\)</span> et <span
-class="math inline">\(y_2\)</span> le sont aussi. En particulier, si
-<span class="math inline">\(f\)</span> prend sur <span
-class="math inline">\(I\)</span> au moins une valeur positive et au
-moins une valeur négative, alors <span class="math inline">\(f\)</span>
-s’annule sur <span class="math inline">\(I,\)</span> ou encore, par
-contraposée, si <span class="math inline">\(f\)</span> ne s’annule pas
-sur <span class="math inline">\(I,\)</span> alors <span
+class="math inline">\(y_2\)</span> le sont aussi.</p></li>
+<li><p>En particulier, si <span class="math inline">\(f\)</span> prend
+sur <span class="math inline">\(I\)</span> au moins une valeur positive
+et au moins une valeur négative, alors <span
+class="math inline">\(f\)</span> s’annule sur <span
+class="math inline">\(I,\)</span> ou encore, par contraposée, si <span
+class="math inline">\(f\)</span> ne s’annule pas sur <span
+class="math inline">\(I,\)</span> alors <span
 class="math inline">\(f\)</span> est de signe constant strict sur <span
 class="math inline">\(I.\)</span></p></li>
 <li><p>Ces résultats sont faux si <span class="math inline">\(f\)</span>
@@ -845,7 +924,7 @@ class="math inline">\([a,b]\)</span>).</p>
 <p><span class="math inline">\(I\)</span> borné ne suffit pas pour que
 <span class="math inline">\(f(I)\)</span> soit borné. Par exemple, <span
 class="math inline">\(I = \left]-\pi/2, +\pi/2\right[\)</span> et <span
-class="math inline">\(f = \tan\)</span> vérifies <span
+class="math inline">\(f = \tan\)</span> vérifient <span
 class="math inline">\(f(I) = \mathbb{R}\)</span>.</p>
 </div>
 <div class="wprop">
@@ -896,10 +975,10 @@ supérieure et borne inférieure.</p></li>
 du tout nécessaire dans cet énoncé. Si, de plus, <span
 class="math inline">\(f\)</span> est continue, alors <span
 class="math inline">\(f(]a,b[)\)</span> est un intervalle de bornes
-<span class="math inline">\(\ell&#39;\)</span> et <span
-class="math inline">\(\ell\)</span> (comprises ou pas dans l’intervalle
-selon que <span class="math inline">\(\ell&#39;\)</span> ou <span
-class="math inline">\(\ell\)</span> sont atteintes ou pas par <span
+<span class="math inline">\(\ell&#39;, \ell \in \overline{R}\)</span>
+(comprises ou non dans l’intervalle selon que <span
+class="math inline">\(\ell&#39;\)</span> ou <span
+class="math inline">\(\ell\)</span> sont atteintes ou non par <span
 class="math inline">\(f\)</span>).</p></li>
 </ul>
 </div>
@@ -932,6 +1011,8 @@ class="math inline">\(a &lt; c &lt;b \in I\)</span>.</p>
 <h2 data-number="2.4" id="extrema-locaux"><span
 class="header-section-number">2.4</span> Extrema locaux</h2>
 <div class="wprop">
+<div class="webtextfigure">
+<div class="webtext">
 <p>Soit <span class="math inline">\(a\)</span> un point de <span
 class="math inline">\(I\)</span> qui n’est pas une borne de <span
 class="math inline">\(I\)</span> et tel que <span
@@ -940,6 +1021,11 @@ class="math inline">\(a.\)</span> Alors,</p>
 <p><span class="math inline">\(f\)</span> admet en <span
 class="math inline">\(a\)</span> un extremum local <span
 class="math inline">\(\implies f&#39;(a) = 0.\)</span></p>
+</div>
+<div class="webimg">
+<p><img src="extrema_der.png" alt="image" /></p>
+</div>
+</div>
 </div>
 <div class="wrem">
 <ul>
@@ -962,12 +1048,27 @@ accroissements finis</h2>
 continue, dérivable en tout point de <span
 class="math inline">\(]a,b[.\)</span> Alors on a</p>
 <ul>
-<li><p>(Rolle) si <span class="math inline">\(f(a) = f(b)\)</span>, il
-existe <span class="math inline">\(c \in ]a,b[\text{ tel que }f&#39;(c)
-= 0.\)</span></p></li>
-<li><p>(Egalité des accroissements finis) il existe <span
-class="math inline">\(c \in ]a,b[\text{ tel que }\frac{f(b) - f(a)}{b-a}
-= f&#39;(c).\)</span></p></li>
+<li><p>(Rolle)</p>
+<div class="webtextfigure">
+<div class="webtext">
+<p>si <span class="math inline">\(f(a) = f(b)\)</span>, il existe <span
+class="math inline">\(c \in ]a,b[\text{ tel que }f&#39;(c) =
+0.\)</span></p>
+</div>
+<div class="webimg">
+<p><img src="Rolle.png" alt="image" /></p>
+</div>
+</div></li>
+<li><p>(Egalité des accroissements finis)</p>
+<div class="webtextfigure">
+<div class="webtext">
+<p>il existe <span class="math inline">\(c \in ]a,b[\text{ tel que
+}\frac{f(b) - f(a)}{b-a} = f&#39;(c).\)</span></p>
+</div>
+<div class="webimg">
+<p><img src="Afinis.png" alt="image" /></p>
+</div>
+</div></li>
 </ul>
 </div>
 <h2 data-number="2.6" id="variations"><span
@@ -1028,6 +1129,8 @@ class="math inline">\(\phi_a\)</span> est de classe <span
 class="math inline">\(\mathscr{C}^{k+1}.\)</span></p>
 </div>
 <div class="wexoc">
+<div class="webtextfigure">
+<div class="webtext">
 <p>Soit <span class="math inline">\(f : [-1, 1] \to \mathbb{R}\)</span>
 la fonction définie par <span class="math inline">\(f(t) = -1\)</span>
 si <span class="math inline">\(t &lt; 0\)</span> et <span
@@ -1035,6 +1138,11 @@ class="math inline">\(f(t) = 2\)</span> si <span class="math inline">\(t
 \ge 0\)</span>. On pose <span class="math inline">\(\phi(x) = \int_0^x
 f(t)dt\)</span> pour tout <span class="math inline">\(x \in [-1,
 1]\)</span>.</p>
+</div>
+<div class="webimg">
+<p><img src="fonction_f_escalier.png" alt="image" /></p>
+</div>
+</div>
 <ol>
 <li><p>Justifier que <span class="math inline">\(f\)</span> est continue
 par morceaux sur <span class="math inline">\([-1, 1]\)</span>.</p></li>
@@ -1079,7 +1187,10 @@ class="math inline">\(f\)</span> en <span
 class="math inline">\(0\)</span> ne modifiant pas l’intégrale, on
 obtient <span class="math inline">\(\phi(x) = \int_0^x (-1)\,dt =
 -x\)</span>.</p></li>
-</ul></li>
+</ul>
+<div class="center">
+<p><img src="fonction_phi_integrale.png" alt="image" /></p>
+</div></li>
 <li><p>On a <span class="math inline">\(\phi(0) = 0\)</span>. Puisque
 <span class="math inline">\(\lim_{x \to 0^-} (-x) = 0\)</span> et <span
 class="math inline">\(\lim_{x \to 0^+} 2x = 0\)</span>, la fonction
@@ -1097,25 +1208,6 @@ class="math inline">\(\phi&#39;_g(0) = -1 = \lim_{t \to 0^-}
 f(t)\)</span> et une dérivée à droite <span
 class="math inline">\(\phi&#39;_d(0) = 2 = \lim_{t \to 0^+}
 f(t)\)</span>.</p></li>
-<li><p>On a <span class="math inline">\(\phi(0) = 0\)</span>. Puisque
-<span class="math inline">\(\lim_{x \to 0^-} (-x) = 0\)</span> et <span
-class="math inline">\(\lim_{x \to 0^+} 2x = 0\)</span>, la fonction
-<span class="math inline">\(\phi\)</span> est continue en <span
-class="math inline">\(0\)</span>. Étudions le taux d’accroissement de
-<span class="math inline">\(\phi\)</span> en <span
-class="math inline">\(0\)</span>. <span
-class="math display">\[\frac{\phi(x) - \phi(0)}{x - 0} = \begin{cases}
--1 &amp; \text{si } x &lt; 0, \\ 2 &amp; \text{si } x &gt; 0.
-\end{cases}\]</span> Les limites à gauche et à droite sont finies mais
-distinctes. On en déduit que <span class="math inline">\(\phi\)</span>
-n’est pas dérivable en <span class="math inline">\(0\)</span>. Elle
-admet toutefois une dérivée à gauche <span
-class="math inline">\(\phi&#39;_g(0) = -1 = \lim_{t \to 0^-}
-f(t)\)</span> et une dérivée à droite <span
-class="math inline">\(\phi&#39;_d(0) = 2 = \lim_{t \to 0^+}
-f(t)\)</span>. Géométriquement, la courbe de <span
-class="math inline">\(\phi\)</span> présente un <u>point anguleux</u> en
-<span class="math inline">\(0\)</span>.</p></li>
 <li><p>Montrons le résultat à droite en <span
 class="math inline">\(x_0\)</span> (la preuve à gauche est identique).
 Comme <span class="math inline">\(g\)</span> est continue par morceaux
@@ -1164,6 +1256,22 @@ class="math inline">\(x_0\)</span> si et seulement si <span
 class="math inline">\(\lim_{t \to x_0^-} g(t) = \lim_{t \to x_0^+}
 g(t)\)</span>.</p></li>
 </ol>
+<div class="wrem">
+<p>si <span class="math inline">\(f\)</span> est seulement continue par
+morceaux, alors la fonction <span class="math inline">\(\phi_a\)</span>
+est dérivable à droite et à gauche en tout point <span
+class="math inline">\(x\)</span> de <span
+class="math inline">\(I.\)</span> De plus, la dérivée à droite de <span
+class="math inline">\(\phi_a\)</span> en <span
+class="math inline">\(x\)</span> est égale à <span
+class="math inline">\(\underset{ \to x^+}{\lim}\text{ } f\)</span> et la
+dérivée à gauche de <span class="math inline">\(\phi_a\)</span> en <span
+class="math inline">\(x\)</span> est égale à <span
+class="math inline">\(\underset{ \to x^-}{\lim}\text{ } f.\)</span> Elle
+est donc dérivable en tout point de continuité de <span
+class="math inline">\(f\)</span> et non dérivable en toute discontinuité
+de <span class="math inline">\(f\)</span>.</p>
+</div>
 </details>
 </div>
 <div class="wprop">
@@ -1188,8 +1296,7 @@ class="math inline">\(f&#39;.\)</span> Par exemple, si <span
 class="math inline">\(f&#39;(t) \geq t^2\)</span> sur <span
 class="math inline">\(\left[0,1\right],\)</span> alors <span
 class="math inline">\(f(1) - f(0) = \int_0^1 f&#39;(t)dt \geq \int_0^1
-t^2 dt,\)</span> <span class="math inline">\(f(1) - f(0) \geq
-1/3.\)</span></p>
+t^2 dt= 1/3.\)</span></p>
 </div>
 <h2 data-number="2.8" id="inégalité-des-accroissements-finis"><span
 class="header-section-number">2.8</span> Inégalité des accroissements
@@ -1214,10 +1321,12 @@ class="math inline">\(\left|f(1) - f(0)\right| \leq \int_0^1 t dt =
 1/2.\)</span></p>
 </div>
 <div class="wprop">
-<p>Soit <span class="math inline">\(f : I \to \mathbb{R}\)</span> de
-classe <span class="math inline">\(\mathscr{C}^1.\)</span> Alors <span
-class="math inline">\(\sup_{x \neq y \in I} \left|\frac{f(x) -
-f(y)}{x-y}\right| = \sup_{t \in I} \left|f&#39;(t)\right|.\)</span> En
+<p><span id="prop:lipsh_der_bornee"
+label="prop:lipsh_der_bornee"></span> Soit <span class="math inline">\(f
+: I \to \mathbb{R}\)</span> de classe <span
+class="math inline">\(\mathscr{C}^1.\)</span> Alors, <span
+class="math display">\[\sup_{x \neq y \in I} \left|\frac{f(x) -
+f(y)}{x-y}\right| = \sup_{t \in I} \left|f&#39;(t)\right|.\]</span> En
 particulier, <span class="math inline">\(f\)</span> est lipschitzienne
 sur <span class="math inline">\(I\)</span> si et seulement si <span
 class="math inline">\(f&#39;\)</span> est bornée sur <span
@@ -1234,14 +1343,20 @@ class="math inline">\(1\)</span>-lipschitziennes sur <span
 class="math inline">\(\mathbb{R}.\)</span></p>
 </div>
 <div class="wprop">
-<p>Toute fonction de classe <span
+<ul>
+<li><p>Toute fonction de classe <span
 class="math inline">\(\mathscr{C}^1\)</span> sur un segment est
-lipschitzienne. Toute fonction de classe <span
+lipschitzienne.</p></li>
+<li><p>Toute fonction de classe <span
 class="math inline">\(\mathscr{C}^1\)</span> sur <span
 class="math inline">\(\mathbb{R}\)</span> et périodique est
-lipschitzienne (car <span class="math inline">\(f&#39;\)</span> est
-continue et périodique sur <span
-class="math inline">\(\mathbb{R}\)</span> donc bornée).</p>
+lipschitzienne.</p></li>
+</ul>
+</div>
+<div class="wproof">
+<p>C’est une conséquence du théorème des bornes atteintes et de la
+proposition <a href="#prop:lipsh_der_bornee" data-reference-type="ref"
+data-reference="prop:lipsh_der_bornee">[prop:lipsh_der_bornee]</a>.</p>
 </div>
 <div class="wprop">
 <p>Soient <span class="math inline">\(f : I \to \mathbb{R}\)</span> et
@@ -1251,12 +1366,10 @@ sur <span class="math inline">\(I,\)</span> que <span
 class="math inline">\(f\)</span> est de classe <span
 class="math inline">\(\mathscr{C}^1\)</span> sur <span
 class="math inline">\(I \setminus \left\{a\right\}\)</span> et que <span
-class="math inline">\(f&#39;(t)\)</span> tend vers <span
-class="math inline">\(\ell \in \overline{\mathbb{R}}\)</span> quand
-<span class="math inline">\(t\)</span> tend vers <span
-class="math inline">\(a.\)</span></p>
-<p>Alors, <span class="math display">\[\frac{f(t) - f(a)}{t-a}
-\xrightarrow[t \to a]{}\ell\]</span></p>
+class="math inline">\(f&#39;(t)\xrightarrow[t \to a]{} \ell \in
+\overline{\mathbb{R}}.\)</span> Alors, <span
+class="math display">\[\frac{f(t) - f(a)}{t-a} \xrightarrow[t \to
+a]{}\ell\]</span></p>
 <p>En particulier,</p>
 <ul>
 <li><p>si <span class="math inline">\(\ell\)</span> est finie, alors
@@ -1273,12 +1386,11 @@ dérivable en <span class="math inline">\(a.\)</span></p></li>
 <div class="wproof">
 <p>Soit <span class="math inline">\(t \in I \setminus
 \left\{a\right\}.\)</span> La fonction <span
-class="math inline">\(f\)</span> est continue sur le segment
-d’extrémités <span class="math inline">\(a\)</span> et <span
-class="math inline">\(t\)</span> (car continue sur <span
-class="math inline">\(I\)</span>) et dérivable sur l’intervalle ouvert
-correspondant (car de classe <span
-class="math inline">\(\mathscr{C}^1\)</span> sur <span
+class="math inline">\(f\)</span> est continue sur le segment <span
+class="math inline">\(\left[a,t\right]\)</span>(car continue sur <span
+class="math inline">\(I\)</span>) et dérivable sur <span
+class="math inline">\(\left]a,t\right[\)</span> correspondant (car de
+classe <span class="math inline">\(\mathscr{C}^1\)</span> sur <span
 class="math inline">\(I \setminus \left\{a\right\}\)</span>).</p>
 <p>Par l’égalité des accroissements finis, il existe un réel <span
 class="math inline">\(c_t\)</span> strictement compris entre <span
@@ -1339,10 +1451,8 @@ class="math inline">\(\mathscr{C}^p.\)</span></p>
 <p>On suppose que, pour tout <span class="math inline">\(k\)</span>
 entre <span class="math inline">\(0\)</span> et <span
 class="math inline">\(p,\)</span> <span
-class="math inline">\(f^{(k)}(t)\)</span> tend vers <span
-class="math inline">\(\ell_k \in \mathbb{R}\)</span> quand <span
-class="math inline">\(t\)</span> tend vers <span
-class="math inline">\(a.\)</span></p>
+class="math inline">\(f^{(k)}(t)\xrightarrow[t \to a]{}\ell_k \in
+\mathbb{R}.\)</span></p>
 <p>Alors <span class="math inline">\(f\)</span> est prolongeable en une
 fonction de classe <span class="math inline">\(\mathscr{C}^p\)</span>
 sur <span class="math inline">\(I\)</span> avec, pour tout <span
@@ -1399,11 +1509,13 @@ f^{(k)}(a)\right| \leq \frac{\left|x-a\right|^{n+1}}{(n+1)!} \sup_{t \in
 \left[a,x\right]} \left|f^{(n+1)}(t)\right|.\]</span></p>
 </div>
 <div class="wex">
-<p><span class="math inline">\(\left|\sin x - x + \frac{x^3}{6}\right|
+<p><span class="math display">\[\left|\sin x - x + \frac{x^3}{6}\right|
 \leq \frac{\left|x\right|^5}{120} \sup_{t \in \left[0,x\right]}
-\left|\sin^{(5)}(t)\right| \leq \frac{\left|x\right|^5}{120}\)</span>
-(et même <span class="math inline">\(\leq
-\frac{\left|x\right|^6}{120}\)</span> car <span
+\left|\sin^{(5)}(t)\right| \leq
+\frac{\left|x\right|^5}{120}\]</span></p>
+<p>(et même <span class="math inline">\(\leq
+\frac{\left|x\right|^6}{120}\)</span> car pour <span
+class="math inline">\(t \in \left[0,x\right]\)</span>, <span
 class="math inline">\(\left|\sin^{(5)}(t)\right| = \left|\sin t\right|
 \leq \left|t\right| \leq \left|x\right|\)</span> car <span
 class="math inline">\(\sin\)</span> est <span
@@ -1432,13 +1544,9 @@ class="header-section-number">2.10</span> Taylor-Young</h2>
 \mathbb{R}\)</span> continue par morceaux. Soit <span
 class="math inline">\(a \in I.\)</span> Si <span
 class="math inline">\(f(t)\)</span> est un <span
-class="math inline">\(o((t-a)^n)\)</span> quand <span
-class="math inline">\(t\)</span> tend vers <span
-class="math inline">\(a,\)</span> alors <span
+class="math inline">\(\underset{t\to a}{o}((t-a)^n)\)</span> alors <span
 class="math inline">\(\int_a^x f(t)dt\)</span> est un <span
-class="math inline">\(o((x-a)^{n+1})\)</span> quand <span
-class="math inline">\(x\)</span> tend vers <span
-class="math inline">\(a.\)</span></p>
+class="math inline">\(\underset{x\to a}{o}((x-a)^{n+1}).\)</span></p>
 </div>
 <div class="wproof">
 <p>Soit <span class="math inline">\(\varepsilon &gt; 0.\)</span> Comme
@@ -1447,8 +1555,10 @@ class="math inline">\(a.\)</span></p>
 class="math inline">\(\eta &gt; 0\)</span> tel que, pour tout <span
 class="math inline">\(t \in I,\)</span> <span
 class="math display">\[\left|t-a\right| \leq \eta \implies
-\left|f(t)\right| \leq \varepsilon (n+1) \left|t-a\right|^n.\]</span>
-Soit <span class="math inline">\(x \in I\)</span> tel que <span
+\left|f(t)\right| \leq \varepsilon (n+1) \left|t-a\right|^n\]</span>
+(<span class="math inline">\(n+1\)</span> est une constante relativement
+à <span class="math inline">\(x\)</span>). Soit <span
+class="math inline">\(x \in I\)</span> tel que <span
 class="math inline">\(\left|x-a\right| \leq \eta.\)</span> En utilisant
 l’inégalité triangulaire pour les intégrales, on distingue deux cas
 selon la position de <span class="math inline">\(x\)</span> par rapport
@@ -1456,18 +1566,19 @@ selon la position de <span class="math inline">\(x\)</span> par rapport
 <ul>
 <li><p>Si <span class="math inline">\(x \geq a,\)</span> alors pour tout
 <span class="math inline">\(t \in \left[a,x\right],\)</span> on a <span
-class="math inline">\(\left|t-a\right| = t-a \leq \eta,\)</span> donc
-<span class="math display">\[\left|\int_a^x f(t)dt\right| \leq \int_a^x
-\left|f(t)\right|dt \leq \varepsilon (n+1) \int_a^x (t-a)^n dt =
-\varepsilon (x-a)^{n+1} = \varepsilon
+class="math inline">\(\left|t-a\right| = t-a \leq x-a\leq \eta,\)</span>
+donc <span class="math display">\[\left|\int_a^x f(t)dt\right| \leq
+\int_a^x \left|f(t)\right|dt \leq \varepsilon (n+1) \int_a^x (t-a)^n dt
+= \varepsilon (x-a)^{n+1} = \varepsilon
 \left|x-a\right|^{n+1}.\]</span></p></li>
 <li><p>Si <span class="math inline">\(x &lt; a,\)</span> alors pour tout
 <span class="math inline">\(t \in \left[x,a\right],\)</span> on a <span
-class="math inline">\(\left|t-a\right| = a-t \leq \eta,\)</span> donc
-<span class="math display">\[\left|\int_a^x f(t)dt\right| =
-\left|-\int_x^a f(t)dt\right| \leq \int_x^a \left|f(t)\right|dt \leq
-\varepsilon (n+1) \int_x^a (a-t)^n dt = \varepsilon (a-x)^{n+1} =
-\varepsilon \left|x-a\right|^{n+1}.\]</span></p></li>
+class="math inline">\(\left|t-a\right| = a-t \leq a-x \leq
+\eta,\)</span> donc <span class="math display">\[\left|\int_a^x
+f(t)dt\right| = \left|-\int_x^a f(t)dt\right| \leq \int_x^a
+\left|f(t)\right|dt \leq \varepsilon (n+1) \int_x^a (a-t)^n dt =
+\varepsilon (a-x)^{n+1} = \varepsilon
+\left|x-a\right|^{n+1}.\]</span></p></li>
 </ul>
 <p>Dans les deux cas, pour tout <span class="math inline">\(x \in
 I,\)</span> <span class="math inline">\(\left|x-a\right| \leq \eta
@@ -1484,30 +1595,26 @@ class="math inline">\(a\)</span> à un développement limité à l’ordre
 <span class="math inline">\(n+1\)</span> de <span
 class="math inline">\(\phi_a\)</span> en <span
 class="math inline">\(a.\)</span> Par exemple, si <span
-class="math inline">\(f(t) = t - t^4 + o(t^5)\)</span> quand <span
-class="math inline">\(t\)</span> tend vers <span
-class="math inline">\(0,\)</span> alors <span
-class="math inline">\(\int_0^x f(t)dt = \frac{x^2}{2} - \frac{x^5}{5} +
-o(x^6)\)</span> quand <span class="math inline">\(x\)</span> tend vers
-<span class="math inline">\(0.\)</span></p>
+class="math inline">\(f(t) = t - t^4 + \underset{t\to
+0}{o}(t^5)\)</span> alors <span class="math inline">\(\int_0^x f(t)dt =
+\frac{x^2}{2} - \frac{x^5}{5} + \underset{x\to 0}{o}(x^6).\)</span></p>
 </div>
 <div class="wcor">
 <p>Soit <span class="math inline">\(f : I \to \mathbb{R}\)</span>
 continue par morceaux. Soit <span class="math inline">\(a \in
-I.\)</span> Si <span class="math inline">\(f(t) = \sum_{k=0}^n \alpha_k
-(t-a)^k + o((t-a)^n)\)</span> quand <span
-class="math inline">\(t\)</span> tend vers <span
-class="math inline">\(a,\)</span> alors <span
+I.\)</span></p>
+<ul>
+<li><p>Si <span class="math inline">\(f(t) = \sum_{k=0}^n \alpha_k
+(t-a)^k + \underset{t\to a}{o}((t-a)^n)\)</span> alors <span
 class="math inline">\(\int_a^x f(t)dt = \sum_{k=0}^n \alpha_k
-\frac{(x-a)^{k+1}}{k+1} + o((x-a)^{n+1})\)</span> quand <span
-class="math inline">\(x\)</span> tend vers <span
-class="math inline">\(a.\)</span> Si <span
-class="math inline">\(f\)</span> est continue et si <span
-class="math inline">\(g\)</span> est une primitive de <span
+\frac{(x-a)^{k+1}}{k+1} + \underset{x\to
+a}{o}((x-a)^{n+1}).\)</span></p></li>
+<li><p>Si <span class="math inline">\(f\)</span> est continue et si
+<span class="math inline">\(g\)</span> est une primitive de <span
 class="math inline">\(f,\)</span> <span class="math inline">\(g(x) =
-g(a) + \sum_{k=0}^n \alpha_k \frac{(x-a)^{k+1}}{k+1} +
-o((x-a)^{n+1})\)</span> quand <span class="math inline">\(x\)</span>
-tend vers <span class="math inline">\(a.\)</span></p>
+g(a) + \sum_{k=0}^n \alpha_k \frac{(x-a)^{k+1}}{k+1} + \underset{x\to
+a}{o}((x-a)^{n+1}).\)</span></p></li>
+</ul>
 </div>
 <div class="wprop">
 <p><strong>(Taylor-Young)</strong> Soit <span class="math inline">\(f :
@@ -1515,62 +1622,56 @@ I \to \mathbb{R}\)</span> de classe <span
 class="math inline">\(\mathscr{C}^n.\)</span> Soit <span
 class="math inline">\(a \in I.\)</span> Alors on a <span
 class="math inline">\(f(t) = \sum_{k=0}^n \frac{(t-a)^k}{k!} f^{(k)}(a)
-+ o((t-a)^n)\)</span> quand <span class="math inline">\(t\)</span> tend
-vers <span class="math inline">\(a.\)</span></p>
++ \underset{t\to a}{o}((t-a)^n).\)</span></p>
 </div>
 <div class="wrem">
 <ul>
 <li><p>Cela revient à dire que <span class="math inline">\(\frac{f(t) -
-\sum_{k=0}^n \frac{(t-a)^k}{k!} f^{(k)}(a)}{(t-a)^n}\)</span> tend vers
-<span class="math inline">\(0\)</span> quand <span
-class="math inline">\(t\)</span> tend vers <span
-class="math inline">\(a,\)</span> ou que <span
-class="math inline">\(\frac{f(t) - \sum_{k=0}^{n-1} \frac{(t-a)^k}{k!}
-f^{(k)}(a)}{(t-a)^n}\)</span> tend vers <span
-class="math inline">\(\frac{f^{(n)}(a)}{n!}\)</span> quand <span
-class="math inline">\(t\)</span> tend vers <span
-class="math inline">\(a.\)</span></p></li>
+\sum_{k=0}^n \frac{(t-a)^k}{k!} f^{(k)}(a)}{(t-a)^n} \xrightarrow[t \to
+a]{} 0\)</span> ou que <span class="math inline">\(\frac{f(t) -
+\sum_{k=0}^{n-1} \frac{(t-a)^k}{k!} f^{(k)}(a)}{(t-a)^n}\xrightarrow[t
+\to a]{} \frac{f^{(n)}(a)}{n!}.\)</span></p></li>
 <li><p>C’est cette formule qui donne tous les développements limités
 usuels. De plus, ces développements limités permettent d’obtenir des
-équivalents. Par exemple, quand <span class="math inline">\(t\)</span>
-tend vers <span class="math inline">\(0,\)</span> <span
-class="math inline">\(\cos t - 1\)</span> est équivalent à <span
-class="math inline">\(-\frac{t^2}{2},\)</span> <span
-class="math inline">\(\cos t - 1 + \frac{t^2}{2}\)</span> est équivalent
-à <span class="math inline">\(\frac{t^4}{24}.\)</span></p></li>
-<li><p>Rappelons également que ces équivalents donnent accès au signe
-local des fonctions, c’est à dire que, si <span
-class="math inline">\(f(t)\)</span> est équivalente à <span
-class="math inline">\(g(t)\)</span> quand <span
-class="math inline">\(t\)</span> tend vers <span
-class="math inline">\(a,\)</span> alors il existe <span
-class="math inline">\(\eta &gt; 0 \text{ tel que }\)</span> pour <span
-class="math inline">\(t \in \left[a-\eta, a+\eta\right] \cap I,\)</span>
-<span class="math inline">\(f(t) &gt; 0 \iff g(t) &gt; 0,\)</span> <span
-class="math inline">\(f(t) &lt; 0 \iff g(t) &lt; 0\)</span> et <span
-class="math inline">\(f(t) = 0 \iff g(t) = 0.\)</span></p></li>
+équivalents. Par exemple, <span class="math inline">\(\cos t - 1
+\underset{t\to 0}{\sim}-\frac{t^2}{2}\)</span> et <span
+class="math inline">\(\cos t - 1 + \frac{t^2}{2}\underset{t\to 0}{\sim}
+\frac{t^4}{24}.\)</span></p></li>
+<li><p>Rappelons également que deux fonctions équivalentes ont le même
+signe localement : si <span class="math inline">\(f\)</span> et <span
+class="math inline">\(g\)</span> sont définies sur <span
+class="math inline">\(I\)</span> et vérifient <span
+class="math inline">\(f(t) \underset{t\to a}{\sim} g(t)\)</span> avec
+<span class="math inline">\(a \in \mathbb{R}\)</span>, alors il existe
+<span class="math inline">\(\eta &gt; 0\)</span> tel que, pour tout
+<span class="math inline">\(t \in \left[a-\eta, a+\eta\right] \cap
+I\)</span>, <span class="math display">\[f(t) &gt; 0 \iff g(t) &gt; 0,
+\qquad f(t) &lt; 0 \iff g(t) &lt; 0 \qquad \text{et} \qquad f(t) = 0
+\iff g(t) = 0.\]</span></p></li>
 </ul>
 </div>
 <div class="wprop">
 <p>On suppose qu’il existe <span class="math inline">\(k \geq 1 \text{
 tel que }f^{(k)}(a) \neq 0.\)</span> On pose <span
-class="math inline">\(p\)</span> le plus petit de ces entiers et on
-suppose <span class="math inline">\(f\)</span> de classe <span
-class="math inline">\(\mathscr{C}^p.\)</span> La formule de Taylor-Young
-montre que <span class="math inline">\(f(t) - f(a)\)</span> est
-équivalente, quand <span class="math inline">\(t\)</span> tend vers
-<span class="math inline">\(a,\)</span> à <span
-class="math inline">\(\frac{(t-a)^p}{p!} f^{(p)}(a).\)</span> Donc, si
-<span class="math inline">\(p\)</span> est pair, <span
+class="math inline">\(p = \min\left\{k \in
+\mathbb{N}^{\star}/  f^{(k)}(a) \neq 0\right\}\)</span> le plus petit de
+ces entiers et on suppose <span class="math inline">\(f\)</span> de
+classe <span class="math inline">\(\mathscr{C}^p.\)</span> La formule de
+Taylor-Young montre que <span class="math display">\[f(t) -
+f(a)\underset{t\to a}{\sim}\frac{(t-a)^p}{p!} f^{(p)}(a).\]</span>
+Donc,</p>
+<ul>
+<li><p>si <span class="math inline">\(p\)</span> est pair, <span
 class="math inline">\(f\)</span> admet en <span
 class="math inline">\(a\)</span> un extremum local (minimum si <span
 class="math inline">\(f^{(p)}(a) &gt; 0,\)</span> maximum si <span
-class="math inline">\(f^{(p)}(a) &lt; 0\)</span>). Si <span
-class="math inline">\(p\)</span> est impair et <span
+class="math inline">\(f^{(p)}(a) &lt; 0\)</span>),</p></li>
+<li><p>si <span class="math inline">\(p\)</span> est impair et <span
 class="math inline">\(a\)</span> n’est pas une borne de <span
 class="math inline">\(I,\)</span> <span class="math inline">\(f\)</span>
 n’admet pas en <span class="math inline">\(a\)</span> d’extremum
-local.</p>
+local.</p></li>
+</ul>
 </div>
 <div class="wrem">
 <p>Tous les résultats des paragraphes sur l’intégrale, l’inégalité des
@@ -1605,19 +1706,22 @@ appelée un homéomorphisme.</p>
 <p>Soit <span class="math inline">\(f : I \to \mathbb{R}\)</span>
 continue et injective (donc <span class="math inline">\(f\)</span>
 strictement monotone et <span class="math inline">\(f^{-1}\)</span> est
-également continue sur <span class="math inline">\(J = f(I)\)</span>).
-Soit <span class="math inline">\(a\)</span> tel que <span
+également continue sur <span class="math inline">\(J =
+f(I)\)</span>).</p>
+<p>Soit <span class="math inline">\(a\)</span> tel que <span
 class="math inline">\(f\)</span> est dérivable en <span
-class="math inline">\(a.\)</span> Alors <span
-class="math inline">\(f^{-1}\)</span> est dérivable en <span
-class="math inline">\(b = f(a)\)</span> si et seulement si <span
-class="math inline">\(f&#39;(a) \neq 0.\)</span> De plus, dans ce cas,
-<span class="math inline">\((f^{-1})&#39;(b) =
+class="math inline">\(a.\)</span></p>
+<p>Alors <span class="math inline">\(f^{-1}\)</span> est dérivable en
+<span class="math inline">\(b = f(a)\)</span> si et seulement si <span
+class="math inline">\(f&#39;(a) \neq 0.\)</span></p>
+<p>De plus, dans ce cas, <span class="math inline">\((f^{-1})&#39;(b) =
 \frac{1}{f&#39;(f^{-1}(b))} = \frac{1}{f&#39;(a)}.\)</span></p>
 </div>
 <div class="wrem">
 <ul>
-<li><p>La relation <span class="math inline">\((f^{-1})&#39;(b) =
+<li><div class="webtextfigure">
+<div class="webtext">
+<p>La relation <span class="math inline">\((f^{-1})&#39;(b) =
 \frac{1}{f&#39;(a)}\)</span> signifie géométriquement que la pente de la
 tangente à la courbe de <span class="math inline">\(f\)</span> en <span
 class="math inline">\(a\)</span> et la pente de la tangente à la courbe
@@ -1627,8 +1731,15 @@ n’est pas très surprenant puisqu’on sait que ces deux courbes sont
 symétriques l’une de l’autre par rapport à la droite d’équation <span
 class="math inline">\(y = x\)</span> (et qu’une telle symétrie
 transforme une pente <span class="math inline">\(\lambda\)</span> en une
-pente <span class="math inline">\(1/\lambda\)</span>).</p></li>
-<li><p>Si <span class="math inline">\(f&#39;(a) = 0,\)</span> on peut
+pente <span class="math inline">\(1/\lambda\)</span>).</p>
+</div>
+<div class="webimg">
+<p><img src="Reciproque.png" alt="image" /></p>
+</div>
+</div></li>
+<li><div class="webtextfigure">
+<div class="webtext">
+<p>Si <span class="math inline">\(f&#39;(a) = 0,\)</span> on peut
 montrer que <span class="math inline">\(\frac{f^{-1}(y) -
 f^{-1}(b)}{y-b}\)</span> tend vers <span
 class="math inline">\(+\infty\)</span> ou vers <span
@@ -1641,7 +1752,12 @@ class="math inline">\(f^{-1}\)</span> présente donc une allure de
 « tangente verticale » en <span class="math inline">\(b.\)</span> Ce qui
 n’est également pas très surprenant puisque la courbe de <span
 class="math inline">\(f\)</span> possède une tangente horizontale en
-<span class="math inline">\(a.\)</span></p></li>
+<span class="math inline">\(a.\)</span></p>
+</div>
+<div class="webimg">
+<p><img src="Reciproque_non_der.png" alt="image" /></p>
+</div>
+</div></li>
 </ul>
 </div>
 <div class="wprop">
@@ -1649,13 +1765,13 @@ class="math inline">\(f\)</span> possède une tangente horizontale en
 classe <span class="math inline">\(\mathscr{C}^p,\)</span> avec <span
 class="math inline">\(1 \leq p \leq \infty.\)</span> On suppose que
 <span class="math inline">\(f&#39;\)</span> ne s’annule pas sur <span
-class="math inline">\(I.\)</span> Alors <span
-class="math inline">\(f^{-1}\)</span> est encore de classe <span
-class="math inline">\(\mathscr{C}^p\)</span> sur <span
+class="math inline">\(I.\)</span></p>
+<p>Alors <span class="math inline">\(f^{-1}\)</span> est encore de
+classe <span class="math inline">\(\mathscr{C}^p\)</span> sur <span
 class="math inline">\(J = f(I)\)</span> et <span
 class="math inline">\((f^{-1})&#39; = \frac{1}{f&#39; \circ
-f^{-1}}.\)</span> On dit alors que <span
-class="math inline">\(f\)</span> est un <span
+f^{-1}}.\)</span></p>
+<p>On dit alors que <span class="math inline">\(f\)</span> est un <span
 class="math inline">\(\mathscr{C}^p\)</span>-difféomorphisme de <span
 class="math inline">\(I\)</span> dans <span
 class="math inline">\(J.\)</span></p>

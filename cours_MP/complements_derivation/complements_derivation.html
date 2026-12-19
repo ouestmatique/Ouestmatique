@@ -1,0 +1,1729 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="fr" xml:lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>Compléments sur la dérivation et l’intégrale sur un segment</title>
+  <style>
+    code{white-space: pre-wrap;}
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: min(4vw, 1.5em);}
+    div.column{flex: auto; overflow-x: auto;}
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+  </style>
+  <link rel="stylesheet" href="../style.css" />
+  <script
+  src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml-full.js"
+  type="text/javascript"></script>
+</head>
+<body>
+
+<link rel="stylesheet" type="text/css" href="https://tikzjax.com/v1/fonts.css">
+<script src="https://tikzjax.com/v1/tikzjax.js"></script>
+
+
+
+<style>
+  /* Correctif MathJax : fusion des bordures pour les divisions de polynômes (array + cline) */
+  mjx-container mjx-mtable {
+    border-collapse: collapse !important;
+  }
+  mjx-container mjx-mtd {
+    padding-top: 0.25em !important;
+    padding-bottom: 0.25em !important;
+  }
+
+  body[data-md-color-scheme="slate"] svg {
+    filter: invert(1) hue-rotate(180deg);
+  }
+  body[data-md-color-scheme="slate"] .site-logo {
+    filter: none;
+  }
+  
+</style>
+
+<header class="site-header">
+
+   <div class="site-header-left">
+      <a href="../../index.html">
+        <img src="../../assets/logo.svg"
+             class="site-logo"
+             alt="Logo">
+      </a>
+    </div>
+
+<div class="site-header-right">
+   <button id="theme-toggle"
+style="
+margin-right: 15px;
+cursor: pointer;
+background: transparent;
+border: none;
+font-size: 1.1rem;
+color: var(--md-primary-bg-color);
+">
+🌙 / ☀️
+</button>
+
+<a href="../../index.html" class="home-link">
+   Retour à l’accueil
+ </a>
+</div>
+
+</header>
+
+
+<header id="title-block-header">
+
+<h1 class="title">Compléments sur la dérivation et l’intégrale sur un
+segment</h1>
+<p class="pdf-link">
+<a href="complements_derivation.pdf" target="_blank">[PDF]</a>
+</p>
+
+</header>
+<nav id="TOC" role="doc-toc">
+<ul>
+<li><a href="#cadre-du-chapitre" id="toc-cadre-du-chapitre">Cadre du
+chapitre</a></li>
+<li><a href="#dérivation" id="toc-dérivation"><span
+class="toc-section-number">1</span> Dérivation</a>
+<ul>
+<li><a href="#dérivée-première" id="toc-dérivée-première"><span
+class="toc-section-number">1.1</span> Dérivée première</a></li>
+<li><a href="#dérivées-successives" id="toc-dérivées-successives"><span
+class="toc-section-number">1.2</span> Dérivées successives</a></li>
+</ul></li>
+<li><a href="#intégrale-sur-un-segment"
+id="toc-intégrale-sur-un-segment"><span
+class="toc-section-number">2</span> Intégrale sur un segment</a>
+<ul>
+<li><a href="#fonctions-en-escalier"
+id="toc-fonctions-en-escalier"><span
+class="toc-section-number">2.1</span> Fonctions en escalier</a></li>
+<li><a href="#fonctions-continues-par-morceaux"
+id="toc-fonctions-continues-par-morceaux"><span
+class="toc-section-number">2.2</span> Fonctions continues par
+morceaux</a></li>
+</ul></li>
+<li><a href="#étude-de-x-mapsto-int_ax-ftdt"
+id="toc-étude-de-x-mapsto-int_ax-ftdt"><span
+class="toc-section-number">3</span> Étude de <span
+class="math inline">\(x \mapsto \int_a^x f(t)dt\)</span></a>
+<ul>
+<li><a href="#continuité-dérivation"
+id="toc-continuité-dérivation"><span
+class="toc-section-number">3.1</span> Continuité, dérivation</a></li>
+<li><a href="#intégration-par-parties.-changement-de-variables"
+id="toc-intégration-par-parties.-changement-de-variables"><span
+class="toc-section-number">3.2</span> Intégration par parties.
+Changement de variables</a></li>
+<li><a href="#suites-et-séries-de-fonctions"
+id="toc-suites-et-séries-de-fonctions"><span
+class="toc-section-number">3.3</span> Suites et séries de
+fonctions</a></li>
+</ul></li>
+<li><a href="#inégalité-des-accroissements-finis.-formules-de-taylor"
+id="toc-inégalité-des-accroissements-finis.-formules-de-taylor"><span
+class="toc-section-number">4</span> Inégalité des accroissements finis.
+Formules de Taylor</a>
+<ul>
+<li><a href="#accroissements-finis" id="toc-accroissements-finis"><span
+class="toc-section-number">4.1</span> Accroissements finis</a></li>
+<li><a href="#taylor-avec-reste-intégral.-inégalité-de-taylor-lagrange"
+id="toc-taylor-avec-reste-intégral.-inégalité-de-taylor-lagrange"><span
+class="toc-section-number">4.2</span> Taylor avec reste intégral.
+Inégalité de Taylor-Lagrange</a></li>
+<li><a href="#taylor-young" id="toc-taylor-young"><span
+class="toc-section-number">4.3</span> Taylor-Young</a></li>
+</ul></li>
+<li><a href="#rappels-sur-les-fonctions-de-mathbbr-dans-mathbbr"
+id="toc-rappels-sur-les-fonctions-de-mathbbr-dans-mathbbr"><span
+class="toc-section-number">5</span> Rappels sur les fonctions de <span
+class="math inline">\(\mathbb{R}\)</span> dans <span
+class="math inline">\(\mathbb{R}\)</span></a>
+<ul>
+<li><a href="#extrema-locaux" id="toc-extrema-locaux"><span
+class="toc-section-number">5.1</span> Extrema locaux</a></li>
+<li><a href="#rolle.-égalité-des-accroissements-finis"
+id="toc-rolle.-égalité-des-accroissements-finis"><span
+class="toc-section-number">5.2</span> Rolle. Égalité des accroissements
+finis</a></li>
+<li><a href="#variations" id="toc-variations"><span
+class="toc-section-number">5.3</span> Variations</a></li>
+<li><a href="#réciproque" id="toc-réciproque"><span
+class="toc-section-number">5.4</span> Réciproque</a></li>
+</ul></li>
+</ul>
+</nav>
+<h1 class="unnumbered" id="cadre-du-chapitre">Cadre du chapitre</h1>
+<p>On étudie ici des fonctions d’une variable réelle et à valeurs
+vectorielles, plus précisément des fonctions de la forme <span
+class="math inline">\(f : t \in I \mapsto f(t) \in E,\)</span> avec
+<span class="math inline">\(I\)</span> intervalle de <span
+class="math inline">\(\mathbb{R}\)</span> et <span
+class="math inline">\((E,\left\|\cdot\right\|)\)</span> un <span
+class="math inline">\(\mathbb{K}\)</span>-espace normé de dimension
+finie (avec <span class="math inline">\(\mathbb{K}= \mathbb{R}\)</span>
+ou <span class="math inline">\(\mathbb{K}= \mathbb{C}\)</span>).</p>
+<h1 data-number="1" id="dérivation"><span
+class="header-section-number">1</span> Dérivation</h1>
+<h2 data-number="1.1" id="dérivée-première"><span
+class="header-section-number">1.1</span> Dérivée première</h2>
+<div class="wrem">
+<p>Pour <span class="math inline">\(t \in I\)</span> différent de <span
+class="math inline">\(a,\)</span> la quantité <span
+class="math inline">\(\frac{1}{t-a} \cdot (f(t)-f(a)),\)</span>
+usuellement notée <span
+class="math inline">\(\frac{f(t)-f(a)}{t-a},\)</span> est un vecteur de
+<span class="math inline">\(E.\)</span> Remarquons que ce quotient
+n’aurait aucun sens avec une fonction dont la variable est
+vectorielle.</p>
+</div>
+<div class="wdefi">
+<p>Soit <span class="math inline">\(a \in I.\)</span> On dit que <span
+class="math inline">\(f\)</span> est dérivable en <span
+class="math inline">\(a\)</span> si et seulement si <span
+class="math inline">\(\frac{f(t)-f(a)}{t-a}\)</span> converge quand
+<span class="math inline">\(t\)</span> tend vers <span
+class="math inline">\(a.\)</span> Dans ce cas, la limite est notée <span
+class="math inline">\(f&#39;(a)\)</span> et appelée dérivée de <span
+class="math inline">\(f\)</span> en <span
+class="math inline">\(a.\)</span> Cet élément <span
+class="math inline">\(f&#39;(a)\)</span> est un vecteur de <span
+class="math inline">\(E.\)</span> La fonction <span
+class="math inline">\(f&#39;\)</span> ainsi définie s’appelle la dérivée
+de <span class="math inline">\(f.\)</span> C’est encore une fonction à
+valeurs dans <span class="math inline">\(E.\)</span></p>
+</div>
+<div class="wrem">
+<p><span class="math inline">\(f&#39;(a)\)</span> peut aussi s’écrire
+comme la limite quand <span class="math inline">\(h\)</span> tend vers
+<span class="math inline">\(0\)</span> de <span
+class="math inline">\(\frac{f(a+h)-f(a)}{h}.\)</span></p>
+</div>
+<div class="wprop">
+<p><span class="math inline">\(f\)</span> dérivable en <span
+class="math inline">\(a \iff f\)</span> admet en <span
+class="math inline">\(a\)</span> un D.L. à l’ordre <span
+class="math inline">\(1.\)</span> De plus, dans ce cas, le D.L. est
+<span class="math inline">\(f(t) = f(a) + (t-a)f&#39;(a) +
+\underset{t\to a}{o}(t-a),\)</span> <span class="math inline">\(f(a+h) =
+f(a) + hf&#39;(a) + \underset{h\to 0}{o}(h).\)</span></p>
+</div>
+<div class="wprop">
+<p><span class="math inline">\(f\)</span> dérivable en <span
+class="math inline">\(a \Longrightarrow f\)</span> continue en <span
+class="math inline">\(a.\)</span> Réciproque fausse.</p>
+</div>
+<div class="wrem">
+<ul>
+<li><p>On définit de même la dérivabilité à droite ou à gauche en <span
+class="math inline">\(a\)</span> en remplaçant limite quand <span
+class="math inline">\(t\)</span> tend vers <span
+class="math inline">\(a\)</span> par limite quand <span
+class="math inline">\(t\)</span> tend vers <span
+class="math inline">\(a^+\)</span> ou vers <span
+class="math inline">\(a^-.\)</span> Notations <span
+class="math inline">\(f_d&#39;(a)\)</span> et <span
+class="math inline">\(f_g&#39;(a).\)</span></p></li>
+<li><p>On remarquera que, si <span class="math inline">\(a\)</span> est
+un point intérieur à <span class="math inline">\(I,\)</span> la
+dérivabilité de <span class="math inline">\(f\)</span> en <span
+class="math inline">\(a\)</span> équivaut à la dérivabilité à droite et
+à gauche en <span class="math inline">\(a\)</span> avec, de plus, <span
+class="math inline">\(f_d&#39;(a) = f_g&#39;(a).\)</span></p></li>
+<li><p>On notera également que, si <span
+class="math inline">\(f\)</span> est dérivable à droite en <span
+class="math inline">\(a,\)</span> alors <span
+class="math inline">\(f\)</span> est continue à droite en <span
+class="math inline">\(a,\)</span> et donc, si <span
+class="math inline">\(f\)</span> est dérivable à droite et à gauche en
+<span class="math inline">\(a,\)</span> alors <span
+class="math inline">\(f\)</span> est continue en <span
+class="math inline">\(a.\)</span></p></li>
+</ul>
+</div>
+<div class="wprop">
+<p><span class="math inline">\(f\)</span> et <span
+class="math inline">\(g\)</span> dérivables en <span
+class="math inline">\(a \Longrightarrow \lambda f + \mu g\)</span>
+dérivable en <span class="math inline">\(a\)</span> et <span
+class="math inline">\((\lambda f + \mu g)&#39;(a) = \lambda f&#39;(a) +
+\mu g&#39;(a).\)</span></p>
+</div>
+<div class="wprop">
+<p>Soit <span class="math inline">\(u \in \mathscr{L}(E,F).\)</span> Si
+<span class="math inline">\(f\)</span> est dérivable en <span
+class="math inline">\(a,\)</span> alors <span class="math inline">\(u
+\circ f\)</span> est dérivable en <span class="math inline">\(a\)</span>
+et <span class="math inline">\((u \circ f)&#39;(a) =
+u(f&#39;(a)).\)</span></p>
+</div>
+<div class="wprop">
+<p>Soit <span class="math inline">\(\mathscr{B}=
+(u_1,\ldots,u_n)\)</span> une base de <span
+class="math inline">\(E.\)</span> On écrit <span
+class="math inline">\(f(t)\)</span> sous la forme <span
+class="math inline">\(f_1(t)u_1 + \ldots + f_n(t)u_n.\)</span> Alors,
+<span class="math inline">\(f\)</span> dérivable en <span
+class="math inline">\(a \iff \forall j, f_j\)</span> dérivable en <span
+class="math inline">\(a,\)</span> et, dans ce cas, <span
+class="math inline">\(f&#39;(a) = f_1&#39;(a)u_1 + \ldots +
+f_n&#39;(a)u_n.\)</span></p>
+</div>
+<div class="wprop">
+<p>Soit <span class="math inline">\(f : I \to \mathbb{K}.\)</span> On
+suppose <span class="math inline">\(f\)</span> dérivable en <span
+class="math inline">\(a\)</span> et <span class="math inline">\(f(a)
+\neq 0.\)</span> Alors <span class="math inline">\(\frac{1}{f}\)</span>
+est dérivable en <span class="math inline">\(a\)</span> et de dérivée en
+<span class="math inline">\(a\)</span> égale à <span
+class="math inline">\(-\frac{f&#39;(a)}{f^2(a)}.\)</span></p>
+</div>
+<div class="wprop">
+<p>Soit <span class="math inline">\(f : I \to \mathbb{R}.\)</span> Soit
+<span class="math inline">\(g : J \to E,\)</span> avec <span
+class="math inline">\(J\)</span> intervalle de <span
+class="math inline">\(\mathbb{R}\)</span> qui contient <span
+class="math inline">\(f(I).\)</span> Si <span
+class="math inline">\(f\)</span> est dérivable en <span
+class="math inline">\(a\)</span> et si <span
+class="math inline">\(g\)</span> est dérivable en <span
+class="math inline">\(f(a),\)</span> alors <span class="math inline">\(g
+\circ f\)</span> est dérivable en <span class="math inline">\(a\)</span>
+et de dérivée en <span class="math inline">\(a\)</span> égale à <span
+class="math inline">\(f&#39;(a)g&#39;(f(a)).\)</span></p>
+</div>
+<div class="wprop">
+<p>Soit <span class="math inline">\(\phi : E_1 \times \ldots \times E_n
+\to F\)</span> une application <span
+class="math inline">\(n\)</span>-linéaire. Soient <span
+class="math inline">\(f_1 : I \to E_1, \ldots, f_n : I \to E_n.\)</span>
+Si, pour tout <span class="math inline">\(j,\)</span> <span
+class="math inline">\(f_j\)</span> est dérivable en <span
+class="math inline">\(a,\)</span> alors la fonction <span
+class="math inline">\(t \in I \mapsto
+\phi(f_1(t),\ldots,f_n(t))\)</span> (usuellement notée <span
+class="math inline">\(\phi(f_1,\ldots,f_n)\)</span>) est dérivable en
+<span class="math inline">\(a,\)</span> et de dérivée en <span
+class="math inline">\(a\)</span> égale à <span
+class="math inline">\(\phi(f_1&#39;(a),f_2(a),\ldots,f_n(a)) + \ldots +
+\phi(f_1(a),\ldots,f_{n-1}(a),f_n&#39;(a))\)</span> (une somme de <span
+class="math inline">\(n\)</span> termes, avec, dans le <span
+class="math inline">\(k\)</span>-ième, <span
+class="math inline">\(f_k&#39;(a)\)</span> à la place de <span
+class="math inline">\(f_k(a)\)</span>).</p>
+</div>
+<div class="wprop">
+<p>Soit <span class="math inline">\((E,\langle \cdot,\cdot\rangle
+)\)</span> un espace préhilbertien réel. Soient <span
+class="math inline">\(f : I \to E\)</span> et <span
+class="math inline">\(g : I \to E.\)</span> Si <span
+class="math inline">\(f\)</span> et <span
+class="math inline">\(g\)</span> sont dérivables en <span
+class="math inline">\(a\)</span> alors la fonction <span
+class="math inline">\(\langle f , g\rangle  : t \in I \mapsto \langle
+f(t) , g(t)\rangle  \in \mathbb{R}\)</span> est dérivable en <span
+class="math inline">\(a,\)</span> de dérivée en <span
+class="math inline">\(a\)</span> égale à <span
+class="math inline">\(\langle f&#39;(a) , g(a)\rangle  + \langle f(a) ,
+g&#39;(a)\rangle .\)</span> De même, la fonction <span
+class="math inline">\(t \in I \mapsto \left\|f(t)\right\|^2\)</span> est
+dérivable en <span class="math inline">\(a,\)</span> de dérivée en <span
+class="math inline">\(a\)</span> égale à <span
+class="math inline">\(2\langle f&#39;(a) , f(a)\rangle .\)</span></p>
+</div>
+<div class="wrem">
+<p>Avec les notations précédentes, si, de plus, <span
+class="math inline">\(f(a) \neq 0,\)</span> alors la fonction <span
+class="math inline">\(t \in I \mapsto \left\|f(t)\right\|\)</span> est
+dérivable en <span class="math inline">\(a,\)</span> de dérivée en <span
+class="math inline">\(a\)</span> égale à <span
+class="math inline">\(\frac{\langle f&#39;(a) , f(a)\rangle
+}{\left\|f(a)\right\|}.\)</span></p>
+</div>
+<div class="wprop">
+<p>Soit <span class="math inline">\(f : I \to E\)</span> dérivable.
+Alors <span class="math inline">\(f&#39; = 0 \iff f\)</span> constante
+sur <span class="math inline">\(I.\)</span></p>
+</div>
+<div class="wrem">
+<p>Deux primitives d’une même fonction sur un intervalle <span
+class="math inline">\(I\)</span> diffèrent d’une constante.</p>
+</div>
+<h2 data-number="1.2" id="dérivées-successives"><span
+class="header-section-number">1.2</span> Dérivées successives</h2>
+<div class="wdefi">
+<p>On pose <span class="math inline">\(f^{(0)} = f\)</span> et <span
+class="math inline">\(f^{(1)} = f&#39;.\)</span> On définit alors <span
+class="math inline">\(f^{(k)}\)</span> par récurrence sur <span
+class="math inline">\(k.\)</span> On dit que <span
+class="math inline">\(f\)</span> est <span
+class="math inline">\(k\)</span> fois dérivable en <span
+class="math inline">\(a\)</span> si et seulement si <span
+class="math inline">\(f^{(k-1)}\)</span> est dérivable en <span
+class="math inline">\(a,\)</span> si <span
+class="math inline">\(\frac{f^{(k-1)}(t)-f^{(k-1)}(a)}{t-a}\)</span>
+converge quand <span class="math inline">\(t\)</span> tend vers <span
+class="math inline">\(a.\)</span> Dans ce cas, la limite est notée <span
+class="math inline">\(f^{(k)}(a).\)</span> C’est un vecteur de <span
+class="math inline">\(E,\)</span> appelé dérivée <span
+class="math inline">\(k\)</span>-ième de <span
+class="math inline">\(f\)</span> en <span
+class="math inline">\(a.\)</span> La fonction <span
+class="math inline">\(f^{(k)}\)</span> s’appelle la dérivée <span
+class="math inline">\(k\)</span>-ième de <span
+class="math inline">\(f.\)</span> C’est encore une fonction à valeurs
+dans <span class="math inline">\(E.\)</span></p>
+</div>
+<div class="wdefi">
+<p>On dit que <span class="math inline">\(f\)</span> est de classe <span
+class="math inline">\(\mathscr{C}^k\)</span> sur <span
+class="math inline">\(I\)</span> si et seulement si <span
+class="math inline">\(f^{(k)}\)</span> est définie en tout point de
+<span class="math inline">\(I\)</span> et est continue. On dit que <span
+class="math inline">\(f\)</span> est de classe <span
+class="math inline">\(\mathscr{C}^\infty\)</span> sur <span
+class="math inline">\(I\)</span> si et seulement si elle est de classe
+<span class="math inline">\(\mathscr{C}^k\)</span> pour tout <span
+class="math inline">\(k.\)</span> Notations <span
+class="math inline">\(\mathscr{C}^k(I,E),\)</span> <span
+class="math inline">\(\mathscr{C}^\infty(I,E).\)</span> On a évidemment,
+pour <span class="math inline">\(k \geq 1,\)</span> <span
+class="math inline">\(\mathscr{C}^k(I,E) \subset
+\mathscr{C}^{k-1}(I,E).\)</span></p>
+</div>
+<div class="wrem">
+<p>Une fonction peut être dérivable sans être de classe <span
+class="math inline">\(\mathscr{C}^1.\)</span> C’est par exemple le cas
+de la fonction <span class="math inline">\(f : t \neq 0 \mapsto t^2
+\sin\frac{1}{t}\)</span> et <span class="math inline">\(0 \mapsto
+0.\)</span></p>
+</div>
+<div class="wprop">
+<p>Soit <span class="math inline">\(k \in \mathbb{N}^{\star}.\)</span>
+On a les propriétés suivantes.</p>
+<ul>
+<li><p><span class="math inline">\(\mathscr{C}^k(I,E)\)</span> est un
+<span class="math inline">\(\mathbb{K}\)</span>-espace vectoriel et
+<span class="math inline">\((\lambda f + \mu g)^{(k)} = \lambda f^{(k)}
++ \mu g^{(k)}.\)</span></p></li>
+<li><p>Si <span class="math inline">\(f \in \mathscr{C}^k(I,E)\)</span>
+et si <span class="math inline">\(u \in \mathscr{L}(E,F),\)</span> alors
+<span class="math inline">\(u \circ f \in \mathscr{C}^k(I,F)\)</span> et
+<span class="math inline">\((u \circ f)^{(k)} = u \circ
+f^{(k)}.\)</span></p></li>
+<li><p>Si <span class="math inline">\((u_1,\ldots,u_n)\)</span> est une
+base de <span class="math inline">\(E,\)</span> et si on écrit <span
+class="math inline">\(f(t) = f_1(t)u_1 + \ldots + f_n(t)u_n,\)</span>
+alors on a <span class="math inline">\(f \in \mathscr{C}^k(I,E) \iff
+\forall j, f_j \in \mathscr{C}^k(I,\mathbb{K})\)</span> et, dans ce cas,
+<span class="math inline">\(f^{(k)} : t \mapsto f_1^{(k)}(t)u_1 + \ldots
++ f_n^{(k)}(t)u_n.\)</span></p></li>
+<li><p>Soit <span class="math inline">\(\phi : E_1 \times \ldots \times
+E_n \to F\)</span> une application <span
+class="math inline">\(n\)</span>-linéaire. Soient <span
+class="math inline">\(f_1 : I \to E_1, \ldots, f_n : I \to E_n.\)</span>
+Si <span class="math inline">\(\forall j, f_j \in
+\mathscr{C}^k(I,E_j),\)</span> alors <span
+class="math inline">\(\phi(f_1,\ldots,f_n) \in
+\mathscr{C}^k(I,F).\)</span> Si <span class="math inline">\(n =
+2,\)</span> on a de plus la formule de Leibniz <span
+class="math inline">\((\phi(f_1,f_2))^{(k)} = \sum_{j=0}^k \binom{k}{j}
+\phi(f_1^{(j)}, f_2^{(k-j)}).\)</span></p></li>
+<li><p><span class="math inline">\(\mathscr{C}^k(I,\mathbb{K})\)</span>
+est une <span
+class="math inline">\(\mathbb{K}\)</span>-algèbre.</p></li>
+<li><p>Si <span class="math inline">\(f \in
+\mathscr{C}^k(I,\mathbb{K})\)</span> et ne s’annule pas, alors <span
+class="math inline">\(\frac{1}{f} \in
+\mathscr{C}^k(I,\mathbb{K}).\)</span></p></li>
+<li><p>Si <span class="math inline">\(f \in
+\mathscr{C}^k(I,\mathbb{R})\)</span> et si <span class="math inline">\(g
+\in \mathscr{C}^k(J,E),\)</span> avec <span class="math inline">\(f(I)
+\subset J\)</span> alors <span class="math inline">\(g \circ f \in
+\mathscr{C}^k(I,E).\)</span></p></li>
+<li><p>Si <span class="math inline">\((E,\langle \cdot,\cdot\rangle
+)\)</span> est un espace préhilbertien réel, et si <span
+class="math inline">\(f\)</span> et <span
+class="math inline">\(g\)</span> sont dans <span
+class="math inline">\(\mathscr{C}^k(I,E),\)</span> alors la fonction
+<span class="math inline">\(\langle f , g\rangle\)</span> (<span
+class="math inline">\(t \in I \mapsto \langle f(t) , g(t)\rangle  \in
+\mathbb{R}\)</span>) est dans <span
+class="math inline">\(\mathscr{C}^k(I,\mathbb{R})\)</span> (et on peut
+appliquer Leibniz).</p></li>
+</ul>
+</div>
+<div class="wprop">
+<p>On a les mêmes propriétés de stabilité avec les fonctions de classe
+<span class="math inline">\(\mathscr{C}^\infty.\)</span></p>
+</div>
+<div class="wdefi">
+<p>Soit <span class="math inline">\(f : [a,b]\to E.\)</span> Soit <span
+class="math inline">\(p \in \mathbb{N}\)</span> ou <span
+class="math inline">\(\infty.\)</span> On dit que <span
+class="math inline">\(f\)</span> est de classe <span
+class="math inline">\(\mathscr{C}^p\)</span> par morceaux sur <span
+class="math inline">\([a,b]\)</span> si et seulement si il existe une
+subdivision <span class="math inline">\(a_0 = a &lt; \ldots &lt; a_n =
+b\)</span> telle que, <span class="math inline">\(\forall j,\)</span> la
+restriction de <span class="math inline">\(f\)</span> à <span
+class="math inline">\(\left]a_j,a_{j+1}\right[\)</span> se prolonge en
+une fonction de classe <span
+class="math inline">\(\mathscr{C}^p\)</span> sur <span
+class="math inline">\(\left[a_j,a_{j+1}\right],\)</span> ce qui équivaut
+à dire que cette restriction est elle-même de classe <span
+class="math inline">\(\mathscr{C}^p\)</span> et que, pour <span
+class="math inline">\(0 \leq k \leq p,\)</span> <span
+class="math inline">\(f^{(k)}\)</span> converge à la fois en <span
+class="math inline">\(a_j^+\)</span> et en <span
+class="math inline">\(a_{j+1}^-.\)</span> Une telle subdivision est dite
+adaptée à <span class="math inline">\(f.\)</span></p>
+</div>
+<div class="wrem">
+<ul>
+<li><p>Si, de plus, <span class="math inline">\(f\)</span> est continue,
+cela signifie simplement que, pour tout <span
+class="math inline">\(j,\)</span> la restriction de <span
+class="math inline">\(f\)</span> au segment <span
+class="math inline">\(\left[a_j,a_{j+1}\right]\)</span> est de classe
+<span class="math inline">\(\mathscr{C}^p.\)</span></p></li>
+<li><p>Toute subdivision plus fine qu’une subdivision adaptée à <span
+class="math inline">\(f\)</span> l’est encore.</p></li>
+</ul>
+</div>
+<div class="wdefi">
+<p>Soit <span class="math inline">\(f : I \to E.\)</span> On dit que
+<span class="math inline">\(f\)</span> est de classe <span
+class="math inline">\(\mathscr{C}^p\)</span> par morceaux sur <span
+class="math inline">\(I\)</span> si et seulement si <span
+class="math inline">\(\forall a &lt; b\)</span> dans <span
+class="math inline">\(I,\)</span> la restriction de <span
+class="math inline">\(f\)</span> à <span
+class="math inline">\([a,b]\)</span> est de classe <span
+class="math inline">\(\mathscr{C}^p\)</span> par morceaux. Notation
+<span
+class="math inline">\(\mathscr{C}_{\mathrm{m}}^p(I,E).\)</span></p>
+</div>
+<div class="wprop">
+<p><span class="math inline">\(\mathscr{C}_{\mathrm{m}}^p(I,E)\)</span>
+est un <span class="math inline">\(\mathbb{K}\)</span>-espace vectoriel
+et <span
+class="math inline">\(\mathscr{C}_{\mathrm{m}}^p(I,\mathbb{K})\)</span>
+est une <span class="math inline">\(\mathbb{K}\)</span>-algèbre.</p>
+</div>
+<h1 data-number="2" id="intégrale-sur-un-segment"><span
+class="header-section-number">2</span> Intégrale sur un segment</h1>
+<h2 data-number="2.1" id="fonctions-en-escalier"><span
+class="header-section-number">2.1</span> Fonctions en escalier</h2>
+<div class="wdefi">
+<p>Soit <span class="math inline">\(f : [a,b]\to E\)</span> une fonction
+en escalier. Soit <span class="math inline">\(a_0 = a &lt; \ldots &lt;
+a_p = b\)</span> une subdivision adaptée (la restriction de <span
+class="math inline">\(f\)</span> à <span
+class="math inline">\(\left]a_j,a_{j+1}\right[\)</span> est constante
+égale à <span class="math inline">\(k_j \in E\)</span>). La quantité
+<span class="math inline">\(\sum_{j=0}^{p-1} (a_{j+1}-a_j)k_j\)</span>
+ne dépend pas de la subdivision adaptée, est appelée intégrale de <span
+class="math inline">\(f\)</span> sur <span
+class="math inline">\([a,b]\)</span> et notée <span
+class="math inline">\(\int_{[a,b]} f\)</span> ou encore intégrale de
+<span class="math inline">\(f\)</span> entre <span
+class="math inline">\(a\)</span> et <span
+class="math inline">\(b\)</span> et notée <span
+class="math inline">\(\int_a^b f(t)dt\)</span> (ou <span
+class="math inline">\(\int_a^b f(x)dx\)</span>). C’est un vecteur de
+<span class="math inline">\(E.\)</span></p>
+</div>
+<div class="wrem">
+<ul>
+<li><p>Toute subdivision plus fine qu’une subdivision adaptée à <span
+class="math inline">\(f\)</span> l’est encore.</p></li>
+<li><p>Si on modifie <span class="math inline">\(f\)</span> en un nombre
+fini de points, l’intégrale de <span class="math inline">\(f\)</span>
+n’est pas modifiée.</p></li>
+</ul>
+</div>
+<div class="wprop">
+<p>On a, pour <span class="math inline">\(f\)</span> et <span
+class="math inline">\(g\)</span> en escalier, les propriétés
+suivantes.</p>
+<ul>
+<li><p><span class="math inline">\(\int_a^b (\lambda f(t) + \mu g(t))dt
+= \lambda \int_a^b f(t)dt + \mu \int_a^b g(t)dt.\)</span></p></li>
+<li><p>Si <span class="math inline">\(u \in \mathscr{L}(E,F),\)</span>
+alors <span class="math inline">\(\int_a^b u(f(t))dt = u\left(\int_a^b
+f(t)dt\right).\)</span></p></li>
+<li><p><span class="math inline">\(\left\|\int_a^b f(t)dt\right\| \leq
+\int_a^b \left\|f(t)\right\|dt.\)</span></p></li>
+<li><p>Pour <span class="math inline">\(c \in ]a,b[,\)</span> <span
+class="math inline">\(\int_a^b f(t)dt = \int_a^c f(t)dt + \int_c^b
+f(t)dt.\)</span> On peut généraliser à un nombre fini de
+points.</p></li>
+<li><p><span class="math inline">\(f \geq 0\)</span> sur <span
+class="math inline">\([a,b]\Longrightarrow \int_a^b f(t)dt \geq
+0.\)</span> <span class="math inline">\(f \geq g\)</span> sur <span
+class="math inline">\([a,b]\Longrightarrow \int_a^b f(t)dt \geq \int_a^b
+g(t)dt.\)</span></p></li>
+</ul>
+</div>
+<h2 data-number="2.2" id="fonctions-continues-par-morceaux"><span
+class="header-section-number">2.2</span> Fonctions continues par
+morceaux</h2>
+<div class="wprop">
+<p>Soit <span class="math inline">\(f \in
+\mathscr{C}_{\mathrm{m}}([a,b],E).\)</span> Soit <span
+class="math inline">\((f_n)\)</span> une suite de fonctions en escalier
+qui converge uniformément vers <span class="math inline">\(f\)</span>
+sur <span class="math inline">\([a,b].\)</span> Alors la suite <span
+class="math inline">\(\left(\int_a^b f_n(t)dt\right)\)</span> converge
+dans <span class="math inline">\(E\)</span> vers une limite qui ne
+dépend pas de la suite <span class="math inline">\((f_n)\)</span>
+choisie. Cette limite est appelée intégrale de <span
+class="math inline">\(f\)</span> sur <span
+class="math inline">\([a,b],\)</span> et notée <span
+class="math inline">\(\int_{[a,b]} f,\)</span> ou intégrale de <span
+class="math inline">\(f\)</span> entre <span
+class="math inline">\(a\)</span> et <span
+class="math inline">\(b\)</span> et notée <span
+class="math inline">\(\int_a^b f(t)dt\)</span> (ou <span
+class="math inline">\(\int_a^b f(x)dx\)</span>). C’est un vecteur de
+<span class="math inline">\(E.\)</span></p>
+</div>
+<div class="wrem">
+<p>Si on modifie <span class="math inline">\(f\)</span> en un nombre
+fini de points, l’intégrale de <span class="math inline">\(f\)</span>
+n’est pas modifiée.</p>
+</div>
+<div class="wprop">
+<p>On a, pour <span class="math inline">\(f\)</span> et <span
+class="math inline">\(g\)</span> continues par morceaux, les propriétés
+suivantes.</p>
+<ul>
+<li><p><span class="math inline">\(\int_a^b (\lambda f(t) + \mu g(t))dt
+= \lambda \int_a^b f(t)dt + \mu \int_a^b g(t)dt.\)</span></p></li>
+<li><p>Si <span class="math inline">\(u \in \mathscr{L}(E,F),\)</span>
+alors <span class="math inline">\(\int_a^b u(f(t))dt = u\left(\int_a^b
+f(t)dt\right).\)</span></p></li>
+<li><p>Soit <span class="math inline">\((u_1,\ldots,u_n)\)</span> une
+base de <span class="math inline">\(E.\)</span> Si on écrit <span
+class="math inline">\(f(t) = f_1(t)u_1 + \ldots + f_n(t)u_n,\)</span>
+alors on a <span class="math inline">\(\int_a^b f(t)dt = \left(\int_a^b
+f_1(t)dt\right)u_1 + \ldots + \left(\int_a^b
+f_n(t)dt\right)u_n.\)</span></p></li>
+<li><p><span class="math inline">\(\left\|\int_a^b f(t)dt\right\| \leq
+\int_a^b \left\|f(t)\right\|dt.\)</span></p></li>
+<li><p>Pour <span class="math inline">\(c \in ]a,b[,\)</span> <span
+class="math inline">\(\int_a^b f(t)dt = \int_a^c f(t)dt + \int_c^b
+f(t)dt.\)</span> On peut généraliser à un nombre fini de
+points.</p></li>
+<li><p><span class="math inline">\(f \geq 0\)</span> sur <span
+class="math inline">\([a,b]\Longrightarrow \int_a^b f(t)dt \geq
+0.\)</span> <span class="math inline">\(f \geq g\)</span> sur <span
+class="math inline">\([a,b]\Longrightarrow \int_a^b f(t)dt \geq \int_a^b
+g(t)dt.\)</span></p></li>
+</ul>
+</div>
+<div class="wrem">
+<ul>
+<li><p>Si <span class="math inline">\(f\)</span> est positive sur <span
+class="math inline">\([a,b]\)</span> et si <span
+class="math inline">\(\left[c,d\right] \subset [a,b]\)</span> alors
+<span class="math inline">\(\int_c^d f(t)dt \leq \int_a^b
+f(t)dt.\)</span></p></li>
+<li><p>L’application <span class="math inline">\(f \in
+\mathscr{C}_{\mathrm{m}}([a,b],E) \mapsto \int_a^b f(t)dt \in E\)</span>
+est linéaire et continue pour <span
+class="math inline">\(\left\|\cdot\right\|_\infty,\)</span> car <span
+class="math inline">\(\left\|\int_a^b f(t)dt\right\| \leq \int_a^b
+\left\|f(t)\right\|dt \leq
+(b-a)\left\|f\right\|_\infty.\)</span></p></li>
+</ul>
+</div>
+<div class="wprop">
+<p>Soit <span class="math inline">\(f : [a,b]\to \mathbb{R}\)</span>
+continue par morceaux et positive. Alors <span
+class="math inline">\(\int_a^b f(t)dt = 0 \iff f\)</span> nulle en tout
+point où elle est continue. Donc, si <span
+class="math inline">\(f\)</span> est continue et positive, on a <span
+class="math inline">\(\int_a^b f(t)dt = 0 \iff f = 0.\)</span></p>
+</div>
+<div class="wrem">
+<ul>
+<li><p><span class="math inline">\(f &gt; 0\)</span> sur <span
+class="math inline">\([a,b]\Longrightarrow \int_a^b f(t)dt &gt;
+0.\)</span></p></li>
+<li><p>L’application <span class="math inline">\(f \in
+\mathscr{C}_{\mathrm{m}}([a,b],E) \mapsto \int_a^b
+\left\|f(t)\right\|dt\)</span> est une semi-norme sur <span
+class="math inline">\(\mathscr{C}_{\mathrm{m}}([a,b],E),\)</span> et une
+norme sur <span class="math inline">\(\mathscr{C}([a,b],E).\)</span>
+Elle est usuellement notée <span
+class="math inline">\(\left\|\cdot\right\|_1.\)</span></p></li>
+</ul>
+</div>
+<div class="wprop">
+<p>Soit <span class="math inline">\((f_n)\)</span> une suite de
+fonctions continues par morceaux de <span
+class="math inline">\([a,b]\)</span> dans <span
+class="math inline">\(E.\)</span> Si <span
+class="math inline">\((f_n)\)</span> converge uniformément vers <span
+class="math inline">\(f\)</span> sur <span
+class="math inline">\([a,b]\)</span> et si <span
+class="math inline">\(f\)</span> est continue par morceaux sur <span
+class="math inline">\([a,b],\)</span> alors <span
+class="math inline">\(\int_a^b f_n(t)dt\)</span> tend vers <span
+class="math inline">\(\int_a^b f(t)dt.\)</span></p>
+</div>
+<div class="wprop">
+<p>Soit <span class="math inline">\(\sum f_n\)</span> une série de
+fonctions continues par morceaux de <span
+class="math inline">\([a,b]\)</span> dans <span
+class="math inline">\(E.\)</span> Si la série de fonctions <span
+class="math inline">\(\sum f_n\)</span> converge uniformément sur <span
+class="math inline">\([a,b]\)</span> et si la fonction somme <span
+class="math inline">\(S\)</span> est continue par morceaux sur <span
+class="math inline">\([a,b],\)</span> alors <span
+class="math inline">\(\int_a^b S(t)dt = \sum_{n=0}^{\infty} \int_a^b
+f_n(t)dt.\)</span></p>
+</div>
+<div class="wrem">
+<p>Dans les deux énoncés précédents, la convergence simple ne suffit
+pas.</p>
+</div>
+<div class="wprop">
+<p>Soit <span class="math inline">\(f \in
+\mathscr{C}_{\mathrm{m}}([a,b],E).\)</span> Alors <span
+class="math inline">\(\frac{b-a}{n} \sum_{k=0}^{n-1} f\left(a +
+k\frac{b-a}{n}\right)\)</span> tend vers <span
+class="math inline">\(\int_a^b f(t)dt.\)</span></p>
+</div>
+<div class="wrem">
+<ul>
+<li><p><span class="math inline">\(\frac{b-a}{n} \sum_{k=0}^{n-1}
+f\left(a + k\frac{b-a}{n}\right)\)</span> est appelée une somme de
+Riemann de <span class="math inline">\(f.\)</span></p></li>
+<li><p><span class="math inline">\(\frac{1}{n} \sum_{k=0}^{n-1} f\left(a
++ k\frac{b-a}{n}\right)\)</span> est un barycentre à coefficients
+positifs (et même un isobarycentre) des valeurs prises par <span
+class="math inline">\(f\)</span> sur les points <span
+class="math inline">\(a_k = a + k\frac{b-a}{n}\)</span> avec <span
+class="math inline">\(0 \leq k \leq n-1.\)</span> Cet isobarycentre tend
+vers la valeur moyenne de <span class="math inline">\(f\)</span> sur
+<span class="math inline">\([a,b],\)</span> vers <span
+class="math inline">\(\frac{1}{b-a}\int_a^b f(t)dt.\)</span></p></li>
+<li><p>On a un résultat analogue avec <span
+class="math inline">\(\frac{b-a}{n} \sum_{k=1}^{n} f\left(a +
+k\frac{b-a}{n}\right)\)</span> ou <span
+class="math inline">\(\frac{b-a}{n} \sum_{k=1}^{n-1} f\left(a +
+k\frac{b-a}{n}\right)\)</span> ou également avec <span
+class="math inline">\(\frac{b-a}{n} \sum_{k=0}^{n} f\left(a +
+k\frac{b-a}{n}\right).\)</span></p></li>
+</ul>
+</div>
+<div class="wexoc">
+<p>On appelle somme de Riemann de <span class="math inline">\(f\)</span>
+sur <span class="math inline">\([a,b]\)</span> toute somme <span
+class="math inline">\(S\)</span> de la forme <span
+class="math inline">\(\sum_{k=0}^{n-1} (a_{k+1}-a_k)f(c_k)\)</span> avec
+<span class="math inline">\(a_0 = a &lt; \ldots &lt; a_n = b\)</span>
+une subdivision de <span class="math inline">\([a,b]\)</span> et, pour
+tout <span class="math inline">\(k,\)</span> <span
+class="math inline">\(c_k\)</span> un point de <span
+class="math inline">\(\left[a_k,a_{k+1}\right].\)</span> Montrer que,
+pour tout <span class="math inline">\(\varepsilon &gt; 0,\)</span> il
+existe <span class="math inline">\(\eta &gt; 0\)</span> tel que, pour
+toute somme de Riemann <span class="math inline">\(S\)</span> vérifiant
+<span class="math inline">\(\max_{0 \leq k \leq n-1}(a_{k+1}-a_k) \leq
+\eta,\)</span> on a <span class="math inline">\(\left\|\int_a^b f(t)dt -
+S\right\| \leq \varepsilon.\)</span> On énonce parfois ce résultat sous
+la forme les sommes de Riemann de <span class="math inline">\(f\)</span>
+sur <span class="math inline">\([a,b]\)</span> tendent vers l’intégrale
+de <span class="math inline">\(f\)</span> sur <span
+class="math inline">\([a,b]\)</span> quand le pas de la subdivision tend
+vers <span class="math inline">\(0\)</span> (avec le pas égal à <span
+class="math inline">\(\max_{0 \leq k \leq
+n-1}(a_{k+1}-a_k)\)</span>).</p>
+</div>
+<div class="wrem">
+<p><span class="math inline">\(\frac{b-a}{n} \sum_{k=0}^{n-1} f\left(a +
+k\frac{b-a}{n}\right)\)</span> est donc bien une telle somme de Riemann
+de <span class="math inline">\(f,\)</span> associée à la subdivision
+régulière de <span class="math inline">\([a,b],\)</span> de pas <span
+class="math inline">\(\frac{b-a}{n}\)</span> <span
+class="math inline">\(a_k = a + k\frac{b-a}{n}\)</span> (et en prenant
+<span class="math inline">\(c_k = a_k\)</span>).</p>
+</div>
+<div class="wdefi">
+<p>Soit <span class="math inline">\(f \in
+\mathscr{C}_{\mathrm{m}}(I,E).\)</span> Pour <span
+class="math inline">\(a &lt; b\)</span> dans <span
+class="math inline">\(I,\)</span> on pose <span
+class="math inline">\(\int_b^a f(t)dt = -\int_a^b f(t)dt.\)</span> On
+pose également <span class="math inline">\(\int_a^a f(t)dt = 0\)</span>
+(le vecteur nul de <span class="math inline">\(E\)</span>).</p>
+</div>
+<div class="wrem">
+<ul>
+<li><p>La notation <span class="math inline">\(\int_a^b f(t)dt\)</span>
+a donc maintenant un sens quelle que soit la position de <span
+class="math inline">\(a\)</span> par rapport à <span
+class="math inline">\(b\)</span> dans <span
+class="math inline">\(I.\)</span> On l’appelle intégrale de <span
+class="math inline">\(f\)</span> entre <span
+class="math inline">\(a\)</span> et <span
+class="math inline">\(b.\)</span> Elle coïncide avec l’intégrale de
+<span class="math inline">\(f\)</span> sur <span
+class="math inline">\([a,b]\)</span> lorsque <span
+class="math inline">\(a &lt; b.\)</span></p></li>
+<li><p>Toutes les propriétés précédentes restent vraies, à deux
+exceptions près. La positivité et la croissance ne sont vraies que si
+<span class="math inline">\(a \leq b\)</span> et on a <span
+class="math inline">\(\left\|\int_a^b f(t)dt\right\| \leq
+\int_{\min(a,b)}^{\max(a,b)} \left\|f(t)\right\|dt.\)</span></p></li>
+</ul>
+</div>
+<div class="wprop">
+<p><strong>(Relation de Chasles)</strong> Soit <span
+class="math inline">\(f \in \mathscr{C}_{\mathrm{m}}(I,E).\)</span>
+Soient <span class="math inline">\(a,b,c \in I.\)</span> Alors, on a
+<span class="math inline">\(\int_a^b f(t)dt = \int_a^c f(t)dt + \int_c^b
+f(t)dt.\)</span> On peut généraliser à un nombre fini de points de <span
+class="math inline">\(I.\)</span></p>
+</div>
+<div class="wrem">
+<p>L’intérêt de cette formule est qu’on n’a pas à étudier les positions
+relatives des différents points.</p>
+</div>
+<h1 data-number="3" id="étude-de-x-mapsto-int_ax-ftdt"><span
+class="header-section-number">3</span> Étude de <span
+class="math inline">\(x \mapsto \int_a^x f(t)dt\)</span></h1>
+<p>Dans cette partie, <span class="math inline">\(f\)</span> désigne une
+fonction continue par morceaux de <span class="math inline">\(I\)</span>
+dans <span class="math inline">\(E.\)</span> Pour <span
+class="math inline">\(a\)</span> un point de <span
+class="math inline">\(I,\)</span> on note <span
+class="math inline">\(\phi_a : x \in I \mapsto \int_a^x f(t)dt \in
+E.\)</span> Remarquons que <span class="math inline">\(\phi_a\)</span>
+et <span class="math inline">\(\phi_b\)</span> diffèrent d’une constante
+(par Chasles).</p>
+<h2 data-number="3.1" id="continuité-dérivation"><span
+class="header-section-number">3.1</span> Continuité, dérivation</h2>
+<div class="wprop">
+<p>La fonction <span class="math inline">\(\phi_a\)</span> est continue.
+Elle est même lipschitzienne sur tout segment.</p>
+</div>
+<div class="wthm">
+<p>Si <span class="math inline">\(f\)</span> est continue alors <span
+class="math inline">\(\phi_a\)</span> est de classe <span
+class="math inline">\(\mathscr{C}^1\)</span> et de dérivée <span
+class="math inline">\(f.\)</span> C’est donc la primitive de <span
+class="math inline">\(f\)</span> nulle en <span
+class="math inline">\(a.\)</span> Si <span
+class="math inline">\(f\)</span> est de classe <span
+class="math inline">\(\mathscr{C}^k,\)</span> alors <span
+class="math inline">\(\phi_a\)</span> est de classe <span
+class="math inline">\(\mathscr{C}^{k+1}.\)</span> Si <span
+class="math inline">\(f\)</span> est de classe <span
+class="math inline">\(\mathscr{C}^\infty,\)</span> alors <span
+class="math inline">\(\phi_a\)</span> est de classe <span
+class="math inline">\(\mathscr{C}^\infty.\)</span></p>
+</div>
+<div class="wrem">
+<p>Cela signifie en particulier que, si <span
+class="math inline">\(f\)</span> est continue, alors <span
+class="math inline">\(\underset{h \to 0}{\lim}\text{ } \frac{1}{h}
+\int_x^{x+h} f(t)dt\)</span> est égale à <span
+class="math inline">\(f(x).\)</span></p>
+</div>
+<div class="wexoc">
+<p>Montrer que, si <span class="math inline">\(f\)</span> est seulement
+continue par morceaux, alors la fonction <span
+class="math inline">\(\phi_a\)</span> est dérivable à droite et à gauche
+en tout point <span class="math inline">\(x\)</span> de <span
+class="math inline">\(I.\)</span> De plus, la dérivée à droite de <span
+class="math inline">\(\phi_a\)</span> en <span
+class="math inline">\(x\)</span> est égale à <span
+class="math inline">\(\underset{ \to x^+}{\lim}\text{ } f\)</span> et la
+dérivée à gauche de <span class="math inline">\(\phi_a\)</span> en <span
+class="math inline">\(x\)</span> est égale à <span
+class="math inline">\(\underset{ \to x^-}{\lim}\text{ } f.\)</span></p>
+</div>
+<div class="wrem">
+<p>Soit <span class="math inline">\(f\)</span> continue et soit <span
+class="math inline">\(g\)</span> une primitive de <span
+class="math inline">\(f\)</span> sur <span
+class="math inline">\(I.\)</span> Alors <span class="math inline">\(g =
+\phi_a + g(a).\)</span></p>
+</div>
+<div class="wthm">
+<p>Soit <span class="math inline">\(f\)</span> continue et soit <span
+class="math inline">\(g\)</span> une primitive de <span
+class="math inline">\(f\)</span> sur <span
+class="math inline">\(I.\)</span> Alors, <span
+class="math inline">\(\forall a,b \in I,\)</span> <span
+class="math inline">\(\int_a^b f(t)dt = g(b) - g(a).\)</span></p>
+</div>
+<div class="wrem">
+<p>C’est le moyen essentiel de calcul des intégrales.</p>
+</div>
+<div class="wthm">
+<p>Soit <span class="math inline">\(f\)</span> de classe <span
+class="math inline">\(\mathscr{C}^1.\)</span> Alors, <span
+class="math inline">\(\forall a,b \in I,\)</span> <span
+class="math inline">\(\int_a^b f&#39;(t)dt = f(b) - f(a).\)</span></p>
+</div>
+<div class="wrem">
+<ul>
+<li><p>Cette formule permet d’obtenir des informations sur <span
+class="math inline">\(f\)</span> à partir d’informations sur <span
+class="math inline">\(f&#39;.\)</span></p></li>
+<li><p>Soient <span class="math inline">\(\alpha\)</span> et <span
+class="math inline">\(\beta\)</span> deux fonctions de <span
+class="math inline">\(A\)</span> dans <span
+class="math inline">\(I.\)</span> Soit <span class="math inline">\(\psi
+: x \in A \mapsto \int_{\alpha(x)}^{\beta(x)} f(t)dt.\)</span> On a donc
+<span class="math inline">\(\psi(x) = \phi_a(\beta(x)) -
+\phi_a(\alpha(x)).\)</span> En particulier, si <span
+class="math inline">\(\alpha\)</span> et <span
+class="math inline">\(\beta\)</span> sont continues, alors <span
+class="math inline">\(\psi\)</span> l’est aussi. Si <span
+class="math inline">\(\alpha\)</span> et <span
+class="math inline">\(\beta\)</span> sont de classe <span
+class="math inline">\(\mathscr{C}^1\)</span> et que <span
+class="math inline">\(f\)</span> est continue, alors <span
+class="math inline">\(\psi\)</span> est de classe <span
+class="math inline">\(\mathscr{C}^1\)</span> et <span
+class="math inline">\(\psi&#39;(x) = \beta&#39;(x)f(\beta(x)) -
+\alpha&#39;(x)f(\alpha(x)).\)</span></p></li>
+<li><p>Soit <span class="math inline">\(f\)</span> continue sur <span
+class="math inline">\(\mathbb{R}\)</span> et <span
+class="math inline">\(\tau\)</span>-périodique. Alors <span
+class="math inline">\(\int_x^{x+\tau} f(t)dt\)</span> ne dépend pas de
+<span class="math inline">\(x\)</span> (vaut <span
+class="math inline">\(\int_0^\tau f(t)dt\)</span>). Si <span
+class="math inline">\(g\)</span> est une primitive de <span
+class="math inline">\(f\)</span> sur <span
+class="math inline">\(\mathbb{R},\)</span> alors <span
+class="math inline">\(g\)</span> est <span
+class="math inline">\(\tau\)</span>-périodique si et seulement si <span
+class="math inline">\(\int_0^\tau f(t)dt = 0.\)</span></p></li>
+</ul>
+</div>
+<h2 data-number="3.2"
+id="intégration-par-parties.-changement-de-variables"><span
+class="header-section-number">3.2</span> Intégration par parties.
+Changement de variables</h2>
+<div class="wprop">
+<p>Soit <span class="math inline">\(\phi : E_1 \times E_2 \to F\)</span>
+une application bilinéaire. Soit <span class="math inline">\(f : I \to
+E_1\)</span> de classe <span
+class="math inline">\(\mathscr{C}^1.\)</span> Soit <span
+class="math inline">\(g : I \to E_2\)</span> de classe <span
+class="math inline">\(\mathscr{C}^1.\)</span> Alors, pour <span
+class="math inline">\(a\)</span> et <span
+class="math inline">\(b\)</span> dans <span
+class="math inline">\(I,\)</span> on a <span
+class="math inline">\(\int_a^b \phi(f&#39;(t),g(t))dt + \int_a^b
+\phi(f(t),g&#39;(t))dt = \phi(f(b),g(b)) - \phi(f(a),g(a)).\)</span></p>
+</div>
+<div class="wrem">
+<ul>
+<li><p>Le terme <span class="math inline">\(\phi(f(b),g(b)) -
+\phi(f(a),g(a))\)</span> est usuellement noté <span
+class="math inline">\(\left[\phi(f(t),g(t))\right]_a^b.\)</span></p></li>
+<li><p>Cette formule sert essentiellement à calculer une intégrale en
+fonction de l’autre. Elle peut être utilisée par exemple avec <span
+class="math inline">\(\phi\)</span> égale à un produit scalaire
+réel.</p></li>
+</ul>
+</div>
+<div class="wprop">
+<p>Soit <span class="math inline">\(f : I \to E\)</span> continue. Soit
+<span class="math inline">\(\gamma : J \to \mathbb{R}\)</span> de classe
+<span class="math inline">\(\mathscr{C}^1.\)</span> Soient <span
+class="math inline">\(c\)</span> et <span
+class="math inline">\(d\)</span> dans <span
+class="math inline">\(J\)</span> tels que <span
+class="math inline">\(\gamma(\left[c,d\right]) \subset I.\)</span>
+Alors, on a <span class="math inline">\(\int_c^d
+f(\gamma(t))\gamma&#39;(t)dt = \int_{\gamma(c)}^{\gamma(d)}
+f(x)dx.\)</span></p>
+</div>
+<div class="wrem">
+<p>En pratique, on dit qu’on fait le changement de variables <span
+class="math inline">\(x = \gamma(t).\)</span> Le <span
+class="math inline">\(dx\)</span> est remplacé par <span
+class="math inline">\(\gamma&#39;(t)dt.\)</span></p>
+</div>
+<h2 data-number="3.3" id="suites-et-séries-de-fonctions"><span
+class="header-section-number">3.3</span> Suites et séries de
+fonctions</h2>
+<div class="wprop">
+<p>Soit <span class="math inline">\((f_n)\)</span> une suite de
+fonctions de classe <span class="math inline">\(\mathscr{C}^p\)</span>
+de <span class="math inline">\(I\)</span> dans <span
+class="math inline">\(E,\)</span> avec <span class="math inline">\(p \in
+\mathbb{N}^{\star}.\)</span> On suppose que <span
+class="math inline">\((f_n)\)</span> converge simplement vers <span
+class="math inline">\(f\)</span> sur <span
+class="math inline">\(I,\)</span> <span
+class="math inline">\((f_n&#39;)\)</span> converge simplement vers <span
+class="math inline">\(g_1\)</span> sur <span
+class="math inline">\(I,\)</span> <span
+class="math inline">\(\ldots,\)</span> <span
+class="math inline">\((f_n^{(p-1)})\)</span> converge simplement vers
+<span class="math inline">\(g_{p-1}\)</span> sur <span
+class="math inline">\(I,\)</span> et <span
+class="math inline">\((f_n^{(p)})\)</span> converge uniformément sur
+tout segment inclus dans <span class="math inline">\(I\)</span> vers
+<span class="math inline">\(g_p.\)</span> Alors <span
+class="math inline">\(f\)</span> est de classe <span
+class="math inline">\(\mathscr{C}^p\)</span> sur <span
+class="math inline">\(I,\)</span> <span class="math inline">\(f&#39; =
+g_1, \ldots, f^{(p)} = g_p\)</span> et les différentes convergences
+simples de l’hypothèse sont en fait des convergences uniformes sur tout
+segment inclus dans <span class="math inline">\(I.\)</span></p>
+</div>
+<div class="wprop">
+<p>Soit <span class="math inline">\((f_n)\)</span> une suite de
+fonctions de classe <span
+class="math inline">\(\mathscr{C}^\infty\)</span> de <span
+class="math inline">\(I\)</span> dans <span
+class="math inline">\(E.\)</span> On suppose que <span
+class="math inline">\((f_n)\)</span> converge simplement sur <span
+class="math inline">\(I\)</span> vers <span
+class="math inline">\(f,\)</span> et <span class="math inline">\(\forall
+p \geq 1,\)</span> <span class="math inline">\((f_n^{(p)})\)</span>
+converge uniformément sur tout segment inclus dans <span
+class="math inline">\(I\)</span> vers <span
+class="math inline">\(g_p.\)</span> Alors <span
+class="math inline">\(f\)</span> est de classe <span
+class="math inline">\(\mathscr{C}^\infty\)</span> sur <span
+class="math inline">\(I,\)</span> <span class="math inline">\(\forall
+p,\)</span> <span class="math inline">\(f^{(p)} = g_p\)</span> et la
+suite <span class="math inline">\((f_n)\)</span> converge uniformément
+sur tout segment inclus dans <span class="math inline">\(I.\)</span></p>
+</div>
+<div class="wprop">
+<p>Soit <span class="math inline">\(\sum f_n\)</span> une série de
+fonctions de classe <span class="math inline">\(\mathscr{C}^p\)</span>
+de <span class="math inline">\(I\)</span> dans <span
+class="math inline">\(E,\)</span> avec <span class="math inline">\(p \in
+\mathbb{N}^{\star}.\)</span> On suppose que <span
+class="math inline">\(\sum f_n\)</span> converge simplement sur <span
+class="math inline">\(I,\)</span> <span class="math inline">\(\sum
+f_n&#39;\)</span> converge simplement sur <span
+class="math inline">\(I,\)</span> <span
+class="math inline">\(\ldots,\)</span> <span class="math inline">\(\sum
+f_n^{(p-1)}\)</span> converge simplement sur <span
+class="math inline">\(I,\)</span> et <span class="math inline">\(\sum
+f_n^{(p)}\)</span> converge uniformément sur tout segment inclus dans
+<span class="math inline">\(I.\)</span> Alors la fonction somme <span
+class="math inline">\(S\)</span> de la série <span
+class="math inline">\(\sum f_n\)</span> est de classe <span
+class="math inline">\(\mathscr{C}^p\)</span> sur <span
+class="math inline">\(I,\)</span> <span class="math inline">\(S&#39;(t)
+= \sum_{n=0}^{\infty} f_n&#39;(t), \ldots, S^{(p)}(t) =
+\sum_{n=0}^{\infty} f_n^{(p)}(t).\)</span> De plus, les différentes
+convergences simples de l’hypothèse sont en fait des convergences
+uniformes sur tout segment inclus dans <span
+class="math inline">\(I.\)</span></p>
+</div>
+<div class="wprop">
+<p>Soit <span class="math inline">\(\sum f_n\)</span> une série de
+fonctions de classe <span
+class="math inline">\(\mathscr{C}^\infty\)</span> de <span
+class="math inline">\(I\)</span> dans <span
+class="math inline">\(E.\)</span> On suppose que <span
+class="math inline">\(\sum f_n\)</span> converge simplement sur <span
+class="math inline">\(I,\)</span> et <span class="math inline">\(\forall
+p \geq 1,\)</span> <span class="math inline">\(\sum f_n^{(p)}\)</span>
+converge uniformément sur tout segment inclus dans <span
+class="math inline">\(I.\)</span> Alors, la fonction somme <span
+class="math inline">\(S\)</span> de la série <span
+class="math inline">\(\sum f_n\)</span> est de classe <span
+class="math inline">\(\mathscr{C}^\infty,\)</span> <span
+class="math inline">\(\forall p,\)</span> <span
+class="math inline">\(S^{(p)}(t) = \sum_{n=0}^{\infty}
+f_n^{(p)}(t).\)</span> De plus, la série <span
+class="math inline">\(\sum f_n\)</span> converge uniformément sur tout
+segment inclus dans <span class="math inline">\(I.\)</span></p>
+</div>
+<div class="wprop">
+<p>Soit <span class="math inline">\(A\)</span> une algèbre normée de
+dimension finie. Soit <span class="math inline">\(\varphi : I \to
+A\)</span> de classe <span class="math inline">\(\mathscr{C}^1.\)</span>
+On pose <span class="math inline">\(\psi : t \in I \mapsto
+\exp(\varphi(t)).\)</span> Alors, <span
+class="math inline">\(\psi\)</span> est de classe <span
+class="math inline">\(\mathscr{C}^1.\)</span> Si, de plus, <span
+class="math inline">\(\varphi(t)\)</span> et <span
+class="math inline">\(\varphi&#39;(t)\)</span> commutent, alors <span
+class="math inline">\(\psi&#39;(t) = \varphi&#39;(t)\exp(\varphi(t)) =
+\exp(\varphi(t))\varphi&#39;(t).\)</span></p>
+</div>
+<div class="wrem">
+<p>Un cas simple. Soit <span class="math inline">\(a \in A.\)</span>
+Alors la fonction <span class="math inline">\(t \in \mathbb{R}\mapsto
+\exp(ta)\)</span> est de classe <span
+class="math inline">\(\mathscr{C}^\infty\)</span> et sa dérivée <span
+class="math inline">\(p\)</span>-ième est <span class="math inline">\(t
+\in \mathbb{R}\mapsto a^p \exp(ta) = \exp(ta) a^p.\)</span> C’est donc
+la même formule qu’avec <span class="math inline">\(a\)</span> dans
+<span class="math inline">\(\mathbb{R}.\)</span></p>
+</div>
+<h1 data-number="4"
+id="inégalité-des-accroissements-finis.-formules-de-taylor"><span
+class="header-section-number">4</span> Inégalité des accroissements
+finis. Formules de Taylor</h1>
+<h2 data-number="4.1" id="accroissements-finis"><span
+class="header-section-number">4.1</span> Accroissements finis</h2>
+<div class="wprop">
+<p>Soit <span class="math inline">\(f : I \to E\)</span> de classe <span
+class="math inline">\(\mathscr{C}^1.\)</span> Soient <span
+class="math inline">\(a\)</span> et <span
+class="math inline">\(b\)</span> dans <span
+class="math inline">\(I.\)</span> Alors on a <span
+class="math inline">\(\left\|f(b)-f(a)\right\| \leq \left|b-a\right|
+\sup_{t \in [a,b]} \left\|f&#39;(t)\right\|.\)</span></p>
+</div>
+<div class="wrem">
+<p>L’égalité <span class="math inline">\(f(b)-f(a) = \int_a^b
+f&#39;(t)dt\)</span> permet souvent d’obtenir de meilleurs résultats que
+ceux donnés par l’inégalité des accroissements finis. Par exemple, si on
+a <span class="math inline">\(\left\|f&#39;(t)\right\| \leq t\)</span>
+pour tout <span class="math inline">\(t\)</span> de <span
+class="math inline">\(\left[0,1\right],\)</span> les accroissements
+finis donnent <span class="math inline">\(\left\|f(1)-f(0)\right\| \leq
+1,\)</span> alors que l’écriture intégrale donne <span
+class="math inline">\(\left\|f(1)-f(0)\right\| \leq \int_0^1 t dt =
+1/2.\)</span></p>
+</div>
+<div class="wprop">
+<p>Soit <span class="math inline">\(f : I \to E\)</span> de classe <span
+class="math inline">\(\mathscr{C}^1.\)</span> Alors <span
+class="math inline">\(\sup_{x \neq y \in I}
+\left\|\frac{f(x)-f(y)}{x-y}\right\| = \sup_{t \in I}
+\left\|f&#39;(t)\right\|.\)</span> En particulier, <span
+class="math inline">\(f\)</span> est lipschitzienne sur <span
+class="math inline">\(I\)</span> si et seulement si <span
+class="math inline">\(f&#39;\)</span> est bornée sur <span
+class="math inline">\(I,\)</span> et, dans ce cas, la meilleure
+constante de Lipschitz de <span class="math inline">\(f\)</span> sur
+<span class="math inline">\(I\)</span> est <span
+class="math inline">\(\sup_{t \in I}
+\left\|f&#39;(t)\right\|.\)</span></p>
+</div>
+<div class="wprop">
+<p>Toute fonction de classe <span
+class="math inline">\(\mathscr{C}^1\)</span> sur un segment est
+lipschitzienne.</p>
+</div>
+<div class="wrem">
+<p>De même, toute fonction de classe <span
+class="math inline">\(\mathscr{C}^1\)</span> sur <span
+class="math inline">\(\mathbb{R}\)</span> et périodique est
+lipschitzienne.</p>
+</div>
+<div class="wprop">
+<p>Soit <span class="math inline">\(f : I \to E.\)</span> Soit <span
+class="math inline">\(a \in I.\)</span> On suppose que <span
+class="math inline">\(f\)</span> est continue sur <span
+class="math inline">\(I,\)</span> que <span
+class="math inline">\(f\)</span> est de classe <span
+class="math inline">\(\mathscr{C}^1\)</span> sur <span
+class="math inline">\(I \setminus \left\{a\right\}\)</span> et que <span
+class="math inline">\(f&#39;(t)\)</span> converge vers <span
+class="math inline">\(\ell \in E\)</span> quand <span
+class="math inline">\(t\)</span> tend vers <span
+class="math inline">\(a.\)</span> Alors on a <span
+class="math inline">\(\frac{f(t)-f(a)}{t-a}\)</span> tend vers <span
+class="math inline">\(\ell\)</span> quand <span
+class="math inline">\(t\)</span> tend vers <span
+class="math inline">\(a,\)</span> <span class="math inline">\(f\)</span>
+est dérivable en <span class="math inline">\(a,\)</span> <span
+class="math inline">\(f&#39;(a) = \ell\)</span> et, de plus, <span
+class="math inline">\(f\)</span> est de classe <span
+class="math inline">\(\mathscr{C}^1\)</span> sur <span
+class="math inline">\(I.\)</span></p>
+</div>
+<div class="wrem">
+<ul>
+<li><p>De même, on peut montrer que, si <span class="math inline">\(E =
+\mathbb{R}\)</span> et <span class="math inline">\(\ell =
++\infty\)</span> ou <span class="math inline">\(-\infty,\)</span> alors
+<span class="math inline">\(\frac{f(t)-f(a)}{t-a}\)</span> tend vers
+<span class="math inline">\(\ell\)</span> quand <span
+class="math inline">\(t\)</span> tend vers <span
+class="math inline">\(a,\)</span> donc <span
+class="math inline">\(f\)</span> n’est pas dérivable en <span
+class="math inline">\(a.\)</span></p></li>
+<li><p>Cette propriété sert essentiellement à gagner du temps pour
+montrer qu’une fonction est <span
+class="math inline">\(\mathscr{C}^1.\)</span> Au lieu de montrer d’abord
+la dérivabilité en <span class="math inline">\(a\)</span> en étudiant le
+quotient <span class="math inline">\(\frac{f(t)-f(a)}{t-a}\)</span> puis
+de prouver la continuité de <span class="math inline">\(f&#39;\)</span>
+en étudiant la limite en <span class="math inline">\(a\)</span> de <span
+class="math inline">\(f&#39;(t),\)</span> on étudie seulement cette
+dernière limite. Par contre, il faut avoir prouvé d’abord que <span
+class="math inline">\(f\)</span> est continue en <span
+class="math inline">\(a.\)</span></p></li>
+</ul>
+</div>
+<div class="wprop">
+<p>Soit <span class="math inline">\(f : I \setminus \left\{a\right\} \to
+E\)</span> de classe <span class="math inline">\(\mathscr{C}^p.\)</span>
+On suppose que, pour tout <span class="math inline">\(k\)</span> entre
+<span class="math inline">\(0\)</span> et <span
+class="math inline">\(p,\)</span> <span
+class="math inline">\(f^{(k)}(t)\)</span> converge vers <span
+class="math inline">\(\ell_k \in E\)</span> quand <span
+class="math inline">\(t\)</span> tend vers <span
+class="math inline">\(a.\)</span> Alors <span
+class="math inline">\(f\)</span> est prolongeable en une fonction de
+classe <span class="math inline">\(\mathscr{C}^p\)</span> sur <span
+class="math inline">\(I\)</span> avec, pour tout <span
+class="math inline">\(k\)</span> entre <span
+class="math inline">\(0\)</span> et <span
+class="math inline">\(p,\)</span> <span class="math inline">\(f^{(k)}(a)
+= \ell_k\)</span> (en notant encore <span
+class="math inline">\(f\)</span> le prolongement).</p>
+</div>
+<div class="wex">
+<p>La fonction <span class="math inline">\(f : t \neq 0 \mapsto t^3
+\sin\frac{1}{t}\)</span> est prolongeable en une fonction <span
+class="math inline">\(\mathscr{C}^1\)</span> sur <span
+class="math inline">\(\mathbb{R},\)</span> avec <span
+class="math inline">\(f(0) = f&#39;(0) = 0.\)</span></p>
+</div>
+<h2 data-number="4.2"
+id="taylor-avec-reste-intégral.-inégalité-de-taylor-lagrange"><span
+class="header-section-number">4.2</span> Taylor avec reste intégral.
+Inégalité de Taylor-Lagrange</h2>
+<div class="wprop">
+<p>Soit <span class="math inline">\(f : I \to E\)</span> de classe <span
+class="math inline">\(\mathscr{C}^{n+1}.\)</span> Soit <span
+class="math inline">\(a \in I.\)</span> Alors, pour tout <span
+class="math inline">\(x \in I\)</span> on a <span
+class="math display">\[f(x) = \sum_{k=0}^n \frac{(x-a)^k}{k!} f^{(k)}(a)
++ \int_a^x \frac{(x-t)^n}{n!} f^{(n+1)}(t)dt.\]</span> Le reste intégral
+peut aussi s’écrire sous la forme <span
+class="math inline">\((x-a)^{n+1} \int_0^1 \frac{(1-u)^n}{n!}
+f^{(n+1)}(a + u(x-a))du\)</span> (à l’aide du changement de variables
+<span class="math inline">\(t = a + u(x-a)\)</span>).</p>
+</div>
+<div class="wrem">
+<ul>
+<li><p>La fonction <span class="math inline">\(g : x \mapsto
+\sum_{k=0}^n \frac{(x-a)^k}{k!} f^{(k)}(a)\)</span> s’appelle le
+développement de Taylor de <span class="math inline">\(f\)</span> en
+<span class="math inline">\(a\)</span> à l’ordre <span
+class="math inline">\(n.\)</span> C’est une fonction polynôme (donc de
+classe <span class="math inline">\(\mathscr{C}^\infty\)</span>) qui
+vérifie <span class="math inline">\(g(a) = f(a), g&#39;(a) = f&#39;(a),
+\ldots, g^{(n)}(a) = f^{(n)}(a)\)</span> et <span
+class="math inline">\(g^{(n+1)} = 0.\)</span></p></li>
+<li><p>Soit <span class="math inline">\(f : I \to E\)</span> continue.
+Soit <span class="math inline">\(a \in I.\)</span> Soit <span
+class="math inline">\(n \in \mathbb{N}.\)</span> On pose <span
+class="math inline">\(\phi : x \in I \mapsto \int_a^x \frac{(x-t)^n}{n!}
+f(t)dt.\)</span> Alors, on a <span class="math inline">\(\phi\)</span>
+est de classe <span class="math inline">\(\mathscr{C}^{n+1},\)</span>
+<span class="math inline">\(\phi^{(n+1)} = f,\)</span> <span
+class="math inline">\(\phi(a) = \ldots = \phi^{(n)}(a) = 0.\)</span> En
+effet, soit <span class="math inline">\(\psi\)</span> une primitive de
+<span class="math inline">\(f\)</span> d’ordre <span
+class="math inline">\(n+1\)</span> <span
+class="math inline">\(\psi^{(n+1)} = f\)</span> (existence immédiate par
+récurrence sur <span class="math inline">\(n\)</span>). Si on applique à
+<span class="math inline">\(\psi\)</span> la formule précédente, on
+obtient <span class="math inline">\(\psi(x) - \sum_{k=0}^n
+\frac{(x-a)^k}{k!} \psi^{(k)}(a) = \int_a^x \frac{(x-t)^n}{n!}
+\psi^{(n+1)}(t)dt = \int_a^x \frac{(x-t)^n}{n!} f(t)dt =
+\phi(x).\)</span> Ceci montre tous les résultats énoncés. Pour <span
+class="math inline">\(n = 0,\)</span> la fonction <span
+class="math inline">\(\phi\)</span> n’est autre que la fonction <span
+class="math inline">\(\phi_a.\)</span></p></li>
+</ul>
+</div>
+<div class="wprop">
+<p><strong>(Inégalité de Taylor-Lagrange)</strong> Soit <span
+class="math inline">\(f : I \to E\)</span> de classe <span
+class="math inline">\(\mathscr{C}^{n+1}.\)</span> Soient <span
+class="math inline">\(a\)</span> et <span
+class="math inline">\(x\)</span> dans <span
+class="math inline">\(I.\)</span> Alors, on a <span
+class="math inline">\(\left\|f(x) - \sum_{k=0}^n \frac{(x-a)^k}{k!}
+f^{(k)}(a)\right\| \leq \frac{\left|x-a\right|^{n+1}}{(n+1)!} \sup_{t
+\in \left[a,x\right]} \left\|f^{(n+1)}(t)\right\|.\)</span></p>
+</div>
+<div class="wex">
+<p><span class="math inline">\(\left|\sin x - x + \frac{x^3}{6}\right|
+\leq \frac{\left|x\right|^5}{120} \sup_{t \in \left[0,x\right]}
+\left|\sin^{(5)}(t)\right| \leq \frac{\left|x\right|^5}{120}\)</span>
+(et même <span class="math inline">\(\leq
+\frac{\left|x\right|^6}{120}\)</span> car <span
+class="math inline">\(\left|\sin^{(5)}(t)\right| = \left|\sin t\right|
+\leq \left|t\right| \leq \left|x\right|\)</span>).</p>
+</div>
+<div class="wrem">
+<ul>
+<li><p>Pour <span class="math inline">\(n = 0,\)</span> l’inégalité de
+Taylor-Lagrange n’est autre que l’inégalité des accroissements
+finis.</p></li>
+<li><p>La formule de Taylor avec reste intégral et l’inégalité de
+Taylor-Lagrange sont des formules dites globales. Elles sont en effet
+applicables en tout point <span class="math inline">\(x\)</span> de
+<span class="math inline">\(I\)</span> (et avec un point <span
+class="math inline">\(a\)</span> quelconque de <span
+class="math inline">\(I\)</span>).</p></li>
+</ul>
+</div>
+<h2 data-number="4.3" id="taylor-young"><span
+class="header-section-number">4.3</span> Taylor-Young</h2>
+<div class="wprop">
+<p><strong>(Intégration d’un <span class="math inline">\(o,\)</span>
+intégration d’un développement limité)</strong> Soit <span
+class="math inline">\(f : I \to E\)</span> continue par morceaux. Soit
+<span class="math inline">\(a \in I.\)</span> Alors, on a</p>
+<ul>
+<li><p>Si <span class="math inline">\(f(t) =\underset{t\to a}{o}
+\left((t-a)^n\right),\)</span> alors <span
+class="math inline">\(\int_a^x f(t)dt =\underset{x\to a}{o}
+\left((x-a)^{n+1}\right).\)</span></p></li>
+<li><p>Si <span class="math inline">\(f(t) = \sum_{k=0}^n (t-a)^k u_k +
+\underset{t\to a}{o}((t-a)^n),\)</span> alors <span
+class="math inline">\(\int_a^x f(t)dt = \sum_{k=0}^n
+\frac{(x-a)^{k+1}}{k+1} u_k + \underset{x\to
+a}{o}((x-a)^{n+1}).\)</span> Si <span class="math inline">\(f\)</span>
+est continue et si <span class="math inline">\(g\)</span> est une
+primitive de <span class="math inline">\(f\)</span> sur <span
+class="math inline">\(I,\)</span> alors on a de même <span
+class="math inline">\(g(x) = g(a) + \sum_{k=0}^n \frac{(x-a)^{k+1}}{k+1}
+u_k + \underset{x\to a}{o}((x-a)^{n+1}).\)</span></p></li>
+</ul>
+</div>
+<div class="wprop">
+<p><strong>(Taylor-Young)</strong> Soit <span class="math inline">\(f :
+I \to E\)</span> de classe <span
+class="math inline">\(\mathscr{C}^n.\)</span> Soit <span
+class="math inline">\(a \in I.\)</span> Alors on a <span
+class="math display">\[f(t) = \sum_{k=0}^n \frac{(t-a)^k}{k!} f^{(k)}(a)
++ \underset{t\to a}{o}((t-a)^n).\]</span> Cela revient à dire que <span
+class="math inline">\(\frac{f(t) - \sum_{k=0}^n \frac{(t-a)^k}{k!}
+f^{(k)}(a)}{(t-a)^n}\)</span> tend vers <span
+class="math inline">\(0\)</span> quand <span
+class="math inline">\(t\)</span> tend vers <span
+class="math inline">\(a,\)</span> ou que <span
+class="math inline">\(\frac{f(t) - \sum_{k=0}^{n-1} \frac{(t-a)^k}{k!}
+f^{(k)}(a)}{(t-a)^n}\)</span> tend vers <span
+class="math inline">\(\frac{f^{(n)}(a)}{n!}\)</span> quand <span
+class="math inline">\(t\)</span> tend vers <span
+class="math inline">\(a.\)</span></p>
+</div>
+<div class="wrem">
+<p>C’est cette formule qui donne tous les développements limités usuels.
+De plus, ces développements limités permettent d’obtenir des
+équivalents. Par exemple, quand <span class="math inline">\(t\)</span>
+tend vers <span class="math inline">\(0,\)</span> <span
+class="math inline">\(\cos t - 1\)</span> est équivalent à <span
+class="math inline">\(-\frac{t^2}{2},\)</span> <span
+class="math inline">\(\cos t - 1 + \frac{t^2}{2}\)</span> est équivalent
+à <span class="math inline">\(\frac{t^4}{24}.\)</span></p>
+</div>
+<h1 data-number="5"
+id="rappels-sur-les-fonctions-de-mathbbr-dans-mathbbr"><span
+class="header-section-number">5</span> Rappels sur les fonctions de
+<span class="math inline">\(\mathbb{R}\)</span> dans <span
+class="math inline">\(\mathbb{R}\)</span></h1>
+<p>Dans cette partie, <span class="math inline">\(f\)</span> désigne une
+fonction de <span class="math inline">\(I\)</span> dans <span
+class="math inline">\(\mathbb{R}.\)</span></p>
+<h2 data-number="5.1" id="extrema-locaux"><span
+class="header-section-number">5.1</span> Extrema locaux</h2>
+<div class="wprop">
+<p>Soit <span class="math inline">\(a\)</span> un point intérieur à
+<span class="math inline">\(I\)</span> tel que <span
+class="math inline">\(f\)</span> est dérivable en <span
+class="math inline">\(a.\)</span> Alors on a <span
+class="math inline">\(f\)</span> admet en <span
+class="math inline">\(a\)</span> un extremum local <span
+class="math inline">\(\Longrightarrow f&#39;(a) = 0.\)</span></p>
+</div>
+<div class="wrem">
+<ul>
+<li><p>Ce résultat est faux si <span class="math inline">\(a\)</span>
+est une borne de <span class="math inline">\(I.\)</span> De plus, la
+réciproque est fausse.</p></li>
+<li><p>Un point <span class="math inline">\(a\)</span> tel que <span
+class="math inline">\(f&#39;(a) = 0\)</span> est parfois appelé un point
+critique de <span class="math inline">\(f.\)</span></p></li>
+</ul>
+</div>
+<div class="wprop">
+<p>On suppose qu’il existe <span class="math inline">\(k \geq 1\)</span>
+tel que <span class="math inline">\(f^{(k)}(a) \neq 0.\)</span> On pose
+<span class="math inline">\(p\)</span> le plus petit de ces entiers et
+on suppose <span class="math inline">\(f\)</span> de classe <span
+class="math inline">\(\mathscr{C}^p.\)</span> La formule de Taylor-Young
+montre que <span class="math inline">\(f(t)-f(a) \underset{t\to a}{\sim}
+\frac{(t-a)^p}{p!} f^{(p)}(a).\)</span> Donc, si <span
+class="math inline">\(p\)</span> est pair, <span
+class="math inline">\(f\)</span> admet en <span
+class="math inline">\(a\)</span> un extremum local (minimum si <span
+class="math inline">\(f^{(p)}(a) &gt; 0,\)</span> maximum si <span
+class="math inline">\(f^{(p)}(a) &lt; 0\)</span>). Si <span
+class="math inline">\(p\)</span> est impair et <span
+class="math inline">\(a\)</span> est un point intérieur à <span
+class="math inline">\(I,\)</span> <span class="math inline">\(f\)</span>
+n’admet pas en <span class="math inline">\(a\)</span> d’extremum
+local.</p>
+</div>
+<h2 data-number="5.2" id="rolle.-égalité-des-accroissements-finis"><span
+class="header-section-number">5.2</span> Rolle. Égalité des
+accroissements finis</h2>
+<div class="wprop">
+<p>Soit <span class="math inline">\(f : [a,b]\to \mathbb{R}\)</span>
+continue, dérivable en tout point de <span
+class="math inline">\(]a,b[.\)</span> Alors on a</p>
+<ul>
+<li><p>(Rolle) Si <span class="math inline">\(f(a) = f(b)\)</span>
+alors, il existe <span class="math inline">\(c \in ]a,b[\)</span> tel
+que <span class="math inline">\(f&#39;(c) = 0.\)</span></p></li>
+<li><p>(Égalité des accroissements finis) Il existe <span
+class="math inline">\(c \in ]a,b[\)</span> tel que <span
+class="math inline">\(\frac{f(b)-f(a)}{b-a} =
+f&#39;(c).\)</span></p></li>
+</ul>
+</div>
+<div class="wrem">
+<p>Ces résultats sont faux pour une fonction à valeurs dans <span
+class="math inline">\(E,\)</span> avec <span
+class="math inline">\(E\)</span> un espace de dimension réelle au moins
+égale à <span class="math inline">\(2.\)</span> Par exemple, soit <span
+class="math inline">\(f : t \in \left[0,2\pi\right] \mapsto e^{it} \in
+\mathbb{C}.\)</span> Cette fonction vérifie <span
+class="math inline">\(f(0) = f(2\pi)\)</span> et pourtant il n’existe
+pas <span class="math inline">\(c\)</span> tel que <span
+class="math inline">\(f&#39;(c) = 0\)</span> (en fait <span
+class="math inline">\(f&#39;(t) = ie^{it}\)</span> ne s’annule
+jamais).</p>
+</div>
+<h2 data-number="5.3" id="variations"><span
+class="header-section-number">5.3</span> Variations</h2>
+<div class="wprop">
+<p>Soit <span class="math inline">\(f : I \to \mathbb{R}\)</span>
+dérivable. On a alors</p>
+<ul>
+<li><p><span class="math inline">\(f\)</span> croissante sur <span
+class="math inline">\(I \iff f&#39; \geq 0\)</span> sur <span
+class="math inline">\(I,\)</span></p></li>
+<li><p><span class="math inline">\(f\)</span> strictement croissante sur
+<span class="math inline">\(I \iff f&#39; \geq 0\)</span> sur <span
+class="math inline">\(I\)</span> et il n’existe pas <span
+class="math inline">\(a &lt; b\)</span> dans <span
+class="math inline">\(I\)</span> tels que <span
+class="math inline">\(f&#39;\)</span> est identiquement nulle sur <span
+class="math inline">\([a,b].\)</span></p></li>
+</ul>
+</div>
+<div class="wrem">
+<ul>
+<li><p><span class="math inline">\(f&#39; &gt; 0\)</span> sur <span
+class="math inline">\(I \Longrightarrow f\)</span> strictement
+croissante sur <span class="math inline">\(I\)</span> mais la réciproque
+est fausse.</p></li>
+<li><p><span class="math inline">\(f&#39;(a) &gt; 0\)</span> ne permet
+pas d’affirmer que <span class="math inline">\(f\)</span> est
+strictement croissante au voisinage de <span
+class="math inline">\(a.\)</span> C’est par contre le cas si, de plus,
+<span class="math inline">\(f\)</span> est de classe <span
+class="math inline">\(\mathscr{C}^1\)</span> (car alors <span
+class="math inline">\(f&#39;\)</span> sera strictement positive au
+voisinage de <span class="math inline">\(a\)</span>).</p></li>
+</ul>
+</div>
+<h2 data-number="5.4" id="réciproque"><span
+class="header-section-number">5.4</span> Réciproque</h2>
+<div class="wprop">
+<p>Soit <span class="math inline">\(f : I \to \mathbb{R}\)</span>
+continue et injective (donc bijective de <span
+class="math inline">\(I\)</span> dans l’intervalle <span
+class="math inline">\(J = f(I)\)</span>). Alors, <span
+class="math inline">\(f\)</span> est strictement monotone, et la
+réciproque <span class="math inline">\(f^{-1}\)</span> est continue sur
+<span class="math inline">\(J.\)</span> La fonction <span
+class="math inline">\(f\)</span> définit donc un homéomorphisme de <span
+class="math inline">\(I\)</span> dans <span
+class="math inline">\(J.\)</span></p>
+</div>
+<div class="wrem">
+<p>La réciproque d’une bijection continue n’est en général pas continue.
+Ce qui fait tout l’intérêt de la propriété précédente. Un autre cas vu
+en exercice est le suivant soit <span class="math inline">\(f : A \to
+B\)</span> bijection continue, avec <span
+class="math inline">\(A\)</span> compact. Alors, <span
+class="math inline">\(f^{-1}\)</span> est continue sur <span
+class="math inline">\(B\)</span> (avec <span
+class="math inline">\(A\)</span> et <span
+class="math inline">\(B\)</span> parties de deux espaces normés).</p>
+</div>
+<div class="wprop">
+<p>Soit <span class="math inline">\(f : I \to \mathbb{R}\)</span>
+continue et injective (donc <span class="math inline">\(f\)</span>
+strictement monotone et <span class="math inline">\(f^{-1}\)</span> est
+également continue sur <span class="math inline">\(J = f(I)\)</span>).
+Soit <span class="math inline">\(a\)</span> tel que <span
+class="math inline">\(f\)</span> est dérivable en <span
+class="math inline">\(a.\)</span> Alors <span
+class="math inline">\(f^{-1}\)</span> est dérivable en <span
+class="math inline">\(b = f(a)\)</span> si et seulement si <span
+class="math inline">\(f&#39;(a) \neq 0.\)</span> De plus, dans ce cas,
+<span class="math inline">\((f^{-1})&#39;(b) =
+\frac{1}{f&#39;(f^{-1}(b))} = \frac{1}{f&#39;(a)}.\)</span></p>
+</div>
+<div class="wrem">
+<ul>
+<li><p>La relation <span class="math inline">\((f^{-1})&#39;(b) =
+\frac{1}{f&#39;(a)}\)</span> signifie géométriquement que la pente de la
+tangente à la courbe de <span class="math inline">\(f\)</span> en <span
+class="math inline">\(a\)</span> et la pente de la tangente à la courbe
+de <span class="math inline">\(f^{-1}\)</span> en <span
+class="math inline">\(b\)</span> sont inverses l’une de l’autre. Ce qui
+n’est pas très surprenant puisqu’on sait que ces deux courbes sont
+symétriques l’une de l’autre par rapport à la droite d’équation <span
+class="math inline">\(y = x\)</span> (et qu’une telle symétrie
+transforme une pente <span class="math inline">\(\lambda\)</span> en une
+pente <span class="math inline">\(1/\lambda\)</span>).</p></li>
+<li><p>Si <span class="math inline">\(f&#39;(a) = 0,\)</span> on peut
+montrer que <span
+class="math inline">\(\frac{f^{-1}(y)-f^{-1}(b)}{y-b}\)</span> tend vers
+<span class="math inline">\(+\infty\)</span> ou vers <span
+class="math inline">\(-\infty\)</span> quand <span
+class="math inline">\(y\)</span> tend vers <span
+class="math inline">\(b\)</span> (selon que <span
+class="math inline">\(f\)</span> est strictement croissante ou
+strictement décroissante). La courbe de <span
+class="math inline">\(f^{-1}\)</span> présente donc une allure de
+« tangente verticale  » en <span class="math inline">\(b.\)</span> Ce
+qui n’est également pas très surprenant puisque la courbe de <span
+class="math inline">\(f\)</span> possède une tangente horizontale en
+<span class="math inline">\(a.\)</span></p></li>
+</ul>
+</div>
+<div class="wprop">
+<p>Soit <span class="math inline">\(f : I \to \mathbb{R}\)</span> de
+classe <span class="math inline">\(\mathscr{C}^p,\)</span> avec <span
+class="math inline">\(1 \leq p \leq \infty.\)</span> On suppose que
+<span class="math inline">\(f&#39;\)</span> ne s’annule pas sur <span
+class="math inline">\(I.\)</span> Alors <span
+class="math inline">\(f^{-1}\)</span> est encore de classe <span
+class="math inline">\(\mathscr{C}^p\)</span> sur <span
+class="math inline">\(J = f(I)\)</span> et <span
+class="math inline">\((f^{-1})&#39; = \frac{1}{f&#39; \circ
+f^{-1}}.\)</span> On dit alors que <span
+class="math inline">\(f\)</span> est un <span
+class="math inline">\(\mathscr{C}^p\)</span>-difféomorphisme de <span
+class="math inline">\(I\)</span> dans <span
+class="math inline">\(J.\)</span></p>
+</div>
+<div class="wrem">
+<p>Dans cette propriété, on a seulement besoin que la dérivée première
+<span class="math inline">\(f&#39;\)</span> ne s’annule pas. Il n’y a
+aucune condition sur les autres dérivées.</p>
+</div>
+</body>
+</html>
+
+<script>
+
+const toggle = document.getElementById('theme-toggle');
+const body = document.body;
+
+// Appliquer le thème au chargement
+const currentTheme = localStorage.getItem('theme') || 'default';
+body.setAttribute('data-md-color-scheme', currentTheme);
+
+toggle.addEventListener('click', () => {
+    let scheme = body.getAttribute('data-md-color-scheme');
+    let newScheme = (scheme === 'default') ? 'slate' : 'default';
+    
+    body.setAttribute('data-md-color-scheme', newScheme);
+    localStorage.setItem('theme', newScheme);
+});
+
+// 4. CONVERSION TIKZ POUR TIKZJAX
+    document.querySelectorAll('pre').forEach(pre => {
+        let code = pre.querySelector('code');
+        if (code && code.textContent.includes('\\begin{tikzpicture}')) {
+            let script = document.createElement('script');
+            script.type = 'text/tikz';
+            // On force le chargement des librairies nécessaires pour vos matrices
+            script.innerHTML = '\\usetikzlibrary{matrix, calc}\n' + code.textContent;
+            pre.replaceWith(script);
+        }
+    });
+
+document.addEventListener("DOMContentLoaded", function() {
+
+    let secCount = -1;
+    let thmCount = -1;
+    let labels = {};
+
+    const noms = {
+        'wthm':'Théorème', 'wprop':'Proposition', 'wdefi':'Définition',
+        'wlem':'Lemme', 'wcor':'Corollaire', 'wappli':'Application',
+        'wrem':'Remarque', 'wrappel': 'Rappel', 'wex':'Exemple',
+        'wexs':'Exemples', 'wproof':'Preuve', 'wexoc':'Exercice','wcorrc':'Corrigé'
+    };
+
+    // Numérotation des environnements
+    document.querySelectorAll("h1, .wthm, .wprop, .wdefi, .wlem, .wcor, .wappli, .wrem, .wex,.wexs,.wexoc,.wcorrc, .wrappel,.wproof").forEach(el => {
+        if (el.tagName.toLowerCase() === "h1" && !el.closest("#TOC")) {
+            secCount++;
+            thmCount = 0;
+        } else if (noms[Array.from(el.classList).find(c => noms[c])]) {
+            let type = Array.from(el.classList).find(c => noms[c]);
+            if (type !== 'wproof') {
+                thmCount++;
+                let num = secCount + "." + thmCount;
+                let id = el.querySelector("span[id]") ? el.querySelector("span[id]").id : null;
+                if(id) labels[id] = { num: num, type: type.substring(1) };
+                
+                let p = el.querySelector("p");
+                if (p) {
+                    let strong = p.querySelector("strong");
+                    let title = (strong && strong.innerText.includes("(")) ? ` <span class="env-title">${strong.outerHTML}</span>` : "";
+                    if (title) strong.remove();
+                    p.innerHTML = `<strong class="env-header">${noms[type]} ${num}</strong>` + title + " — " + p.innerHTML;
+                }
+            } else {
+                let p = el.querySelector("p");
+                if (p) p.innerHTML = `<strong class="env-header">Preuve</strong> — ` + p.innerHTML;
+            }
+        }
+    });
+
+    // Fonction lancée une fois MathJax terminé
+    function executerApresMathJax() {
+        
+        // 1. Capture des équations
+        document.querySelectorAll("mjx-math[display='true']").forEach((el, index) => {
+            let num = el.querySelector(".mjx-eqn-number");
+            if (num) {
+                let val = num.innerText.replace(/[()]/g, '');
+                let id = el.id || "eq-" + index;
+                el.id = id;
+                labels[id] = { num: val, type: 'eq' };
+            }
+        });
+
+        // 2. TRACÉ DES LIGNES PARTIELLES
+        document.querySelectorAll("mjx-mtext").forEach(el => {
+            let text = el.textContent;
+            
+            // DÉCODAGE MAGIQUE : si MathJax cache le texte dans les classes CSS
+            if (!text || text.trim() === "") {
+                text = Array.from(el.children).map(c => {
+                    let cls = Array.from(c.classList).find(className => className.startsWith('mjx-c'));
+                    return cls ? String.fromCharCode(parseInt(cls.replace('mjx-c', ''), 16)) : '';
+                }).join('');
+            }
+
+            // Remplacement des \ref{type:id} à l'intérieur de \text{} en mode math
+            const refRegex = /\\ref\{(prop|thm|def|cor|lem|appli|rem|rappel|ex|exs|exoc|corrc):(.*?)\}/g;
+
+            if (refRegex.test(text)) {
+                const nouveauTexte = text.replace(refRegex, (m, t, id) => {
+                    const f = t + ":" + id;
+                    return labels[f] ? labels[f].num : m;
+                });
+
+                if (nouveauTexte !== text) {
+                    el.textContent = nouveauTexte;
+                }
+            }
+
+            if (text.includes("CLINEX")) {
+                let regex = /CLINEX(\d+)X(\d+)X/g;
+                let match;
+                let row = el.closest("mjx-mtr");
+                let prevRow = row ? row.previousElementSibling : null;
+
+                while ((match = regex.exec(text)) !== null) {
+                    let start = parseInt(match[1]);
+                    let end = parseInt(match[2]);
+
+                    if (prevRow) {
+                        let cells = prevRow.querySelectorAll("mjx-mtd");
+                        for (let i = start - 1; i < end; i++) {
+                            if (cells[i]) {
+                                cells[i].style.borderBottom = "max(1px, 0.08em) solid currentColor";
+                                cells[i].style.paddingBottom = "0.2em";
+                            }
+                        }
+                    }
+                }
+                // On fait disparaître le marqueur texte
+                el.style.display = "none";
+            }
+        });
+
+       // 3. Remplacement des références
+        document.querySelectorAll("body *").forEach(el => {
+            if (el.childNodes.length === 1 && el.childNodes[0].nodeType === Node.TEXT_NODE) {
+                el.innerHTML = el.innerHTML
+                // Remplace les \eqref{...}
+                .replace(/\\eqref\{(.*?)\}/g, (m, id) => labels[id] ? `<a href="#${id}">(${labels[id].num})</a>` : m)
+                // NOUVEAU : Remplace les \ref{...} classiques (souvent utilisés dans les \text{} de MathJax)
+                .replace(/\\ref\{(prop|thm|def|cor|lem|appli|rem|rappel|ex|exs|exoc|corrc):(.*?)\}/g, (m, t, id) => {
+                    let f = t + ":" + id;
+                    return labels[f] ? `<a href="#${f}" class="ref-${t}">${labels[f].num}</a>` : m;
+                })
+                // Remplace ta syntaxe personnalisée entre crochets [...]
+                .replace(/\[(prop|thm|def|cor|lem|appli|rem|rappel|ex|exs|exoc|corrc):(.*?)\]/g, (m, t, id) => {
+                    let f = t + ":" + id;
+                    return labels[f] ? `<a href="#${f}" class="ref-${t}">${labels[f].num}</a>` : m;
+                });
+            }
+        });
+
+        // 3. Remplacement des références 
+        document.querySelectorAll("body *").forEach(el => { 
+            if (el.childNodes.length === 1 && el.childNodes[0].nodeType === Node.TEXT_NODE) {
+                 el.innerHTML = el.innerHTML 
+                 .replace(/\\eqref\{(.*?)\}/g, (m, id) => labels[id] ? `<a href="#${id}">(${labels[id].num})</a>` : m) 
+                 .replace(/\[(prop|thm|def|cor|lem|appli|rem|rappel|ex|exs|exoc|corrc):(.*?)\]/g, (m, t, id) => { 
+                    let f = t + ":" + id; 
+                    return labels[f] ? `<a href="#${f}" class="ref-${t}">${labels[f].num}</a>` : m; }); } }); } 
+
+    // Attente robuste de MathJax
+    function waitForMathJax() {
+        if (window.MathJax && window.MathJax.startup && window.MathJax.startup.promise) {
+            window.MathJax.startup.promise.then(() => {
+                setTimeout(executerApresMathJax, 50); 
+            }).catch(err => console.log('Erreur MathJax', err));
+        } else {
+            setTimeout(waitForMathJax, 100);
+        }
+    }
+
+    waitForMathJax();
+
+});
+</script>
+
