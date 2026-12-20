@@ -175,7 +175,7 @@ finie (avec <span class="math inline">\(\mathbb{K}= \mathbb{R}\)</span>
 ou <span class="math inline">\(\mathbb{K}= \mathbb{C}\)</span>). Les
 preuves pour les fonctions de <span
 class="math inline">\(\mathbb{R}\)</span> dans <span
-class="math inline">\(\mathbb{R}\)</span> sont à allés retrouver dans
+class="math inline">\(\mathbb{R}\)</span> sont à aller retrouver dans
 les cours de MPSI correspondants.</p>
 <div class="wrappel">
 <p><strong>(Voir le cours sur les espaces vectoriels normés)</strong>
@@ -272,7 +272,7 @@ class="math inline">\(t\)</span> tend vers <span
 class="math inline">\(a\)</span> par limite quand <span
 class="math inline">\(t\)</span> tend vers <span
 class="math inline">\(a^+\)</span> ou vers <span
-class="math inline">\(a^-.\)</span> Notations <span
+class="math inline">\(a^-.\)</span> On les note <span
 class="math inline">\(f_d&#39;(a)\)</span> et <span
 class="math inline">\(f_g&#39;(a).\)</span></p></li>
 <li><p>On remarquera que, si <span class="math inline">\(a\)</span> est
@@ -302,19 +302,19 @@ class="math display">\[\frac{f(t)-f(0)}{t} = \begin{pmatrix}
         \sin&#39;(0) &amp; \exp&#39;(0)
     \end{pmatrix} = \begin{pmatrix}
         0 &amp; 1 \\
-        1 &amp; \\
+        1 &amp; 1 \\
     \end{pmatrix}\]</span></p>
 </div>
 <div class="wprop">
 <p><span id="prop:dl_deriv_equiv" label="prop:dl_deriv_equiv"></span>
 Soient <span class="math inline">\(f : I \to E\)</span> et <span
 class="math inline">\(a \in I.\)</span></p>
-<p><span class="math display">\[f \text{ dérivable en } a \iff f
-\text{admet en } a \text{ un d$\ell$ à l&#39;ordre } 1.\]</span> De
-plus, dans ce cas, d<span class="math inline">\(\ell\)</span> s’écrit
-<span class="math display">\[f(t) = f(a) + (t-a)f&#39;(a) +
-\underset{t\to a}{o}(t-a) \text{ ie }f(a+h) = f(a) + hf&#39;(a) +
-\underset{h\to 0}{o}(h).\]</span></p>
+<p><span class="math display">\[f \text{ dérivable en } a \iff f \text{
+admet en } a \text{ un d$\ell$ à l&#39;ordre } 1.\]</span> De plus, dans
+ce cas, ce d<span class="math inline">\(\ell\)</span> s’écrit <span
+class="math display">\[f(t) = f(a) + (t-a)f&#39;(a) + \underset{t\to
+a}{o}(t-a) \text{ ie }f(a+h) = f(a) + hf&#39;(a) + \underset{h\to
+0}{o}(h).\]</span></p>
 </div>
 <div class="wproof">
 <ul>
@@ -380,9 +380,9 @@ continue en <span class="math inline">\(a.\)</span></p>
 <li><p>La réciproque est fausse comme l’illustre la fonction valeur
 absolue en <span class="math inline">\(0\)</span>.</p></li>
 <li><p>On notera également que, si <span
-class="math inline">\(f\)</span> est dérivable à droite en <span
+class="math inline">\(f\)</span> est dérivable à droite/gauche en <span
 class="math inline">\(a,\)</span> alors <span
-class="math inline">\(f\)</span> est continue à droite en <span
+class="math inline">\(f\)</span> est continue à droite/gauche en <span
 class="math inline">\(a,\)</span> et donc, si <span
 class="math inline">\(f\)</span> est dérivable à droite et à gauche en
 <span class="math inline">\(a,\)</span> alors <span
@@ -436,17 +436,6 @@ class="math inline">\(1 \leq j \leq n,\)</span> ce qui donne bien <span
 class="math display">\[f&#39;(a) = \sum_{j=1}^n f_j&#39;(a) u_j =
 f_1&#39;(a)u_1 + \ldots + f_n&#39;(a)u_n.\]</span></p>
 </div>
-<div class="wprop">
-<p>Soient <span class="math inline">\(a \in I\)</span> et <span
-class="math inline">\(\lambda, \mu \in \mathbb{K}.\)</span></p>
-<p>Soient <span class="math inline">\(f : I \to E\)</span> et <span
-class="math inline">\(g : I \to E\)</span> deux fonctions dérivables en
-<span class="math inline">\(a.\)</span></p>
-<p>Alors <span class="math inline">\(\lambda f + \mu g\)</span> est
-dérivable en <span class="math inline">\(a\)</span> et <span
-class="math display">\[(\lambda f + \mu g)&#39;(a) = \lambda f&#39;(a) +
-\mu g&#39;(a).\]</span></p>
-</div>
 <div class="wex">
 <p>La fonction <span class="math inline">\(f\)</span> de l’exemple <a
 href="#ex:premier_exemple" data-reference-type="ref"
@@ -461,6 +450,17 @@ f&#39; &amp; : &amp; \mathbb{R} &amp; \to &amp;
     \end{pmatrix}
 \end{array}
 .\)</span></p>
+</div>
+<div class="wprop">
+<p>Soient <span class="math inline">\(a \in I\)</span> et <span
+class="math inline">\(\lambda, \mu \in \mathbb{K}.\)</span></p>
+<p>Soient <span class="math inline">\(f : I \to E\)</span> et <span
+class="math inline">\(g : I \to E\)</span> deux fonctions dérivables en
+<span class="math inline">\(a.\)</span></p>
+<p>Alors <span class="math inline">\(\lambda f + \mu g\)</span> est
+dérivable en <span class="math inline">\(a\)</span> et <span
+class="math display">\[(\lambda f + \mu g)&#39;(a) = \lambda f&#39;(a) +
+\mu g&#39;(a).\]</span></p>
 </div>
 <div class="wproof">
 <p>Soit <span class="math inline">\(\mathscr{B}=
@@ -563,8 +563,9 @@ class="math inline">\(a\)</span> et <span
 class="math inline">\(f&#39;(a) = f_1&#39;(a) + i f_2&#39;(a).\)</span>
 Sur <span class="math inline">\(V,\)</span> on a <span
 class="math inline">\(\left|f\right|^2 = f_1^2 + f_2^2 &gt; 0\)</span>
-et <span class="math display">\[\frac{1}{f} = \frac{f_1}{f_1^2 + f_2^2}
-- i \frac{f_2}{f_1^2 + f_2^2}.\]</span> Les deux fonctions coordonnées
+et en multipliant par le conjugué, <span
+class="math display">\[\frac{1}{f} = \frac{f_1}{f_1^2 + f_2^2} - i
+\frac{f_2}{f_1^2 + f_2^2}.\]</span> Les deux fonctions coordonnées
 réelles sont dérivables en <span class="math inline">\(a\)</span> comme
 quotients de fonctions réelles dérivables dont le dénominateur ne
 s’annule pas en <span class="math inline">\(a.\)</span> On en déduit par
@@ -588,8 +589,9 @@ f_2(a))^2}{(f_1^2(a) + f_2^2(a))^2}
 <p>Soient <span class="math inline">\(J\)</span> un intervalle de <span
 class="math inline">\(\mathbb{R}\)</span> et <span
 class="math inline">\(a \in I\)</span>.</p>
-<p>Soient <span class="math inline">\(f : I \to \mathbb{R}\)</span>
-telle que <span class="math inline">\(f(I) \subset J\)</span> et <span
+<p>Soient <span class="math inline">\(f : I \to
+\underline{\mathbb{R}}\)</span> telle que <span
+class="math inline">\(f(I) \subset J\)</span> et <span
 class="math inline">\(g : J \to E.\)</span></p>
 <p>Si <span class="math inline">\(f\)</span> est dérivable en <span
 class="math inline">\(a\)</span> et si <span
@@ -632,9 +634,9 @@ class="math inline">\(a\)</span> et <span class="math display">\[(g
 \sum_{j=1}^n g_j&#39;(f(a)) u_j = f&#39;(a) g&#39;(f(a)).\]</span></p>
 </div>
 <div class="wprop">
-<p>Soient <span class="math inline">\(a \in I,\)</span> <span
-class="math inline">\(E_1, \ldots, E_n\)</span> et <span
-class="math inline">\(F\)</span> des <span
+<p><span id="prop:n_lin_der" label="prop:n_lin_der"></span> Soient <span
+class="math inline">\(a \in I,\)</span> <span class="math inline">\(E_1,
+\ldots, E_n\)</span> et <span class="math inline">\(F\)</span> des <span
 class="math inline">\(\mathbb{K}\)</span>-espaces vectoriels normés de
 dimension finie et <span class="math inline">\(\phi : E_1 \times \ldots
 \times E_n \to F\)</span> une application <span
@@ -648,7 +650,7 @@ class="math inline">\(\phi(f_1,\ldots,f_n)\)</span>) est dérivable en
 <span class="math inline">\(a\)</span> et <span
 class="math display">\[\phi(f_1,\ldots,f_n)&#39;(a) = \sum_{k=1}^n
 \phi(f_1(a),\ldots,f_{k-1}(a), f_k&#39;(a),
-f_{k+1}(a),\ldots,f_n(a)),\]</span> une somme de <span
+f_{k+1}(a),\ldots,f_n(a)),\]</span> ie une somme de <span
 class="math inline">\(n\)</span> termes où, dans le <span
 class="math inline">\(k\)</span>-ième, <span
 class="math inline">\(f_k(a)\)</span> est remplacé par <span
@@ -702,18 +704,6 @@ class="math inline">\(\phi.\)</span></p>
 </div>
 <div class="wex">
 <ul>
-<li><p>Si <span class="math inline">\(f: I \to \mathbb{K}\)</span> et
-<span class="math inline">\(g: I \to \mathbb{K}\)</span> sont dérivables
-en <span class="math inline">\(a\)</span> alors <span
-class="math inline">\(fg = \Phi(f,g)\)</span> avec <span
-class="math inline">\(\begin{array}{lllll}
-\Phi &amp; : &amp; \mathbb{K}\times \mathbb{K} &amp; \to &amp;
-\mathbb{K} \\
-   &amp;   &amp; (x,y) &amp; \mapsto &amp; xy
-\end{array}\)</span> qui est bilinéaire est dérivable en <span
-class="math inline">\(a\)</span> telle que <span
-class="math display">\[\left(fg\right)&#39;(a) =
-f&#39;(a)g(a)+f(a)g&#39;(a).\]</span></p></li>
 <li><p>Si <span class="math inline">\(\lambda: I \to \mathbb{K}\)</span>
 et <span class="math inline">\(\varphi : I \to E\)</span> sont
 dérivables en <span class="math inline">\(a\)</span> alors <span
@@ -725,7 +715,7 @@ h &amp; : &amp; I &amp; \to &amp; E \\
 class="math inline">\(\begin{array}{lllll}
 \Phi &amp; : &amp; \mathbb{K}\times E &amp; \to &amp; \mathbb{K} \\
    &amp;   &amp; (\lambda,x) &amp; \mapsto &amp; \lambda x
-\end{array}\)</span> qui est biliniéaire est dérivable en <span
+\end{array}\)</span> qui est bilinéaire est dérivable en <span
 class="math inline">\(a\)</span> telle que <span
 class="math display">\[h&#39;(a) =
 \lambda&#39;(a)\varphi(a)+\lambda(a)\varphi&#39;(a).\]</span></p></li>
@@ -742,7 +732,7 @@ class="math inline">\(\begin{array}{lllll}
 &amp; \mathscr{M}_{n}(\mathbb{K}) \\
    &amp;   &amp; (A_1,\ldots,A_p) &amp; \mapsto &amp; A_1\ldots A_p
 \end{array}\)</span> qui est <span
-class="math inline">\(p\)</span>-liniéaire est dérivable en <span
+class="math inline">\(p\)</span>-linéaire est dérivable en <span
 class="math inline">\(a\)</span> telle que <span
 class="math display">\[h&#39;(a) =
 f&#39;(a)\left(f(a)\right)^{p-1}+f(a)f&#39;(a)\left(f(a)\right)^{p-2}+\ldots+\left(f(a)\right)^{p-1}f&#39;(a)\]</span>
@@ -775,7 +765,9 @@ class="math inline">\(2\langle f&#39;(a) , f(a)\rangle .\)</span></p>
 <div class="wproof">
 <p>Le produit scalaire <span class="math inline">\(\phi = \langle
 \cdot,\cdot\rangle : E \times E \to \mathbb{R}\)</span> étant une
-application bilinéaire, la proposition précédente appliquée à <span
+application bilinéaire, la proposition <a href="#prop:n_lin_der"
+data-reference-type="ref"
+data-reference="prop:n_lin_der">[prop:n_lin_der]</a> appliquée à <span
 class="math inline">\(n = 2\)</span> assure directement que <span
 class="math inline">\(\langle f , g\rangle\)</span> est dérivable en
 <span class="math inline">\(a\)</span> et que <span
@@ -854,7 +846,7 @@ class="math inline">\(a\)</span> si et seulement si <span
 class="math inline">\(f^{(k-1)}\)</span> est dérivable en <span
 class="math inline">\(a\)</span> (ce qui suppose en particulier que
 <span class="math inline">\(f^{(k-1)}\)</span> est définie au voisinage
-de <span class="math inline">\(a\)</span>), si <span
+de <span class="math inline">\(a\)</span>), ie si <span
 class="math inline">\(\frac{f^{(k-1)}(t)-f^{(k-1)}(a)}{t-a}\)</span>
 converge quand <span class="math inline">\(t\)</span> tend vers <span
 class="math inline">\(a.\)</span></p>
@@ -886,15 +878,15 @@ class="math inline">\(I\)</span> si et seulement si elle est de classe
 <span class="math inline">\(\mathscr{C}^k\)</span> sur <span
 class="math inline">\(I\)</span> pour tout <span class="math inline">\(k
 \in \mathbb{N}.\)</span></p>
-<p>On note <span class="math inline">\(\mathscr{C}^k(I,E),\)</span>
+<p>On note <span class="math inline">\(\mathscr{C}^k(I,E)\)</span> et
 <span class="math inline">\(\mathscr{C}^\infty(I,E)\)</span> l’ensemble
 de ces fonctions.</p>
 </div>
 <div class="wrem">
 <ul>
 <li><p>On a pour <span class="math inline">\(k \geq 1,\)</span> <span
-class="math inline">\(\mathscr{C}^k(I,E) \subset
-\mathscr{C}^{k-1}(I,E).\)</span></p></li>
+class="math inline">\(\mathscr{C}^\infty(I,E) \subset \mathscr{C}^k(I,E)
+\subset \mathscr{C}^{k-1}(I,E).\)</span></p></li>
 <li><p>Une fonction peut être dérivable sans être de classe <span
 class="math inline">\(\mathscr{C}^1.\)</span></p>
 <div class="wex">
@@ -1138,7 +1130,7 @@ class="header-section-number">2.1</span> Fonctions en escalier</h2>
 escalier. Soit <span class="math inline">\(\sigma = (a_0, \ldots,
 a_p)\)</span> une subdivision de <span
 class="math inline">\([a,b]\)</span> adaptée à <span
-class="math inline">\(f\)</span> (<span class="math inline">\(a_0 = a
+class="math inline">\(f\)</span> (ie <span class="math inline">\(a_0 = a
 &lt; \ldots &lt; a_p = b\)</span> et, pour tout <span
 class="math inline">\(0 \leq j \leq p-1,\)</span> la restriction de
 <span class="math inline">\(f\)</span> à <span
@@ -1540,45 +1532,6 @@ class="math inline">\(\left\|\cdot\right\|_1.\)</span></p></li>
 </div>
 <div class="wprop">
 <p>Soient <span class="math inline">\(a &lt; b\)</span> deux réels et
-<span class="math inline">\((f_n)_{n \in \mathbb{N}}\)</span> une suite
-de fonctions de <span
-class="math inline">\(\mathscr{C}_{\mathrm{m}}([a,b],E).\)</span></p>
-<p>Si <span class="math inline">\((f_n)\)</span> converge uniformément
-vers une fonction <span class="math inline">\(f : [a,b]\to E\)</span>
-sur <span class="math inline">\([a,b]\)</span> et si <span
-class="math inline">\(f \in \mathscr{C}_{\mathrm{m}}([a,b],E),\)</span>
-alors <span class="math display">\[\int_a^b f_n(t)dt \xrightarrow[n \to
-+\infty]{} \int_a^b f(t)dt.\]</span></p>
-</div>
-<div class="wproof">
-<p>Voir le cours sur les suites et séries de fonctions qui s’adapte au
-cas à valeurs vectorielles.</p>
-</div>
-<div class="wprop">
-<p>Soient <span class="math inline">\(a &lt; b\)</span> deux réels et
-<span class="math inline">\(\sum f_n\)</span> une série de fonctions de
-<span
-class="math inline">\(\mathscr{C}_{\mathrm{m}}([a,b],E).\)</span></p>
-<p>Si la série de fonctions <span class="math inline">\(\sum
-f_n\)</span> converge uniformément sur <span
-class="math inline">\([a,b]\)</span> et si sa fonction somme <span
-class="math inline">\(S : [a,b]\to E\)</span> appartient à <span
-class="math inline">\(\mathscr{C}_{\mathrm{m}}([a,b],E),\)</span> alors
-la série <span class="math inline">\(\sum \int_a^b f_n(t)dt\)</span>
-converge dans <span class="math inline">\(E\)</span> et <span
-class="math display">\[\int_a^b S(t)dt = \sum_{n=0}^{+\infty} \int_a^b
-f_n(t)dt.\]</span></p>
-</div>
-<div class="wproof">
-<p>Voir le cours sur les suites et séries de fonctions qui s’adapte au
-cas à valeurs vectorielles.</p>
-</div>
-<div class="wrem">
-<p>Dans les deux énoncés précédents, la convergence simple ne suffit
-pas.</p>
-</div>
-<div class="wprop">
-<p>Soient <span class="math inline">\(a &lt; b\)</span> deux réels et
 <span class="math inline">\(f \in
 \mathscr{C}_{\mathrm{m}}([a,b],E).\)</span> Alors, <span
 class="math display">\[\frac{b-a}{n} \sum_{k=0}^{n-1} f\left(a +
@@ -1648,7 +1601,7 @@ class="math inline">\(f\)</span> sur les points <span
 class="math inline">\(a_k = a + k\frac{b-a}{n}\)</span> avec <span
 class="math inline">\(0 \leq k \leq n-1.\)</span> Cet isobarycentre tend
 vers la valeur moyenne de <span class="math inline">\(f\)</span> sur
-<span class="math inline">\([a,b],\)</span> vers <span
+<span class="math inline">\([a,b],\)</span> ie vers <span
 class="math inline">\(\frac{1}{b-a}\int_a^b f(t)dt.\)</span></p></li>
 <li><p>On a un résultat analogue avec <span
 class="math inline">\(\frac{b-a}{n} \sum_{k=1}^{n} f\left(a +
@@ -1656,15 +1609,17 @@ k\frac{b-a}{n}\right),\)</span> avec <span
 class="math inline">\(\frac{b-a}{n} \sum_{k=1}^{n-1} f\left(a +
 k\frac{b-a}{n}\right)\)</span> ou également avec <span
 class="math inline">\(\frac{b-a}{n} \sum_{k=0}^{n} f\left(a +
-k\frac{b-a}{n}\right).\)</span></p></li>
+k\frac{b-a}{n}\right)\)</span> (voir l’exercice <a
+href="#exoc:somme_Riemann" data-reference-type="ref"
+data-reference="exoc:somme_Riemann">[exoc:somme_Riemann]</a>).</p></li>
 </ul>
 </div>
 <div class="wexoc">
-<p>Soient <span class="math inline">\(a &lt; b\)</span> deux réels et
-<span class="math inline">\(f \in
-\mathscr{C}_{\mathrm{m}}([a,b],E).\)</span> On appelle somme de Riemann
-de <span class="math inline">\(f\)</span> sur <span
-class="math inline">\([a,b]\)</span> toute somme <span
+<p><span id="exoc:somme_Riemann" label="exoc:somme_Riemann"></span>
+Soient <span class="math inline">\(a &lt; b\)</span> deux réels et <span
+class="math inline">\(f \in \mathscr{C}_{\mathrm{m}}([a,b],E).\)</span>
+On appelle somme de Riemann de <span class="math inline">\(f\)</span>
+sur <span class="math inline">\([a,b]\)</span> toute somme <span
 class="math inline">\(S\)</span> de la forme <span
 class="math inline">\(\sum_{k=0}^{n-1} (a_{k+1}-a_k)f(c_k)\)</span> avec
 <span class="math inline">\(a_0 = a &lt; \ldots &lt; a_n = b\)</span>
@@ -1767,7 +1722,7 @@ S\right\| \leq \frac{\varepsilon}{3} + \frac{\varepsilon}{3} +
 f\left(a + k\frac{b-a}{n}\right)\)</span> est donc bien une telle somme
 de Riemann de <span class="math inline">\(f,\)</span> associée à la
 subdivision régulière de <span class="math inline">\([a,b],\)</span> de
-pas <span class="math inline">\(\frac{b-a}{n}\)</span> <span
+pas <span class="math inline">\(\frac{b-a}{n}\)</span> ie <span
 class="math inline">\(a_k = a + k\frac{b-a}{n}\)</span> (et en prenant
 <span class="math inline">\(c_k = a_k\)</span>).</p></li>
 <li><p>On énonce parfois ce résultat sous la forme : les sommes de
@@ -1852,7 +1807,7 @@ class="math inline">\(n^\alpha u_n &gt; 0,\)</span> cela se réécrit
 \leq \varepsilon\)</span> pour tout <span class="math inline">\(n \geq
 N_\varepsilon.\)</span> On en déduit que <span
 class="math inline">\(\frac{v_n}{n^\alpha u_n} \xrightarrow[n \to
-+\infty]{} 1,\)</span> <span class="math inline">\(v_n \underset{n\to
++\infty]{} 1,\)</span> ie <span class="math inline">\(v_n \underset{n\to
 +\infty}{\sim} n^\alpha u_n.\)</span></p>
 <p>En combinant avec le résultat de la première question (<span
 class="math inline">\(u_n \underset{n\to +\infty}{\sim}
@@ -1860,65 +1815,6 @@ class="math inline">\(u_n \underset{n\to +\infty}{\sim}
 class="math display">\[v_n \underset{n\to +\infty}{\sim} \frac{\pi}{4}
 n^{\alpha - 1}.\]</span></p></li>
 </ol>
-</details>
-</div>
-<div class="wexoc">
-<p>Soit <span class="math inline">\(f : \left[0,1\right] \to
-\mathbb{C}\)</span> une fonction de classe <span
-class="math inline">\(\mathscr{C}^1.\)</span> Déterminer la limite de la
-suite <span class="math inline">\((u_n)_{n \in
-\mathbb{N}^{\star}}\)</span> définie par <span
-class="math display">\[u_n = \frac{1}{n} \sum_{k=0}^{n-1}
-f\left(\frac{k+1}{n}\right) f&#39;\left(\frac{k}{n}\right).\]</span></p>
-<details><summary>Corrigé</summary>
-<p>L’expression de <span class="math inline">\(u_n\)</span> ressemble à
-une somme de Riemann de la fonction <span class="math inline">\(f
-f&#39;\)</span> sur <span
-class="math inline">\(\left[0,1\right],\)</span> à ceci près que <span
-class="math inline">\(f\)</span> et <span
-class="math inline">\(f&#39;\)</span> ne sont pas évaluées au même
-point. On va donc comparer <span class="math inline">\(u_n\)</span> à la
-somme de Riemann <span class="math display">\[S_n = \frac{1}{n}
-\sum_{k=0}^{n-1} f\left(\frac{k}{n}\right)
-f&#39;\left(\frac{k}{n}\right).\]</span> D’une part, comme <span
-class="math inline">\(f\)</span> est de classe <span
-class="math inline">\(\mathscr{C}^1\)</span> sur <span
-class="math inline">\(\left[0,1\right],\)</span> la fonction <span
-class="math inline">\(f f&#39;\)</span> est continue sur <span
-class="math inline">\(\left[0,1\right].\)</span> Par convergence des
-sommes de Riemann, on a <span class="math display">\[S_n \xrightarrow[n
-\to +\infty]{} \int_0^1 f(t)f&#39;(t)dt = \left[\frac{1}{2}
-f(t)^2\right]_0^1 = \frac{f(1)^2 - f(0)^2}{2}.\]</span> D’autre part,
-montrons que <span class="math inline">\(u_n - S_n \xrightarrow[n \to
-+\infty]{} 0.\)</span> Comme <span class="math inline">\(f&#39;\)</span>
-est continue sur le compact <span
-class="math inline">\(\left[0,1\right],\)</span> elle y est bornée :
-notons <span class="math inline">\(M = \sup_{t \in \left[0,1\right]}
-\left|f&#39;(t)\right| &lt; +\infty.\)</span></p>
-<p>Par l’inégalité des accroissements finis appliquée à <span
-class="math inline">\(f\)</span> sur le segment <span
-class="math inline">\(\left[\frac{k}{n}, \frac{k+1}{n}\right],\)</span>
-on a pour tout <span class="math inline">\(0 \leq k \leq n-1\)</span> :
-<span class="math display">\[\left|f\left(\frac{k+1}{n}\right) -
-f\left(\frac{k}{n}\right)\right| \leq M \left|\frac{k+1}{n} -
-\frac{k}{n}\right| = \frac{M}{n}.\]</span> Par inégalité triangulaire,
-on obtient alors pour tout <span class="math inline">\(n \in
-\mathbb{N}^{\star}\)</span> : <span
-class="math display">\[\begin{aligned}
-\left|u_n - S_n\right|
-&amp;= \left|\frac{1}{n} \sum_{k=0}^{n-1}
-\left(f\left(\frac{k+1}{n}\right) - f\left(\frac{k}{n}\right)\right)
-f&#39;\left(\frac{k}{n}\right)\right| \\
-&amp;\leq \frac{1}{n} \sum_{k=0}^{n-1} \left|f\left(\frac{k+1}{n}\right)
-- f\left(\frac{k}{n}\right)\right| \cdot
-\left|f&#39;\left(\frac{k}{n}\right)\right| \\
-&amp;\leq \frac{1}{n} \sum_{k=0}^{n-1} \frac{M}{n} \cdot M \\
-&amp;= \frac{M^2}{n} \xrightarrow[n \to +\infty]{} 0.
-\end{aligned}\]</span> Ainsi, <span class="math inline">\(u_n = S_n +
-(u_n - S_n)\)</span> converge vers la même limite que <span
-class="math inline">\(S_n,\)</span> à savoir <span
-class="math display">\[\underset{n \to +\infty}{\lim}\text{ } u_n =
-\frac{f(1)^2 - f(0)^2}{2}.\]</span></p>
 </details>
 </div>
 <div class="wdefi">
@@ -2038,8 +1934,10 @@ I,\)</span> la fonction <span class="math inline">\(\phi_a\)</span> est
 continue sur <span class="math inline">\(I.\)</span></p>
 </div>
 <div class="wthm">
-<p>Soient <span class="math inline">\(f \in \mathscr{C}(I,E)\)</span> et
-<span class="math inline">\(a \in I.\)</span></p>
+<p><span id="thm:prim_sous_forme_int"
+label="thm:prim_sous_forme_int"></span> Soient <span
+class="math inline">\(f \in \mathscr{C}(I,E)\)</span> et <span
+class="math inline">\(a \in I.\)</span></p>
 <ul>
 <li><p>La fonction <span class="math inline">\(\phi_a\)</span> est de
 classe <span class="math inline">\(\mathscr{C}^1\)</span> sur <span
@@ -2105,8 +2003,8 @@ alors <span class="math inline">\(\phi_a\)</span> est dérivable sur
 <span class="math inline">\(I\)</span> de dérivée <span
 class="math inline">\(\phi_a&#39; = f \in \mathscr{C}^k(I,E),\)</span>
 donc <span class="math inline">\(\phi_a^{(k+1)} = f^{(k)}\)</span>
-existe et est continue sur <span class="math inline">\(I,\)</span> <span
-class="math inline">\(\phi_a \in
+existe et est continue sur <span class="math inline">\(I,\)</span> ie
+<span class="math inline">\(\phi_a \in
 \mathscr{C}^{k+1}(I,E).\)</span></p></li>
 <li><p>Si <span class="math inline">\(f \in
 \mathscr{C}^\infty(I,E),\)</span> alors pour tout <span
@@ -2118,12 +2016,59 @@ le point précédent, ce qui entraîne <span class="math inline">\(\phi_a
 </ul>
 </div>
 <div class="wrem">
-<p>Cela signifie en particulier que, si <span
+<ul>
+<li><p>Cela signifie en particulier que, si <span
 class="math inline">\(f\)</span> est continue sur <span
 class="math inline">\(I,\)</span> alors pour tout <span
 class="math inline">\(x \in I,\)</span> <span
 class="math display">\[\underset{h \to 0}{\lim}\text{ } \frac{1}{h}
-\int_x^{x+h} f(t)dt = f(x).\]</span></p>
+\int_x^{x+h} f(t)dt = f(x).\]</span></p></li>
+<li><p>Soient <span class="math inline">\(A \subset \mathbb{R},\)</span>
+<span class="math inline">\(\alpha, \beta : A \to I\)</span> deux
+fonctions et <span class="math inline">\(f \in
+\mathscr{C}_{\mathrm{m}}(I,E).\)</span> Soit <span
+class="math inline">\(\psi : x \in A \mapsto \int_{\alpha(x)}^{\beta(x)}
+f(t)dt.\)</span> On a donc <span class="math inline">\(\psi(x) =
+\phi_a(\beta(x)) - \phi_a(\alpha(x))\)</span> (pour <span
+class="math inline">\(a \in I\)</span> fixé). En particulier, si <span
+class="math inline">\(\alpha\)</span> et <span
+class="math inline">\(\beta\)</span> sont continues, alors <span
+class="math inline">\(\psi\)</span> l’est aussi. Si <span
+class="math inline">\(\alpha\)</span> et <span
+class="math inline">\(\beta\)</span> sont de classe <span
+class="math inline">\(\mathscr{C}^1\)</span> et que <span
+class="math inline">\(f\)</span> est continue, alors <span
+class="math inline">\(\psi\)</span> est de classe <span
+class="math inline">\(\mathscr{C}^1\)</span> et <span
+class="math inline">\(\psi&#39;(x) = \beta&#39;(x)f(\beta(x)) -
+\alpha&#39;(x)f(\alpha(x)).\)</span></p></li>
+<li><p>Soit <span class="math inline">\(f \in
+\mathscr{C}(\mathbb{R},E)\)</span> <span
+class="math inline">\(\tau\)</span>-périodique (<span
+class="math inline">\(\tau &gt; 0\)</span>). L’application <span
+class="math inline">\(\varphi : x \mapsto \int_x^{x+\tau}
+f(t)\,\mathrm{d}t\)</span> est de classe <span
+class="math inline">\(\mathscr{C}^1\)</span> sur <span
+class="math inline">\(\mathbb{R}\)</span> et, pour tout <span
+class="math inline">\(x \in \mathbb{R}\)</span>, <span
+class="math display">\[\varphi&#39;(x) = f(x+\tau) - f(x) = 0.\]</span>
+Ainsi, <span class="math inline">\(\varphi\)</span> est constante sur
+<span class="math inline">\(\mathbb{R}\)</span> : <span
+class="math inline">\(\forall x \in \mathbb{R}, \; \int_x^{x+\tau}
+f(t)\,\mathrm{d}t = \varphi(0) = \int_0^{\tau}
+f(t)\,\mathrm{d}t\)</span>.</p>
+<div class="wex">
+<p>Si <span class="math inline">\(f\)</span> est continue sur <span
+class="math inline">\(\mathbb{R}\)</span>, la dérivée de <span
+class="math inline">\(\begin{array}{lllll}
+g &amp; : &amp; \mathbb{R} &amp; \to &amp; E \\
+   &amp;   &amp; x &amp; \mapsto &amp; \int_{x^2}^{x^3} f(t)dt
+\end{array}\)</span> est la fonction <span
+class="math inline">\(g&#39;\)</span> telle que <span
+class="math display">\[\forall x \in \mathbb{R}, g&#39;(x) = 3x^2f(x^3)
+- 2xf(x^2).\]</span></p>
+</div></li>
+</ul>
 </div>
 <div class="wexoc">
 <div class="webtextfigure">
@@ -2224,16 +2169,16 @@ class="math inline">\(f(x) = \underset{ \to x^-}{\lim}\text{ } f =
 <span class="math inline">\(x_0\)</span> (si <span
 class="math inline">\(x_0\)</span> n’est pas la borne supérieure de
 <span class="math inline">\(I\)</span>) de dérivée <span
-class="math inline">\(\underset{ \to x_0^+}{\lim}\text{ } f\)</span>. La
-preuve à gauche (si <span class="math inline">\(x_0\)</span> n’est pas
-la borne inférieure de <span class="math inline">\(I\)</span>) est
+class="math inline">\(\underset{x \to x_0^+}{\lim}\text{ } f\)</span>.
+La preuve à gauche (si <span class="math inline">\(x_0\)</span> n’est
+pas la borne inférieure de <span class="math inline">\(I\)</span>) est
 identique.</p>
 <p>Comme <span class="math inline">\(f \in \mathscr{C}_{\mathrm{m}}(I,
 E)\)</span>, il existe <span class="math inline">\(\eta &gt; 0\)</span>
 tel que <span class="math inline">\([x_0, x_0 + \eta] \subset I\)</span>
 et tel que <span class="math inline">\(f\)</span> soit continue sur
 <span class="math inline">\(]x_0, x_0 + \eta]\)</span> et admette une
-limite finie <span class="math inline">\(\ell^+ = \underset{ \to
+limite finie <span class="math inline">\(\ell^+ = \underset{x \to
 x_0^+}{\lim}\text{ } f \in E\)</span> en <span
 class="math inline">\(x_0\)</span>.</p>
 <p>On définit une fonction <span class="math inline">\(\tilde{f} : [x_0,
@@ -2249,51 +2194,44 @@ class="math display">\[\phi_a(x) - \phi_a(x_0) = \int_{x_0}^x f(t)\,dt =
 \int_{x_0}^x \tilde{f}(t)\,dt,\]</span> car modifier la valeur d’une
 fonction continue par morceaux en un seul point ne change pas son
 intégrale.</p>
-<p>D’après la proposition <a href="#prop:prim_sous_forme_int"
+<p>D’après le théorème <a href="#thm:prim_sous_forme_int"
 data-reference-type="ref"
-data-reference="prop:prim_sous_forme_int">[prop:prim_sous_forme_int]</a>
-(théorème fondamental de l’analyse) appliquée à la fonction continue
-<span class="math inline">\(\tilde{f}\)</span> sur <span
+data-reference="thm:prim_sous_forme_int">[thm:prim_sous_forme_int]</a>
+appliquée à la fonction continue <span
+class="math inline">\(\tilde{f}\)</span> sur <span
 class="math inline">\([x_0, x_0 + \eta]\)</span>, la fonction <span
 class="math inline">\(x \mapsto \int_{x_0}^x \tilde{f}(t)\,dt\)</span>
 est dérivable en <span class="math inline">\(x_0\)</span> de dérivée
 <span class="math inline">\(\tilde{f}(x_0) = \ell^+\)</span>. On en
 déduit que : <span class="math display">\[\lim_{x \to x_0^+}
 \frac{\phi_a(x) - \phi_a(x_0)}{x - x_0} = \lim_{x \to x_0^+} \frac{1}{x
-- x_0}\int_{x_0}^x \tilde{f}(t)\,dt = \tilde{f}(x_0) = \underset{ \to
+- x_0}\int_{x_0}^x \tilde{f}(t)\,dt = \tilde{f}(x_0) = \underset{x \to
 x_0^+}{\lim}\text{ } f.\]</span></p>
 <p>Ainsi, <span class="math inline">\(\phi_a\)</span> est dérivable à
 droite en <span class="math inline">\(x_0\)</span> et <span
-class="math inline">\(\phi&#39;_{a,d}(x_0) = \underset{ \to
+class="math inline">\(\phi&#39;_{a,d}(x_0) = \underset{x \to
 x_0^+}{\lim}\text{ } f\)</span>. De même, <span
 class="math inline">\(\phi_a\)</span> est dérivable à gauche en <span
 class="math inline">\(x_0\)</span> et <span
-class="math inline">\(\phi&#39;_{a,g}(x_0) = \underset{ \to
+class="math inline">\(\phi&#39;_{a,g}(x_0) = \underset{x \to
 x_0^-}{\lim}\text{ } f\)</span>.</p></li>
 </ol>
 <div class="wrem">
 <p>En particulier, <span class="math inline">\(\phi_a\)</span> est
 dérivable en <span class="math inline">\(x_0\)</span> si et seulement si
-<span class="math inline">\(\underset{ \to x_0^-}{\lim}\text{ } f =
-\underset{ \to x_0^+}{\lim}\text{ } f\)</span>, c’est-à-dire en tout
+<span class="math inline">\(\underset{x \to x_0^-}{\lim}\text{ } f =
+\underset{x \to x_0^+}{\lim}\text{ } f\)</span>, c’est-à-dire en tout
 point de continuité de <span class="math inline">\(f\)</span> (ou de
 fausse discontinuité), et non dérivable en tout point de discontinuité
 de première espèce (saut) de <span class="math inline">\(f\)</span>.</p>
 </div>
 </details>
 </div>
-<div class="wrem">
-<p>Soit <span class="math inline">\(f \in \mathscr{C}(I,E)\)</span> et
-soit <span class="math inline">\(g : I \to E\)</span> une primitive de
-<span class="math inline">\(f\)</span> sur <span
-class="math inline">\(I.\)</span> Alors, pour tout <span
-class="math inline">\(a \in I,\)</span> <span class="math inline">\(g =
-\phi_a + g(a).\)</span></p>
-</div>
 <div class="wthm">
-<p>Soit <span class="math inline">\(f \in \mathscr{C}(I,E)\)</span> et
-soit <span class="math inline">\(g : I \to E\)</span> une primitive de
-<span class="math inline">\(f\)</span> sur <span
+<p><strong>(Théorème fondamental de l’analyse)</strong> Soit <span
+class="math inline">\(f \in \mathscr{C}(I,E)\)</span> et soit <span
+class="math inline">\(g : I \to E\)</span> une primitive de <span
+class="math inline">\(f\)</span> sur <span
 class="math inline">\(I.\)</span> Alors, pour tous <span
 class="math inline">\(a, b \in I,\)</span> <span
 class="math display">\[\int_a^b f(t)dt = g(b) - g(a).\]</span></p>
@@ -2333,56 +2271,6 @@ class="math inline">\(I.\)</span> Le théorème précédent appliqué à <span
 class="math inline">\(f&#39;\)</span> et <span class="math inline">\(g =
 f\)</span> donne immédiatement <span class="math inline">\(\int_a^b
 f&#39;(t)dt = f(b) - f(a).\)</span></p>
-</div>
-<div class="wrem">
-<ul>
-<li><p>Cette formule permet d’obtenir des informations sur <span
-class="math inline">\(f\)</span> à partir d’informations sur <span
-class="math inline">\(f&#39;.\)</span></p></li>
-<li><p>Soient <span class="math inline">\(A \subset \mathbb{R},\)</span>
-<span class="math inline">\(\alpha, \beta : A \to I\)</span> deux
-fonctions et <span class="math inline">\(f \in
-\mathscr{C}_{\mathrm{m}}(I,E).\)</span> Soit <span
-class="math inline">\(\psi : x \in A \mapsto \int_{\alpha(x)}^{\beta(x)}
-f(t)dt.\)</span> On a donc <span class="math inline">\(\psi(x) =
-\phi_a(\beta(x)) - \phi_a(\alpha(x))\)</span> (pour <span
-class="math inline">\(a \in I\)</span> fixé). En particulier, si <span
-class="math inline">\(\alpha\)</span> et <span
-class="math inline">\(\beta\)</span> sont continues, alors <span
-class="math inline">\(\psi\)</span> l’est aussi. Si <span
-class="math inline">\(\alpha\)</span> et <span
-class="math inline">\(\beta\)</span> sont de classe <span
-class="math inline">\(\mathscr{C}^1\)</span> et que <span
-class="math inline">\(f\)</span> est continue, alors <span
-class="math inline">\(\psi\)</span> est de classe <span
-class="math inline">\(\mathscr{C}^1\)</span> et <span
-class="math inline">\(\psi&#39;(x) = \beta&#39;(x)f(\beta(x)) -
-\alpha&#39;(x)f(\alpha(x)).\)</span></p>
-<div class="wex">
-<p>Si <span class="math inline">\(f\)</span> est continue sur <span
-class="math inline">\(\mathbb{R}\)</span>, la dérivée de <span
-class="math inline">\(\begin{array}{lllll}
-g &amp; : &amp; \mathbb{R} &amp; \to &amp; E \\
-   &amp;   &amp; x &amp; \mapsto &amp; \int_{x^2}^{x^3} f(t)dt
-\end{array}\)</span> est la fonction <span
-class="math inline">\(g&#39;\)</span> telle que <span
-class="math display">\[\forall x \in \mathbb{R}, g&#39;(x) = 3x^2f(x^3)
-- 2xf(x^2).\]</span></p>
-</div></li>
-<li><p>Soit <span class="math inline">\(f \in
-\mathscr{C}(\mathbb{R},E)\)</span> <span
-class="math inline">\(\tau\)</span>-périodique (avec <span
-class="math inline">\(\tau &gt; 0\)</span>). Alors <span
-class="math inline">\(\int_x^{x+\tau} f(t)dt\)</span> ne dépend pas de
-<span class="math inline">\(x \in \mathbb{R}\)</span> (vaut <span
-class="math inline">\(\int_0^\tau f(t)dt\)</span>). Si <span
-class="math inline">\(g\)</span> est une primitive de <span
-class="math inline">\(f\)</span> sur <span
-class="math inline">\(\mathbb{R},\)</span> alors <span
-class="math inline">\(g\)</span> est <span
-class="math inline">\(\tau\)</span>-périodique si et seulement si <span
-class="math inline">\(\int_0^\tau f(t)dt = 0.\)</span></p></li>
-</ul>
 </div>
 <h2 data-number="3.2"
 id="intégration-par-parties.-changement-de-variables"><span
@@ -2499,6 +2387,41 @@ class="math inline">\(\gamma&#39;(t)dt.\)</span></p>
 <h2 data-number="3.3" id="suites-et-séries-de-fonctions"><span
 class="header-section-number">3.3</span> Suites et séries de
 fonctions</h2>
+<div class="wprop">
+<p>Soient <span class="math inline">\(a &lt; b\)</span> deux réels et
+<span class="math inline">\((f_n)_{n \in \mathbb{N}}\)</span> une suite
+de fonctions de <span
+class="math inline">\(\mathscr{C}_{\mathrm{m}}([a,b],E).\)</span></p>
+<p>Si <span class="math inline">\((f_n)\)</span> converge uniformément
+vers une fonction <span class="math inline">\(f : [a,b]\to E\)</span>
+sur <span class="math inline">\([a,b]\)</span> et si <span
+class="math inline">\(f \in \mathscr{C}_{\mathrm{m}}([a,b],E),\)</span>
+alors <span class="math display">\[\int_a^b f_n(t)dt \xrightarrow[n \to
++\infty]{} \int_a^b f(t)dt.\]</span></p>
+</div>
+<div class="wproof">
+<p>Voir le cours sur les suites et séries de fonctions qui s’adapte au
+cas à valeurs vectorielles.</p>
+</div>
+<div class="wprop">
+<p>Soient <span class="math inline">\(a &lt; b\)</span> deux réels et
+<span class="math inline">\(\sum f_n\)</span> une série de fonctions de
+<span
+class="math inline">\(\mathscr{C}_{\mathrm{m}}([a,b],E).\)</span></p>
+<p>Si la série de fonctions <span class="math inline">\(\sum
+f_n\)</span> converge uniformément sur <span
+class="math inline">\([a,b]\)</span> et si sa fonction somme <span
+class="math inline">\(S : [a,b]\to E\)</span> appartient à <span
+class="math inline">\(\mathscr{C}_{\mathrm{m}}([a,b],E),\)</span> alors
+la série <span class="math inline">\(\sum \int_a^b f_n(t)dt\)</span>
+converge dans <span class="math inline">\(E\)</span> et <span
+class="math display">\[\int_a^b S(t)dt = \sum_{n=0}^{+\infty} \int_a^b
+f_n(t)dt.\]</span></p>
+</div>
+<div class="wproof">
+<p>Voir le cours sur les suites et séries de fonctions qui s’adapte au
+cas à valeurs vectorielles.</p>
+</div>
 <div class="wprop">
 <p>Soit <span class="math inline">\(p \in \mathbb{N}^{\star}\)</span> et
 soit <span class="math inline">\((f_n)_{n \in \mathbb{N}}\)</span> une
@@ -2618,7 +2541,7 @@ segment inclus dans <span class="math inline">\(I.\)</span></p>
 <div class="wprop">
 <p>Soit <span class="math inline">\((A, \left\|\cdot\right\|)\)</span>
 une <span class="math inline">\(\mathbb{K}\)</span>-algèbre normée de
-dimension finie (munie d’une norme d’algèbre, vérifiant <span
+dimension finie (munie d’une norme d’algèbre, ie vérifiant <span
 class="math inline">\(\left\|xy\right\| \leq
 \left\|x\right\|\left\|y\right\|\)</span> pour tous <span
 class="math inline">\(x, y \in A\)</span>).</p>
@@ -2740,7 +2663,7 @@ class="math display">\[\left\|f(b) - f(a)\right\| \leq \left|b -
 a\right| \sup_{t \in [a,b]} \left\|f&#39;(t)\right\|,\]</span> où <span
 class="math inline">\([a,b]\)</span> désigne le segment d’extrémités
 <span class="math inline">\(a\)</span> et <span
-class="math inline">\(b\)</span> (<span
+class="math inline">\(b\)</span> (ie <span
 class="math inline">\(\left[\min(a,b), \max(a,b)\right]\)</span>).</p>
 </div>
 <div class="wproof">
@@ -2856,7 +2779,9 @@ class="math inline">\(\tau &gt; 0,\)</span> sa dérivée <span
 class="math inline">\(f&#39;\)</span> est aussi <span
 class="math inline">\(\tau\)</span>-périodique et continue, donc bornée
 sur <span class="math inline">\(\left[0,\tau\right]\)</span> et par
-conséquent sur <span class="math inline">\(\mathbb{R}\)</span>).</p>
+conséquent sur <span class="math inline">\(\mathbb{R}\)</span> car <span
+class="math inline">\(f(\mathbb{R}) =
+f(\left[0,\tau\right])\)</span>).</p>
 </div>
 <div class="wprop">
 <p>Soient <span class="math inline">\(f : I \to E\)</span> et <span
@@ -2873,8 +2798,9 @@ class="math inline">\(a.\)</span></p>
 <p>Alors <span class="math inline">\(\frac{f(t) - f(a)}{t - a}\)</span>
 tend vers <span class="math inline">\(\ell\)</span> quand <span
 class="math inline">\(t\)</span> tend vers <span
-class="math inline">\(a,\)</span> <span class="math inline">\(f\)</span>
-est dérivable en <span class="math inline">\(a\)</span> avec <span
+class="math inline">\(a,\)</span> ie <span
+class="math inline">\(f\)</span> est dérivable en <span
+class="math inline">\(a\)</span> avec <span
 class="math inline">\(f&#39;(a) = \ell\)</span> et, de plus, <span
 class="math inline">\(f\)</span> est de classe <span
 class="math inline">\(\mathscr{C}^1\)</span> sur <span
@@ -2938,7 +2864,8 @@ class="math inline">\(I.\)</span></p>
 class="math inline">\(t\)</span> tend vers <span
 class="math inline">\(a,\)</span> donc <span
 class="math inline">\(f\)</span> n’est pas dérivable en <span
-class="math inline">\(a.\)</span></p></li>
+class="math inline">\(a\)</span> (voir le premier cours de
+révisions).</p></li>
 <li><p>Cette propriété sert essentiellement à gagner du temps pour
 montrer qu’une fonction est <span
 class="math inline">\(\mathscr{C}^1.\)</span> Au lieu de montrer d’abord
@@ -3025,6 +2952,65 @@ tout <span class="math inline">\(1 \leq k \leq p.\)</span></p>
 <span class="math inline">\(\mathscr{C}^1\)</span> sur <span
 class="math inline">\(\mathbb{R},\)</span> avec <span
 class="math inline">\(f(0) = f&#39;(0) = 0.\)</span></p>
+</div>
+<div class="wexoc">
+<p>Soit <span class="math inline">\(f : \left[0,1\right] \to
+\mathbb{C}\)</span> une fonction de classe <span
+class="math inline">\(\mathscr{C}^1.\)</span> Déterminer la limite de la
+suite <span class="math inline">\((u_n)_{n \in
+\mathbb{N}^{\star}}\)</span> définie par <span
+class="math display">\[u_n = \frac{1}{n} \sum_{k=0}^{n-1}
+f\left(\frac{k+1}{n}\right) f&#39;\left(\frac{k}{n}\right).\]</span></p>
+<details><summary>Corrigé</summary>
+<p>L’expression de <span class="math inline">\(u_n\)</span> ressemble à
+une somme de Riemann de la fonction <span class="math inline">\(f
+f&#39;\)</span> sur <span
+class="math inline">\(\left[0,1\right],\)</span> à ceci près que <span
+class="math inline">\(f\)</span> et <span
+class="math inline">\(f&#39;\)</span> ne sont pas évaluées au même
+point. On va donc comparer <span class="math inline">\(u_n\)</span> à la
+somme de Riemann <span class="math display">\[S_n = \frac{1}{n}
+\sum_{k=0}^{n-1} f\left(\frac{k}{n}\right)
+f&#39;\left(\frac{k}{n}\right).\]</span> D’une part, comme <span
+class="math inline">\(f\)</span> est de classe <span
+class="math inline">\(\mathscr{C}^1\)</span> sur <span
+class="math inline">\(\left[0,1\right],\)</span> la fonction <span
+class="math inline">\(f f&#39;\)</span> est continue sur <span
+class="math inline">\(\left[0,1\right].\)</span> Par convergence des
+sommes de Riemann, on a <span class="math display">\[S_n \xrightarrow[n
+\to +\infty]{} \int_0^1 f(t)f&#39;(t)dt = \left[\frac{1}{2}
+f(t)^2\right]_0^1 = \frac{f(1)^2 - f(0)^2}{2}.\]</span> D’autre part,
+montrons que <span class="math inline">\(u_n - S_n \xrightarrow[n \to
++\infty]{} 0.\)</span> Comme <span class="math inline">\(f&#39;\)</span>
+est continue sur le compact <span
+class="math inline">\(\left[0,1\right],\)</span> elle y est bornée :
+notons <span class="math inline">\(M = \sup_{t \in \left[0,1\right]}
+\left|f&#39;(t)\right| &lt; +\infty.\)</span></p>
+<p>Par l’inégalité des accroissements finis appliquée à <span
+class="math inline">\(f\)</span> sur le segment <span
+class="math inline">\(\left[\frac{k}{n}, \frac{k+1}{n}\right],\)</span>
+on a pour tout <span class="math inline">\(0 \leq k \leq n-1\)</span> :
+<span class="math display">\[\left|f\left(\frac{k+1}{n}\right) -
+f\left(\frac{k}{n}\right)\right| \leq M \left|\frac{k+1}{n} -
+\frac{k}{n}\right| = \frac{M}{n}.\]</span> Par inégalité triangulaire,
+on obtient alors pour tout <span class="math inline">\(n \in
+\mathbb{N}^{\star}\)</span> : <span
+class="math display">\[\begin{aligned}
+\left|u_n - S_n\right|
+&amp;= \left|\frac{1}{n} \sum_{k=0}^{n-1}
+\left(f\left(\frac{k+1}{n}\right) - f\left(\frac{k}{n}\right)\right)
+f&#39;\left(\frac{k}{n}\right)\right| \\
+&amp;\leq \frac{1}{n} \sum_{k=0}^{n-1} \left|f\left(\frac{k+1}{n}\right)
+- f\left(\frac{k}{n}\right)\right| \cdot
+\left|f&#39;\left(\frac{k}{n}\right)\right| \\
+&amp;\leq \frac{1}{n} \sum_{k=0}^{n-1} \frac{M}{n} \cdot M \\
+&amp;= \frac{M^2}{n} \xrightarrow[n \to +\infty]{} 0.
+\end{aligned}\]</span> Ainsi, <span class="math inline">\(u_n = S_n +
+(u_n - S_n)\)</span> converge vers la même limite que <span
+class="math inline">\(S_n,\)</span> à savoir <span
+class="math display">\[\underset{n \to +\infty}{\lim}\text{ } u_n =
+\frac{f(1)^2 - f(0)^2}{2}.\]</span></p>
+</details>
 </div>
 <h2 data-number="4.2"
 id="taylor-avec-reste-intégral.-inégalité-de-taylor-lagrange"><span
@@ -3115,7 +3101,7 @@ class="math inline">\(\phi^{(n+1)} = f\)</span> et <span
 class="math inline">\(\phi(a) = \ldots = \phi^{(n)}(a) = 0.\)</span> En
 effet, soit <span class="math inline">\(\psi\)</span> une primitive de
 <span class="math inline">\(f\)</span> d’ordre <span
-class="math inline">\(n+1\)</span> <span
+class="math inline">\(n+1\)</span> ie <span
 class="math inline">\(\psi^{(n+1)} = f\)</span> (existence immédiate par
 récurrence sur <span class="math inline">\(n\)</span>). Si on applique à
 <span class="math inline">\(\psi\)</span> la formule précédente, on
@@ -3266,17 +3252,7 @@ class="math inline">\(\mathscr{C}^n\)</span> sur <span
 class="math inline">\(I\)</span> et <span class="math inline">\(a \in
 I.\)</span> Alors, <span class="math display">\[f(t) = \sum_{k=0}^n
 \frac{(t - a)^k}{k!} f^{(k)}(a) + \underset{t\to a}{o}((t -
-a)^n).\]</span> Cela revient à dire que <span
-class="math inline">\(\frac{f(t) - \sum_{k=0}^n \frac{(t-a)^k}{k!}
-f^{(k)}(a)}{(t-a)^n}\)</span> tend vers <span
-class="math inline">\(0\)</span> quand <span
-class="math inline">\(t\)</span> tend vers <span
-class="math inline">\(a,\)</span> ou (si <span class="math inline">\(n
-\geq 1\)</span>) que <span class="math inline">\(\frac{f(t) -
-\sum_{k=0}^{n-1} \frac{(t-a)^k}{k!} f^{(k)}(a)}{(t-a)^n}\)</span> tend
-vers <span class="math inline">\(\frac{f^{(n)}(a)}{n!}\)</span> quand
-<span class="math inline">\(t\)</span> tend vers <span
-class="math inline">\(a.\)</span></p>
+a)^n).\]</span></p>
 </div>
 <div class="wproof">
 <p>Procédons par récurrence sur <span class="math inline">\(n \in
@@ -3285,7 +3261,7 @@ class="math inline">\(a.\)</span></p>
 Si <span class="math inline">\(f \in \mathscr{C}^0(I, E),\)</span> la
 continuité de <span class="math inline">\(f\)</span> en <span
 class="math inline">\(a\)</span> s’écrit <span
-class="math inline">\(f(t) - f(a) \xrightarrow[t \to a]{} 0,\)</span>
+class="math inline">\(f(t) - f(a) \xrightarrow[t \to a]{} 0,\)</span> ie
 <span class="math inline">\(f(t) = f(a) + \underset{t\to
 a}{o}(1).\)</span></p>
 <p><u>Hérédité.</u> Soit <span class="math inline">\(n \in
@@ -3311,12 +3287,19 @@ qui établit la formule au rang <span class="math inline">\(n +
 1.\)</span></p>
 </div>
 <div class="wrem">
-<p>C’est cette formule qui donne tous les développements limités usuels.
-De plus, ces développements limités permettent d’obtenir des
+<ul>
+<li><p>Cela revient à dire que <span class="math inline">\(\frac{f(t) -
+\sum_{k=0}^n \frac{(t-a)^k}{k!} f^{(k)}(a)}{(t-a)^n} \xrightarrow[t \to
+a]{} 0\)</span> ou que <span class="math inline">\(\frac{f(t) -
+\sum_{k=0}^{n-1} \frac{(t-a)^k}{k!} f^{(k)}(a)}{(t-a)^n}\xrightarrow[t
+\to a]{} \frac{f^{(n)}(a)}{n!}.\)</span></p></li>
+<li><p>C’est cette formule qui donne tous les développements limités
+usuels. De plus, ces développements limités permettent d’obtenir des
 équivalents. Par exemple, <span class="math inline">\(\cos t - 1
 \underset{t\to 0}{\sim}-\frac{t^2}{2}\)</span> et <span
 class="math inline">\(\cos t - 1 + \frac{t^2}{2}\underset{t\to 0}{\sim}
-\frac{t^4}{24}.\)</span></p>
+\frac{t^4}{24}.\)</span></p></li>
+</ul>
 </div>
 <h1 data-number="5"
 id="rappels-sur-les-fonctions-de-mathbbr-dans-mathbbr"><span
