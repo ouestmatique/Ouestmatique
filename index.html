@@ -2173,11 +2173,37 @@
   </span></li>
 </ul>
 <hr />
+<hr />
+<p class="contact-footer">
+  Une question ou une coquille à signaler<sup><a href="#note-relecture" title="Pourquoi votre aide compte">*</a></sup> ?
+  N'hésitez pas à <a href="mailto:ouestmatique01@gmail.com">me contacter</a>.
+</p>
+
+<div id="note-relecture" class="proofreading-note">
+  <p>
+    <strong><sup>*</sup> Pourquoi la chasse aux coquilles est un travail d'équipe</strong><br>
+    Considérons un document de $N$ pages comportant $e$ erreurs par page, supposées détectées indépendamment les unes des autres.
+    Si un relecteur repère chaque erreur avec une probabilité $p$ (les relectures étant indépendantes), combien de relectures $n$ faut-il effectuer pour que la probabilité qu'il ne reste aucune erreur dépasse $0{,}9$ ?
+  </p>
+  <p>
+    En notant $a_i$ le nombre de relectures nécessaires pour corriger la $i$-ème erreur ($i = 1, \dots, eN$), on a par indépendance :
+    $$P\!\left(\bigcap_{i=1}^{eN} \{a_i \le n\}\right) = \prod_{i=1}^{eN} P(a_i \le n) = \prod_{i=1}^{eN} \bigl(1 - P(a_i > n)\bigr) = \bigl(1 - (1-p)^n\bigr)^{eN}.$$
+    On cherche donc $n$ tel que :
+    $$eN \ln\bigl(1 - (1-p)^n\bigr) > \ln(0{,}9) \approx -0{,}105.$$
+  </p>
+  <p>
+    <strong>Exemple :</strong> pour un chapitre de $N = 35$ pages contenant $e = 3$ erreurs par page, même avec d'excellents relecteurs repérant chaque erreur avec une probabilité $p = \frac{4}{5}$, on obtient $n > 4{,}29$ — il faut donc au moins <strong>5 relectures complètes</strong> !
+  </p>
+  <p class="proofreading-source">
+    <em>Source : M. Cottrell, C. Duhamel, V. Genon-Catalot et T. Meyre,</em> Exercices de probabilités — Licence, Master, Écoles d'ingénieurs<em>, 5<sup>e</sup> éd., Cassini, 2016, exercice 1.8 « Cherchez l'erreur », p. 11.</em>
+  </p>
+</div>
+
 <div id="contactModal" class="contact-modal">
   <div class="contact-modal-content">
     <h2>Me contacter</h2>
     <p>
-      Pour toute question :
+      Pour toute question — et surtout pour me signaler une coquille<sup><a href="#note-relecture" onclick="closeContactModal()">*</a></sup>, n'hésitez pas !
     </p>
     <a
       href="mailto:ouestmatique01@gmail.com"
@@ -2189,6 +2215,32 @@
 </div>
 
 <style>
+.contact-footer {
+  font-size: 0.92em;
+  margin-bottom: 1.2em;
+}
+
+.proofreading-note {
+  scroll-margin-top: 4rem;
+  margin-top: 1em;
+  padding: 0.85em 1.1em;
+  border-left: 2px solid var(--md-primary-fg-color, #4051b5);
+  background: rgba(64, 81, 181, 0.04);
+  font-size: 0.8em;
+  line-height: 1.5;
+  color: var(--md-default-fg-color--light, #555);
+}
+
+.proofreading-note p {
+  margin: 0.45em 0;
+}
+
+.proofreading-note .proofreading-source {
+  margin-top: 0.7em;
+  font-size: 0.92em;
+  opacity: 0.85;
+}
+
 .course-toc {
   display: none;
   margin-top: 0.35em;
