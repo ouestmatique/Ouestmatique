@@ -169,10 +169,35 @@ img {
 
     border-radius: 4px;
 }
-.webtextfigure { display: flex; align-items: flex-start; gap: 30px; margin: 20px 0; flex-wrap: wrap; }
-.webtext { flex: 1; min-width: 250px; }
-.webimg { flex: 0 0 40%; max-width: 450px; }
-.webimg img { max-width: 100% !important; margin: 0 auto; }
+.webtextfigure {
+    display: flex;
+    align-items: flex-start;
+    gap: 30px;
+    margin: 20px 0;
+    flex-wrap: nowrap;
+}
+.webtext {
+    flex: 1;
+    min-width: 0;
+}
+.webimg {
+    flex: 0 0 40%;
+    max-width: 450px;
+}
+.webimg img {
+    max-width: 100% !important;
+    margin: 0 auto;
+}
+
+/* Ajustement spécifique pour les petits écrans */
+@media (max-width: 768px) {
+    .webtextfigure {
+        gap: 12px;
+    }
+    .webimg {
+        flex: 0 0 38%;
+    }
+}
 
 embed[src$=".pdf"] {
     width: 100%;
