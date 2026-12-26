@@ -1,0 +1,2820 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="fr" xml:lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>Exercices du cours « Intégrale sur un intervalle quelconque  »</title>
+  <style>
+    code{white-space: pre-wrap;}
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: min(4vw, 1.5em);}
+    div.column{flex: auto; overflow-x: auto;}
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+  </style>
+  <link rel="stylesheet" href="../style.css" />
+  <script
+  src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml-full.js"
+  type="text/javascript"></script>
+</head>
+<body>
+
+<link rel="stylesheet" type="text/css" href="https://tikzjax.com/v1/fonts.css">
+<script src="https://tikzjax.com/v1/tikzjax.js"></script>
+
+
+
+<style>
+  /* Correctif MathJax : fusion des bordures pour les divisions de polynômes (array + cline) */
+  mjx-container mjx-mtable {
+    border-collapse: collapse !important;
+  }
+  mjx-container mjx-mtd {
+    padding-top: 0.25em !important;
+    padding-bottom: 0.25em !important;
+  }
+
+  body[data-md-color-scheme="slate"] svg {
+    filter: invert(1) hue-rotate(180deg);
+  }
+  body[data-md-color-scheme="slate"] .site-logo {
+    filter: none;
+  }
+  
+</style>
+
+<header class="site-header">
+
+   <div class="site-header-left">
+      <a href="../../index.html">
+        <img src="../../assets/logo.svg"
+             class="site-logo"
+             alt="Logo">
+      </a>
+    </div>
+
+<div class="site-header-right">
+   <button id="theme-toggle"
+style="
+margin-right: 15px;
+cursor: pointer;
+background: transparent;
+border: none;
+font-size: 1.1rem;
+color: var(--md-primary-bg-color);
+">
+🌙 / ☀️
+</button>
+
+<a href="../../index.html" class="home-link">
+   Retour à l’accueil
+ </a>
+</div>
+
+</header>
+
+
+<header id="title-block-header">
+
+<h1 class="title">Exercices du cours<br />
+« Intégrale sur un intervalle quelconque  »</h1>
+<p class="pdf-link">
+<a href="integrales_generalisees.html">[Cours]</a> <a href="exercices_integrales_generalisees.pdf" target="_blank">[PDF]</a>
+</p>
+
+</header>
+<div class="wexoc">
+<p><span id="exoc:semi_CV_sin_sur_talpha"
+label="exoc:semi_CV_sin_sur_talpha"></span> Soit <span
+class="math inline">\(\alpha &gt; 0.\)</span></p>
+<ol>
+<li><p>Montrer que pour <span class="math inline">\(\alpha &gt;
+1,\)</span> <span class="math inline">\(\int_1^{+\infty} \frac{\sin
+t}{t^\alpha}dt\)</span> est absolument convergente.</p></li>
+<li><p>Montrer que pour <span class="math inline">\(0 &lt; \alpha \leq
+1,\)</span> <span class="math inline">\(\int_1^{+\infty} \frac{\sin
+t}{t^\alpha}dt\)</span> est semi-convergente.</p></li>
+</ol>
+<details><summary>Corrigé</summary>
+<ol>
+<li><p>Si <span class="math inline">\(\alpha &gt; 1,\)</span></p>
+<p>Pour tout <span class="math inline">\(t \geq 1,\)</span> <span
+class="math inline">\(0 \leq \left| \frac{\sin t}{t^\alpha}\right| \leq
+\frac{1}{t^\alpha}.\)</span></p>
+<p>Or, <span
+class="math inline">\(\int_1^{+\infty}\frac{dt}{t^\alpha}\)</span> est
+une intégrale de Riemann en <span class="math inline">\(+\infty\)</span>
+avec <span class="math inline">\(\alpha &gt;1\)</span> donc
+convergente.</p>
+<p>On en déduit que <span class="math inline">\(\int_1^{+\infty}
+\frac{\sin t}{t^\alpha}dt\)</span> est absolument convergente.</p></li>
+<li><p>Si <span class="math inline">\(0 &lt; \alpha \leq 1,\)</span></p>
+<ul>
+<li><p>Commençons par montrer que <span
+class="math inline">\(\int_1^{+\infty} \frac{\sin
+t}{t^\alpha}dt\)</span> est convergente.</p>
+<p>Soit <span class="math inline">\(x \geq 1,\)</span></p>
+<p>par intégration par parties avec <span class="math inline">\(\left\{
+\begin{array}{ll}
+                    u(t) &amp; = -\cos(t)\\
+                    v(t) &amp; = \frac{1}{t^\alpha} = t^{-\alpha}
+                \end{array} \right. \Longrightarrow \left\{
+\begin{array}{ll}
+                    u&#39;(t) &amp; = \sin(t)\\
+                    v&#39;(t) &amp; =  -\alpha t^{-\alpha-1} =
+-\frac{\alpha}{t^{\alpha+1}}
+                \end{array} \right.,\)</span> on a <span
+class="math display">\[\begin{aligned}
+                    \int_1^{x} \frac{\sin t}{t^\alpha}dt
+                    &amp; = \left[-\frac{\cos(t)}{t^\alpha}\right]_1^x
+-\alpha\int_1^x \frac{\cos(t)}{t^{\alpha+1}}dt \\
+                    &amp; =
+-\frac{\cos(x)}{x^\alpha}+\cos(1)-\alpha\int_1^x
+\frac{\cos(t)}{t^{\alpha+1}}dt.
+                \end{aligned}\]</span></p>
+<p>Or, <span class="math inline">\(\left|\frac{\cos(x)}{x^\alpha}\right|
+\leq \frac{1}{x^\alpha} \xrightarrow[x \to +\infty]{} 0\)</span> car
+<span class="math inline">\(\alpha &gt; 0.\)</span></p>
+<p>De plus, pour tout <span class="math inline">\(t \geq 1,\)</span>
+<span class="math inline">\(0 \leq \left| \frac{\cos
+t}{t^{\alpha+1}}\right| \leq \frac{1}{t^{\alpha+1}}\)</span> et <span
+class="math inline">\(\int_1^{+\infty}\frac{dt}{t^{\alpha+1}}\)</span>
+est une intégrale de Riemann en <span
+class="math inline">\(+\infty\)</span> avec <span
+class="math inline">\(\alpha +1&gt;1\)</span> donc <span
+class="math inline">\(x \geq 1 \mapsto \alpha\int_1^x
+\frac{\cos(t)}{t^{\alpha+1}}dt\)</span> converge en <span
+class="math inline">\(+\infty.\)</span></p>
+<p>On a donc <span class="math inline">\(\int_1^{+\infty} \frac{\sin
+t}{t^\alpha}dt\)</span> qui est convergente avec <span
+class="math inline">\(\int_1^{+\infty} \frac{\sin t}{t^\alpha}dt =
+\cos(1) -\alpha
+\int_1^{+\infty}\frac{\cos(t)dt}{t^{\alpha+1}}\)</span></p></li>
+<li><p>Montrons maintenant que <span
+class="math inline">\(\int_1^{+\infty} \frac{\sin
+t}{t^\alpha}dt\)</span> ne converge pas absolument.</p>
+<p>Pour <span class="math inline">\(t \in \mathbb{R},\)</span> <span
+class="math inline">\(\left|\sin(t+\pi)\right| = \left|-\sin(t)\right| =
+\left|\sin(t)\right|\)</span> donc <span
+class="math inline">\(\left|\sin\right|\)</span> est <span
+class="math inline">\(\pi\)</span>-périodique.</p>
+<p>De plus, pour <span class="math inline">\(n \in
+\mathbb{N}^{\star},\)</span> on définit <span
+class="math inline">\(\left(u_n\right)\)</span> tel que <span
+class="math inline">\(u_n = \int_{n\pi}^{(n+1)\pi} \frac{\left|\sin
+t\right|}{t^\alpha}dt\)</span>. On a alors <span
+class="math display">\[\begin{aligned}
+                u_n
+                &amp; = \int_{n\pi}^{(n+1)\pi} \frac{\left|\sin
+t\right|}{t^\alpha}dt \\
+                &amp; \geq
+\frac{1}{\left((n+1)\pi\right)^\alpha}\int_{n\pi}^{(n+1)\pi}\left|\sin
+t\right|dt \\
+                &amp;  \underbrace{=}_{\substack{\text{car $\sin$ est}\\
+\text{$\pi$-périodique}}}  \frac{1}{\left(n+1\right)^\alpha\pi^\alpha}\int_{0}^{\pi}\left|\sin
+t\right|dt \\
+                &amp;
+=  \frac{1}{\left(n+1\right)^\alpha\pi^\alpha}\int_{0}^{\pi}{\sin t}dt
+\\
+                &amp; =
+\frac{1}{\left(n+1\right)^\alpha\pi^\alpha}\left[-\cos(t)\right]_0^\pi
+\\
+                &amp; = \frac{2}{\left(n+1\right)^\alpha\pi^\alpha}.
+                \end{aligned}\]</span></p></li>
+</ul>
+<p>On en déduit que pour <span class="math inline">\(N \in
+\mathbb{N}^{\star}\)</span> et <span class="math inline">\(x \geq
+N\pi,\)</span> <span class="math display">\[\begin{aligned}
+                \int_1^x \frac{\left|\sin t\right|}{t^\alpha}dt
+                &amp; \geq \int_1^{N\pi} \frac{\left|\sin
+t\right|}{t^\alpha}dt \\
+                &amp; = \sum_{n=1}^{N-1} \int_{n\pi}^{(n+1)\pi}
+\frac{\left|\sin t\right|}{t^\alpha}dt \\
+                &amp; = \sum_{n=1}^{N-1} u_n.
+            \end{aligned}\]</span></p>
+<p>Or, <span class="math inline">\(u_n \sim \frac{2}{\pi^\alpha
+n^\alpha}\)</span> avec <span class="math inline">\(\alpha &lt;
+1\)</span> donc <span class="math inline">\(\sum_{n \geq 1}u_n\)</span>
+est divergente avec <span class="math inline">\(\sum_{n=1}^{N-1} u_n
+\xrightarrow[N \to +\infty]{} +\infty.\)</span></p>
+<p>On a donc aussi <span class="math inline">\(\int_1^x \frac{\left|\sin
+t\right|}{t^\alpha}dt \xrightarrow[x \to +\infty]{}
++\infty.\)</span></p></li>
+</ol>
+</details>
+</div>
+<div class="wexoc">
+<p><strong>(Intégrales de Bertrand en <span
+class="math inline">\(+\infty\)</span>)</strong> Soient <span
+class="math inline">\(\alpha, \beta \in \mathbb{R},\)</span> montrer que
+<span class="math display">\[\int_2^{+\infty} \frac{dt}{t^\alpha
+\left(\ln t\right)^\beta} \text{ converge } \iff
+\left\{\begin{array}{ll}
+        &amp; \alpha &gt; 1 \\
+        \text{ ou }&amp; \alpha = 1 \text{ et }\beta &gt;1.
+    \end{array}\right.\]</span></p>
+<details><summary>Corrigé</summary>
+<ul>
+<li><p>Si <span class="math inline">\(\alpha &gt; 1,\)</span> soit <span
+class="math inline">\(\gamma \in \left]1,\alpha\right[,\)</span> <span
+class="math inline">\(\frac{1}{t^\alpha \left(\ln t\right)^\beta} =
+\underset{t\to +\infty}{o}\left( \frac{1}{t^\gamma}\right)\)</span> par
+croissances comparées.</p>
+<p>Or, <span class="math inline">\(\gamma &gt; 1\)</span> donc <span
+class="math inline">\(\int_2^{+\infty} \frac{1}{t^\gamma}\)</span>
+converge absolument en tant qu’intégrale de Riemann puis <span
+class="math inline">\(\int_2^{+\infty} \frac{dt}{t^\alpha \left(\ln
+t\right)^\beta}\)</span> converge (absolument, mais c’est inutile de
+préciser car la fonction est de signe constant).</p></li>
+<li><p>Si <span class="math inline">\(\alpha &lt; 1,\)</span> <span
+class="math inline">\(\frac{1}{t} = \underset{t\to +\infty}{o}\left(
+\frac{1}{t^\alpha \left(\ln t\right)^\beta}\right)\)</span> par
+croissances comparées.</p>
+<p>Or, <span class="math inline">\(\int_2^{+\infty} \frac{1}{t}\)</span>
+diverge en tant qu’intégrale de Riemann puis <span
+class="math inline">\(\int_2^{+\infty} \frac{dt}{t^\alpha \left(\ln
+t\right)^\beta}\)</span> diverge (ne converge pas absolument donc
+diverge car la fonction est de signe constant).</p></li>
+<li><p>Si <span class="math inline">\(\alpha = 1,\)</span> soit <span
+class="math inline">\(x \geq 2,\)</span> par le changement de variable
+<span class="math inline">\(u = \ln(t) \Longrightarrow du =
+\frac{dt}{t},\)</span> on a <span class="math display">\[\int_2^{x}
+\frac{dt}{t \left(\ln t\right)^\beta} = \int_{\ln(2)}^{\ln(x)}
+\frac{du}{u^\beta}.\]</span></p>
+<ul>
+<li><p>Si <span class="math inline">\(\beta = 1,\)</span> <span
+class="math display">\[\int_2^{x} \frac{dt}{t \left(\ln t\right)^\beta}
+= \left[\ln(u)\right]_{\ln(2)}^{\ln(x)} = \ln(\ln(x))-\ln(\ln(2))
+\xrightarrow[x \to +\infty]{}+\infty.\]</span></p></li>
+<li><p>Si <span class="math inline">\(\beta \neq 1,\)</span> <span
+class="math display">\[\begin{aligned}
+            \int_2^{x} \frac{dt}{t \left(\ln t\right)^\beta}
+            &amp; =
+\frac{1}{{1-\beta}}\left[u^{1-\beta}\right]_{\ln(2)}^{\ln(x)}\\
+            &amp;  =
+\frac{1}{1-\beta}\left(\ln(x)^{1-\beta}-\ln(2)^{1-\beta}\right) \\
+            &amp; \xrightarrow[x \to +\infty]{} \left\{\begin{array}{ll}
+         +\infty &amp; \mbox{ si $1-\beta &gt; 0 \iff \beta &lt; 1$} \\
+         \frac{1}{\beta-1}\ln(2)^{1-\beta} &amp; \mbox{ si $1-\beta &lt;
+0 \iff \beta &gt; 1$} \\
+    \end{array}\right.
+                \end{aligned}\]</span></p></li>
+</ul></li>
+</ul>
+</details>
+</div>
+<div class="wexoc">
+<p><strong>(Intégrales de Bertrand en <span
+class="math inline">\(0^+\)</span>)</strong> Soient <span
+class="math inline">\(\alpha, \beta \in \mathbb{R},\)</span> montrer que
+<span class="math display">\[\int_0^{\frac{1}{2}} \frac{dt}{t^\alpha
+\left|\ln t\right|^\beta} = \int_0^{\frac{1}{2}} \frac{dt}{t^\alpha
+\left(-\ln t\right)^\beta} \text{ converge } \iff
+\left\{\begin{array}{ll}
+        &amp; \alpha &lt; 1 \\
+        \text{ ou }&amp; \alpha = 1 \text{ et }\beta &gt;1.
+    \end{array}\right.\]</span></p>
+<p>(les valeurs absolues sont dues au fait que <span
+class="math inline">\(\ln\)</span> est négatif sur <span
+class="math inline">\(\left]0,1/2\right]\)</span> et que les puissances
+réelles ne sont définies que pour des nombres strictement positifs).</p>
+<details><summary>Corrigé</summary>
+<ul>
+<li><p>Si <span class="math inline">\(\alpha &lt; 1,\)</span> soit <span
+class="math inline">\(\gamma \in \left]\alpha,1\right[,\)</span> <span
+class="math inline">\(\frac{1}{t^\alpha \left|\ln t\right|^\beta} =
+\underset{t\to 0^+}{o}\left( \frac{1}{t^\gamma}\right)\)</span> par
+croissances comparées.</p>
+<p>Or, <span class="math inline">\(\gamma &lt; 1\)</span> donc <span
+class="math inline">\(\int_0^{\frac{1}{2}} \frac{1}{t^\gamma}\)</span>
+converge absolument en tant qu’intégrale de Riemann puis <span
+class="math inline">\(\int_0^{\frac{1}{2}} \frac{dt}{t^\alpha \left|\ln
+t\right|^\beta}\)</span> converge (absolument, mais c’est inutile de
+préciser car la fonction est de signe constant).</p></li>
+<li><p>Si <span class="math inline">\(\alpha &gt; 1,\)</span> <span
+class="math inline">\(\frac{1}{t} = \underset{t\to 0^+}{o}\left(
+\frac{1}{t^\alpha \left|\ln t\right|^\beta}\right)\)</span> par
+croissances comparées.</p>
+<p>Or, <span class="math inline">\(\int_0^{\frac{1}{2}}
+\frac{1}{t}\)</span> diverge en tant qu’intégrale de Riemann puis <span
+class="math inline">\(\int_0^{\frac{1}{2}} \frac{dt}{t^\alpha \left|\ln
+t\right|^\beta}\)</span> diverge (ne converge pas absolument donc
+diverge car la fonction est de signe constant).</p></li>
+<li><p>Si <span class="math inline">\(\alpha = 1,\)</span> soit <span
+class="math inline">\(x \in \left]0,\frac{1}{2}\right],\)</span> par le
+changement de variable <span class="math inline">\(u = -\ln(t)
+\Longrightarrow du = -\frac{dt}{t},\)</span> on a <span
+class="math display">\[\int_x^{\frac{1}{2}} \frac{dt}{t \left|\ln
+t\right|^\beta} = \int^{-\ln(x)}_{-\ln(1/2)}
+\frac{du}{u^\beta}.\]</span></p>
+<ul>
+<li><p>Si <span class="math inline">\(\beta = 1,\)</span> <span
+class="math display">\[\int_x^{\frac{1}{2}} \frac{dt}{t \left|\ln
+t\right|^\beta} = \int^{-\ln(x)}_{-\ln(1/2)} \frac{du}{u} =
+[\ln(\left|u\right|)]^{-\ln(x)}_{-\ln(1/2)} =
+\ln(\left|\ln(x)\right|)-\ln(\ln(2)) \xrightarrow[x \to
+0^+]{}+\infty.\]</span></p></li>
+<li><p>Si <span class="math inline">\(\beta \neq 1,\)</span> <span
+class="math display">\[\begin{aligned}
+            \int_x^{\frac{1}{2}} \frac{dt}{t \left|\ln t\right|^\beta}
+            &amp; =
+\frac{1}{{1-\beta}}\left[u^{1-\beta}\right]^{-\ln(x)}_{-\ln(1/2)}\\
+            &amp;  =
+\frac{1}{1-\beta}\left(\left|\ln(x)\right|^{1-\beta}-\ln(2)^{1-\beta}\right)
+\\
+            &amp; \xrightarrow[x \to 0^+]{} \left\{\begin{array}{ll}
+         +\infty &amp; \mbox{ si $1-\beta &gt; 0 \iff \beta &lt; 1$} \\
+         -\frac{1}{1-\beta}\ln(2)^{1-\beta} &amp; \mbox{ si $1-\beta
+&lt; 0 \iff \beta &gt; 1$} \\
+    \end{array}\right..
+                \end{aligned}\]</span></p></li>
+</ul></li>
+</ul>
+</details>
+</div>
+<div class="wexoc">
+<p>Soit <span class="math inline">\(\lambda &gt; 0,\)</span> calculer
+<span class="math display">\[I = \int_0^{\frac{\pi}{2}}
+\frac{dt}{\lambda+\cos^2 t}.\]</span></p>
+<details><summary>Corrigé</summary>
+<p><span class="math inline">\(I\)</span> est une intégrale sur <span
+class="math inline">\(\left[0,\frac{\pi}{2}\right]\)</span> qui ne
+rentre pas dans le cadre du cours précédent. Pour pouvoir la calculer et
+effectuer une changement de variable, on va la rendre (faussement)
+impropre. En effet, <span class="math display">\[\begin{aligned}
+            I
+            &amp; = \int_0^{\frac{\pi}{2}} \frac{dt}{\lambda+\cos^2 t}
+\\
+            &amp; =
+\int_{\left[0,\frac{\pi}{2}\right]}\frac{dt}{\lambda+\cos^2 t}  \\
+            &amp; =
+\int_{\left[0,\frac{\pi}{2}\right[}\frac{dt}{\lambda+\cos^2 t}  \\
+            &amp; =
+\int_{\left[0,\frac{\pi}{2}\right[}\frac{1}{1+\frac{\lambda}{\cos^2
+t}}\frac{dt}{\cos^2 t}  \\
+            &amp; =
+\int_0^{\frac{\pi}{2}}\frac{1}{1+\frac{\lambda}{\cos^2
+t}}\frac{dt}{\cos^2 t}.
+        \end{aligned}\]</span></p>
+<p>Par le changement de variable <span class="math inline">\(x = \tan t
+\Longrightarrow dx = \frac{dt}{\cos^2 t}\)</span> et <span
+class="math inline">\(\frac{1}{\cos^2 t} = 1+\tan^2 t = 1+x^2,\)</span>
+on a <span class="math display">\[\begin{aligned}
+            I
+            &amp; = \int_0^{+\infty} \frac{dx}{1+\lambda(1+x^2)} \\
+            &amp; = \int_0^{+\infty} \frac{dx}{1+\lambda+\lambda x^2} \\
+            &amp; =  \frac{1}{1+\lambda} \int_0^{+\infty}
+\frac{dx}{1+\left(\sqrt{\frac{\lambda}{1+\lambda}}x\right)^2} \\
+            &amp; =  \frac{1}{1+\lambda}
+\sqrt{\frac{1+\lambda}{\lambda}}\left[\mathop{\mathrm{Arctan}}\left(\sqrt{\frac{\lambda}{1+\lambda}}x\right)\right]_0^{+\infty}
+\\
+            &amp; =
+\frac{1}{\sqrt{\left(1+\lambda\right)\lambda}}\frac{\pi}{2}
+        \end{aligned}\]</span></p>
+</details>
+</div>
+<div class="wexoc">
+<p><strong>(Fonction Gamma)</strong> <span id="exoc:premier_exo_Gamma"
+label="exoc:premier_exo_Gamma"></span> On considère <span
+class="math display">\[\begin{array}{lllll}
+\Gamma &amp; : &amp; \mathbb{R}^{+\star} &amp; \to &amp; \mathbb{R} \\
+   &amp;   &amp; x &amp; \mapsto &amp; \int_0^{+\infty} t^{x-1}e^{-t}dt
+\end{array}\]</span> appelée « fonction Gamma d’Euler ».</p>
+<ol>
+<li><p>Montrer que <span class="math inline">\(\Gamma\)</span> est bien
+définie sur <span
+class="math inline">\(\mathbb{R}^{+\star}.\)</span></p></li>
+<li><p>Montrer : pour tout <span class="math inline">\(x &gt; 0,
+\Gamma(x+1) = x\Gamma(x).\)</span></p></li>
+<li><p>En déduire la valeur de <span
+class="math inline">\(\Gamma(n)\)</span> pour <span
+class="math inline">\(n \in \mathbb{N}^{\star}.\)</span></p></li>
+</ol>
+<details><summary>Corrigé</summary>
+<ol>
+<li><p>Pour tout <span class="math inline">\(x \in
+\mathbb{R}^{+\star},\)</span> <span class="math inline">\(t \in
+\mathbb{R}^{+\star}\mapsto t^{x-1}e^{-t}\)</span> est continue (donc
+continue par morceaux). De plus, soit <span class="math inline">\(x \in
+\mathbb{R},\)</span></p>
+<ul>
+<li><p><u>En 0,</u> <span class="math inline">\(t^{x-1}e^{-t}
+\underset{t\to 0}{\sim} t^{x-1} = \frac{1}{t^{1-x}}\)</span> qui est une
+intégrale de Riemann en <span class="math inline">\(0^+\)</span> qui
+converge pour <span class="math inline">\(1-x &lt; 1 \iff x &gt;
+0.\)</span></p></li>
+<li><p><u>En <span class="math inline">\(+\infty,\)</span></u> <span
+class="math inline">\(t^{x-1}e^{-t} = \underset{t\to
++\infty}{o}\left(\frac{1}{t^2}\right)\)</span> par croissances comparées
+et <span class="math inline">\(\int_1^{+\infty} \frac{1}{t^2}dt\)</span>
+converge.</p></li>
+</ul>
+<p>Donc <span class="math inline">\(\Gamma\)</span> est bien définie sur
+<span class="math inline">\(\mathbb{R}^{+\star}.\)</span></p></li>
+<li><p>Menons une intégration par parties avec <span
+class="math inline">\(u,v\)</span> définies pour <span
+class="math inline">\(t \in \mathbb{R}^{+\star}\)</span> telles que</p>
+<p><span class="math inline">\(\left\{
+            \begin{array}{ll}
+                u(t) &amp; =e^{-t} \\
+                v(t) &amp; = \frac{1}{x}
+                t^{x} \\
+            \end{array}\right. \Longrightarrow \left\{
+            \begin{array}{ll}
+                u&#39;(t) &amp; =-e^{-t} \\
+                v&#39;(t) &amp; = t^{x-1} \\
+            \end{array}\right..\)</span> On a <span
+class="math inline">\(u(t)v(t) = \frac{1}{x}
+                t^{x}e^{-t} \xrightarrow[t \to 0]{} 0\)</span> car <span
+class="math inline">\(x &gt; 0\)</span> et <span
+class="math inline">\(u(t)v(t) = \frac{1}{x}
+                t^{x}e^{-t} \xrightarrow[t \to +\infty]{} 0\)</span> par
+croissances comparées donc <span
+class="math inline">\(\left[u(t)v(t)\right]_0^{+\infty}\)</span> existe
+et vaut <span class="math inline">\(0\)</span> et <span
+class="math display">\[\Gamma(x)= \int_0^{+\infty} t^{x-1}e^{-t}dt =
+\underbrace{\left[u(t)v(t)\right]_0^{+\infty}}_{=0}+\frac{1}{x}\int_0^{+\infty}
+t^{x}e^{-t}dt = \frac{\Gamma(x+1)}{x} \iff \Gamma(x+1) =
+x\Gamma(x).\]</span></p></li>
+<li><p><span class="math inline">\(\Gamma(1) = \int_0^{+\infty} e^{-t}dt
+= \left[-e^{-t}\right]_0^{+\infty} = 1 = 0!.\)</span></p>
+<p>Puis, par la question précédente,</p>
+<ul>
+<li><p><span class="math inline">\(\Gamma(2) = \Gamma(1+1) = 1\times
+\Gamma(1) = 1 = 1!,\)</span></p></li>
+<li><p><span class="math inline">\(\Gamma(3) = \Gamma(2+1) = 2\times
+\Gamma(1) = 2=2!,\)</span></p></li>
+<li><p><span class="math inline">\(\vdots\)</span></p></li>
+</ul>
+<p>et on peut donc montrer par récurrence que pour tout <span
+class="math inline">\(n \in \mathbb{N}^{\star},\)</span> <span
+class="math inline">\(\Gamma(n) = (n-1)!.\)</span></p></li>
+</ol>
+</details>
+</div>
+<div class="wexoc">
+<p>On considère <span class="math inline">\(\begin{array}{lllll}
+\Phi &amp; : &amp; \mathbb{R}^{+\star} &amp; \to &amp; \mathbb{R} \\
+   &amp;   &amp; x &amp; \mapsto &amp; \int_x^{+\infty}
+\frac{e^{-t}}{t}dt
+\end{array}
+.\)</span></p>
+<ol>
+<li><p>Montrer que <span class="math inline">\(\Phi\)</span> est bien
+définie sur <span class="math inline">\(\mathbb{R}^{+\star}\)</span> et
+de classe <span
+class="math inline">\(\mathscr{C}^\infty.\)</span></p></li>
+<li><p>Trouver un équivalent simple de <span
+class="math inline">\(\Phi(x)\)</span> quand <span
+class="math inline">\(x \xrightarrow{} 0^+.\)</span></p></li>
+<li><p>Trouver un équivalent simple de <span
+class="math inline">\(\Phi(x)\)</span> quand <span
+class="math inline">\(x \xrightarrow{} +\infty.\)</span></p></li>
+<li><p>Poursuivre le développement asymptotique de de <span
+class="math inline">\(\Phi(x)\)</span> quand <span
+class="math inline">\(x \xrightarrow{} +\infty.\)</span></p></li>
+</ol>
+<details><summary>Corrigé</summary>
+<ol>
+<li><p><span class="math inline">\(t \in \mathbb{R}^{+\star}\mapsto
+\frac{e^{-t}}{t}\)</span> est continue et en <span
+class="math inline">\(+\infty,\)</span> <span
+class="math inline">\(\frac{e^{-t}}{t} = \underset{t\to
++\infty}{o}\left(\frac{1}{t^2}\right)\)</span> donc <span
+class="math inline">\(\Phi\)</span> est bien définie.</p>
+<p>De plus, par la proposition <a href="#prop:reste_tend_vers_zeroabof"
+data-reference-type="ref"
+data-reference="prop:reste_tend_vers_zeroabof">[prop:reste_tend_vers_zeroabof]</a>,
+<span class="math inline">\(\Phi\)</span> est dérivable de dérivée <span
+class="math inline">\(x \in \mathbb{R}^{+\star}\mapsto
+-\frac{e^{-x}}{x}\)</span> qui est de classe <span
+class="math inline">\(\mathscr{C}^\infty\)</span> donc <span
+class="math inline">\(\Phi\)</span> est de classe <span
+class="math inline">\(\mathscr{C}^\infty.\)</span></p></li>
+<li><p>Soit <span class="math inline">\(x \in \left]0,1\right],\)</span>
+<span class="math inline">\(\Phi(x) =
+\int_x^1  \frac{e^{-t}}{t}dt+\int_1^{+\infty}
+\frac{e^{-t}}{t}dt.\)</span></p>
+<p>Or, <span class="math inline">\(\frac{e^{-t}}{t} \underset{t\to
+0^+}{\sim} \frac{1}{t}\)</span> donc par intégration des relations de
+comparaison,</p>
+<p><span class="math inline">\(\int_x^1  \frac{e^{-t}}{t}dt
+\underset{x\to 0^+}{\sim} \int_x^1  \frac{1}{t}dt =
+\left[\ln(t)\right]_x^1 = -\ln(x)\)</span> ie <span
+class="math inline">\(\int_x^1  \frac{e^{-t}}{t}dt = -\ln(x) +
+\underset{x\to 0^{+}}{o}\left(\ln(x)\right).\)</span></p>
+<p>De plus, en tant que constante, <span
+class="math inline">\(\int_1^{+\infty} \frac{e^{-t}}{t}dt =
+\underset{x\to 0^{+}}{o}\left(\ln(x)\right).\)</span></p>
+<p>Finalement, <span class="math inline">\(\Phi(x) =  -\ln(x) +
+\underset{x\to 0^{+}}{o}\left(\ln(x)\right) \underset{x\to
+0^+}{\sim}-\ln(x).\)</span></p></li>
+<li><p>Soit <span class="math inline">\(x \in
+\mathbb{R}^{+\star},\)</span> menons une intégration par parties sur
+<span class="math inline">\([x,+\infty]\)</span> avec <span
+class="math inline">\(u,v\)</span> définies pour <span
+class="math inline">\(t \in \mathbb{R}^{+\star}\)</span> telles que</p>
+<p><span class="math inline">\(\left\{
+            \begin{array}{ll}
+                u(t) &amp; = \frac{1}{t} \\
+                v(t) &amp; = -e^{-t}\\
+            \end{array}\right. \Longrightarrow \left\{
+            \begin{array}{ll}
+                u&#39;(t) &amp; = -\frac{1}{t^2}\\
+                v&#39;(t) &amp; = e^{-t} \\
+            \end{array}\right..\)</span> On a <span
+class="math inline">\(u(t)v(t) = -\frac{e^{-t}}{t}
+                 \xrightarrow[t \to x]{} -\frac{e^{-x}}{x}\)</span> et
+<span class="math inline">\(u(t)v(t) = -\frac{e^{-t}}{t} \xrightarrow[t
+\to +\infty]{} 0\)</span> par croissances comparées donc <span
+class="math inline">\(\left[u(t)v(t)\right]_x^{+\infty}\)</span> existe
+et vaut <span class="math inline">\(\frac{e^{-x}}{x}.\)</span></p>
+<p>On en déduit <span class="math display">\[\Phi(x) =
+\frac{e^{-x}}{x}-\int_x^{+\infty} \frac{e^{-t}}{t^2}dt.\]</span></p>
+<p>Or, <span class="math inline">\(\int_1^{+\infty}
+\frac{e^{-t}}{t}dt\)</span> converge et <span
+class="math inline">\(\frac{e^{-t}}{t^2} = \underset{t\to +\infty}{o}
+\left(\frac{e^{-t}}{t}\right)\)</span> donc par intégration des
+relations de comparaison, <span class="math inline">\(\int_x^{+\infty}
+\frac{e^{-t}}{t^2}dt = \underset{x\to +\infty}{o}\left(\int_x^{+\infty}
+\frac{e^{-t}}{t}dt\right) = \underset{x\to
++\infty}{o}\left(\Phi(x)\right).\)</span></p>
+<p>Finalement, <span class="math inline">\(\frac{e^{-x}}{x} = \Phi(x) +
+\int_x^{+\infty} \frac{e^{-t}}{t^2}dt = \Phi(x) + \underset{x\to
++\infty}{o}\left(\Phi(x)\right) \underset{x\to +\infty}{\sim}
+\Phi(x)\)</span> ie <span class="math inline">\(\Phi(x) \underset{x\to
++\infty}{\sim} \frac{e^{-x}}{x}.\)</span></p></li>
+<li><p>Par la question précédente, on a <span
+class="math inline">\(\Phi(x) = \frac{e^{-x}}{x}+\underset{x\to
++\infty}{o}\left(\frac{e^{-x}}{x}\right).\)</span></p>
+<p>Plus précisément, on a obtenu pour <span class="math inline">\(x
+&gt;0,\)</span> <span class="math inline">\(\Phi(x)
+=\frac{e^{-x}}{x}-\int_x^{+\infty} \frac{e^{-t}}{t^2}dt.\)</span></p>
+<p>En faisant de nouveau une intégration par parties avec avec <span
+class="math inline">\(u,v\)</span> définies pour <span
+class="math inline">\(t \in \mathbb{R}^{+\star}\)</span> telles que</p>
+<p><span class="math inline">\(\left\{
+            \begin{array}{ll}
+                u(t) &amp; = \frac{1}{t^2} \\
+                v(t) &amp; = -e^{-t}\\
+            \end{array}\right. \Longrightarrow \left\{
+            \begin{array}{ll}
+                u&#39;(t) &amp; = -\frac{2}{t^3}\\
+                v&#39;(t) &amp; = e^{-t} \\
+            \end{array}\right..\)</span> On a <span
+class="math inline">\(u(t)v(t) = -\frac{e^{-t}}{t^2}
+                 \xrightarrow[t \to x]{} -2\frac{e^{-x}}{x^2}\)</span>
+et <span class="math inline">\(u(t)v(t) = -\frac{e^{-t}}{t^2}
+\xrightarrow[t \to +\infty]{} 0\)</span> par croissances comparées donc
+<span class="math inline">\(\left[u(t)v(t)\right]_x^{+\infty}\)</span>
+existe et vaut <span
+class="math inline">\(\frac{e^{-x}}{x^2}.\)</span></p>
+<p>On en déduit</p>
+<p><span class="math display">\[\int_x^{+\infty} \frac{e^{-t}}{t^2}dt =
+\frac{e^{-x}}{x^2}+2\int_x^{+\infty} \frac{e^{-t}}{t^3}dt.\]</span></p>
+<p>Or, <span class="math inline">\(\int_1^{+\infty}
+\frac{e^{-t}}{t^2}dt\)</span> converge (car <span
+class="math inline">\(\frac{e^{-t}}{t^2} = \underset{t\to +\infty}{o}
+\frac{1}{t^2}\)</span>) et <span
+class="math inline">\(\frac{e^{-t}}{t^3} = \underset{t\to +\infty}{o}
+\left(\frac{e^{-t}}{t^2}\right)\)</span> donc par intégration des
+relations de comparaison, <span class="math inline">\(\int_x^{+\infty}
+\frac{e^{-t}}{t^3}dt = \underset{x\to +\infty}{o}\left(\int_x^{+\infty}
+\frac{e^{-t}}{t^2}dt\right).\)</span></p>
+<p>On en déduit <span class="math inline">\(\frac{e^{-x}}{x^2} =
+\int_x^{+\infty} \frac{e^{-t}}{t^2}dt-2\int_x^{+\infty}
+\frac{e^{-t}}{t^3}dt = \int_x^{+\infty} \frac{e^{-t}}{t^2}dt+
+\underset{x\to +\infty}{o}\left(\int_x^{+\infty}
+\frac{e^{-t}}{t^2}dt\right) \underset{x\to +\infty}{\sim}
+\int_x^{+\infty} \frac{e^{-t}}{t^2}dt\)</span> ie <span
+class="math inline">\(\int_x^{+\infty} \frac{e^{-t}}{t^2}dt
+\underset{x\to +\infty}{\sim}  \frac{e^{-x}}{x^2}\)</span> ou encore
+<span class="math inline">\(\int_x^{+\infty} \frac{e^{-t}}{t^2}dt =
+\frac{e^{-x}}{x^2}+\underset{x\to
++\infty}{o}\left(\frac{e^{-x}}{x^2}\right).\)</span></p>
+<p>Puis finalement, <span class="math inline">\(\Phi(x)
+=  \frac{e^{-x}}{x}-\frac{e^{-x}}{x^2}+\underset{x\to
++\infty}{o}\left(\frac{e^{-x}}{x^2}\right).\)</span></p></li>
+</ol>
+</details>
+</div>
+<div class="wexoc">
+<p>Soit <span class="math inline">\(\alpha \in \mathbb{R},\)</span>
+Eutider la convergence de <span
+class="math inline">\(\int_0^{\frac{\pi}{2}}\left|\ln\left(\cos
+t\right)\right|^\alpha dt.\)</span></p>
+<details><summary>Corrigé</summary>
+<ul>
+<li><p><u>En 0</u>, <span class="math inline">\(\ln(x) \underset{x\to
+1}{\sim} x-1\)</span> donc <span class="math inline">\(\ln\left(\cos
+t\right) \underset{t\to 0^+}{\sim} \cos t -1 \underset{t\to
+0^+}{\sim}-\frac{1}{2}t^2.\)</span></p>
+<p>On en déduit que <span class="math inline">\(\left|\ln\left(\cos
+t\right)\right|^\alpha  \underset{t\to 0^+}{\sim} \frac{1}{2}t^{2\alpha}
+= \frac{1}{2}\frac{1}{t^{-2\alpha}}\)</span> et donc que <span
+class="math inline">\(\int_0^{1}\left|\ln\left(\cos
+t\right)\right|^\alpha dt\)</span> converge si et seulement si <span
+class="math inline">\(-2 \alpha &lt; 1 \iff \alpha &gt;-
+\frac{1}{2}.\)</span></p></li>
+<li><p><u>En <span class="math inline">\(\pi/2\)</span></u>. Par le
+changement de variable <span class="math inline">\(x =
+\frac{\pi}{2}-t,\)</span> on a <span
+class="math display">\[\begin{aligned}
+            \int_1^{\frac{\pi}{2}}&amp;\left|\ln\left(\cos
+t\right)\right|^\alpha dt
+            \text{ converge} \\
+        &amp; \iff \int_{0}^{\frac{\pi}{2}-1}\left|\ln\left(\cos
+\left(\frac{\pi}{2}-x\right)\right)\right|^\alpha dx
+=  \int_{0}^{\frac{\pi}{2}-1}\left|\ln\left(\sin x\right)\right|^\alpha
+dx
+            \text{ converge.}
+            \end{aligned}\]</span></p>
+<p>Or, <span class="math inline">\(\sin x \underset{x\to 0^+}{\sim}
+x\)</span> donc <span class="math inline">\(\frac{\sin x}{x}
+\xrightarrow[x \to 0^+]{} 1.\)</span> On a donc <span
+class="math inline">\(\ln\left(\frac{\sin x}{x}\right) = \ln(\sin
+x)-\ln(x) \xrightarrow[x \to 0^+]{} 0\)</span> et en divisant par <span
+class="math inline">\(\ln(x),\)</span> <span
+class="math inline">\(\frac{\ln(\sin x)}{\ln(x)} \xrightarrow[x \to
+0^+]{} 1.\)</span></p>
+<p>On peut donc bien composer l’équivalent <span
+class="math inline">\(\sin x \underset{x\to 0^+}{\sim} x\)</span> par
+<span class="math inline">\(\ln\)</span> (ce qui est faux en règle
+général), ce qui donne <span class="math inline">\(\left|\ln\left(\sin
+x\right)\right|^\alpha \underset{x\to 0^+}{\sim}
+\left|\ln(\left(x\right))\right|^\alpha = \underset{x\to
+0^+}{o}\left(\frac{1}{\sqrt{x}}\right)\)</span> par croissances
+comparées.</p>
+<p>Donc l’intégrale converge en <span class="math inline">\(0\)</span>
+pour tout <span class="math inline">\(\alpha \in
+\mathbb{R}.\)</span></p></li>
+</ul>
+<p>On en déduit <span
+class="math display">\[\int_0^{\frac{\pi}{2}}\left|\ln\left(\cos
+t\right)\right|^\alpha dt \text{ converge } \iff \alpha &gt;-
+\frac{1}{2}.\]</span></p>
+</details>
+</div>
+<div class="wexoc">
+<p>On définit <span
+class="math display">\[\mathrm{L}^\infty(I,\mathbb{K}) = \left\{f \in
+\mathscr{C}_{\mathrm{m}}(I,\mathbb{K}) / f \text{ est
+bornée}.\right\}\]</span></p>
+<p>Etudier les inclusions entre <span
+class="math inline">\(\mathrm{L}^1(I,\mathbb{K}),
+\mathrm{L}^2(I,\mathbb{K})\)</span> et <span
+class="math inline">\(\mathrm{L}^\infty(I,\mathbb{K}).\)</span></p>
+<details><summary>Corrigé</summary>
+<ul>
+<li><p><u><span class="math inline">\(\mathrm{L}^1(I,\mathbb{K})
+\centernot{\subset} \mathrm{L}^2(I,\mathbb{K})\)</span></u>. Par
+exemple,</p>
+<ul>
+<li><p><span class="math inline">\(t \in \left]0,1\right] \mapsto
+\frac{1}{\sqrt{t}} \in
+\mathrm{L}^1(\left]0,1\right],\mathbb{R})\)</span> mais <span
+class="math inline">\(\notin
+\mathrm{L}^2(\left]0,1\right],\mathbb{R}).\)</span></p></li>
+<li><p><span class="math inline">\(t \in \left[0,1\right[ \mapsto
+\frac{1}{\sqrt{1-t}} \in
+\mathrm{L}^1(\left[0,1\right[,\mathbb{R})\)</span> mais <span
+class="math inline">\(\notin
+\mathrm{L}^2(\left[0,1\right[,\mathbb{R}).\)</span></p></li>
+<li><p><span class="math inline">\(t \in \left]0,1\right[ \mapsto
+\frac{1}{\sqrt{t(1-t)}} \in
+\mathrm{L}^1(\left]0,1\right[,\mathbb{R})\)</span> mais <span
+class="math inline">\(\notin
+\mathrm{L}^2(\left]0,1\right[,\mathbb{R}).\)</span></p></li>
+</ul></li>
+<li><p><u><span class="math inline">\(\mathrm{L}^2(I,\mathbb{K})
+\centernot{\subset} \mathrm{L}^1(I,\mathbb{K})\)</span></u>. Par
+exemple,</p>
+<ul>
+<li><p><span class="math inline">\(t \in \left]-\infty,-1\right] \mapsto
+\frac{1}{t} \in
+\mathrm{L}^2(\left]-\infty,-1\right],\mathbb{R})\)</span> mais <span
+class="math inline">\(\notin
+\mathrm{L}^1(\left]-\infty,-1\right],\mathbb{R}).\)</span></p></li>
+<li><p><span class="math inline">\(t \in \left[1,+\infty\right[ \mapsto
+\frac{1}{t} \in \mathrm{L}^2(\left[1,+\infty\right[,\mathbb{R})\)</span>
+mais <span class="math inline">\(\notin
+\mathrm{L}^1(\left[1,+\infty\right[,\mathbb{R}).\)</span></p></li>
+<li><p><span class="math inline">\(t \in \left]1,+\infty\right[ \mapsto
+\frac{1}{t} \in \mathrm{L}^2(\left]1,+\infty\right[,\mathbb{R})\)</span>
+mais <span class="math inline">\(\notin
+\mathrm{L}^1(\left]1,+\infty\right[,\mathbb{R}).\)</span></p></li>
+</ul></li>
+<li><p><u><span class="math inline">\(\mathrm{L}^1(I,\mathbb{K})
+\centernot{\subset} \mathrm{L}^\infty(I,\mathbb{K})\)</span></u>. Par
+exemple,</p>
+<ul>
+<li><p><span class="math inline">\(t \in \left]0,1\right] \mapsto
+\frac{1}{\sqrt{t}} \in
+\mathrm{L}^1(\left]0,1\right],\mathbb{R})\)</span> mais <span
+class="math inline">\(\notin
+\mathrm{L}^\infty(\left]0,1\right],\mathbb{R}).\)</span></p></li>
+<li><p><span class="math inline">\(t \in \left[0,1\right[ \mapsto
+\frac{1}{\sqrt{1-t}} \in
+\mathrm{L}^1(\left[0,1\right[,\mathbb{R})\)</span> mais <span
+class="math inline">\(\notin
+\mathrm{L}^\infty(\left[0,1\right[,\mathbb{R}).\)</span></p></li>
+<li><p><span class="math inline">\(t \in \left]0,1\right[ \mapsto
+\frac{1}{\sqrt{t(1-t)}} \in
+\mathrm{L}^1(\left]0,1\right[,\mathbb{R})\)</span> mais <span
+class="math inline">\(\notin
+\mathrm{L}^\infty(\left]0,1\right[,\mathbb{R}).\)</span></p></li>
+</ul></li>
+<li><p><u><span class="math inline">\(\mathrm{L}^\infty(I,\mathbb{K})
+\centernot{\subset} \mathrm{L}^1(I,\mathbb{K})\)</span></u>. Par
+exemple,</p>
+<ul>
+<li><p><span class="math inline">\(t \in \left]-\infty,-1\right] \mapsto
+1 \in \mathrm{L}^\infty(\left]-\infty,-1\right],\mathbb{R})\)</span>
+mais <span class="math inline">\(\notin
+\mathrm{L}^1(\left]-\infty,-1\right],\mathbb{R}).\)</span></p></li>
+<li><p><span class="math inline">\(t \in \left[1,+\infty\right[ \mapsto
+1\in \mathrm{L}^\infty(\left[1,+\infty\right[,\mathbb{R})\)</span> mais
+<span class="math inline">\(\notin
+\mathrm{L}^1(\left[1,+\infty\right[,\mathbb{R}).\)</span></p></li>
+<li><p><span class="math inline">\(t \in \left]1,+\infty\right[ \mapsto
+1 \in \mathrm{L}^\infty(\left]1,+\infty\right[,\mathbb{R})\)</span> mais
+<span class="math inline">\(\notin
+\mathrm{L}^1(\left]1,+\infty\right[,\mathbb{R}).\)</span></p></li>
+</ul></li>
+<li><p><u><span class="math inline">\(\mathrm{L}^2(I,\mathbb{K})
+\centernot{\subset} \mathrm{L}^\infty(I,\mathbb{K})\)</span></u>. Par
+exemple,</p>
+<ul>
+<li><p><span class="math inline">\(t \in \left]0,1\right] \mapsto
+\frac{1}{t^{1/4}} \in \mathrm{L}^2(\left]0,1\right],\mathbb{R})\)</span>
+mais <span class="math inline">\(\notin
+\mathrm{L}^\infty(\left]0,1\right],\mathbb{R}).\)</span></p></li>
+<li><p><span class="math inline">\(t \in \left[0,1\right[ \mapsto
+\frac{1}{\left(1-t\right)^{1/4}} \in
+\mathrm{L}^2(\left[0,1\right[,\mathbb{R})\)</span> mais <span
+class="math inline">\(\notin
+\mathrm{L}^\infty(\left[0,1\right[,\mathbb{R}).\)</span></p></li>
+<li><p><span class="math inline">\(t \in \left]0,1\right[ \mapsto
+\frac{1}{\left(t(1-t)\right)^{1/4}} \in
+\mathrm{L}^2(\left]0,1\right[,\mathbb{R})\)</span> mais <span
+class="math inline">\(\notin
+\mathrm{L}^\infty(\left]0,1\right[,\mathbb{R}).\)</span></p></li>
+</ul></li>
+<li><p><u><span class="math inline">\(\mathrm{L}^\infty(I,\mathbb{K})
+\centernot{\subset} \mathrm{L}^2(I,\mathbb{K})\)</span></u>. Par
+exemple,</p>
+<ul>
+<li><p><span class="math inline">\(t \in \left]-\infty,-1\right] \mapsto
+1 \in \mathrm{L}^\infty(\left]-\infty,-1\right],\mathbb{R})\)</span>
+mais <span class="math inline">\(\notin
+\mathrm{L}^2(\left]-\infty,-1\right],\mathbb{R}).\)</span></p></li>
+<li><p><span class="math inline">\(t \in \left[1,+\infty\right[ \mapsto
+1\in \mathrm{L}^\infty(\left[1,+\infty\right[,\mathbb{R})\)</span> mais
+<span class="math inline">\(\notin
+\mathrm{L}^2(\left[1,+\infty\right[,\mathbb{R}).\)</span></p></li>
+<li><p><span class="math inline">\(t \in \left]1,+\infty\right[ \mapsto
+1 \in \mathrm{L}^\infty(\left]1,+\infty\right[,\mathbb{R})\)</span> mais
+<span class="math inline">\(\notin
+\mathrm{L}^2(\left]1,+\infty\right[,\mathbb{R}).\)</span></p></li>
+</ul></li>
+</ul>
+<div class="wrem">
+<p>En revanche, si <span class="math inline">\(I\)</span> est bornée
+donc <span class="math inline">\(a \neq -\infty\)</span> et <span
+class="math inline">\(b \neq +\infty,\)</span> on a <span
+class="math display">\[\mathrm{L}^\infty(I,\mathbb{K}) \subsetneq
+\mathrm{L}^2(I,\mathbb{K}) \subsetneq
+\mathrm{L}^1(I,\mathbb{K}).\]</span> (voir le cours sur les espaces
+vectoriels normés)</p>
+</div>
+</details>
+</div>
+<div class="wexoc">
+<p>Pour <span class="math inline">\(n \in \mathbb{N}^{\star},\)</span>
+on considère <span class="math inline">\(u_n = \int_0^{+\infty}
+\left(1+\frac{t}{n}\right)^n e^{-2t}t^5dt.\)</span></p>
+<ol>
+<li><p>Montrer que <span class="math inline">\(u_n\)</span> est bien
+définie pour <span class="math inline">\(n \in
+\mathbb{N}^{\star}.\)</span></p></li>
+<li><p>Déterminer la limite de <span class="math inline">\(u_n\)</span>
+quand <span class="math inline">\(n
+\xrightarrow{}+\infty.\)</span></p></li>
+</ol>
+<details><summary>Corrigé</summary>
+<ol>
+<li><p>Pour <span class="math inline">\(n \in
+\mathbb{N}^{\star},\)</span> <span class="math inline">\(t \in
+\mathbb{R}^{+}\mapsto  \left(1+\frac{t}{n}\right)^n e^{-2t}t^5\)</span>
+est continue.</p>
+<p>De plus, <span class="math inline">\(\left(1+\frac{t}{n}\right)^n
+e^{-2t}t^5 \underset{t\to +\infty}{\sim} \frac{t^{n+5}}{n^n}e^{-2t}
+\underset{t\to +\infty}{o}\left(\frac{1}{t^2}\right)\)</span> par
+croissances comparées.</p>
+<p>Donc <span class="math inline">\(u_n\)</span> est bien définie pour
+<span class="math inline">\(n \in \mathbb{N}^{\star}.\)</span></p></li>
+<li><p>Utilisons le théorème de convergence dominée. On pose <span
+class="math inline">\(\begin{array}{lllll}
+f_n &amp; : &amp; \mathbb{R}^{+} &amp; \to &amp; \mathbb{R} \\
+   &amp;   &amp; t &amp; \mapsto &amp; \left(1+\frac{t}{n}\right)^n
+e^{-2t}t^5
+\end{array}\)</span> pour <span class="math inline">\(n \in
+\mathbb{N}^{\star}.\)</span></p>
+<ol>
+<li><p>Pour <span class="math inline">\(t \in
+\mathbb{R}^{+\star}\)</span> et <span class="math inline">\(n \in
+\mathbb{N}^{\star},\)</span> <span class="math inline">\(f_n(t) =
+e^{n\ln\left(1+\frac{t}{n}\right)}e^{-2t}t^5.\)</span></p>
+<p>Or, <span class="math inline">\(\ln\left(1+\frac{t}{n}\right)
+\underset{n\to +\infty}{\sim} \frac{t}{n}\)</span> donc <span
+class="math inline">\(n\ln\left(1+\frac{t}{n}\right) \underset{n\to
++\infty}{\sim} t\)</span> puis <span
+class="math inline">\(n\ln\left(1+\frac{t}{n}\right) \xrightarrow[n \to
++\infty]{} t\)</span> donc <span
+class="math inline">\(e^{n\ln\left(1+\frac{t}{n}\right)} \xrightarrow[n
+\to +\infty]{} e^t\)</span></p>
+<p>et enfin <span class="math inline">\(f_n(t) \xrightarrow[n \to
++\infty]{} e^{-t}t^5.\)</span></p>
+<p>Pour <span class="math inline">\(t= 0,\)</span> <span
+class="math inline">\(f_n(0) = 0 \xrightarrow[n \to +\infty]{}
+e^{-0}0^5.\)</span></p></li>
+<li><p>Pour <span class="math inline">\(t \in \mathbb{R}^{+}\)</span> et
+<span class="math inline">\(n \in \mathbb{N}^{\star},\)</span> <span
+class="math display">\[\begin{aligned}
+                \left|f_n(t)\right|
+                &amp; = f_n(t) \\
+                &amp; =  e^{n\ln\left(1+\frac{t}{n}\right)}e^{-2t}t^5 \\
+                &amp; \leq e^{n\frac{t}{n}}e^{-2t}t^5 \text{ car
+$\ln(1+x) \leq x$ pour $x &gt; -1$ par concavité de $\ln$} \\
+                &amp; \leq e^{-t}t^5.
+            \end{aligned}\]</span> Donc en posant <span
+class="math inline">\(\begin{array}{lllll}
+\varphi &amp; : &amp; \mathbb{R}^{+} &amp; \to &amp; \mathbb{R} \\
+   &amp;   &amp; t &amp; \mapsto &amp; e^{-t}t^5
+\end{array}
+,\)</span> <span class="math inline">\(\varphi\)</span> est intégrable
+car <span class="math inline">\(\varphi(t) = \underset{t\to
++\infty}{o}\left(\frac{1}{t^2}\right)\)</span> par croissances comparées
+et <span class="math display">\[\forall n \in \mathbb{N}^{\star},
+\forall t \in \mathbb{R}^{+}, \left|f_n(t)\right| \leq
+\varphi(t),\]</span> ce qui constitue l’hypothèse de
+domination.</p></li>
+</ol>
+<p>On en déduit par le théorème de convergence dominée que <span
+class="math display">\[u_n \xrightarrow[n \to +\infty]{}
+\int_0^{+\infty} e^{-t}t^5dt = \Gamma(6) = 5! = 120.\]</span> (voir
+l’exercice <a href="#exoc:premier_exo_Gamma" data-reference-type="ref"
+data-reference="exoc:premier_exo_Gamma">[exoc:premier_exo_Gamma]</a>
+pour la définition de <span class="math inline">\(\Gamma\)</span> et la
+valeur <span class="math inline">\(\Gamma(6)\)</span>).</p></li>
+</ol>
+</details>
+</div>
+<div class="wexoc">
+<p><span id="exoc:valeurs_gamma_1_2"
+label="exoc:valeurs_gamma_1_2"></span> Pour <span
+class="math inline">\(n \in \mathbb{N},\)</span> on considère <span
+class="math inline">\(u_n = \int_0^{\tfrac{\pi}{2}} \left(\cos
+t\right)^n dt.\)</span></p>
+<ol>
+<li><p>Déterminer la limite de <span class="math inline">\(u_n\)</span>
+quand <span class="math inline">\(n \xrightarrow{}
++\infty.\)</span></p></li>
+<li><p>Pour <span class="math inline">\(n \in \mathbb{N},\)</span> on
+considère <span class="math inline">\(x_n = \sqrt{n}u_n.\)</span>
+Montrer <span class="math inline">\(x_n \xrightarrow[n \to +\infty]{}
+\int_0^{+\infty}e^{-\frac{x^2}{2}}dx.\)</span></p></li>
+<li><p>On admet <span class="math inline">\(u_n \underset{n\to
++\infty}{\sim} \sqrt{\frac{\pi}{2n}}\)</span> (que l’on peut montrer par
+le calcul de <span class="math inline">\(\left(u_n\right)\)</span> qui
+est la suite des intégrales de Wallis). En déduire la valeur de <span
+class="math inline">\(\Gamma\left(\frac{1}{2}\right)\)</span> (voir
+l’exercice <a href="#exoc:premier_exo_Gamma" data-reference-type="ref"
+data-reference="exoc:premier_exo_Gamma">[exoc:premier_exo_Gamma]</a>
+pour la définition de <span
+class="math inline">\(\Gamma\)</span>).</p></li>
+</ol>
+<details><summary>Corrigé</summary>
+<ol>
+<li><p>On utilise le théorème de convergence dominée.</p>
+<ol>
+<li><p>Pour tout <span class="math inline">\(t \in
+\left]0,\frac{\pi}{2}\right],\)</span> <span
+class="math inline">\(\left|\cos t\right| &lt; 1.\)</span></p>
+<p>Donc <span class="math inline">\(\left(\cos t\right)^n \xrightarrow[n
+\to +\infty]{} 0\)</span> et <span class="math inline">\(\left(\cos
+0\right)^n =1 \xrightarrow[n \to +\infty]{} 1\)</span></p></li>
+<li><p>Pour tout <span class="math inline">\(n \in \mathbb{N},\)</span>
+<span class="math inline">\(t \in
+\left[0,\frac{\pi}{2}\right],\)</span></p>
+<p><span class="math inline">\(\left|\cos t\right|^n \leq 1\)</span> et
+<span class="math inline">\(t \in \left[0,\frac{\pi}{2}\right] \mapsto
+1\)</span> est intégrable.</p></li>
+</ol>
+<p>On en déduit donc <span class="math display">\[u_n \xrightarrow[n \to
++\infty]{} \int_0^{\frac{\pi}{2}}f(t)dt = 0 \text{ avec }
+\begin{array}{lllll}
+f &amp; : &amp; \left[0,\frac{\pi}{2}\right] &amp; \to &amp; \mathbb{R}
+\\
+   &amp;   &amp; t &amp; \mapsto &amp; \left\{\begin{array}{ll}
+            0 &amp; \mbox{ si $t &gt; 0,$} \\
+            1 &amp; \mbox{ si $t=0.$}
+        \end{array}\right.
+\end{array}\]</span></p></li>
+<li><p>Pour <span class="math inline">\(n \in \mathbb{N},\)</span> <span
+class="math inline">\(x_n = \int_0^{\tfrac{\pi}{2}} \sqrt{n}\left(\cos
+t\right)^n dt.\)</span></p>
+<p>La convergence dominée ne va pas aboutir car <span
+class="math inline">\(\sqrt{n}\left(\cos t\right)^n \xrightarrow[n \to
++\infty]{} 0\)</span> pour <span class="math inline">\(t \in
+\left]0,\frac{\pi}{2}\right]\)</span> et on veut montrer <span
+class="math inline">\(x_n \centernot{\xrightarrow[n \to +\infty]{}}
+0.\)</span></p>
+<p>Procédons plutôt au changement de variable <span
+class="math inline">\(u = \sqrt{n}t \Longrightarrow du =
+\sqrt{n}dt\)</span> pour obtenir <span class="math display">\[x_n
+=  \int_0^{\sqrt{n}\tfrac{\pi}{2}} \left(\cos
+\left(\frac{u}{\sqrt{n}}\right)\right)^n du.\]</span> C’est une bonne
+piste car pour <span class="math inline">\(u &gt; 0\)</span> et <span
+class="math inline">\(n \in \mathbb{N}^{\star},\)</span> <span
+class="math inline">\(\left(\cos
+\left(\frac{u}{\sqrt{n}}\right)\right)^n = e^{n\ln\left(\cos
+\left(\frac{u}{\sqrt{n}}\right)\right)}.\)</span></p>
+<p>Or, <span class="math inline">\(\cos \left(\frac{u}{\sqrt{n}}\right)
+\xrightarrow[n \to +\infty]{} 1\)</span> et <span
+class="math inline">\(\ln(x) \underset{x\to 1}{\sim} x-1\)</span> donc
+<span class="math inline">\(\ln\left(\cos
+\left(\frac{u}{\sqrt{n}}\right)\right)\underset{n\to +\infty}{\sim} \cos
+\left(\frac{u}{\sqrt{n}}\right)-1.\)</span></p>
+<p>De plus, <span class="math inline">\(\cos
+\left(\frac{u}{\sqrt{n}}\right) -1\underset{n\to
++\infty}{\sim}-\frac{1}{2}\frac{u^2}{n}\)</span> donc <span
+class="math inline">\(n\ln\left(\cos
+\left(\frac{u}{\sqrt{n}}\right)\right) \underset{n\to +\infty}{\sim}
+-\frac{n}{2}\frac{u^2}{n} = -\frac{u^2}{2}.\)</span></p>
+<p>Finalement, <span class="math inline">\(n\ln\left(\cos
+\left(\frac{u}{\sqrt{n}}\right)\right) \xrightarrow[n \to +\infty]{}
+-\frac{u^2}{2}\)</span> puis <span class="math inline">\(\left(\cos
+\left(\frac{u}{\sqrt{n}}\right)\right)^n = e^{n\ln\left(\cos
+\left(\frac{u}{\sqrt{n}}\right)\right)} \xrightarrow[n \to +\infty]{}
+e^{-\frac{u^2}{2}}.\)</span></p>
+<p>Seulement, un détail ne rentre pas dans l’énoncé du théorème de
+convergence dominée : les bornes dépendent de <span
+class="math inline">\(n.\)</span> Pour surmonter ce problème, on
+considère <span class="math inline">\(\begin{array}{lllll}
+f_n &amp; : &amp; \mathbb{R}^{+} &amp; \to &amp; \mathbb{R} \\
+   &amp;   &amp; u &amp; \mapsto &amp; \left\{\begin{array}{ll}
+            \left(\cos \left(\frac{u}{\sqrt{n}}\right)\right)^n &amp;
+\mbox{si $u \leq \sqrt{n}\tfrac{\pi}{2}$} \\
+            0 &amp; \mbox{sinon.}
+        \end{array}\right.
+\end{array}\)</span> pour <span class="math inline">\(n \in
+\mathbb{N}^{\star}\)</span> qui est continue par morceaux et telle que
+<span class="math inline">\(x_n =\int_0^{+\infty} f_n(u)du.\)</span>
+Appliquons maintenant le théorème de convergence dominée.</p>
+<ol>
+<li><p>Pour <span class="math inline">\(u \in
+\mathbb{R}^{+\star},\)</span> il existe <span class="math inline">\(N
+\in \mathbb{N}^{\star}\)</span> tel que <span
+class="math inline">\(\sqrt{N}\frac{\pi}{2} \geq u\)</span> et donc pour
+<span class="math inline">\(n \geq N,\)</span> <span
+class="math inline">\(f_n(u) = \left(\cos
+\left(\frac{u}{\sqrt{n}}\right)\right)^n \xrightarrow[n \to +\infty]{}
+e^{-\frac{u^2}{2}}\)</span> par ce qui précède.</p></li>
+<li><p>Pour <span class="math inline">\(u \in \mathbb{R}^{+},\)</span>
+<span class="math inline">\(n \in \mathbb{N},\)</span> <span
+class="math display">\[\left|f_n(u)\right| = \left(\cos
+\left(\frac{u}{\sqrt{n}}\right)\right)^n = e^{n\ln\left(\cos
+\left(\frac{u}{\sqrt{n}}\right)\right)} \leq e^{n\left(\cos
+\left(\frac{u}{\sqrt{n}}\right)-1\right)}\text{ par concavité du
+$\ln.$}\]</span> Or, rappelons que par convexité de <span
+class="math inline">\(\sin\)</span> sur <span
+class="math inline">\(\left[0,\frac{\pi}{2}\right],\)</span> on a <span
+class="math inline">\(\sin t \geq \frac{2}{\pi}t\)</span> pour <span
+class="math inline">\(t \in \left[0,\frac{\pi}{2}\right].\)</span></p>
+<p>On a donc pour <span class="math inline">\(x \in
+\left[0,\frac{\pi}{2}\right],\)</span> <span
+class="math inline">\(1-\cos(x) = \int_0^x \sin(t)dt \geq
+\frac{2}{\pi}\int_0^xtdt = \frac{x^2}{\pi} \Longrightarrow \cos(x)-1
+\leq -\frac{x^2}{\pi}.\)</span></p>
+<p>Or pour <span class="math inline">\(u \in
+\left[0,\sqrt{n}\frac{\pi}{2}\right[,\)</span> <span
+class="math inline">\(\frac{u}{\sqrt{n}}
+\in  \left[0,\frac{\pi}{2}\right[\)</span> donc pour <span
+class="math inline">\(u \in \mathbb{R}^{+},\)</span> <span
+class="math inline">\(n \in \mathbb{N},\)</span> <span
+class="math display">\[\left|f_n(u)\right| \leq
+e^{n\left(-\frac{u^2}{n\pi}\right)} = e^{-\frac{u^2}{\pi}}.\]</span> et
+<span class="math inline">\(u \in \mathbb{R}^{+}\mapsto
+e^{-\frac{u^2}{\pi}}\)</span> est intégrable (continue en <span
+class="math inline">\(0,\)</span> <span
+class="math inline">\(=\underset{u\to
++\infty}{o}\left(\frac{1}{u^2}\right)\)</span> par croissances
+comparées).</p></li>
+</ol>
+<p>On en déduit donc bien <span class="math display">\[\sqrt{n}x_n
+\xrightarrow[n \to +\infty]{}
+\int_0^{+\infty}e^{-\frac{x^2}{2}}dx\]</span> par théorème de
+convergence dominée.</p></li>
+<li><p>On a donc <span class="math inline">\(\sqrt{n}x_n \underset{n\to
++\infty}{\sim} \sqrt{\frac{\pi}{2}} =
+\int_0^{+\infty}e^{-\frac{x^2}{2}}dx.\)</span></p>
+<p>Or, par le changement de variable <span
+class="math inline">\(\frac{1}{2}
+        x^2 = t \iff x = \sqrt{2t} \Longrightarrow dx =
+\frac{1}{\sqrt{2t}}dt,\)</span> on a <span
+class="math display">\[\int_0^{+\infty}e^{-\frac{x^2}{2}}dx
+        =
+        \int_0^{+\infty} \frac{1}{\sqrt{2t}} e^{-t}dt
+        = \frac{1}{\sqrt{2}}\int_0^{+\infty} t^{-\frac{1}{2}} e^{-t}dt
+        = \frac{\Gamma\left(\frac{1}{2}\right)}{\sqrt{2}}.\]</span></p>
+<p>Donc <span class="math inline">\(\Gamma\left(\frac{1}{2}\right) =
+\sqrt{\pi}.\)</span></p>
+<div class="wrem">
+<p>On a donc <span class="math inline">\(\Gamma\left(\frac{3}{2}\right)
+= \Gamma\left(\frac{1}{2}+1\right) =
+\frac{1}{2}\Gamma\left(\frac{1}{2}\right)  =
+\frac{\sqrt{\pi}}{2}.\)</span> (voir l’exercice <a
+href="#exoc:premier_exo_Gamma" data-reference-type="ref"
+data-reference="exoc:premier_exo_Gamma">[exoc:premier_exo_Gamma]</a> qui
+fournit <span class="math inline">\(\Gamma(x+1) = x \Gamma(x)\)</span>
+pour <span class="math inline">\(x &gt; 0\)</span>).</p>
+</div></li>
+</ol>
+</details>
+</div>
+<div class="wexoc">
+<p>Pour <span class="math inline">\(x &gt; 0\)</span> et <span
+class="math inline">\(n \in \mathbb{N}^{\star},\)</span> on pose <span
+class="math display">\[u_n(x) = \int_0^{+\infty}
+\left(1+\frac{t}{n}\right)^n e^{-xt}t^3dt.\]</span></p>
+<ol>
+<li><p>Soit <span class="math inline">\(n \in \mathbb{N},\)</span>
+déterminer <span class="math inline">\(\underset{x \to
++\infty}{\lim}\text{ } u_n(x).\)</span></p></li>
+<li><p>Soit <span class="math inline">\(x &gt;0,\)</span> déterminer
+<span class="math inline">\(\underset{n \to +\infty}{\lim}\text{ }
+u_n(x).\)</span></p></li>
+</ol>
+<details><summary>Corrigé</summary>
+<ol>
+<li><p>Soit <span class="math inline">\(n \in
+\mathbb{N}^{\star},\)</span> on pose On pose <span
+class="math inline">\(\begin{array}{lllll}
+f_x &amp; : &amp; \mathbb{R}^{+} &amp; \to &amp; \mathbb{R} \\
+   &amp;   &amp; t &amp; \mapsto &amp; \left(1+\frac{t}{n}\right)^n
+e^{-xt}t^3
+\end{array}\)</span> pour <span class="math inline">\(x \in
+\mathbb{R}^{+\star}.\)</span></p>
+<ol>
+<li><p>Pour <span class="math inline">\(t \in
+\mathbb{R}^{+\star},\)</span> <span
+class="math display">\[\left(1+\frac{t}{n}\right)^n e^{-xt}t^3
+\xrightarrow[x \to +\infty]{} 0 \text{ par croissances
+comparées}.\]</span> et pour <span class="math inline">\(t = 0,\)</span>
+<span class="math inline">\(\left(1+\frac{t}{n}\right)^n e^{-xt}t^3=
+0.\)</span></p></li>
+<li><p>Pour tout <span class="math inline">\(t \in
+\mathbb{R}^{+}\)</span> et <span class="math inline">\(x \in
+\mathbb{R}^{+\star},\)</span> <span
+class="math display">\[\left|f_x(t)\right| =
+\left(1+\frac{t}{n}\right)^n e^{-xt}t^3 \leq
+\left(1+\frac{t}{n}\right)^nt^3\]</span> avec <span
+class="math inline">\(t \in \mathbb{R}^{+}\mapsto
+\left(1+\frac{t}{n}\right)^nt^3\)</span> qui ne dépend pas de <span
+class="math inline">\(x\)</span> mais n’est pas intégrable sur <span
+class="math inline">\(\mathbb{R}^{+}.\)</span></p>
+<p>Cependant, on peut se contenter de regarder un voisinage de <span
+class="math inline">\(+\infty\)</span> (pour <span
+class="math inline">\(x\)</span>). Pour tout <span
+class="math inline">\(t \in \mathbb{R}^{+}\)</span> et <span
+class="math inline">\(x \in \left[1,+\infty\right[,\)</span> <span
+class="math display">\[\left|f_x(t)\right| =
+\left(1+\frac{t}{n}\right)^n e^{-xt}t^3 \leq
+\left(1+\frac{t}{n}\right)^ne^{-t}t^3\]</span> avec <span
+class="math inline">\(t \in \mathbb{R}^{+}\mapsto
+\left(1+\frac{t}{n}\right)^nt^3e^{-t}\)</span> qui ne dépend pas de
+<span class="math inline">\(x\)</span> et est intégrable sur <span
+class="math inline">\(\mathbb{R}^{+}.\)</span> On a donc l’hypothèse de
+domination.</p></li>
+</ol>
+<p>Par théorème de convergence dominée, <span
+class="math display">\[u_n(x) \xrightarrow[x \to +\infty]{}
+0.\]</span></p></li>
+<li><p>Soit <span class="math inline">\(x &gt;0,\)</span> on pose On
+pose <span class="math inline">\(\begin{array}{lllll}
+f_n &amp; : &amp; \mathbb{R}^{+} &amp; \to &amp; \mathbb{R} \\
+   &amp;   &amp; t &amp; \mapsto &amp; \left(1+\frac{t}{n}\right)^n
+e^{-xt}t^3
+\end{array}\)</span> pour <span class="math inline">\(n \in
+\mathbb{N}^{\star}.\)</span></p>
+<ul>
+<li><p>Commençons par traiter le cas <span class="math inline">\(x &gt;
+1,\)</span> qui apparaîtra naturellement dans l’utilisation du théorème
+de convergence dominée.</p>
+<ol>
+<li><p>Pour <span class="math inline">\(t \in
+\mathbb{R}^{+\star},\)</span> <span
+class="math display">\[\left(1+\frac{t}{n}\right)^n e^{-xt}t^3
+\xrightarrow[n \to +\infty]{} e^{(1-x)t}t^3.\]</span> et pour <span
+class="math inline">\(t = 0,\)</span> <span
+class="math inline">\(\left(1+\frac{t}{n}\right)^n e^{-xt}t^3=
+0.\)</span></p></li>
+<li><p>Pour <span class="math inline">\(t \in \mathbb{R}^{+}\)</span> et
+<span class="math inline">\(n \in \mathbb{N}^{\star},\)</span> <span
+class="math display">\[\begin{aligned}
+                \left|f_n(t)\right|
+                &amp; = f_n(t) \\
+                &amp; =  e^{n\ln\left(1+\frac{t}{n}\right)}e^{-xt}t^3 \\
+                &amp; \leq e^{n\frac{t}{n}}e^{-xt}t^3 \text{ car
+$\ln(1+x) \leq x$ pour $x &gt; -1$ par concavité de $\ln$} \\
+                &amp; \leq e^{(1-x)t}t^3.
+            \end{aligned}\]</span></p>
+<p>Donc pour <span class="math inline">\(1-x &lt; 0 \iff x &gt;
+1,\)</span><span class="math inline">\(\begin{array}{lllll}
+\varphi &amp; : &amp; \mathbb{R}^{+} &amp; \to &amp; \mathbb{R} \\
+   &amp;   &amp; t &amp; \mapsto &amp; e^{(1-x)t}t^3
+\end{array}\)</span> est intégrable car <span
+class="math inline">\(\varphi(t) = \underset{t\to
++\infty}{o}\left(\frac{1}{t^2}\right)\)</span> par croissances comparées
+et <span class="math display">\[\forall n \in \mathbb{N}^{\star},
+\forall t \in \mathbb{R}^{+}, \left|f_n(t)\right| \leq
+\varphi(t),\]</span> ce qui constitue l’hypothèse de
+domination.</p></li>
+</ol>
+<p>Donc <u>dans le cas <span class="math inline">\(x &gt;
+1\)</span></u>, par théorème de convergence dominée, <span
+class="math display">\[u_n(x) \xrightarrow[n \to +\infty]{}
+\int_0^{+\infty} e^{(1-x)t}t^3dt.\]</span> Puis, en faisant le
+changement de variable <span class="math inline">\(u = (x-1)t,\)</span>
+<span class="math display">\[\int_0^{+\infty} e^{(1-x)t}t^3dt =
+             \int_0^{+\infty} e^{-u} \frac{u^3}{\left(x-1\right)^3}
+\frac{du}{\left(x-1\right)^3}
+              = \frac{\Gamma(4)}{(x-1)^4} = \frac{3!}{(x-1)^4} =
+\frac{6}{(x-1)^4}\]</span> donc <span class="math display">\[u_n(x)
+\xrightarrow[n \to +\infty]{} \frac{6}{(x-1)^4}.\]</span></p></li>
+<li><p>Tout ce qui précède ne fonctionne pas dans le cas <span
+class="math inline">\(x \in \left]0,1\right]\)</span> car alors <span
+class="math inline">\(\begin{array}{lllll}
+\varphi &amp; : &amp; \mathbb{R}^{+} &amp; \to &amp; \mathbb{R} \\
+   &amp;   &amp; t &amp; \mapsto &amp; e^{(1-x)t}t^3
+\end{array}\)</span> n’est pas intégrable. On a quand même <span
+class="math inline">\(\left(1+\frac{t}{n}\right)^n e^{-xt}t^3
+\xrightarrow[n \to +\infty]{} e^{(1-x)t}t^3.\)</span> mais <span
+class="math inline">\(t \in
+\mathbb{R}^{+}\mapsto  e^{(1-x)t}t^3\)</span> est non intégrable (car
+<span class="math inline">\(\frac{1}{t} = \underset{t\to +\infty}{o}(
+e^{\underbrace{(1-x)}_{\geq 0}t}t^3)\)</span> par croissances comparées)
+et on a donc <span class="math inline">\(\int_0^b e^{(1-x)t}t^3dt
+\xrightarrow[b \to +\infty]{} +\infty.\)</span> On va donc montrer assez
+naturellement <span class="math inline">\(u_n(x) \xrightarrow[n \to
++\infty]{} +\infty.\)</span> Cependant, on ne peut pas utiliser le
+théorème de convergence dominée pour cette limite infinie.</p>
+<p>Soit <span class="math inline">\(b &gt; 0,\)</span> par positivité de
+<span class="math inline">\(t \mapsto  \left(1+\frac{t}{n}\right)^n
+e^{-xt}t^3,\)</span> pour <span class="math inline">\(n \in
+\mathbb{N}^{\star},\)</span> on a <span class="math display">\[u_n(x)
+\geq \underbrace{\int_0^b  \left(1+\frac{t}{n}\right)^n
+e^{-xt}t^3dt}_{=\alpha_n(b)}.\]</span></p>
+<p>On applique alors la convergence dominée à <span
+class="math inline">\(\alpha_n(b) =
+\int_0^b  \left(1+\frac{t}{n}\right)^n e^{-xt}t^3dt = \int_0^b
+f_n(t)dt.\)</span></p>
+<ol>
+<li><p>Pour <span class="math inline">\(t \in [0,b],\)</span> <span
+class="math display">\[\left(1+\frac{t}{n}\right)^n e^{-xt}t^3
+\xrightarrow[n \to +\infty]{} e^{(1-x)t}t^3.\]</span></p></li>
+<li><p>Pour <span class="math inline">\(t \in [0,b]\)</span> et <span
+class="math inline">\(n \in \mathbb{N}^{\star},\)</span> <span
+class="math display">\[\begin{aligned}
+                \left|f_n(t)\right|
+                &amp; = f_n(t) \\
+                &amp; =  e^{n\ln\left(1+\frac{t}{n}\right)}e^{-xt}t^3 \\
+                &amp; \leq e^{n\frac{t}{n}}e^{-xt}t^3 \text{ car
+$\ln(1+x) \leq x$ pour $x &gt; -1$ par concavité de $\ln$} \\
+                &amp; \leq e^{(1-x)t}t^3.
+            \end{aligned}\]</span> et <span
+class="math inline">\(\begin{array}{lllll}
+\varphi &amp; : &amp; [0,b] &amp; \to &amp; \mathbb{R} \\
+   &amp;   &amp; t &amp; \mapsto &amp; e^{(1-x)t}t^3
+\end{array}\)</span> est intégrable.</p></li>
+</ol>
+<p>Donc par théorème de convergence dominée, <span
+class="math display">\[\alpha_n(b) \xrightarrow[n \to +\infty]{}
+\underbrace{\int_0^b e^{(1-x)t}t^3dt}_{\alpha(b)}.\]</span></p>
+<p>De plus, <span class="math inline">\(\alpha(b) = \int_0^b
+e^{(1-x)t}t^3dt \xrightarrow[b \to +\infty]{} +\infty.\)</span></p>
+<p>Montrons alors <span class="math inline">\(u_n(x) \xrightarrow[n \to
++\infty]{} +\infty.\)</span></p>
+<p>Soit <span class="math inline">\(A \in \mathbb{R},\)</span> comme
+<span class="math inline">\(\alpha(b)  \xrightarrow[b \to +\infty]{}
++\infty,\)</span> il existe <span class="math inline">\(B \in
+\mathbb{R}\)</span> tel que pour tout <span class="math inline">\(b \geq
+B,\)</span> <span class="math inline">\(\alpha(b) \geq A+1.\)</span></p>
+<p>De plus, comme <span class="math inline">\(\alpha_n(B) \xrightarrow[n
+\to +\infty]{} \alpha(B),\)</span> il existe <span
+class="math inline">\(N \in \mathbb{N}^{\star}\)</span> tel que pour
+tout <span class="math inline">\(n \geq N,\)</span> <span
+class="math inline">\(\left|\alpha_n(B) - \alpha(B)\right| \leq 1
+\Longrightarrow \alpha_n(B) \geq \alpha(B)-1 \geq A.\)</span></p>
+<p>Donc, pour tout <span class="math inline">\(n \geq N,\)</span> <span
+class="math display">\[u_n(x) \geq A\]</span> et finalement, <span
+class="math inline">\(u_n(x) \xrightarrow[n \to
++\infty]{}  +\infty.\)</span></p></li>
+</ul>
+<p>On en déduit <span class="math display">\[u_n(x) \xrightarrow[n \to
++\infty]{}
+            \left\{
+            \begin{array}{ll}
+            \frac{6}{(x-1)^4}   &amp; \mbox{ si $x &gt; 1$}, \\
+            +\infty &amp; \mbox{ si $x \in \left]0,1\right].$}
+            \end{array}
+            \right.\]</span></p></li>
+</ol>
+</details>
+</div>
+<div class="wexoc">
+<p>Calculer <span class="math inline">\(\int_0^1 \frac{\ln
+t}{1-t}dt.\)</span></p>
+<details><summary>Corrigé</summary>
+<p>Commençons par montrer l’existence de cette intégrale.</p>
+<ul>
+<li><p><u>En 0,</u> <span class="math inline">\(\frac{\ln t}{1-t}
+\underset{t\to 0}{\sim} \ln(t) = \underset{t\to
+0}{o}\left(\frac{1}{\sqrt{t}}\right).\)</span>‘</p></li>
+<li><p><u>En 1,</u> <span class="math inline">\(\ln t \underset{t\to
+1}{\sim} t-1\)</span> donc <span class="math inline">\(= \frac{\ln
+t}{1-t} \underset{t\to 1}{\sim} -1\)</span> et l’intégrale y est
+faussement impropre.</p></li>
+</ul>
+<p>De plus, <span class="math display">\[\begin{aligned}
+                \int_0^1 \frac{\ln t}{1-t}dt
+                &amp; = \int_{\left]0,1\right[} \frac{\ln t}{1-t}dt \\
+                &amp;
+=  \int_{\left]0,1\right[}\left(\sum_{n=0}^{+\infty} t^n \ln tdt\right).
+            \end{aligned}\]</span> On va donc chercher à inverser série
+et intégrale avec la série de fonctions <span
+class="math inline">\(\sum_{n \geq 0} f_n\)</span> où <span
+class="math inline">\(\begin{array}{lllll}
+f_n &amp; : &amp; \left]0,1\right[ &amp; \to &amp; \mathbb{R} \\
+   &amp;   &amp; t &amp; \mapsto &amp; t^n \ln t
+\end{array}\)</span> pour <span class="math inline">\(n \in
+\mathbb{N}.\)</span> Vérifions les hypothèses du théorème de
+Fubini-Lebesgue.</p>
+<ol>
+<li><p>Pour tout <span class="math inline">\(n \in \mathbb{N},\)</span>
+<span class="math inline">\(f_n\)</span> est intégrable sur <span
+class="math inline">\(\left]0,1\right[\)</span> (continue en <span
+class="math inline">\(1\)</span> et <span
+class="math inline">\(=\underset{t\to
+0}{o}\left(\frac{1}{\sqrt{t}}\right)).\)</span></p></li>
+<li><p><span class="math inline">\(\sum_{n \geq 0} f_n\)</span> converge
+simplement vers <span class="math inline">\(t \mapsto
+\frac{1}{1-t}\)</span> sur <span
+class="math inline">\(\left]0,1\right[.\)</span></p></li>
+<li><p>De plus, <span class="math display">\[\sum_{n=0}^{+\infty}
+\int_0^1 \left|f_n(t)\right|dt = \sum_{n=0}^{+\infty} -\int_0^1 t^n \ln
+t dt.\]</span></p>
+<p>Or, en faisant une intégration par parties avec <span
+class="math inline">\(u,v\)</span> définies pour <span
+class="math inline">\(t \in \left[0,1\right]\)</span> telles que</p>
+<p><span class="math inline">\(\left\{
+            \begin{array}{ll}
+                u(t) &amp; = \ln(t) \\
+                v(t) &amp; = \frac{1}{n+1}t^{n+1}\\
+            \end{array}\right. \Longrightarrow \left\{
+            \begin{array}{ll}
+                u&#39;(t) &amp; = \frac{1}{t}\\
+                v&#39;(t) &amp; = t^n \\
+            \end{array}\right..\)</span> On a <span
+class="math inline">\(u(t)v(t) = \frac{\ln t}{n+1}t^{n+1} \xrightarrow[t
+\to 0]{} 0\)</span> par croissances comparées et <span
+class="math inline">\(u(t)v(t) =  \frac{\ln
+t}{n+1}t^{n+1}  \xrightarrow[t \to 1]{} u(1)v(1) = 1\)</span> donc <span
+class="math inline">\(\left[u(t)v(t)\right]_0^{1}\)</span> existe et
+vaut <span class="math inline">\(0.\)</span></p>
+<p>On en déduit <span class="math display">\[\int_0^1 t^n \ln t dt =
+-\frac{1}{n+1}\int_{0}^{1} t^{n}dt = -\frac{1}{(n+1)^2}.\]</span></p>
+<p>On a donc <span class="math inline">\(\int_0^1 \left|t^n \ln t
+\right|dt = \frac{1}{\left(n+1\right)^2}  \underset{n\to +\infty}{\sim}
+\frac{1}{n^2}\)</span> et <span
+class="math inline">\(\sum_{n=0}^{+\infty} \int_0^1
+\left|f_n(t)\right|dt\)</span> converge.</p></li>
+</ol>
+<p>On en déduit <span class="math display">\[\int_0^1 \frac{\ln
+t}{1-t}dt = \sum_{n=0}^{+\infty}\int_0^1 t^n \ln tdt =
+-\sum_{n=0}^{+\infty}\frac{1}{(n+1)^2} =
+-\sum_{n=1}^{+\infty}\frac{1}{n^2} = -\zeta(2) =
+-\frac{\pi^2}{6}.\]</span></p>
+</details>
+</div>
+<div class="wexoc">
+<p>On considère <span class="math inline">\(\begin{array}{lllll}
+f &amp; : &amp; \mathbb{R}^{+\star} &amp; \to &amp; \mathbb{R} \\
+   &amp;   &amp; \alpha &amp; \mapsto &amp; \int_0^{+\infty}
+\frac{t^\alpha}{e^t-1}dt
+\end{array}\)</span></p>
+<ol>
+<li><p>Montrer que <span class="math inline">\(f\)</span> est bien
+définie sur <span
+class="math inline">\(\mathbb{R}^{+\star}.\)</span></p></li>
+<li><p>Exprimer <span class="math inline">\(f\)</span> à l’aide de
+fonctions connues.</p></li>
+</ol>
+<details><summary>Corrigé</summary>
+<ol>
+<li><ul>
+<li><p><u>En <span class="math inline">\(0\)</span></u>, <span
+class="math inline">\(\frac{t^\alpha}{e^t-1} \underset{t\to 0}{\sim}
+\frac{t^\alpha}{t} = t^{\alpha-1} = \frac{1}{t^{1-\alpha}}\)</span> et
+<span class="math inline">\(1-\alpha &lt; 1.\)</span></p></li>
+<li><p><u>En <span class="math inline">\(+\infty\)</span></u>, <span
+class="math inline">\(\frac{t^\alpha}{e^t-1} \underset{t\to
++\infty}{\sim} t^\alpha e^{-t} = \underset{t\to
++\infty}{o}\left(\frac{1}{t^2}\right)\)</span> par croissance
+comparées.</p></li>
+</ul></li>
+<li><p>Soit <span class="math inline">\(\alpha \in
+\mathbb{R}^{+\star},\)</span> <span
+class="math display">\[\begin{aligned}
+            f(\alpha)
+            &amp; = \int_0^{+\infty} \frac{t^\alpha}{e^t-1}dt \\
+            &amp; = \int_0^{+\infty} \frac{t^\alpha}{e^t}
+\frac{1}{1-e^{-t}}dt \\
+            &amp; = \int_{\left]0,+\infty\right[}
+\frac{t^\alpha}{e^t}  \sum_{n=0}^{+\infty} e^{-nt}dt \text{ car
+$\left|e^{-t}\right| &lt; 1$ pour $t &gt; 0,$} \\
+            &amp; =  \int_{\left]0,+\infty\right[}
+\sum_{n=0}^{+\infty}t^\alpha   e^{-(n+1)t}dt.
+        \end{aligned}\]</span></p>
+<p>On va donc chercher à inverser série et intégrale avec la série de
+fonctions <span class="math inline">\(\sum_{n \geq 0} f_n\)</span> où
+<span class="math inline">\(\begin{array}{lllll}
+f_n &amp; : &amp; \left]0,+\infty\right[ &amp; \to &amp; \mathbb{R} \\
+   &amp;   &amp; t &amp; \mapsto &amp; t^\alpha e^{-(n+1)t}
+\end{array}\)</span> pour <span class="math inline">\(n \in
+\mathbb{N}.\)</span> Vérifions les hypothèses du théorème de
+Fubini-Lebesgue.</p>
+<ol>
+<li><p>Pour tout <span class="math inline">\(n \in \mathbb{N},\)</span>
+<span class="math inline">\(f_n\)</span> est intégrable sur <span
+class="math inline">\(\left]0,+\infty\right[\)</span> (continue en <span
+class="math inline">\(0\)</span> et <span
+class="math inline">\(=\underset{t\to
++\infty}{o}\left(\frac{1}{t^2}\right)).\)</span></p></li>
+<li><p><span class="math inline">\(\sum_{n \geq 0} f_n\)</span> converge
+simplement vers <span class="math inline">\(t \mapsto
+\frac{t^\alpha}{e^t} \frac{1}{1-e^{-t}} =
+\frac{t^\alpha}{e^t-1}\)</span> sur <span
+class="math inline">\(\left]0,+\infty\right[.\)</span></p></li>
+<li><p>De plus, en posant <span class="math inline">\(u =
+(n+1)t,\)</span> <span class="math display">\[\begin{aligned}
+                 \int_{\left]0,+\infty\right[} t^\alpha e^{-(n+1)t}dt
+                 &amp; =  \int_{\left]0,+\infty\right[}
+\frac{u^\alpha}{(n+1)^\alpha} e^{u}\frac{du}{(n+1)}
+                 &amp; = \frac{\Gamma(\alpha+1)}{(n+1)^{\alpha+1}}.
+                 \end{aligned}\]</span> Donc <span
+class="math inline">\(\sum_{n \geq 0} \int_{\left]0,+\infty\right[}
+t^\alpha e^{-(n+1)t}dt\)</span> converge (<span
+class="math inline">\(\alpha+1 &gt; 1\)</span>).</p></li>
+</ol>
+<p>On en déduit finalement <span class="math display">\[\begin{aligned}
+            f(\alpha)
+            &amp; = \sum_{n=0}^{+\infty}  \int_{\left]0,+\infty\right[}
+t^\alpha e^{-(n+1)t}dt
+            &amp;
+=   \sum_{n=0}^{+\infty}\frac{\Gamma(\alpha+1)}{(n+1)^{\alpha+1}}
+            &amp; = \Gamma(\alpha+1)\zeta(\alpha+1).
+            \end{aligned}\]</span></p></li>
+</ol>
+</details>
+</div>
+<div class="wexoc">
+<p>On considère <span class="math inline">\(\begin{array}{lllll}
+f &amp; : &amp; \left]-\infty,1\right[ &amp; \to &amp; \mathbb{R} \\
+   &amp;   &amp; x &amp; \mapsto &amp; \int_0^{+\infty}
+\frac{e^{xt}}{e^t+1}dt
+\end{array}
+.\)</span></p>
+<p>Montrer que <span class="math inline">\(f\)</span> est développable
+en série entière en <span class="math inline">\(0.\)</span></p>
+<details><summary>Corrigé</summary>
+<p>D’abord, <span class="math inline">\(f\)</span> existe bien sur <span
+class="math inline">\(\left]-\infty,1\right[.\)</span> En effet, soit
+<span class="math inline">\(x \in \left]-\infty,1\right[.\)</span></p>
+<ul>
+<li><p><u>En 0,</u> <span class="math inline">\(t \in
+\mathbb{R}^{+}\mapsto \frac{e^{xt}}{e^t+1}\)</span> est
+continue,</p></li>
+<li><p><u>En <span class="math inline">\(+\infty,\)</span></u> <span
+class="math inline">\(\frac{e^{xt}}{e^t+1} \underset{t\to +\infty}{\sim}
+e^{(x-1)t} = \underset{t\to +\infty}{o}
+\left(\frac{1}{t^2}\right)\)</span> par croissances comparées car <span
+class="math inline">\(x-1 &lt; 0.\)</span></p></li>
+</ul>
+<p>De plus, soit <span class="math inline">\(x \in
+\left]-\infty,1\right[,\)</span> <span class="math display">\[f(x) =
+\int_0^{+\infty}\frac{e^{xt}}{e^t+1}dt =
+\int_0^{+\infty}\sum_{n=0}^{+\infty}
+\frac{x^nt^n}{n!(e^t+1)}dt.\]</span> On cherche donc à faire une
+interversion série-intégrale. Vérifions les hypothèses du théorème de
+Fubini-Lebesgue. On note <span
+class="math inline">\(\begin{array}{lllll}
+f_n &amp; : &amp; \mathbb{R}^{+} &amp; \to &amp; \mathbb{R} \\
+   &amp;   &amp; t &amp; \mapsto &amp; \frac{x^nt^n}{n!(e^t+1)}
+\end{array}\)</span></p>
+<ol>
+<li><p>Pour tout <span class="math inline">\(n \in \mathbb{N},\)</span>
+<span class="math inline">\(f_n\)</span> est intégrable (continue en
+<span class="math inline">\(0,\)</span> <span
+class="math inline">\(\underset{t\to +\infty}{o}
+\left(\frac{1}{t^2}\right)\)</span> par croissances comparées).</p></li>
+<li><p><span class="math inline">\(\sum_{n \geq 0} f_n\)</span> converge
+simplement vers <span class="math inline">\(t \mapsto
+\frac{e^{xt}}{e^t+1}\)</span> sur <span
+class="math inline">\(\mathbb{R}^{+}.\)</span></p></li>
+<li><p>De plus, <span class="math display">\[\int_0^{+\infty}
+\left|f_n(t)\right|dt = \frac{\left|x\right|^n}{n!} \int_0^{+\infty}
+\frac{t^n}{e^t+1}dt \leq  \frac{\left|x\right|^n}{n!} \int_0^{+\infty}
+\frac{t^n}{e^t}dt = \frac{\left|x\right|^n}{n!}\Gamma(n+1) =
+\left|x\right|^n.\]</span> Donc <span class="math inline">\(\sum_{n\geq
+0} \int_0^{+\infty} \left|f_n(t)\right|dt\)</span> converge pour <span
+class="math inline">\(x \in \left]-1,1\right[.\)</span></p></li>
+</ol>
+<p>On en déduit alors que pour tout <span class="math inline">\(x \in
+\left]-1,1\right[,\)</span> <span class="math display">\[f(x)
+=  \sum_{n=0}^{+\infty}\left(\int_0^{+\infty}
+\frac{t^n}{n!(e^t+1)}dt\right)x^n.\]</span> donc <span
+class="math inline">\(f\)</span> est développable en série entière en
+<span class="math inline">\(0.\)</span></p>
+</details>
+</div>
+<div class="wexoc">
+<p>On rappelle la définition de <span
+class="math inline">\(\begin{array}{lllll}
+\Gamma &amp; : &amp; \mathbb{R}^{+\star} &amp; \to &amp; \mathbb{R} \\
+   &amp;   &amp; x &amp; \mapsto &amp; \int_0^{+\infty}t^{x-1}e^{-t}dt
+\end{array}\)</span> (voir l’exercice <a href="#exoc:premier_exo_Gamma"
+data-reference-type="ref"
+data-reference="exoc:premier_exo_Gamma">[exoc:premier_exo_Gamma]</a>).</p>
+<p>Montrer que <span class="math inline">\(\Gamma\)</span> est
+analytique sur <span class="math inline">\(\mathbb{R}^{+\star},\)</span>
+ie développable en série entière en tout point <span
+class="math inline">\(a \in \mathbb{R}^{+\star}.\)</span></p>
+<details><summary>Corrigé</summary>
+<p>Soit <span class="math inline">\(a \in \mathbb{R}^{+\star},\)</span>
+développer en série entière en <span class="math inline">\(a\)</span>
+revient à développer en <span class="math inline">\(0\)</span> selon
+<span class="math inline">\(h,\)</span> la quantité <span
+class="math inline">\(\Gamma(a+h).\)</span> Soit <span
+class="math inline">\(h &gt; -a,\)</span> <span
+class="math display">\[\begin{aligned}
+        \Gamma(a+h)
+        &amp; = \int_0^{+\infty}t^{a+h-1}e^{-t}dt \\
+        &amp; = \int_0^{+\infty}t^{a-1}t^he^{-t}dt \\
+        &amp; = \int_0^{+\infty}t^{a-1}e^{h\ln t}e^{-t}dt \\
+        &amp; = \int_0^{+\infty}\sum_{n=0}^{+\infty} \frac{h^n \left(\ln
+t\right)^n}{n!}t^{a-1}e^{-t}dt.
+        \end{aligned}\]</span> On cherche donc à faire une interversion
+série-intégrale. Vérifions les hypothèses du théorème de
+Fubini-Lebesgue. On note <span
+class="math inline">\(\begin{array}{lllll}
+f_n &amp; : &amp; \mathbb{R}^{+\star} &amp; \to &amp; \mathbb{R} \\
+   &amp;   &amp; t &amp; \mapsto &amp; \frac{h^n \left(\ln
+t\right)^n}{n!}t^{a-1}e^{-t}
+\end{array}\)</span></p>
+<ol>
+<li><p>Pour tout <span class="math inline">\(n \in \mathbb{N},\)</span>
+<span class="math inline">\(f_n\)</span> est intégrable car</p>
+<ul>
+<li><p><u>En 0,</u> <span class="math inline">\(f_n(t) \underset{t\to
+0}{\sim} \frac{h^n \left(\ln t\right)^n}{n!}\frac{1}{t^{1-a}} =
+\underset{t\to 0}{o}\left(\frac{1}{t^\gamma}\right)\)</span> avec <span
+class="math inline">\(\gamma \in ]1-a,1[\)</span> par croissances
+comparées.</p></li>
+<li><p><u>En <span class="math inline">\(+\infty,\)</span></u> <span
+class="math inline">\(f_n(t) = \underset{t\to +\infty}{o}
+\left(\frac{1}{t^2}\right)\)</span> par croissances comparées.</p></li>
+</ul></li>
+<li><p><span class="math inline">\(\sum_{n \geq 0} f_n\)</span> converge
+simplement vers <span class="math inline">\(t \mapsto
+t^{a+h-1}e^{-t}\)</span> sur <span
+class="math inline">\(\mathbb{R}^{+\star}.\)</span></p></li>
+<li><p>De plus, <span class="math display">\[\int_0^{+\infty}
+\left|f_n(t)\right|dt = \frac{\left|h\right|^n }{n!}\int_0^{+\infty}
+\left|\ln t\right|^n t^{a-1}e^{-t}dt\]</span> Montrons que <span
+class="math inline">\(\sum_{n \geq 0} \int_0^{+\infty}
+\left|f_n(t)\right|dt\)</span> converge. Pour <span
+class="math inline">\(N \geq 0,\)</span> <span
+class="math display">\[\begin{aligned}
+                    \sum_{n=0}^N \int_0^{+\infty} \left|f_n(t)\right|dt
+                    &amp; = \sum_{n=0}^N \frac{\left|h\right|^n }{n!}
+\int_0^{+\infty} \left|\ln t\right|^n t^{a-1}e^{-t}dt \\
+                    &amp; =  \int_0^{+\infty} \sum_{n=0}^N
+\frac{\left|h\right|^n }{n!}\left|\ln t\right|^n t^{a-1}e^{-t}dt \\
+                    &amp; \leq  \int_0^{+\infty} \sum_{n=0}^{+\infty}
+\frac{\left|h\right|^n }{n!}\left|\ln t\right|^n t^{a-1}e^{-t}dt \\
+                    &amp;=  \int_0^{+\infty} e^{\left|h\right|\left|\ln
+t\right|} t^{a-1}e^{-t}dt.
+                \end{aligned}\]</span> Il s’agit donc de savoir si <span
+class="math inline">\(\begin{array}{lllll}
+\varphi &amp; : &amp; \mathbb{R}^{+\star} &amp; \to &amp; \mathbb{R} \\
+   &amp;   &amp; t &amp; \mapsto &amp; e^{\left|h\right|\left|\ln
+t\right|} t^{a-1}e^{-t}
+\end{array}\)</span> est intégrable sur <span
+class="math inline">\(\mathbb{R}^{+\star}.\)</span></p>
+<ul>
+<li><p><u>En <span class="math inline">\(0,\)</span></u> Pour <span
+class="math inline">\(t \in \left]0,1\right[,\)</span> <span
+class="math inline">\(\varphi(t) = e^{-\left|h\right|\ln t} t^{a-1}
+e^{-t} = \frac{ e^{-t} }{t^{1-a+\left|h\right|}}\underset{t\to 0}{\sim}
+\frac{ e^{-t} }{t^{1-a+\left|h\right|}}\)</span> donc <span
+class="math inline">\(\varphi\)</span> est intégrable au voisinage de
+<span class="math inline">\(0\)</span> si et seulement si <span
+class="math inline">\(1-a+\left|h\right| &lt; 1 \iff \left|h\right| &lt;
+a.\)</span> <u>En <span class="math inline">\(+\infty,\)</span></u>
+<span class="math inline">\(\varphi(t) = \underset{t\to
++\infty}{o}\left(\frac{1}{t^2}\right)\)</span> par croissances
+comparées.</p></li>
+</ul>
+<p>Donc <span class="math inline">\(\varphi\)</span> est intégrable donc
+<span class="math inline">\(\sum_{n \geq 0} \int_0^{+\infty}
+\left|f_n(t)\right|dt\)</span> converge.</p></li>
+</ol>
+<p>On en déduit, par théorème de Fubini-Lebesgue, que pour <span
+class="math inline">\(h \in \left]-a,a\right[,\)</span> <span
+class="math display">\[\Gamma(a+h)
+            =
+            \sum_{n=0}^{+\infty} \left(\int_0^{+\infty}\frac{ \left(\ln
+t\right)^n}{n!}t^{a-1}e^{-t}dt\right)h^n.\]</span> Donc pour tout <span
+class="math inline">\(x \in \left]0,2a\right[,\)</span> <span
+class="math display">\[\Gamma(x) = \sum_{n=0}^{+\infty}
+\left(\int_0^{+\infty}\frac{ \left(\ln
+t\right)^n}{n!}t^{a-1}e^{-t}dt\right)(x-a)^n.\]</span></p>
+</details>
+</div>
+<div class="wexoc">
+<p>On prolonge la fonction <span class="math inline">\(\Gamma\)</span>
+définie dans l’exercice <a href="#exoc:premier_exo_Gamma"
+data-reference-type="ref"
+data-reference="exoc:premier_exo_Gamma">[exoc:premier_exo_Gamma]</a> en
+définissant <span class="math display">\[\begin{array}{lllll}
+\Gamma &amp; : &amp; A &amp; \to &amp; \mathbb{C} \\
+   &amp;   &amp; z &amp; \mapsto &amp; \int_0^{+\infty} t^{z-1}e^{-t}dt
+\end{array}\]</span> avec <span class="math inline">\(A = \left\{z \in
+\mathbb{C}/ \mathop{\mathrm{Re}}(z) &gt; 0\right\}.\)</span></p>
+<p>Montrer que <span class="math inline">\(\Gamma\)</span> est continue
+sur <span class="math inline">\(A.\)</span></p>
+<details><summary>Corrigé</summary>
+<p>D’abord, <span class="math inline">\(\Gamma\)</span> est bien
+continue sur <span class="math inline">\(A\)</span> car l’intégrable
+converge absolument pour <span class="math inline">\(z \in A.\)</span>
+En effet,</p>
+<ul>
+<li><p><u>En <span class="math inline">\(0,\)</span></u> <span
+class="math inline">\(\left|t^{z-1}e^{-t}\right| =
+t^{\mathop{\mathrm{Re}}(z)-1}e^{-t} \underset{t\to 0}{\sim}
+\frac{1}{t^{1-\mathop{\mathrm{Re}}(z)}}\)</span> avec <span
+class="math inline">\(1-\mathop{\mathrm{Re}}(z) &lt;
+1.\)</span></p></li>
+<li><p><u>En <span class="math inline">\(+\infty,\)</span></u> <span
+class="math inline">\(\left|t^{z-1}e^{-t}\right| =
+t^{\mathop{\mathrm{Re}}(z)-1}e^{-t} =\underset{t\to
++\infty}{o}\left(\frac{1}{t^2}\right)\)</span> par croissances
+comparées.</p></li>
+</ul>
+<p>Utilisons le théorème de continuité des intégrales à paramètres
+(Théorème <a href="#thm:continuite_integrale_a_parametres"
+data-reference-type="ref"
+data-reference="thm:continuite_integrale_a_parametres">[thm:continuite_integrale_a_parametres]</a>)
+avec l’hypothèse de domination sur tout compact. On pose <span
+class="math inline">\(\begin{array}{lllll}
+f &amp; : &amp; A \times \mathbb{R}^{+\star} &amp; \to &amp; \mathbb{C}
+\\
+   &amp;   &amp; (z,t) &amp; \mapsto &amp; t^{z-1}e^{-t}
+\end{array}
+.\)</span></p>
+<ol>
+<li><p>Pour tout <span class="math inline">\(z \in \mathbb{C},\)</span>
+<span class="math inline">\(t \in \mathbb{R}^{+\star}\mapsto
+t^{z-1}e^{-t}\)</span> est continue donc continue par morceaux.</p></li>
+<li><p>Pour tout <span class="math inline">\(t \in
+\mathbb{R}^{+\star},\)</span> <span class="math inline">\(z \in A
+\mapsto t^{z-1}e^{-t} = e^{(z-1)\ln t}e^{-t}\)</span> est continue (par
+continuité de <span class="math inline">\(\exp\)</span> sur <span
+class="math inline">\(\mathbb{C}\)</span>).</p></li>
+<li><p>Soit <span class="math inline">\(B \subset A\)</span> une partie
+compacte.</p>
+<p>Alors, <span class="math inline">\(\alpha = \inf_{z \in B}
+\mathop{\mathrm{Re}}(z) = \min_{z\in B} \mathop{\mathrm{Re}}(z)\)</span>
+car <span class="math inline">\(z \mapsto
+\mathop{\mathrm{Re}}(z)\)</span> est continue et <span
+class="math inline">\(B\)</span> est un compact. De plus, pour tout
+<span class="math inline">\(z \in B,\)</span> <span
+class="math inline">\(\mathop{\mathrm{Re}}(z) &gt; 0\)</span> donc <span
+class="math inline">\(\alpha &gt; 0.\)</span></p>
+<p>Aussi, <span class="math inline">\(\beta = \sup_{z \in B}
+\mathop{\mathrm{Re}}(z) = \max_{z\in B} \mathop{\mathrm{Re}}(z)\)</span>
+car <span class="math inline">\(z \mapsto
+\mathop{\mathrm{Re}}(z)\)</span> est continue et <span
+class="math inline">\(B\)</span> est un compact. On a aussi <span
+class="math inline">\(\beta \geq \alpha &gt; 0.\)</span></p>
+<p>De plus, pour tout <span class="math inline">\(z \in B,\)</span> pour
+tout <span class="math inline">\(t \in \mathbb{R}^{+\star},\)</span>
+<span class="math display">\[\begin{aligned}
+            \left|f(z,t)\right|
+            &amp; = t^{\mathop{\mathrm{Re}}(z)-1}e^{-t}  =
+e^{\left(\mathop{\mathrm{Re}}(z)-1\right)\ln(t)}e^{-t}.
+            \end{aligned}\]</span> Pour dominer, il faut se méfier du
+signe du <span class="math inline">\(\ln.\)</span></p>
+<p>Pour <span class="math inline">\(t \in \left]0,1\right],\)</span>
+<span class="math inline">\(\ln(t) \leq 0\)</span> donc pour <span
+class="math inline">\(z \in B,\)</span> <span
+class="math display">\[\begin{aligned}
+            \left|f(z,t)\right|
+            &amp; =
+e^{\left(\mathop{\mathrm{Re}}(z)-1\right)\underbrace{\ln(t)}_{\leq
+0}}e^{-t} \leq  e^{\left(\alpha-1\right)\ln(t)}e^{-t}
+=  t^{\alpha-1}e^{-t}.
+            \end{aligned}\]</span> puis pour <span
+class="math inline">\(t \in \left]1,+\infty\right[,\)</span> <span
+class="math inline">\(\ln(t) &gt; 0\)</span> donc pour <span
+class="math inline">\(z \in B,\)</span> <span
+class="math display">\[\begin{aligned}
+            \left|f(z,t)\right|
+            &amp; =
+e^{\left(\mathop{\mathrm{Re}}(z)-1\right)\underbrace{\ln(t)}_{\geq
+0}}e^{-t} \leq  e^{\left(\beta-1\right)\ln(t)}e^{-t}
+=  t^{\beta-1}e^{-t}.
+            \end{aligned}\]</span></p>
+<p>Donc en définissant <span class="math inline">\(\begin{array}{lllll}
+\varphi &amp; : &amp; \mathbb{R}^{+\star} &amp; \to &amp; \mathbb{R}^{+}
+\\
+   &amp;   &amp; t &amp; \mapsto &amp; \left\{
+            \begin{array}{ll}
+                t^{\alpha-1}e^{-t} &amp; \mbox{ si $t \in
+\left]0,1\right]$} \\
+                t^{\beta-1}e^{-t}&amp; \mbox{ si $t \in
+\left]0,+\infty\right[.$}
+            \end{array}
+            \right.
+\end{array}
+,\)</span> on a pour tout <span class="math inline">\(z \in B\)</span>
+et <span class="math inline">\(t \in \mathbb{R}^{+\star},\)</span> <span
+class="math display">\[\left|f(z,t)\right| \leq \varphi(t).\]</span></p>
+<p>De plus, <span class="math inline">\(\varphi\)</span> est continue
+par morceaux et</p>
+<ul>
+<li><p><u>En <span class="math inline">\(0,\)</span></u> <span
+class="math inline">\(\varphi(t) = t^{\alpha-1}e^{-t}  \underset{t\to
+0}{\sim} \frac{1}{t^{1-\alpha}}\)</span> avec <span
+class="math inline">\(1-\alpha &lt; 1\)</span> (car <span
+class="math inline">\(\alpha &gt;0\)</span>).</p></li>
+<li><p><u>En <span class="math inline">\(+\infty,\)</span></u> <span
+class="math inline">\(\varphi(t) = t^{\beta-1}e^{-t} =\underset{t\to
++\infty}{o}\left(\frac{1}{t^2}\right)\)</span> par croissances
+comparées.</p></li>
+</ul>
+<p>Donc <span class="math inline">\(\varphi\)</span> est
+intégrable.</p></li>
+</ol>
+<p>On en déduit par le théorème <a
+href="#thm:continuite_integrale_a_parametres" data-reference-type="ref"
+data-reference="thm:continuite_integrale_a_parametres">[thm:continuite_integrale_a_parametres]</a>
+que <span class="math inline">\(\Gamma\)</span> est continue sur <span
+class="math inline">\(A.\)</span></p>
+</details>
+<div class="wrem">
+<p>Par une intégration par parties similaires à celle de l’exercice <a
+href="#exoc:premier_exo_Gamma" data-reference-type="ref"
+data-reference="exoc:premier_exo_Gamma">[exoc:premier_exo_Gamma]</a>, on
+peut montrer que pour tout <span class="math inline">\(z \in A,\)</span>
+<span class="math inline">\(\Gamma(z+1) = z\Gamma(z).\)</span></p>
+</div>
+</div>
+<div class="wexoc">
+<p><strong>(Transformée de Laplace)</strong> <span
+id="exoc:premier_exo_Laplace" label="exoc:premier_exo_Laplace"></span>
+Soit <span class="math inline">\(f : \left]0,+\infty\right[ \to
+\mathbb{C}\)</span> continue par morceaux, on pose <span
+class="math display">\[A = \left\{x \in \mathbb{R}/ t &gt; 0 \mapsto
+e^{-xt}f(t) \text{ est intégrable sur
+$\mathbb{R}^{+\star}$}\right\}\]</span> et on suppose <span
+class="math inline">\(A \neq \emptyset.\)</span></p>
+<p>On pose <span class="math inline">\(\begin{array}{lllll}
+L_f &amp; : &amp; A &amp; \to &amp; \mathbb{C} \\
+   &amp;   &amp; x &amp; \mapsto &amp; \int_0^{+\infty} e^{-xt}f(t)dt
+\end{array}
+.\)</span></p>
+<ol>
+<li><p>Déterminer <span class="math inline">\(A\)</span> pour <span
+class="math inline">\(f : t \mapsto e^{-t^2},\)</span> <span
+class="math inline">\(f : t \mapsto \frac{1}{\sqrt{t}}\)</span> et <span
+class="math inline">\(f : t \mapsto
+\frac{1}{\sqrt{t}(t+1)}.\)</span></p></li>
+<li><p>Montrer que <span class="math inline">\(A\)</span> est un
+intervalle non majoré de <span class="math inline">\(\mathbb{R}\)</span>
+ie si <span class="math inline">\(x \in A\)</span> alors pour <span
+class="math inline">\(y \in \mathbb{R},\)</span> <span
+class="math inline">\(y &gt; x \Longrightarrow y \in
+A.\)</span></p></li>
+<li><p>Montrer que <span class="math inline">\(L_f\)</span> est continue
+sur <span class="math inline">\(A.\)</span></p></li>
+<li><p>Montrer que <span class="math inline">\(L_f(x) \xrightarrow[x \to
++\infty]{} 0.\)</span></p></li>
+</ol>
+<details><summary>Corrigé</summary>
+<ol>
+<li><ul>
+<li><p>Pour <span class="math inline">\(f : t \mapsto e^{-t^2},\)</span>
+soit <span class="math inline">\(x \in \mathbb{R},\)</span></p>
+<ul>
+<li><p><u>En <span class="math inline">\(0,\)</span></u> <span
+class="math inline">\(t &gt; 0 \mapsto e^{-xt}e^{-t^2}\)</span> est
+continue en <span class="math inline">\(0.\)</span></p></li>
+<li><p><u>En <span class="math inline">\(+\infty,\)</span></u> <span
+class="math inline">\(e^{-xt}e^{-t^2} = \underset{t\to
++\infty}{o}\left(\frac{1}{t^2}\right)\)</span> par croissances
+comparées.</p></li>
+</ul>
+<p>Donc <span class="math inline">\(A = \mathbb{R}.\)</span></p></li>
+<li><p>Pour <span class="math inline">\(f : t \mapsto
+\frac{1}{\sqrt{t}},\)</span> soit <span class="math inline">\(x \in
+\mathbb{R},\)</span></p>
+<ul>
+<li><p><u>En <span class="math inline">\(0,\)</span></u> <span
+class="math inline">\(\frac{e^{—xt}}{\sqrt{t}} \underset{t\to
+0}{\sim}  \frac{1}{\sqrt{t}}.\)</span></p></li>
+<li><p><u>En <span class="math inline">\(+\infty,\)</span></u></p>
+<ul>
+<li><p>Si <span class="math inline">\(x &gt; 0,\)</span> <span
+class="math inline">\(\frac{e^{—xt}}{\sqrt{t}}= \underset{t\to
++\infty}{o}\left(\frac{1}{t^2}\right)\)</span> par croissances
+comparées.</p></li>
+<li><p>Si <span class="math inline">\(x \leq 0,\)</span> <span
+class="math inline">\(\frac{1}{\sqrt{t}} = \underset{t\to
++\infty}{O}\left(\frac{e^{—xt}}{\sqrt{t}}\right)\)</span>.</p></li>
+</ul></li>
+</ul>
+<p>Donc <span class="math inline">\(A =
+\mathbb{R}^{+\star}.\)</span></p></li>
+<li><p>Pour <span class="math inline">\(f : t \mapsto
+\frac{1}{\sqrt{t}(t+1)},\)</span> soit <span class="math inline">\(x \in
+\mathbb{R},\)</span></p>
+<ul>
+<li><p><u>En <span class="math inline">\(0,\)</span></u> <span
+class="math inline">\(\frac{e^{—xt}}{\sqrt{t}(t+1)} \underset{t\to
+0}{\sim}  \frac{1}{\sqrt{t}}.\)</span></p></li>
+<li><p><u>En <span class="math inline">\(+\infty,\)</span></u></p>
+<ul>
+<li><p>Si <span class="math inline">\(x &gt; 0,\)</span> <span
+class="math inline">\(\frac{e^{—xt}}{\sqrt{t}(t+1)}= \underset{t\to
++\infty}{o}\left(\frac{1}{t^2}\right)\)</span> par croissances
+comparées.</p></li>
+<li><p>Si <span class="math inline">\(x = 0,\)</span> <span
+class="math inline">\(\frac{e^{—xt}}{\sqrt{t}(t+1)} =
+\frac{1}{\sqrt{t}(t+1)}\underset{t\to
++\infty}{\sim}  \frac{1}{t^{3/2}}.\)</span></p></li>
+<li><p>Si <span class="math inline">\(x &lt; 0,\)</span> <span
+class="math inline">\(\frac{1}{\sqrt{t}} = \underset{t\to
++\infty}{o}\left(\frac{e^{—xt}}{\sqrt{t}(t+1)}\right)\)</span> par
+croissances comparées.</p></li>
+</ul></li>
+</ul>
+<p>Donc <span class="math inline">\(A =
+\mathbb{R}^{+}.\)</span></p></li>
+</ul></li>
+<li><p>Si <span class="math inline">\(x \in A\)</span> et <span
+class="math inline">\(x &lt; y,\)</span> pour tout <span
+class="math inline">\(t \in I,\)</span> <span class="math display">\[0
+\leq \left|f(t)e^{-yt}\right| \leq \left|f(t)e^{-xt}\right|\]</span>
+donc <span class="math inline">\(y \in A.\)</span> On en déduit alors
+que <span class="math inline">\(A\)</span> est un intervalle non majoré
+de <span class="math inline">\(\mathbb{R}.\)</span></p></li>
+<li><p>Utilisons le théorème de continuité des intégrales à paramètres
+(Théorème <a href="#thm:continuite_integrale_a_parametres"
+data-reference-type="ref"
+data-reference="thm:continuite_integrale_a_parametres">[thm:continuite_integrale_a_parametres]</a>)
+avec l’hypothèse de domination sur tout segment. On pose <span
+class="math inline">\(\begin{array}{lllll}
+g &amp; : &amp; A \times \mathbb{R}^{+\star} &amp; \to &amp; \mathbb{C}
+\\
+   &amp;   &amp; (x,t) &amp; \mapsto &amp; e^{-xt}f(t)
+\end{array}
+.\)</span></p>
+<ol>
+<li><p>Pour tout <span class="math inline">\(x \in A,\)</span> <span
+class="math inline">\(t \in \mathbb{R}^{+\star}\mapsto
+e^{-xt}f(t)\)</span> est continue par morceaux par produit.</p></li>
+<li><p>Pour tout <span class="math inline">\(t \in
+\mathbb{R}^{+\star},\)</span> <span class="math inline">\(x \in A
+\mapsto e^{-xt}f(t)\)</span> est continue.</p></li>
+<li><p>Soit <span class="math inline">\([a,b] \subset A,\)</span> alors
+pour tout <span class="math inline">\(x \in [a,b]\)</span> et <span
+class="math inline">\(t \in \mathbb{R}^{+\star},\)</span> <span
+class="math display">\[\left|f(t)e^{-xt}\right| \leq
+\left|f(t)\right|e^{-at}.\]</span> Or, <span class="math inline">\(a \in
+A\)</span> donc <span class="math inline">\(t \in
+\mathbb{R}^{+\star}\mapsto \left|f(t)\right|e^{-at}\)</span> est
+intégrable et l’hypothèse de domination est vérifiée.</p></li>
+</ol>
+<p>On en déduit que <span class="math inline">\(L_f\)</span> est
+continue sur <span class="math inline">\(A.\)</span></p></li>
+<li><p>Utilisons le théorème de convergence dominée généralisé
+(théorème <a href="#thm:CV_generalisée" data-reference-type="ref"
+data-reference="thm:CV_generalisée">[thm:CV_generalisée]</a>). On pose
+encore <span class="math inline">\(\begin{array}{lllll}
+g &amp; : &amp; A \times \mathbb{R}^{+\star} &amp; \to &amp; \mathbb{C}
+\\
+   &amp;   &amp; (x,t) &amp; \mapsto &amp; e^{-xt}f(t)
+\end{array}
+.\)</span></p>
+<ol>
+<li><p>Pour tout <span class="math inline">\(t \in
+\mathbb{R}^{+\star},\)</span> <span class="math inline">\(e^{-xt}f(t)
+\xrightarrow[x \to +\infty]{} 0.\)</span></p></li>
+<li><p>Soit <span class="math inline">\(a \in A,\)</span> alors par la
+question <span class="math inline">\(2.,\)</span> <span
+class="math inline">\(\left[a,+\infty\right[ \subset A\)</span> et pour
+tout <span class="math inline">\(x \in \left[a,+\infty\right[,\)</span>
+<span class="math display">\[\left|f(t)e^{-xt}\right| \leq
+\left|f(t)\right|e^{-at}.\]</span> Or, <span class="math inline">\(a \in
+A\)</span> donc <span class="math inline">\(t \in
+\mathbb{R}^{+\star}\mapsto \left|f(t)\right|e^{-at}\)</span> est
+intégrable et l’hypothèse de domination est vérifiée.</p></li>
+</ol>
+<p>On en déduit que <span class="math inline">\(L_f(x)\xrightarrow[x \to
++\infty]{} \int_0^{+\infty} 0dt = 0.\)</span></p></li>
+</ol>
+</details>
+</div>
+<div class="wexoc">
+<p><strong>(Transformée de Fourier)</strong> <span
+id="exoc:premier_exo_transformee_Fourier"
+label="exoc:premier_exo_transformee_Fourier"></span> Soit <span
+class="math inline">\(f : \mathbb{R}\to \mathbb{C}\)</span> continue par
+morceaux et intégrable. On pose <span
+class="math display">\[\begin{array}{lllll}
+\widehat{f} &amp; : &amp; \mathbb{R} &amp; \to &amp; \mathbb{C} \\
+   &amp;   &amp; x &amp; \mapsto &amp; \int_{-\infty}^{+\infty}
+e^{ixt}f(t)dt.
+\end{array}\]</span></p>
+<ol>
+<li><p>Montrer que <span class="math inline">\(\widehat{f}\)</span> est
+bien définie sur <span
+class="math inline">\(\mathbb{R}.\)</span></p></li>
+<li><p>Montrer que <span class="math inline">\(\widehat{f}\)</span> est
+continue sur <span class="math inline">\(\mathbb{R}.\)</span></p></li>
+<li><p>Montrer que <span class="math inline">\(\widehat{f}\)</span> est
+bornée.</p></li>
+<li><p>Montrer que <span class="math inline">\(\widehat{f}(x)
+\xrightarrow[x \to +\infty]{} 0.\)</span></p></li>
+</ol>
+<details><summary>Corrigé</summary>
+<ol>
+<li><p>Pour <span class="math inline">\(x \in \mathbb{R},\)</span> <span
+class="math inline">\(t \in \mathbb{R}\mapsto e^{ixt}f(t)\)</span> est
+continue par morceaux et pour <span class="math inline">\(t \in
+\mathbb{R},\)</span> <span
+class="math inline">\(\left|e^{ixt}f(t)\right| =
+\left|f(t)\right|\)</span> avec <span class="math inline">\(f\)</span>
+intégrable donc <span class="math inline">\(t \in \mathbb{R}\mapsto
+e^{ixt}f(t)\)</span> est intégrable.</p></li>
+<li><p>Utilisons le théorème de continuité des intégrales à paramètres
+(Théorème <a href="#thm:continuite_integrale_a_parametres"
+data-reference-type="ref"
+data-reference="thm:continuite_integrale_a_parametres">[thm:continuite_integrale_a_parametres]</a>).</p>
+<ol>
+<li><p>Pour tout <span class="math inline">\(x \in \mathbb{R},\)</span>
+<span class="math inline">\(t \in \mathbb{R}\mapsto e^{ixt}f(t)\)</span>
+est continue par morceaux,</p></li>
+<li><p>Pour tout <span class="math inline">\(t \in \mathbb{R},\)</span>
+<span class="math inline">\(x \in \mathbb{R}\mapsto e^{ixt}f(t)\)</span>
+est continue,</p></li>
+<li><p>Pour tout <span class="math inline">\(t \in \mathbb{R},\)</span>
+<span class="math inline">\(x \in \mathbb{R},\)</span> <span
+class="math display">\[\left|e^{ixt}f(t)\right|=
+\left|f(t)\right|\]</span> avec <span class="math inline">\(f\)</span>
+intégrable.</p></li>
+</ol>
+<p>Donc <span class="math inline">\(\widehat{f}\)</span> est continue
+sur <span class="math inline">\(\mathbb{R}.\)</span></p></li>
+<li><p>Pour tout <span class="math inline">\(x \in \mathbb{R},\)</span>
+<span class="math display">\[\left|\widehat{f}(x)\right| \leq
+\int_{-\infty}^{+\infty} \left|e^{ixt}f(t)\right|dt =
+\int_{-\infty}^{+\infty} \left|f(t)\right|dt= \left\|f\right\|_1 &lt;
++\infty.\]</span></p>
+<div class="wrem">
+<p><span class="math inline">\(\left\|\widehat{f}\right\|_\infty\leq
+\left\|f\right\|_1.\)</span></p>
+</div></li>
+<li><p>Il n’y a aucun espoir d’utiliser la convergence dominée car pour
+<span class="math inline">\(t \in \mathbb{R}, x \in \mathbb{R},\)</span>
+<span class="math inline">\(\left|e^{ixt}f(t)\right| = \left|f(t)\right|
+\centernot{\xrightarrow[x \to +\infty]{}} 0\)</span> en général.
+Cependant, rappelons ce lemme assez similairement démontré dans le cours
+sur les suites de fonctions, que l’on remontre ici.</p>
+<div class="wlem">
+<p>Soient <span class="math inline">\(a &lt; b \in \mathbb{R}\)</span>
+<span class="math inline">\(g \in
+\mathscr{C}_{\mathrm{m}}\left([a,b],\mathbb{K}\right),\)</span> <span
+class="math display">\[\int_a^b g(t)e^{ixt}dt \xrightarrow[x \to
++\infty]{} 0.\]</span></p>
+</div>
+<div class="wproof">
+<ul>
+<li><p>Commençons par le cas où <span class="math inline">\(g\)</span>
+vaut une constante <span class="math inline">\(\ell \in
+\mathbb{K}\)</span> sur <span class="math inline">\([a,b].\)</span></p>
+<p>On a alors pour <span class="math inline">\(n \in
+\mathbb{N}^{\star},\)</span></p>
+<p><span class="math inline">\(\int_a^b g(t)e^{ixt}dt = \ell\int_a^b
+e^{ixt}dt =\ell \left[\frac{1}{ix}e^{ixt}\right]_{a}^b =
+\frac{\ell}{ix}\left(e^{ixb}-e^{ixa}\right)\)</span></p>
+<p>donc <span class="math inline">\(\left|\int_a^b g(t)e^{ixt}dt\right|
+\leq \frac{2\left|\ell\right|}{\left|x\right|} \xrightarrow[x \to
++\infty]{} 0.\)</span></p></li>
+<li><p>Puis, traitons le cas où <span class="math inline">\(g \in
+\mathscr{E}\left([a,b],\mathbb{K}\right).\)</span></p>
+<p>Dans ce cas, il existe <span class="math inline">\(a= a_0 &lt; a_1
+\ldots &lt; a_p = b\)</span> une subdivision de <span
+class="math inline">\([a,b]\)</span> telle que pour tout <span
+class="math inline">\(0 \leq k \leq p-1,\)</span> <span
+class="math inline">\(g_{| ]a_k, a_{k+1}[}\)</span> vaut une constante
+<span class="math inline">\(\ell_k \in \mathbb{K}\)</span> sur <span
+class="math inline">\(]a_k,a_{k+1}[.\)</span></p>
+<p>On a donc pour <span class="math inline">\(x \in \mathbb{R},\)</span>
+<span class="math display">\[\begin{aligned}
+            \int_a^b g(t)e^{ixt}dt
+            &amp; = \int_a^b g(t) e^{ixt}dt \\
+            &amp; = \sum_{k=0}^{p-1} \int_{a_k}^{a_{k+1}} g(t)
+e^{ixt}dt\\
+            &amp;  = \sum_{k=0}^{p-1} \underbrace{\int_{a_k}^{a_{k+1}}
+\ell_k e^{ixt}dt}_{\substack{\xrightarrow[x \to +\infty]{}0 \\ \text{par
+le cas précédent.}}} \xrightarrow[x \to +\infty]{} 0
+            \end{aligned}\]</span></p></li>
+<li><p>Traitons maintenant le cas général <span class="math inline">\(g
+\in \mathscr{C}_{\mathrm{m}}\left([a,b],\mathbb{K}\right).\)</span></p>
+<p>Soit <span class="math inline">\(\varepsilon &gt;0,\)</span> par le
+théorème d’approximation uniforme des fonctions continues par morceaux
+par des fonctions en escalier, il existe <span
+class="math inline">\(g_\varepsilon
+\in  \mathscr{E}\left([a,b],\mathbb{K}\right)\)</span> telle que <span
+class="math inline">\(\left\|g-g_\varepsilon\right\|_{\infty,[a,b]} &lt;
+\varepsilon.\)</span></p>
+<p>De plus, par le cas précédent, <span class="math inline">\(\int_a^b
+g_\varepsilon(t) e^{ixt}dt \xrightarrow[x \to +\infty]{} 0\)</span> et
+donc il existe <span class="math inline">\(A \in \mathbb{R}^{+}\)</span>
+tel que pour tout <span class="math inline">\(x \geq A\)</span> <span
+class="math inline">\(\left|\int_a^b g_\varepsilon(t) e^{ixt}dt\right|
+\leq \varepsilon.\)</span></p>
+<p>On a donc pour tout <span class="math inline">\(x \geq A,\)</span>
+<span class="math display">\[\begin{aligned}
+            \left|\int_a^b g(t)e^{ixt}dt\right|
+            &amp;  = \left|\int_a^b
+\left(g(t)-g_\varepsilon(t)+g_\varepsilon(t) e^{ixt}dt\right)\right| \\
+            &amp; \leq \left|\int_a^b \left(g(t)-g_\varepsilon(t)
+e^{ixt}\right)dt\right|+\left|\int_a^b \left(g_\varepsilon(t)
+e^{ixt}\right)dt\right| \\
+            &amp; \leq \int_a^b
+\left\|g(t)-g_\varepsilon(t)\right\|_{\infty,[a,b]}\left|
+e^{ixt}\right|dt+\varepsilon\\
+            &amp;  \leq \varepsilon\left(b-a+1\right).
+            \end{aligned}\]</span></p>
+<p>Donc <span class="math inline">\(\int_a^b g(t)e^{ixt}dt
+\xrightarrow[x \to +\infty]{} 0.\)</span></p></li>
+</ul>
+</div>
+<p>Revenons à la question. Soient <span class="math inline">\(a &lt; b
+\in \mathbb{R}\)</span> et <span class="math inline">\(x \in
+\mathbb{R},\)</span> <span class="math display">\[\begin{aligned}
+        \left|\widehat{f}(x)\right|
+        &amp; = \left|\int_{-\infty}^{+\infty} e^{ixt}f(t)dt\right| \\
+        &amp; \leq \left|\int_{-\infty}^{a} e^{ixt}f(t)dt+\int_{a}^{b}
+e^{ixt}f(t)dt+\int_{b}^{+\infty} e^{ixt}f(t)dt\right| \\
+        &amp; \leq \int_{-\infty}^{a}
+\left|f(t)\right|dt+\left|\int_{a}^{b}
+e^{ixt}f(t)dt\right|+\int_{b}^{+\infty} \left|f(t)\right|dt \\
+        \end{aligned}\]</span> Soit <span
+class="math inline">\(\varepsilon &gt; 0,\)</span> on fixe maintenant
+<span class="math inline">\(a\)</span> tel que <span
+class="math inline">\(\int_{-\infty}^{a} \left|f(t)\right|dt \leq
+\varepsilon\)</span> et <span class="math inline">\(b &gt; a\)</span>
+tel que <span class="math inline">\(\int_{b}^{+\infty}
+\left|f(t)\right|dt \leq \varepsilon.\)</span></p>
+<p>Par le lemme, il existe <span class="math inline">\(A \in
+\mathbb{R}^{+}\)</span> tel que <span class="math inline">\(x \geq A
+\Longrightarrow \left|\int_{a}^{b} e^{ixt}f(t)dt\right| \leq
+\varepsilon\)</span> donc pour tout <span class="math inline">\(x \geq
+A,\)</span> <span class="math display">\[\begin{aligned}
+        \left|\widehat{f}(x)\right|
+        &amp; \leq \int_{-\infty}^{a}
+\left|f(t)\right|dt+\left|\int_{a}^{b}
+e^{ixt}f(t)dt\right|+\int_{b}^{+\infty} \left|f(t)\right|dt \\
+        &amp; \leq 3\varepsilon.
+        \end{aligned}\]</span></p>
+<p>Donc <span class="math inline">\(\widehat{f}(x) \xrightarrow[x \to
++\infty]{} 0.\)</span></p></li>
+</ol>
+</details>
+</div>
+<div class="wexoc">
+<p>Soit <span class="math display">\[\begin{array}{lllll}
+g &amp; : &amp; \mathbb{R}^{+} &amp; \to &amp; \mathbb{R} \\
+   &amp;   &amp; x &amp; \mapsto &amp; \int_0^{+\infty}
+\frac{e^{-x(1+t^2)}}{1+t^2}dt
+\end{array}\]</span></p>
+<ol>
+<li><p>Montrer que <span class="math inline">\(g\)</span> est continue
+sur <span class="math inline">\(\mathbb{R}^{+}.\)</span></p></li>
+<li><p>Montrer que <span class="math inline">\(g\)</span> est de classe
+<span class="math inline">\(\mathscr{C}^1\)</span> sur <span
+class="math inline">\(\mathbb{R}^{+\star}.\)</span></p></li>
+<li><p>Exprimer <span class="math inline">\(g&#39;\)</span> à l’aide de
+fonctions usuelles.</p></li>
+<li><p>En déduire que la valeur de <span
+class="math inline">\(\Gamma\left(\frac{1}{2}\right).\)</span></p></li>
+</ol>
+<details><summary>Corrigé</summary>
+<ol>
+<li><ul>
+<li><p>D’abord, <span class="math inline">\(g\)</span> est définie sur
+<span class="math inline">\(\mathbb{R}^{+}\)</span> car <span
+class="math inline">\(t \in \mathbb{R}^{+}\mapsto
+\frac{e^{-x(1+t^2)}}{1+t^2}\)</span> est continue et en <span
+class="math inline">\(+\infty,\)</span> <span
+class="math inline">\(\frac{e^{-x(1+t^2)}}{1+t^2} = \underset{t\to
++\infty}{O}\left(\frac{1}{t^2}\right).\)</span></p></li>
+<li><p>Utilisons maintenant le théorème de continuité d’intégrales à
+paramètres (Théorème <a href="#thm:continuite_integrale_a_parametres"
+data-reference-type="ref"
+data-reference="thm:continuite_integrale_a_parametres">[thm:continuite_integrale_a_parametres]</a>)
+pour montrer sa continuité.</p>
+<ol>
+<li><p>Pour tout <span class="math inline">\(x \in
+\mathbb{R}^{+},\)</span> <span class="math inline">\(t \in
+\mathbb{R}^{+}\mapsto \frac{e^{-x(1+t^2)}}{1+t^2}\)</span> est continue
+donc continue par morceaux.</p></li>
+<li><p>Pour tout <span class="math inline">\(t \in
+\mathbb{R}^{+},\)</span> <span class="math inline">\(x \in
+\mathbb{R}^{+}\mapsto\frac{e^{-x(1+t^2)}}{1+t^2}\)</span> est
+continue.</p></li>
+<li><p>Pour tout <span class="math inline">\(x,t \in
+\mathbb{R}^{+},\)</span> <span
+class="math display">\[\left|\frac{e^{-x(1+t^2)}}{1+t^2}\right| \leq
+\frac{1}{1+t^2}\]</span> avec <span class="math inline">\(t \in
+\mathbb{R}^{+}\mapsto \frac{1}{1+t^2}\)</span> qui est intégrable car
+continue en <span class="math inline">\(0\)</span> et <span
+class="math inline">\(\underset{t\to +\infty}{\sim}
+\frac{1}{t^2}.\)</span></p></li>
+</ol>
+<p>On en déduit que <span class="math inline">\(g\)</span> est continue
+sur <span class="math inline">\(\mathbb{R}^{+}.\)</span></p></li>
+</ul></li>
+<li><p>Utilisons maintenant le théorème de dérivation d’intégrales à
+paramètres (Théorème <a href="#thm:derivation_integrale_a_parametres"
+data-reference-type="ref"
+data-reference="thm:derivation_integrale_a_parametres">[thm:derivation_integrale_a_parametres]</a>)
+via une domination sur tout segment.</p>
+<p>On note <span class="math inline">\(\begin{array}{lllll}
+f &amp; : &amp; \mathbb{R}^{+\star}\times \mathbb{R}^{+} &amp; \to &amp;
+\mathbb{R} \\
+   &amp;   &amp; (x,t) &amp; \mapsto &amp; \frac{e^{-x(1+t^2)}}{1+t^2}
+\end{array}
+.\)</span></p>
+<ol>
+<li><p>Soit <span class="math inline">\(x \in
+\mathbb{R}^{+\star},\)</span> <span class="math inline">\(t \in
+\mathbb{R}^{+}\mapsto f(x,t)\)</span> est continue par morceaux et
+intégrable (par la question précédente).</p></li>
+<li><p><span class="math inline">\(x \in \mathbb{R}^{+\star}\mapsto
+f(x,t)\)</span> est de classe <span
+class="math inline">\(\mathscr{C}^1\)</span> de dérivée <span
+class="math inline">\(\frac{\partial f}{\partial x}(x,t) =
+-e^{-x(1+t^2)}.\)</span></p></li>
+<li><p>Soit <span class="math inline">\([a,b] \subset
+\mathbb{R}^{+\star}\)</span> alors <span class="math inline">\(a &gt;
+0\)</span> et pour tout <span class="math inline">\(x \in
+\mathbb{R}^{+\star},\)</span> <span class="math inline">\(t \in
+\mathbb{R}^{+},\)</span> <span class="math display">\[\left|
+\frac{\partial f}{\partial x}(x,t)\right| = e^{-x(1+t^2)} \leq
+e^{-a(1+t^2)}.\]</span> et <span class="math inline">\(\varphi : t \in
+\mathbb{R}^{+}\mapsto e^{-a(1+t^2)}\)</span> est intégrable car continue
+et telle que <span class="math inline">\(\varphi(t) = \underset{t\to
++\infty}{o} \left(\frac{1}{t^2}\right)\)</span> par croissances
+comparées car <span class="math inline">\(a &gt; 0.\)</span></p></li>
+</ol>
+<p>Donc <span class="math inline">\(g\)</span> est de classe <span
+class="math inline">\(\mathscr{C}^1\)</span> sur <span
+class="math inline">\(\mathbb{R}^{+\star}\)</span> avec pour tout <span
+class="math inline">\(x &gt; 0,\)</span> <span
+class="math display">\[g&#39;(x) = -\int_0^{+\infty} e^{-x(1+t^2)}dt =
+-e^{-x}\int_0^{+\infty}e^{-xt^2}dt.\]</span></p></li>
+<li><p>Soit <span class="math inline">\(x &gt; 0,\)</span> en faisant le
+changement de variable <span class="math inline">\(u=xt^2 \iff t =
+\sqrt{\frac{u}{x}}\Longrightarrow dt
+\frac{du}{2\sqrt{x}\sqrt{u}},\)</span> <span
+class="math display">\[g&#39;(x)  =
+-\frac{e^{-x}}{2\sqrt{x}}\int_0^{+\infty}\frac{e^{-u}}{\sqrt{u}}du =
+-\Gamma\left(\frac{1}{2}\right)
+\frac{e^{-x}}{\sqrt{x}}.\]</span></p></li>
+<li><p>D’après l’expression de <span
+class="math inline">\(g&#39;,\)</span> il existe une constante <span
+class="math inline">\(C \in \mathbb{R}\)</span> tel que pour tout <span
+class="math inline">\(x &gt; 0,\)</span> <span
+class="math display">\[g(x) =
+\frac{\Gamma\left(\frac{1}{2}\right)}{2}\int_x^{+\infty}\frac{e^{-t}}{\sqrt{t}}dt+C.\]</span></p>
+<p>Or, d’une part, <span
+class="math inline">\(\int_x^{+\infty}\frac{e^{-t}}{2\sqrt{t}}dt
+\xrightarrow[x \to +\infty]{} 0\)</span> et d’autre part, montrons <span
+class="math inline">\(g(x) \xrightarrow[x \to +\infty]{} 0\)</span> en
+utilisant le théorème de convergence dominée généralisé (Théorème <a
+href="#thm:CV_generalisée" data-reference-type="ref"
+data-reference="thm:CV_generalisée">[thm:CV_generalisée]</a>).
+L’hyptohèse de domination a été vérifiée dans la question 1. et il
+suffit d’ajouter que pour tout <span class="math inline">\(t \in
+\mathbb{R}^{+\star}, \frac{e^{-x(1+t^2)}}{1+t^2} \xrightarrow[x \to
++\infty]{} 0.\)</span> On a donc bien <span class="math inline">\(g(x)
+\xrightarrow[x \to +\infty]{} 0\)</span> puis <span
+class="math inline">\(C = 0\)</span> et <span
+class="math display">\[\forall x &gt; 0, g(x) =
+\frac{\Gamma\left(\frac{1}{2}\right)}{2}\int_x^{+\infty}\frac{e^{-t}}{\sqrt{t}}dt.\]</span></p>
+<p>Pour finir, <span class="math display">\[g(0) = \int_0^{+\infty}
+\frac{dt}{1+t^2} = \left[\mathop{\mathrm{Arctan}}(t)\right]_0^{+\infty}
+= \frac{\pi}{2}\]</span> donc <span class="math display">\[\frac{\pi}{2}
+=
+\frac{\Gamma\left(\frac{1}{2}\right)}{2}\int_0^{+\infty}\frac{e^{-t}}{\sqrt{t}}dt
+= \frac{\Gamma\left(\frac{1}{2}\right)^2}{2}\]</span> donc <span
+class="math display">\[\Gamma\left(\frac{1}{2}\right)^2 = \pi \iff
+\Gamma\left(\frac{1}{2}\right) = \sqrt{\pi}.\]</span></p></li>
+</ol>
+</details>
+</div>
+<div class="wexoc">
+<p>Soit <span class="math inline">\(f : \mathbb{R}\to
+\mathbb{C}\)</span> continue par morceaux et intégrable. On considère de
+nouveau la transformée de Fourier de <span
+class="math inline">\(f\)</span> (voir l’exercice <a
+href="#exoc:premier_exo_transformee_Fourier" data-reference-type="ref"
+data-reference="exoc:premier_exo_transformee_Fourier">[exoc:premier_exo_transformee_Fourier]</a>)
+telle que <span class="math display">\[\begin{array}{lllll}
+\widehat{f} &amp; : &amp; \mathbb{R} &amp; \to &amp; \mathbb{C} \\
+   &amp;   &amp; x &amp; \mapsto &amp; \int_{-\infty}^{+\infty}
+e^{ixt}f(t)dt.
+\end{array}\]</span></p>
+<p>Soit <span class="math inline">\(p \in \mathbb{N}^{\star},\)</span>
+on suppose de plus que <span class="math inline">\(t \in
+\mathbb{R}\mapsto t^p f(t)\)</span> est intégrable sur <span
+class="math inline">\(\mathbb{R}.\)</span> Montrer que <span
+class="math inline">\(f\)</span> est de classe <span
+class="math inline">\(\mathscr{C}^p\)</span> sur <span
+class="math inline">\(\mathbb{R}.\)</span></p>
+<details><summary>Corrigé</summary>
+<p>On pose <span class="math inline">\(\begin{array}{lllll}
+g &amp; : &amp; \mathbb{R}\times \mathbb{R} &amp; \to &amp; \mathbb{C}
+\\
+   &amp;   &amp; (x,t) &amp; \mapsto &amp;  e^{ixt}f(t)
+\end{array}\)</span></p>
+<ol>
+<li><p>Pour tout <span class="math inline">\(x \in \mathbb{R},\)</span>
+<span class="math inline">\(t \in \mathbb{R}\mapsto e^{ixt}f(t)\)</span>
+est continue par morceaux et intégrable,</p></li>
+<li><p>Pour tout <span class="math inline">\(t \in \mathbb{R},\)</span>
+<span class="math inline">\(x \in \mathbb{R}\mapsto e^{ixt}f(t)\)</span>
+est de classe <span class="math inline">\(\mathscr{C}^p\)</span> avec
+pour tout <span class="math inline">\(x \in A,\)</span></p>
+<p><span class="math inline">\(\begin{array}{ll}
+t \in \mathbb{R}\mapsto \frac{\partial}{\partial x}g(x,t) =
+ite^{ixt}f(t) &amp; \text{ est intégrable car $=\underset{t\to \pm
+\infty}{o}\left(\left|t^p f(t)\right|\right)$} \\
+            \vdots &amp; \\
+            t \in \mathbb{R}\mapsto \frac{\partial^{p-1}}{\partial
+x^{p-1}}g(x,t)= \left(it\right)^{p-1}e^{ixt}f(t) &amp; \text{ est
+intégrable car $=\underset{t\to \pm \infty}{o}\left(\left|t^p
+f(t)\right|\right)$} \\
+        \end{array}\)</span></p></li>
+<li><p>Pour tout <span class="math inline">\(x \in \mathbb{R},\)</span>
+<span class="math inline">\(t \in \mathbb{R}\mapsto \frac{\partial^p
+f}{\partial x^p}(x,t)\)</span> est continue par morceaux et <span
+class="math display">\[\forall x \in \mathbb{R}, \forall t \in
+\mathbb{R}, \left|\frac{\partial^p f}{\partial x^p}(x,t)\right|  =
+\left|t^pf(t)\right|\]</span> qui est intégrable par hypothèse.</p></li>
+</ol>
+<p>On en déduit que <span class="math inline">\(\widehat{f}\)</span> est
+de classe <span class="math inline">\(\mathscr{C}^p\)</span> sur <span
+class="math inline">\(\mathbb{R}\)</span> avec pour tout <span
+class="math inline">\(1 \leq j \leq p,\)</span> <span
+class="math inline">\(x \in \mathbb{R},\)</span> <span
+class="math display">\[\widehat{f}^{(j)}(x) =
+\int_{-\infty}^{+\infty}\left(it\right)^{j}e^{ixt}f(t)dt.\]</span></p>
+</details>
+</div>
+<div class="wexoc">
+<p>On considère de nouveau la fonction <span
+class="math inline">\(\Gamma\)</span> définie dans l’exercice <a
+href="#exoc:premier_exo_Gamma" data-reference-type="ref"
+data-reference="exoc:premier_exo_Gamma">[exoc:premier_exo_Gamma]</a> :
+<span class="math display">\[\begin{array}{lllll}
+\Gamma &amp; : &amp; \mathbb{R}^{+\star} &amp; \to &amp; \mathbb{R} \\
+   &amp;   &amp; x &amp; \mapsto &amp; \int_0^{+\infty} t^{x-1}e^{-t}dt
+\end{array}\]</span></p>
+<ol>
+<li><p>Montrer que <span class="math inline">\(\Gamma\)</span> est de
+classe <span class="math inline">\(\mathscr{C}^\infty\)</span> sur <span
+class="math inline">\(\mathbb{R}^{+\star}.\)</span></p></li>
+<li><p>Tracer l’allure du graphe de <span
+class="math inline">\(\Gamma.\)</span></p>
+<p><em>On rappelle <span class="math inline">\(\Gamma(n+1) = n!\)</span>
+pour <span class="math inline">\(n \in \mathbb{N}\)</span> et <span
+class="math inline">\(\Gamma(x+1) = x\Gamma(x)\)</span> pour <span
+class="math inline">\(x &gt; 0\)</span> (voir l’exercice <a
+href="#exoc:premier_exo_Gamma" data-reference-type="ref"
+data-reference="exoc:premier_exo_Gamma">[exoc:premier_exo_Gamma]</a>).</em></p></li>
+</ol>
+<details><summary>Corrigé</summary>
+<ol>
+<li><p>Il a été montré dans l’exercice <a href="#exoc:premier_exo_Gamma"
+data-reference-type="ref"
+data-reference="exoc:premier_exo_Gamma">[exoc:premier_exo_Gamma]</a> que
+<span class="math inline">\(\Gamma\)</span> est définie sur <span
+class="math inline">\(\mathbb{R}^{+\star}.\)</span> Utilisons le
+théorème de dérivation des intégrales à paramètres (Théorème <a
+href="#thm:derivation_infini_fois_integrale_a_parametres"
+data-reference-type="ref"
+data-reference="thm:derivation_infini_fois_integrale_a_parametres">[thm:derivation_infini_fois_integrale_a_parametres]</a>)
+avec l’hypothèse de domination sur tout segment. On pose <span
+class="math inline">\(\begin{array}{lllll}
+f &amp; : &amp; \mathbb{R}^{+\star}\times \mathbb{R}^{+\star} &amp; \to
+&amp; \mathbb{R} \\
+   &amp;   &amp; (x,t) &amp; \mapsto &amp; t^{x-1}e^{-t}
+\end{array}
+.\)</span></p>
+<ol>
+<li><p>Pour tout <span class="math inline">\(x \in
+\mathbb{R}^{+\star},\)</span> <span class="math inline">\(t \in
+\mathbb{R}^{+\star}\mapsto t^{x-1}e^{-t}\)</span> est continue donc
+continue par morceaux et intégrable (car <span class="math inline">\(x
+\in \mathbb{R}^{+\star}\)</span>).</p></li>
+<li><p>Pour tout <span class="math inline">\(t \in
+\mathbb{R}^{+\star},\)</span> <span class="math inline">\(x \in
+\mathbb{R}^{+\star}\mapsto t^{x-1}e^{-t} = e^{(x-1)\ln t}e^{-t}\)</span>
+est de classe <span class="math inline">\(\mathscr{C}^\infty\)</span>
+avec pour tout <span class="math inline">\(p \in \mathbb{N},\)</span>
+<span class="math inline">\(\frac{\partial^p}{\partial x^p} f(x,t) =
+\left(\ln t\right)^p t^{x-1}e^{-t}.\)</span></p></li>
+<li><p>Soit <span class="math inline">\([a,b] \subset
+\mathbb{R}^{+\star}\)</span> alors <span class="math inline">\(a &gt;
+0.\)</span></p>
+<p>De plus, pour tout <span class="math inline">\(x \in
+\mathbb{R}^{+\star},\)</span> pour tout <span class="math inline">\(t
+\in \mathbb{R}^{+\star},\)</span> <span
+class="math display">\[\begin{aligned}
+            \left|\frac{\partial^p}{\partial x^p} f(x,t)\right|
+            &amp; = \left|\ln t\right|^pt^{x-1}e^{-t}  = \left|\ln
+t\right|^pe^{\left(x-1\right)\ln(t)}e^{-t}.
+            \end{aligned}\]</span> Pour dominer, il faut se méfier du
+signe du <span class="math inline">\(\ln.\)</span></p>
+<p>Pour <span class="math inline">\(t \in \left]0,1\right],\)</span>
+<span class="math inline">\(\ln(t) \leq 0\)</span> donc pour <span
+class="math inline">\(x \in \mathbb{R}^{+\star},\)</span> <span
+class="math display">\[\begin{aligned}
+            \left|f(x,t)\right|
+            &amp; = \left|\ln
+t\right|^pe^{\left(x-1\right)\underbrace{\ln(t)}_{\leq 0}}e^{-t} \leq
+\left|\ln t\right|^p e^{\left(a-1\right)\ln(t)}e^{-t} =  \left|\ln
+t\right|^pt^{a-1}e^{-t}.
+            \end{aligned}\]</span> puis pour <span
+class="math inline">\(t \in \left]1,+\infty\right[,\)</span> <span
+class="math inline">\(\ln(t) &gt; 0\)</span> donc pour <span
+class="math inline">\(x \in \mathbb{R}^{+\star},\)</span> <span
+class="math display">\[\begin{aligned}
+            \left|f(x,t)\right|
+            &amp; = \left|\ln
+t\right|^pe^{\left(x-1\right)\underbrace{\ln(t)}_{\geq 0}}e^{-t}
+\leq  \left|\ln t\right|^p e^{\left(b-1\right)\ln(t)}e^{-t} = \left|\ln
+t\right|^p t^{b-1}e^{-t}.
+            \end{aligned}\]</span></p>
+<p>Donc en définissant <span class="math inline">\(\begin{array}{lllll}
+\varphi &amp; : &amp; \mathbb{R}^{+\star} &amp; \to &amp; \mathbb{R}^{+}
+\\
+   &amp;   &amp; t &amp; \mapsto &amp; \left\{
+            \begin{array}{ll}
+                \left|\ln t\right|^p t^{a-1}e^{-t} &amp; \mbox{ si $t
+\in \left]0,1\right]$} \\
+                \left|\ln t\right|^p t^{b-1}e^{-t}&amp; \mbox{ si $t \in
+\left]0,+\infty\right[.$}
+            \end{array}
+            \right.
+\end{array}
+,\)</span> on a pour tout <span class="math inline">\(x \in
+\mathbb{R}^{+\star}\)</span> et <span class="math inline">\(t \in
+\mathbb{R}^{+\star},\)</span> <span
+class="math display">\[\left|f(x,t)\right| \leq \varphi(t).\]</span></p>
+<p>De plus, <span class="math inline">\(\varphi\)</span> est continue
+par morceaux et</p>
+<ul>
+<li><p><u>En <span class="math inline">\(0,\)</span></u> <span
+class="math inline">\(\varphi(t) = t^{a-1}e^{-t}\left|\ln
+t\right|^p  \underset{t\to 0}{\sim} \frac{\left|\ln t\right|^p}{t^{1-a}}
+= \underset{t\to 0}{o}\left(\frac{1}{t^\gamma}\right)\)</span> avec
+<span class="math inline">\(\gamma \in \left]1-a,1\right[\)</span> par
+croissances comparées.</p></li>
+<li><p><u>En <span class="math inline">\(+\infty,\)</span></u> <span
+class="math inline">\(\varphi(t) = t^{b-1}e^{-t} =\underset{t\to
++\infty}{o}\left(\frac{1}{t^2}\right)\)</span> par croissances
+comparées.</p></li>
+</ul>
+<p>Donc <span class="math inline">\(\varphi\)</span> est
+intégrable.</p></li>
+</ol>
+<p>On en déduit par le théorème <a
+href="#thm:derivation_infini_fois_integrale_a_parametres"
+data-reference-type="ref"
+data-reference="thm:derivation_infini_fois_integrale_a_parametres">[thm:derivation_infini_fois_integrale_a_parametres]</a>
+que <span class="math inline">\(\Gamma\)</span> est de classe <span
+class="math inline">\(\mathscr{C}^\infty\)</span> sur <span
+class="math inline">\(\mathbb{R}^{+\star}\)</span> avec pour tout <span
+class="math inline">\(p \in \mathbb{N},\)</span> <span
+class="math display">\[\forall x &gt; 0, \Gamma^{(p)}(x) =
+\int_0^{+\infty}\left(\ln t\right)^pt^{x-1}e^{-t} dt\]</span></p></li>
+<li><ul>
+<li><p>Soit <span class="math inline">\(x &gt; 0,\)</span> <span
+class="math inline">\(\Gamma&#39;&#39;(x) = \int_0^{+\infty}\left(\ln
+t\right)^2t^{x-1}e^{-t} dt &gt; 0\)</span> donc <span
+class="math inline">\(\Gamma\)</span> est convexe.</p></li>
+<li><p>On a donc aussi <span class="math inline">\(\Gamma&#39;\)</span>
+qui est strictement croissante.</p>
+<p>Or, <span class="math inline">\(\Gamma(n+1) = n!\)</span> pour <span
+class="math inline">\(n \in \mathbb{N}^{\star}\)</span> donc <span
+class="math inline">\(\Gamma(1) = 0! = 1\)</span> et <span
+class="math inline">\(\Gamma(2) = 1!=1.\)</span></p>
+<p>On en déduit donc par théorème de Rolle qu’il existe <span
+class="math inline">\(c \in \left]1,2\right[\)</span> tel que <span
+class="math inline">\(\Gamma&#39;(c) = 0\)</span> et le tableau de
+variations suivant.</p>
+<div class="center">
+<p><img src="table_var_gamma.png" alt="image" /></p>
+</div>
+<p>Remarquons qu’on a bien l’existence de <span
+class="math inline">\(\ell \in ]-\infty,+\infty]\)</span> et <span
+class="math inline">\(\ell&#39; \in ]-\infty,+\infty]\)</span> par
+monotonie de <span class="math inline">\(\Gamma\)</span> sur les deux
+intervalles.</p></li>
+<li><p>Pour déterminer <span class="math inline">\(\ell&#39;,\)</span>
+remarquons que pour tout <span class="math inline">\(n \in
+\mathbb{N}^{\star},\)</span> <span class="math inline">\(\Gamma(n+1) =n!
+\leq \ell&#39;\)</span> donc <span class="math inline">\(\ell&#39; =
++\infty.\)</span></p>
+<p>De plus, pour tout <span class="math inline">\(x &gt; 0,\)</span>
+<span class="math inline">\(\Gamma(x) = \frac{\Gamma(x+1)}{x}\)</span>
+donc en faisant <span class="math inline">\(x \xrightarrow{}
+0^+,\)</span> on en déduit <span class="math inline">\(\ell =
+\underset{x \to 0^+}{\lim}\text{ } \frac{\Gamma(1)}{x} = \underset{x \to
+0^+}{\lim}\text{ } \frac{1}{x} = +\infty.\)</span> On a même <span
+class="math inline">\(\Gamma(x) \underset{x\to 0^+}{\sim}
+\frac{1}{x}.\)</span></p></li>
+</ul>
+<p>Finalement, on en déduit le graphe ci-dessous.</p>
+<div class="center">
+<p><img src="graphe_fonction_gamma.png" alt="image" /></p>
+</div></li>
+</ol>
+</details>
+</div>
+<div class="wexoc">
+<p>On considère de nouveau la transformée de Laplace d’une fonction
+(voir l’exercice <a href="#exoc:premier_exo_Laplace"
+data-reference-type="ref"
+data-reference="exoc:premier_exo_Laplace">[exoc:premier_exo_Laplace]</a>).
+Soit <span class="math inline">\(f : \left]0,+\infty\right[ \to
+\mathbb{C}\)</span> continue par morceaux, on pose <span
+class="math display">\[A = \left\{x \in \mathbb{R}/ t &gt; 0 \mapsto
+e^{-xt}f(t) \text{ est intégrable sur
+$\mathbb{R}^{+\star}$}\right\},\]</span> on suppose <span
+class="math inline">\(A \neq \emptyset\)</span> et on rappelle que <span
+class="math inline">\(A\)</span> est un intervalle non majoré de <span
+class="math inline">\(\mathbb{R}.\)</span></p>
+<p>On pose <span class="math inline">\(\begin{array}{lllll}
+L_f &amp; : &amp; A &amp; \to &amp; \mathbb{C} \\
+   &amp;   &amp; x &amp; \mapsto &amp; \int_0^{+\infty} e^{-xt}f(t)dt
+\end{array}
+.\)</span></p>
+<ol>
+<li><p>Montrer que <span class="math inline">\(L_f\)</span> est de
+classe <span class="math inline">\(\mathscr{C}^\infty\)</span> sur <span
+class="math inline">\(\mathring{A}.\)</span></p></li>
+<li><p>On considère la transformée de Laplace de <span
+class="math inline">\(f : t \in \mathbb{R}^{+\star}\mapsto \frac{\sin
+t}{t}.\)</span></p>
+<ol>
+<li><p>Déterminer <span class="math inline">\(A.\)</span></p></li>
+<li><p>Déterminer une expression de <span
+class="math inline">\(L_f\)</span> à l’aide de fonctions usuelles.</p>
+<p><em>Indication : Dériver <span class="math inline">\(L_f.\)</span> On
+rappelle aussi <span class="math inline">\(L_f(x) \xrightarrow[x \to
++\infty]{} 0.\)</span></em></p></li>
+<li><p>En déduire la valeur de <span
+class="math inline">\(\int_0^{+\infty} \frac{\sin t}{t}dt,\)</span> que
+l’on appelle l’intégrale de Dirichlet.</p></li>
+</ol></li>
+</ol>
+<details><summary>Corrigé</summary>
+<ol>
+<li><p>On pose <span class="math inline">\(\begin{array}{lllll}
+g &amp; : &amp; A \times \mathbb{R}^{+\star} &amp; \to &amp; \mathbb{R}
+\\
+   &amp;   &amp; (x,t) &amp; \mapsto &amp; e^{-xt}f(t)
+\end{array}
+.\)</span> Montrons que <span class="math inline">\(L_f\)</span> est de
+classe <span class="math inline">\(\mathscr{C}^\infty\)</span> sur <span
+class="math inline">\(\mathring{A}\)</span> à l’aide du théorème de
+dérivation des intégrales à paramètres (Théorème <a
+href="#thm:derivation_infini_fois_integrale_a_parametres"
+data-reference-type="ref"
+data-reference="thm:derivation_infini_fois_integrale_a_parametres">[thm:derivation_infini_fois_integrale_a_parametres]</a>).</p>
+<ol>
+<li><p>Par hypothèse, pour tout <span class="math inline">\(x \in
+\mathring{A} \subset A,\)</span> <span class="math inline">\(t
+\in \mathbb{R}^{+\star}\mapsto e^{-xt}f(t)\)</span> est
+intégrable.</p></li>
+<li><p>Pour tout <span class="math inline">\(t \in
+\mathbb{R}^{+\star},\)</span> <span class="math inline">\(x \in
+\mathring{A} \mapsto e^{-xt}f(t)\)</span> est de classe <span
+class="math inline">\(\mathscr{C}^\infty\)</span> avec pour tout <span
+class="math inline">\(x \in \mathring{A},\)</span> <span
+class="math inline">\(p \in \mathbb{N},\)</span> <span
+class="math inline">\(\frac{\partial^p}{\partial x^p} f(x,t) =
+\left(-t\right)^p e^{-xt}f(t).\)</span></p></li>
+<li><p>Soit <span class="math inline">\([c,d] \subset
+\mathring{A}\)</span> alors pour tout <span class="math inline">\(x \in
+[c,d]\)</span> et <span class="math inline">\(t \in
+\mathbb{R}^{+\star},\)</span> <span
+class="math display">\[\left|\frac{\partial^p}{\partial x^p}
+f(x,t)\right| = {t}^p e^{-xt}\left|f(t)\right| \leq {t}^p
+e^{-ct}\left|f(t)\right|.\]</span> Montrons que <span
+class="math inline">\(\varphi_p: t &gt; 0 \mapsto {t}^p
+e^{-ct}\left|f(t)\right|\)</span> est intégrable.</p>
+<ul>
+<li><p><u>En 0,</u> <span class="math inline">\(\varphi_p(t)
+=\underset{t\to 0}{o} \left(e^{-ct}f(t)\right)\)</span> et <span
+class="math inline">\(c \in A\)</span> donc <span
+class="math inline">\(t \mapsto e^{-ct}f(t)\)</span> est intégrable en
+<span class="math inline">\(0\)</span> et <span
+class="math inline">\(\varphi_p\)</span> aussi.</p></li>
+<li><p><u>En <span class="math inline">\(+\infty,\)</span></u> Comme
+<span class="math inline">\(c \in \mathring{A},\)</span> il existe <span
+class="math inline">\(\eta &gt; 0\)</span> tel que <span
+class="math inline">\(c-\eta \in A.\)</span></p>
+<p>On a donc pour <span class="math inline">\(t &gt; 0,\)</span> <span
+class="math inline">\(\varphi_p(t) = e^{-\eta t}{t}^p
+e^{-(c-\eta)t}\left|f(t)\right|.\)</span></p>
+<p>Or, <span class="math inline">\(e^{-\eta t}{t}^p \xrightarrow[t \to
++\infty]{} 0\)</span> par croissances comparées.</p>
+<p>Donc <span class="math inline">\(\varphi_p(t) = \underset{t\to
++\infty}{o}\left(e^{-(c-\eta)t}\left|f(t)\right|\right)\)</span> avec
+<span class="math inline">\(c-\eta \in A\)</span> donc <span
+class="math inline">\(t \mapsto e^{-(c-\eta)t}f(t)\)</span> est
+intégrable en <span class="math inline">\(+\infty\)</span> et <span
+class="math inline">\(\varphi_p\)</span> aussi.</p></li>
+</ul></li>
+</ol>
+<p>On en déduit que <span class="math inline">\(L_f\)</span> est de
+classe <span class="math inline">\(\mathscr{C}^\infty\)</span> sur <span
+class="math inline">\(\mathring{A}\)</span> avec pour tout <span
+class="math inline">\(p \in \mathbb{N},\)</span> <span
+class="math display">\[\forall x \in \mathring{A}, L_f^{(p)}(x) =
+\int_0^{+\infty} \left(-t\right)^p e^{-xt}f(t)dt\]</span></p></li>
+<li><ol>
+<li><ul>
+<li><p>Pour <span class="math inline">\(x &gt; 0,\)</span> <span
+class="math inline">\(e^{-xt}\frac{\sin t}{t} \underset{t\to 0}{\sim}
+1.\)</span></p>
+<p>De plus, pour <span class="math inline">\(t &gt; 0,\)</span> <span
+class="math inline">\(\left|e^{-xt}\frac{\sin t}{t}\right| \leq
+\frac{e^{-xt}}{t} = \underset{t\to
++\infty}{o}\left(\frac{1}{t^2}\right)\)</span> par croissances
+comparées.</p></li>
+<li><p>Pour <span class="math inline">\(x = 0,\)</span> <span
+class="math inline">\(t \mapsto e^{-0t}f(t) = f(t)\)</span> n’est pas
+intégrable (voir l’exemple <a href="#exoc:semi_CV_sin_sur_talpha"
+data-reference-type="ref"
+data-reference="exoc:semi_CV_sin_sur_talpha">[exoc:semi_CV_sin_sur_talpha]</a>).</p></li>
+</ul>
+<p>On en déduit donc <span class="math inline">\(A =
+\mathbb{R}^{+\star}.\)</span></p></li>
+<li><p>Par ce qui précède, <span class="math inline">\(L_f\)</span> est
+de classe <span class="math inline">\(\mathscr{C}^1\)</span> sur <span
+class="math inline">\(\mathbb{R}^{+\star}\)</span> avec pour tout <span
+class="math inline">\(x &gt; 0,\)</span> <span
+class="math display">\[\begin{aligned}
+        L_f&#39;(x)
+        &amp; = -\int_0^{+\infty} te^{-xt}\frac{\sin t}{t}dt \\
+        &amp; = -\int_0^{+\infty} e^{-xt}\sin tdt \\
+        &amp; =
+-\int_0^{+\infty}  \mathop{\mathrm{Im}}\left(e^{(i-x)t}\right)dt \\
+        &amp; = -\mathop{\mathrm{Im}}\left(\int_0^{+\infty} e^{(i-x)t}dt
+\right) \\
+        &amp; =
+-\mathop{\mathrm{Im}}\left(\left[\frac{e^{(i-x)t}}{i-x}\right]_0^{+\infty}\right)
+\\
+        &amp; = \mathop{\mathrm{Im}}\left(\frac{1}{i-x}\right) \text{
+car $\left|e^{(i-x)t}\right| = e^{-xt} \xrightarrow[t \to +\infty]{} 0$
+car $x &gt; 0,$} \\
+        &amp; = \mathop{\mathrm{Im}}\left(\frac{-i-x}{x^2+1}\right)
+\text{ en multipliant par la quantité conjuguée,} \\
+        &amp; = -\frac{1}{1+x^2} \\
+        &amp; = -\mathop{\mathrm{Arctan}}&#39;(x).
+        \end{aligned}\]</span></p>
+<p>On en déduit, en primitivant, qu’il existe <span
+class="math inline">\(C \in \mathbb{R}\)</span> tel que pour tout <span
+class="math inline">\(x &gt; 0,\)</span> <span
+class="math inline">\(L_f(x) =
+C-\mathop{\mathrm{Arctan}}(x).\)</span></p>
+<p>Or, <span class="math inline">\(L_f(x) \xrightarrow[x \to +\infty]{}
+0\)</span> et <span class="math inline">\(\mathop{\mathrm{Arctan}}(x)
+\xrightarrow[x \to +\infty]{} \frac{\pi}{2}\)</span> donc <span
+class="math inline">\(C = \frac{\pi}{2}\)</span> et pour tout <span
+class="math inline">\(x &gt; 0,\)</span> <span
+class="math display">\[L_f(x) =
+\frac{\pi}{2}-\mathop{\mathrm{Arctan}}(x).\]</span></p></li>
+<li><p>Par ce qui précède, <span class="math inline">\(L_f(x)
+\xrightarrow[x \to 0]{} \frac{\pi}{2}-\mathop{\mathrm{Arctan}}(0) =
+\frac{\pi}{2}.\)</span></p>
+<p>Il resterait à voir si</p>
+<p><span class="math inline">\(\underset{x \to 0}{\lim}\text{ }L_f(x) =
+\underset{x \to 0}{\lim}\text{ } \int_0^{+\infty} e^{-xt}\frac{\sin
+t}{t}dt \overset{??}{=}  \int_0^{+\infty} \underset{x \to 0}{\lim}\text{
+}e^{-xt}\frac{\sin t}{t}dt = \int_0^{+\infty} \frac{\sin
+t}{t}dt.\)</span></p>
+<p>Malheureusement, la convergence dominée échoue (à cause de la
+non-intégrabilité de <span class="math inline">\(t \mapsto \frac{\sin
+t}{t}\)</span>).</p>
+<p>Considérons une primitive <span class="math inline">\(\Phi\)</span>
+de <span class="math inline">\(t &gt;0 \mapsto \frac{\sin t}{t}\)</span>
+sur <span class="math inline">\(\mathbb{R}^{+\star}.\)</span></p>
+<ul>
+<li><p>D’une part, <span class="math inline">\(\int_0^{+\infty}
+\frac{\sin t}{t}dt = \underset{x \to +\infty}{\lim}\text{ } \Phi(x)
+-  \underset{x \to 0}{\lim}\text{ } \Phi(x).\)</span></p></li>
+<li><p>D’autre part, en procédant à une intégration par parties pour
+calculer <span class="math inline">\(L_f(x) = \int_0^{+\infty} e^{-xt}
+\frac{\sin t}{t}dt\)</span> avec <span
+class="math inline">\(u,v\)</span> définies pour <span
+class="math inline">\(t \in \mathbb{R}^{+\star}\)</span> par</p>
+<p><span class="math inline">\(\left\{
+            \begin{array}{ll}
+                u(t) &amp; = e^{-xt} \\
+                v(t) &amp; = \Phi(t)\\
+            \end{array}\right. \Longrightarrow \left\{
+            \begin{array}{ll}
+                u&#39;(t) &amp; = -xe^{-xt}\\
+                v&#39;(t) &amp; = \frac{\sin(t)}{t} \\
+            \end{array}\right..\)</span> Vérifions l’existence de <span
+class="math inline">\(\left[u(t)v(t)\right]_0^{+\infty}.\)</span> On a
+<span class="math inline">\(\Phi(t) e^{-xt} \xrightarrow[t \to
++\infty]{} \underset{x \to 0}{\lim}\text{ } \Phi(x).\)</span> Puis,
+<span class="math inline">\(u(t)v(t) = \Phi(t) e^{-xt} \xrightarrow[t
+\to 0]{} 0\times \underset{x \to +\infty}{\lim}\text{ } \Phi(x) =
+0\)</span> donc <span
+class="math inline">\(\left[u(t)v(t)\right]_0^{+\infty}\)</span> existe
+et vaut <span class="math inline">\(-\underset{x \to 0}{\lim}\text{ }
+\Phi(x).\)</span></p>
+<p>On en déduit alors que pour <span class="math inline">\(x &gt;
+0,\)</span> <span class="math display">\[L_f(x)
+             = -\underset{x \to 0}{\lim}\text{ } \Phi(x)
++\int_0^{+\infty} xe^{-xt} \Phi(t)dt.\]</span></p>
+<p>Puis, en posant <span class="math inline">\(u = xt\)</span> dans
+l’intégrale, on a <span class="math display">\[L_f(x)
+             = -\underset{x \to 0}{\lim}\text{ } \Phi(x)
++\int_0^{+\infty} e^{-u} \Phi\left(\frac{u}{x}\right)du.\]</span></p>
+<p>Pour conclure, montrons maintenant <span
+class="math inline">\(\int_0^{+\infty} e^{-u}
+\Phi\left(\frac{u}{x}\right)du \xrightarrow[x \to 0]{} \int_0^{+\infty}
+e^{-u} \left( \underset{x \to +\infty}{\lim}\text{ } \Phi(x)\right)du
+=  \underset{x \to +\infty}{\lim}\text{ } \Phi(x)\)</span> à l’aide du
+théorème de convergence dominée (généralisé, Théorème <a
+href="#thm:CV_generalisée" data-reference-type="ref"
+data-reference="thm:CV_generalisée">[thm:CV_generalisée]</a>).</p>
+<ol>
+<li><p>Pour tout <span class="math inline">\(u \in
+\mathbb{R}^{+\star},\)</span> <span class="math inline">\(e^{-u}
+\Phi\left(\frac{u}{x}\right) \xrightarrow[x \to 0]{} e^{-u} \left(
+\underset{x \to +\infty}{\lim}\text{ } \Phi(x)\right).\)</span></p></li>
+<li><p>Pour tout <span class="math inline">\(u \in
+\mathbb{R}^{+\star},\)</span> pour tout <span class="math inline">\(x
+\in \mathbb{R}^{+},\)</span> <span class="math display">\[\left|e^{-u}
+\Phi\left(\frac{u}{x}\right)\right| \leq
+\left\|\Phi\right\|_{\infty,\mathbb{R}}e^{-u}\]</span> avec <span
+class="math inline">\(u \in \mathbb{R}^{+}\mapsto e^{-u}\)</span> qui
+est intégrable.</p>
+<p>Reprécisons que <span class="math inline">\(\Phi\)</span> est bornée
+car elle converge en <span class="math inline">\(0,\)</span> converge en
+<span class="math inline">\(+\infty\)</span> et est continue.</p></li>
+</ol>
+<p>On en déduit donc bien <span class="math inline">\(\int_0^{+\infty}
+e^{-u} \Phi\left(\frac{u}{x}\right)du \xrightarrow[x \to 0]{}
+\int_0^{+\infty} e^{-u} \left( \underset{x \to +\infty}{\lim}\text{ }
+\Phi(x)\right)du =  \underset{x \to +\infty}{\lim}\text{ }
+\Phi(x).\)</span></p>
+<p>Ce qui donne <span class="math inline">\(L_f(x) \xrightarrow[x \to
++\infty]{} \underset{x \to 0}{\lim}\text{ } \Phi(x)-\underset{x \to
+0}{\lim}\text{ } \Phi(x) = \int_0^{+\infty} \frac{\sin
+t}{t}dt.\)</span></p></li>
+</ul>
+<p>On a donc finalement, <span
+class="math display">\[\boxed{\int_0^{+\infty} \frac{\sin t}{t}dt =
+\frac{\pi}{2}.}\]</span></p></li>
+</ol></li>
+</ol>
+</details>
+</div>
+</body>
+</html>
+
+<script>
+
+const toggle = document.getElementById('theme-toggle');
+const body = document.body;
+
+// Appliquer le thème au chargement
+const currentTheme = localStorage.getItem('theme') || 'default';
+body.setAttribute('data-md-color-scheme', currentTheme);
+
+toggle.addEventListener('click', () => {
+    let scheme = body.getAttribute('data-md-color-scheme');
+    let newScheme = (scheme === 'default') ? 'slate' : 'default';
+    
+    body.setAttribute('data-md-color-scheme', newScheme);
+    localStorage.setItem('theme', newScheme);
+});
+
+// 4. CONVERSION TIKZ POUR TIKZJAX
+    document.querySelectorAll('pre').forEach(pre => {
+        let code = pre.querySelector('code');
+        if (code && code.textContent.includes('\\begin{tikzpicture}')) {
+            let script = document.createElement('script');
+            script.type = 'text/tikz';
+            // On force le chargement des librairies nécessaires pour vos matrices
+            script.innerHTML = '\\usetikzlibrary{matrix, calc}\n' + code.textContent;
+            pre.replaceWith(script);
+        }
+    });
+
+document.addEventListener("DOMContentLoaded", function() {
+
+    let secCount = -1;
+    let thmCount = -1;
+    let labels = {};
+
+    const noms = {
+        'wthm':'Théorème', 'wprop':'Proposition', 'wdefi':'Définition',
+        'wlem':'Lemme', 'wcor':'Corollaire', 'wappli':'Application',
+        'wrem':'Remarque', 'wrappel': 'Rappel', 'wex':'Exemple',
+        'wexs':'Exemples', 'wproof':'Preuve', 'wexoc':'Exercice','wcorrc':'Corrigé'
+    };
+
+    // Numérotation des environnements
+    document.querySelectorAll("h1, .wthm, .wprop, .wdefi, .wlem, .wcor, .wappli, .wrem, .wex,.wexs,.wexoc,.wcorrc, .wrappel,.wproof").forEach(el => {
+        if (el.tagName.toLowerCase() === "h1" && !el.closest("#TOC")) {
+            secCount++;
+            thmCount = 0;
+        } else if (noms[Array.from(el.classList).find(c => noms[c])]) {
+            let type = Array.from(el.classList).find(c => noms[c]);
+            if (type !== 'wproof') {
+                thmCount++;
+                let num = (secCount > 0) ? (secCount + "." + thmCount) : String(thmCount);
+                let id = el.querySelector("span[id]") ? el.querySelector("span[id]").id : null;
+                if(id) labels[id] = { num: num, type: type.substring(1) };
+                
+                let p = el.querySelector("p");
+                if (p) {
+                    let strong = p.querySelector("strong");
+                    let title = (strong && strong.innerText.includes("(")) ? ` <span class="env-title">${strong.outerHTML}</span>` : "";
+                    if (title) strong.remove();
+                    p.innerHTML = `<strong class="env-header">${noms[type]} ${num}</strong>` + title + " — " + p.innerHTML;
+                }
+            } else {
+                let p = el.querySelector("p");
+                if (p) p.innerHTML = `<strong class="env-header">Preuve</strong> — ` + p.innerHTML;
+            }
+        }
+    });
+
+    // Fonction lancée une fois MathJax terminé
+    function executerApresMathJax() {
+        
+        // 1. Capture des équations
+        document.querySelectorAll("mjx-math[display='true']").forEach((el, index) => {
+            let num = el.querySelector(".mjx-eqn-number");
+            if (num) {
+                let val = num.innerText.replace(/[()]/g, '');
+                let id = el.id || "eq-" + index;
+                el.id = id;
+                labels[id] = { num: val, type: 'eq' };
+            }
+        });
+
+        // 2. TRACÉ DES LIGNES PARTIELLES
+        document.querySelectorAll("mjx-mtext").forEach(el => {
+            let text = el.textContent;
+            
+            // DÉCODAGE MAGIQUE : si MathJax cache le texte dans les classes CSS
+            if (!text || text.trim() === "") {
+                text = Array.from(el.children).map(c => {
+                    let cls = Array.from(c.classList).find(className => className.startsWith('mjx-c'));
+                    return cls ? String.fromCharCode(parseInt(cls.replace('mjx-c', ''), 16)) : '';
+                }).join('');
+            }
+
+            // Remplacement des \ref{type:id} à l'intérieur de \text{} en mode math
+            const refRegex = /\\ref\{(prop|thm|def|cor|lem|appli|rem|rappel|ex|exs|exoc|corrc):(.*?)\}/g;
+
+            if (refRegex.test(text)) {
+                const nouveauTexte = text.replace(refRegex, (m, t, id) => {
+                    const f = t + ":" + id;
+                    return labels[f] ? labels[f].num : m;
+                });
+
+                if (nouveauTexte !== text) {
+                    el.textContent = nouveauTexte;
+                }
+            }
+
+            if (text.includes("CLINEX")) {
+                let regex = /CLINEX(\d+)X(\d+)X/g;
+                let match;
+                let row = el.closest("mjx-mtr");
+                let prevRow = row ? row.previousElementSibling : null;
+
+                while ((match = regex.exec(text)) !== null) {
+                    let start = parseInt(match[1]);
+                    let end = parseInt(match[2]);
+
+                    if (prevRow) {
+                        let cells = prevRow.querySelectorAll("mjx-mtd");
+                        for (let i = start - 1; i < end; i++) {
+                            if (cells[i]) {
+                                cells[i].style.borderBottom = "max(1px, 0.08em) solid currentColor";
+                                cells[i].style.paddingBottom = "0.2em";
+                            }
+                        }
+                    }
+                }
+                // On fait disparaître le marqueur texte
+                el.style.display = "none";
+            }
+        });
+
+       // 3. Remplacement des références
+        document.querySelectorAll("body *").forEach(el => {
+            if (el.childNodes.length === 1 && el.childNodes[0].nodeType === Node.TEXT_NODE) {
+                el.innerHTML = el.innerHTML
+                // Remplace les \eqref{...}
+                .replace(/\\eqref\{(.*?)\}/g, (m, id) => labels[id] ? `<a href="#${id}">(${labels[id].num})</a>` : m)
+                // NOUVEAU : Remplace les \ref{...} classiques (souvent utilisés dans les \text{} de MathJax)
+                .replace(/\\ref\{(prop|thm|def|cor|lem|appli|rem|rappel|ex|exs|exoc|corrc):(.*?)\}/g, (m, t, id) => {
+                    let f = t + ":" + id;
+                    return labels[f] ? `<a href="#${f}" class="ref-${t}">${labels[f].num}</a>` : m;
+                })
+                // Remplace ta syntaxe personnalisée entre crochets [...]
+                .replace(/\[(prop|thm|def|cor|lem|appli|rem|rappel|ex|exs|exoc|corrc):(.*?)\]/g, (m, t, id) => {
+                    let f = t + ":" + id;
+                    return labels[f] ? `<a href="#${f}" class="ref-${t}">${labels[f].num}</a>` : m;
+                });
+            }
+        });
+
+        // 3. Remplacement des références 
+        document.querySelectorAll("body *").forEach(el => { 
+            if (el.childNodes.length === 1 && el.childNodes[0].nodeType === Node.TEXT_NODE) {
+                 el.innerHTML = el.innerHTML 
+                 .replace(/\\eqref\{(.*?)\}/g, (m, id) => labels[id] ? `<a href="#${id}">(${labels[id].num})</a>` : m) 
+                 .replace(/\[(prop|thm|def|cor|lem|appli|rem|rappel|ex|exs|exoc|corrc):(.*?)\]/g, (m, t, id) => { 
+                    let f = t + ":" + id; 
+                    return labels[f] ? `<a href="#${f}" class="ref-${t}">${labels[f].num}</a>` : m; }); } }); } 
+
+    // Attente robuste de MathJax
+    function waitForMathJax() {
+        if (window.MathJax && window.MathJax.startup && window.MathJax.startup.promise) {
+            window.MathJax.startup.promise.then(() => {
+                setTimeout(executerApresMathJax, 50); 
+            }).catch(err => console.log('Erreur MathJax', err));
+        } else {
+            setTimeout(waitForMathJax, 100);
+        }
+    }
+
+    waitForMathJax();
+
+});
+</script>
+
