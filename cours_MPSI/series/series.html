@@ -87,7 +87,7 @@ color: var(--md-primary-bg-color);
 
 <h1 class="title">Notions sur les séries</h1>
 <p class="pdf-link">
-<a href="series.pdf" target="_blank">[PDF]</a>
+<a href="exercices_series.html">[Exercices]</a> <a href="series.pdf" target="_blank">[PDF]</a>
 </p>
 
 </header>
@@ -374,22 +374,26 @@ class="math inline">\(\left(S_n\right)\)</span> diverge donc n’est pas
 majorée, <span class="math inline">\(S_n \xrightarrow[n \to +\infty]{}
 +\infty\)</span>.</p>
 </div>
-<div class="wex">
-<p><span class="math inline">\(\sum \frac{1}{n^2}\)</span> est à termes
-positifs.</p>
-<p>De plus, pour tout <span class="math inline">\(k \in
-\mathbb{N}^{\star}, \geq 2\)</span>, <span class="math inline">\(k^2
-\geq k(k-1)\)</span> donc <span class="math inline">\(\frac{1}{k^2} \leq
-\frac{1}{k(k-1)} = \frac{1}{k-1}-\frac{1}{k}\)</span>.</p>
-<p>On a donc <span class="math display">\[\begin{aligned}
-    \sum_{k=1}^n \frac{1}{k^2}
-    &amp; = 1+\sum_{k=2}^n \frac{1}{k^2} \\
-    &amp; \leq 1+\sum_{k=2}^n\left(\frac{1}{k-1}-\frac{1}{k}\right) \\
-    &amp; = 1+1-\frac{1}{n}\text{par télescopage} \\
-    &amp; \leq 2.
-    \end{aligned}\]</span></p>
-<p>Donc <span class="math inline">\(\sum \frac{1}{n^2}\)</span>
-converge.</p>
+<div class="wexoc">
+<p>Montrer que la série <span class="math inline">\(\sum_{n \geq 1}
+\frac{1}{n^2}\)</span> converge.</p>
+<details><summary>Corrigé</summary>
+<p>La série <span class="math inline">\(\sum_{n \geq 1}
+\frac{1}{n^2}\)</span> est à termes positifs. De plus, pour tout <span
+class="math inline">\(k \in \mathbb{N}^{\star}\)</span> tel que <span
+class="math inline">\(k \geq 2\)</span>, on a <span
+class="math inline">\(k^2 \geq k(k-1)\)</span>, donc <span
+class="math display">\[\frac{1}{k^2} \leq \frac{1}{k(k-1)} =
+\frac{1}{k-1}-\frac{1}{k}.\]</span> On en déduit, pour tout <span
+class="math inline">\(n \geq 2\)</span>, <span
+class="math display">\[\begin{aligned}       \sum_{k=1}^n
+\frac{1}{k^2}      &amp; = 1+\sum_{k=2}^n \frac{1}{k^2} \\         &amp;
+\leq 1+\sum_{k=2}^n \left(\frac{1}{k-1}-\frac{1}{k}\right) \\      &amp;
+= 1+1-\frac{1}{n} \text{ par télescopage} \\      &amp; \leq
+2.   \end{aligned}\]</span> La suite des sommes partielles est donc
+majorée, ce qui prouve que <span class="math inline">\(\sum
+\frac{1}{n^2}\)</span> converge.</p>
+</details>
 </div>
 <h2 data-number="2.2" id="comparaison-de-séries-à-termes-positifs"><span
 class="header-section-number">2.2</span> Comparaison de séries à termes
@@ -422,45 +426,68 @@ class="math inline">\(\left(T_n\right)\)</span> est majorée.</p>
 class="math inline">\(\left(S_n\right)\)</span> est majorée et donc
 <span class="math inline">\(\sum u_n\)</span> converge.</p>
 </div>
-<div class="wex">
-<ul>
-<li><p>Soit <span class="math inline">\(\alpha \in \mathbb{R}, \geq
-2\)</span> alors <span class="math inline">\(\sum
-\frac{1}{n^\alpha}\)</span> converge car pour tout <span
-class="math inline">\(n \in \mathbb{N}^{\star}\)</span>, <span
-class="math inline">\(\frac{1}{n^\alpha} \leq
-\frac{1}{n^2}\)</span>.</p></li>
-<li><p>Soit <span class="math inline">\((a_n)\)</span> une suite de
-réels positifs et <span class="math inline">\((u_n)\)</span> définie par
-<span class="math inline">\(u_n = \frac{a_n}{1+n^2a_n}\)</span> pour
-tout <span class="math inline">\(n \geq 0\)</span> alors <span
-class="math inline">\(\sum u_n\)</span> converge.</p>
-<p>En effet, <span class="math inline">\(u_n = \left\{\begin{array}{ll}
-                0 \leq \frac{1}{n^2} &amp; \mbox{ si $a_n = 0$} \\
-                \frac{a_n}{a_n\left(\frac{1}{a_n}+n^2\right)} =
-\frac{1}{\frac{1}{a_n}+n^2} \leq \frac{1}{n^2}&amp; \mbox{ si $a_n &gt;
-0$}
-            \end{array} \right.\)</span>.</p></li>
-<li><p><span class="math inline">\(\sum \frac{\sin^2 n}{n^3}\)</span>
-converge car cette série est à termes positifs et pour tout <span
-class="math inline">\(n \geq 1\)</span>, <span
-class="math inline">\(\frac{\sin^2 n}{n^3} \leq
-\frac{1}{n^3}\)</span>.</p></li>
-<li><p><span class="math inline">\(\sum \frac{1}{\sqrt{n}}\)</span>
-diverge.</p>
-<p>En effet, pour tout <span class="math inline">\(n \in
-\mathbb{N}^{\star}\)</span>, <span
-class="math inline">\(\frac{1}{\sqrt{n}} \geq \frac{1}{n}\)</span> et
-<span class="math inline">\(\sum \frac{1}{n}\)</span> diverge.</p></li>
-<li><p>Soient <span class="math inline">\(\left(a_n\right),
-\left(b_n\right)\)</span> deux suites de réels positifs tels que <span
-class="math inline">\(\sum a_n^2\)</span> et <span
-class="math inline">\(\sum b_n^2\)</span> convergent alors <span
-class="math inline">\(\sum a_n b_n\)</span> converge.</p>
-<p>En effet, pour tout <span class="math inline">\(n \geq 0\)</span>,
+<div class="wexoc">
+<p>Étudier la nature des séries suivantes :</p>
+<ol>
+<li><p><span class="math inline">\(\sum_{n \geq 1}
+\frac{1}{n^\alpha}\)</span> pour <span class="math inline">\(\alpha \in
+\mathbb{R}\)</span> tel que <span class="math inline">\(\alpha \geq
+2\)</span>.</p></li>
+<li><p><span class="math inline">\(\sum_{n \geq 1} \frac{\sin^2
+n}{n^3}\)</span> et <span class="math inline">\(\sum_{n \geq 1}
+\frac{1}{\sqrt{n}}\)</span>.</p></li>
+<li><p><span class="math inline">\(\sum_{n \geq 0} \frac{a_n}{1+n^2
+a_n}\)</span>, où <span class="math inline">\((a_n)\)</span> est une
+suite de réels positifs.</p></li>
+<li><p><span class="math inline">\(\sum_{n \geq 0} a_n b_n\)</span>, où
+<span class="math inline">\((a_n)\)</span> et <span
+class="math inline">\((b_n)\)</span> sont deux suites de réels positifs
+telles que <span class="math inline">\(\sum a_n^2\)</span> et <span
+class="math inline">\(\sum b_n^2\)</span> convergent.</p></li>
+</ol>
+<details><summary>Corrigé</summary>
+<p>Toutes ces séries sont à termes positifs.</p>
+<ol>
+<li><p>Pour tout <span class="math inline">\(n \in
+\mathbb{N}^{\star}\)</span>, <span class="math inline">\(\alpha \geq
+2\)</span> implique <span class="math inline">\(\frac{1}{n^\alpha} \leq
+\frac{1}{n^2}\)</span>. Comme <span class="math inline">\(\sum
+\frac{1}{n^2}\)</span> converge, la série <span
+class="math inline">\(\sum \frac{1}{n^\alpha}\)</span> converge par
+comparaison.</p></li>
+<li><ul>
+<li><p>Pour tout <span class="math inline">\(n \geq 1\)</span>, <span
+class="math inline">\(0 \leq \frac{\sin^2 n}{n^3} \leq
+\frac{1}{n^3}\)</span>, et <span class="math inline">\(\sum
+\frac{1}{n^3}\)</span> converge (d’après la question précédente), donc
+<span class="math inline">\(\sum \frac{\sin^2 n}{n^3}\)</span>
+converge.</p></li>
+<li><p>Pour tout <span class="math inline">\(n \geq 1\)</span>, <span
+class="math inline">\(\frac{1}{\sqrt{n}} \geq \frac{1}{n} \geq
+0\)</span>. Comme la série harmonique <span class="math inline">\(\sum
+\frac{1}{n}\)</span> diverge, <span class="math inline">\(\sum
+\frac{1}{\sqrt{n}}\)</span> diverge.</p></li>
+</ul></li>
+<li><p>Pour tout <span class="math inline">\(n \geq 1\)</span>, en
+posant <span class="math inline">\(u_n = \frac{a_n}{1+n^2 a_n}\)</span>,
+on a : <span class="math display">\[u_n = \left\{\begin{array}{ll}
+                0 \leq \frac{1}{n^2} &amp; \mbox{ si $a_n = 0$,} \\
+                \frac{1}{\frac{1}{a_n}+n^2} \leq \frac{1}{n^2} &amp;
+\mbox{ si $a_n &gt; 0$.}
+            \end{array}\right.\]</span> Comme <span
+class="math inline">\(\sum \frac{1}{n^2}\)</span> converge, la série
+<span class="math inline">\(\sum u_n\)</span> converge.</p></li>
+<li><p>Pour tout <span class="math inline">\(n \geq 0\)</span>, on a
 <span class="math inline">\((a_n-b_n)^2 \geq 0 \iff a_n^2+b_n^2-2a_nb_n
-\iff a_nb_n \leq \frac{1}{2}(a_n^2+b_n^2)\)</span>.</p></li>
-</ul>
+\geq 0 \iff 0 \leq a_nb_n \leq
+\frac{1}{2}\left(a_n^2+b_n^2\right)\)</span>.</p>
+<p>Comme <span class="math inline">\(\sum a_n^2\)</span> et <span
+class="math inline">\(\sum b_n^2\)</span> convergent, la série <span
+class="math inline">\(\sum \frac{1}{2}\left(a_n^2+b_n^2\right)\)</span>
+converge par linéarité, donc <span class="math inline">\(\sum a_n
+b_n\)</span> converge par comparaison.</p></li>
+</ol>
+</details>
 </div>
 <div class="wcor">
 <p>Soit <span class="math inline">\(\sum u_n\)</span> et <span
@@ -535,29 +562,50 @@ class="math inline">\(\sum u_n\)</span> converge <span
 class="math inline">\(\Longrightarrow\)</span> <span
 class="math inline">\(\sum v_n\)</span> converge.</p>
 </div>
-<div class="wex">
-<ul>
-<li><p><span class="math inline">\(\sum \frac{1}{n^2-3n+2}\)</span>
-converge car <span class="math inline">\(\frac{1}{n^2-3n+2}
-\underset{n\to +\infty}{\sim} \frac{1}{n^2}\)</span>.</p></li>
-<li><p><span class="math inline">\(\sum
-\ln\left(1-\frac{1}{n}\right)\)</span> diverge car <span
-class="math inline">\(\ln\left(1-\frac{1}{n}\right) \underset{n\to
-+\infty}{\sim} -\frac{1}{n}\)</span> et <span class="math inline">\(\sum
-u_n\)</span> converge <span class="math inline">\(\iff
-\sum(-u_n)\)</span> converge (pour se ramener à des termes
-positifs).</p></li>
-<li><p><span class="math inline">\(\sum
+<div class="wexoc">
+<p>Déterminer la nature des séries suivantes :</p>
+<ol>
+<li><p><span class="math inline">\(\sum_{n \geq 3}
+\frac{1}{n^2-3n+2}\)</span></p></li>
+<li><p><span class="math inline">\(\sum_{n \geq 2}
+\ln\left(1-\frac{1}{n}\right)\)</span></p></li>
+<li><p><span class="math inline">\(\sum_{n \geq 2}
+\left(\ln\left(1-\frac{1}{n}\right)+\frac{1}{n}\right)\)</span></p></li>
+</ol>
+<details><summary>Corrigé</summary>
+<ol>
+<li><p>On a <span class="math inline">\(\frac{1}{n^2-3n+2}
+\underset{n\to +\infty}{\sim} \frac{1}{n^2} \geq 0\)</span>. Comme <span
+class="math inline">\(\sum \frac{1}{n^2}\)</span> converge, la série
+<span class="math inline">\(\sum \frac{1}{n^2-3n+2}\)</span> converge
+par équivalence de séries à termes positifs.</p></li>
+<li><p>On a <span class="math inline">\(\ln\left(1-\frac{1}{n}\right)
+\underset{n\to +\infty}{\sim} -\frac{1}{n}\)</span>, donc <span
+class="math inline">\(-\ln\left(1-\frac{1}{n}\right) \underset{n\to
++\infty}{\sim} \frac{1}{n} \geq 0\)</span>.</p>
+<p>Comme <span class="math inline">\(\sum \frac{1}{n}\)</span> diverge,
+<span class="math inline">\(\sum
+\left(-\ln\left(1-\frac{1}{n}\right)\right)\)</span> diverge, et donc
+<span class="math inline">\(\sum \ln\left(1-\frac{1}{n}\right)\)</span>
+diverge (car <span class="math inline">\(\sum u_n\)</span> converge
+<span class="math inline">\(\iff \sum (-u_n)\)</span>
+converge).</p></li>
+<li><p>Comme <span class="math inline">\(\ln(1+x) =
+x-\frac{x^2}{2}+\underset{x\to 0}{o}\left(x^2\right)\)</span>, on
+obtient <span
+class="math display">\[\ln\left(1-\frac{1}{n}\right)+\frac{1}{n} =
+-\frac{1}{n}-\frac{1}{2n^2}+\underset{n\to
++\infty}{o}\left(\frac{1}{n^2}\right)+\frac{1}{n} =
+-\frac{1}{2n^2}+\underset{n\to +\infty}{o}\left(\frac{1}{n^2}\right)
+\underset{n\to +\infty}{\sim} -\frac{1}{2n^2}.\]</span> Ainsi, <span
+class="math inline">\(-\left(\ln\left(1-\frac{1}{n}\right)+\frac{1}{n}\right)
+\underset{n\to +\infty}{\sim} \frac{1}{2n^2} \geq 0\)</span>. Comme
+<span class="math inline">\(\sum \frac{1}{2n^2}\)</span> converge, la
+série <span class="math inline">\(\sum
 \left(\ln\left(1-\frac{1}{n}\right)+\frac{1}{n}\right)\)</span>
-converge.</p>
-<p>En effet, <span class="math inline">\(\ln\left(1+x\right) =
-x-\frac{x^2}{2}+\underset{x\to 0}{o}\left(x^2\right)\)</span> donc <span
-class="math inline">\(\ln\left(1-\frac{1}{n}\right)+\frac{1}{n} =
--\frac{1}{n}-\frac{1}{2n^2}+ \underset{n\to
-+\infty}{o}\left(\frac{1}{n^2}\right)+\frac{1}{n}=-\frac{1}{2n^2}+
-\underset{n\to +\infty}{o}\left(\frac{1}{n^2}\right) \sim
--\frac{1}{2n^2}\)</span>.</p></li>
-</ul>
+converge.</p></li>
+</ol>
+</details>
 </div>
 <h2 data-number="2.3" id="comparaison-série-intégrale"><span
 class="header-section-number">2.3</span> Comparaison
@@ -684,43 +732,51 @@ seulement si <span class="math inline">\(\alpha &gt;1\)</span>.</p></li>
 </ul>
 </div>
 </div>
-<div class="wex">
-<p>Voyons une utilisation des séries de Riemann.</p>
-<ul>
-<li><p><span class="math inline">\(\sum \frac{\ln n}{n^2}\)</span>
-converge.</p>
-<p>En effet, <span class="math inline">\(\frac{n^{3/2}\ln n}{n^2} =
-\frac{\ln n}{\sqrt{n}} \xrightarrow[n \to +\infty]{} 0\)</span> donc
-<span class="math inline">\(\frac{\ln n}{n^2} =\underset{n\to
-+\infty}{o} \left(\frac{1}{n^{3/2}}\right)\)</span> et <span
-class="math inline">\(3/2 &gt; 1\)</span> donc <span
-class="math inline">\(\sum \frac{\ln n}{n^2}\)</span> converge.</p></li>
+<div class="wexoc">
+<ol>
+<li><p>Montrer que la série <span class="math inline">\(\sum_{n \geq 1}
+\frac{\ln n}{n^2}\)</span> converge.</p></li>
 <li><p>Plus généralement, soit <span class="math inline">\(\beta \in
-\mathbb{R}\)</span>, <span class="math inline">\(\sum \frac{\ln
-n}{n^\beta}\)</span> converge si et seulement si <span
-class="math inline">\(\beta &gt;1\)</span>.</p>
-<div class="wproof">
-<ul>
-<li><p>Si <span class="math inline">\(\beta \leq 1\)</span>, pour <span
-class="math inline">\(n \geq e\)</span>, <span
-class="math inline">\(\frac{\ln n}{n^\beta} \geq
-\frac{1}{n^\beta}\)</span> et <span class="math inline">\(\sum
-\frac{1}{n^\beta}\)</span> diverge donc <span class="math inline">\(\sum
-\frac{\ln n}{n^\beta}\)</span> aussi.</p></li>
-<li><p>Si <span class="math inline">\(\beta &gt; 1\)</span>, soit <span
-class="math inline">\(\gamma \in ]1, \beta[\)</span>, <span
-class="math inline">\(\frac{n^{\gamma}\ln n}{n^\beta} = \frac{\ln
-n}{n^{\underbrace{\beta-\gamma}_{&gt;0}}} \xrightarrow[n \to +\infty]{}
-0\)</span>.</p>
-<p>Donc <span class="math inline">\(\frac{\ln n}{n^\beta} =
-\underset{n\to +\infty}{o}\left(\frac{1}{n^\gamma}\right)\)</span> et
-<span class="math inline">\(\sum \frac{1}{n^\gamma}\)</span> converge
-car <span class="math inline">\(\gamma &gt;1\)</span>.</p>
-<p>Donc <span class="math inline">\(\sum \frac{\ln n}{n^\beta}\)</span>
+\mathbb{R}\)</span>. Montrer que la série <span
+class="math inline">\(\sum_{n \geq 1} \frac{\ln n}{n^\beta}\)</span>
+converge si et seulement si <span class="math inline">\(\beta &gt;
+1\)</span>.</p></li>
+</ol>
+<details><summary>Corrigé</summary>
+<ol>
+<li><p>La série <span class="math inline">\(\sum_{n \geq 1} \frac{\ln
+n}{n^2}\)</span> est à termes positifs et <span
+class="math display">\[\frac{n^{3/2}\ln n}{n^2} = \frac{\ln n}{\sqrt{n}}
+\xrightarrow[n \to +\infty]{} 0,\]</span> donc <span
+class="math inline">\(\frac{\ln n}{n^2} =\underset{n\to +\infty}{o}
+\left(\frac{1}{n^{3/2}}\right)\)</span>. Comme <span
+class="math inline">\(\sum \frac{1}{n^{3/2}}\)</span> est une série de
+Riemann convergente (<span class="math inline">\(\frac{3}{2} &gt;
+1\)</span>), <span class="math inline">\(\sum \frac{\ln n}{n^2}\)</span>
 converge.</p></li>
-</ul>
-</div></li>
-</ul>
+<li><p>La série <span class="math inline">\(\sum_{n \geq 1} \frac{\ln
+n}{n^\beta}\)</span> est à termes positifs.</p>
+<ul>
+<li><p>Si <span class="math inline">\(\beta \leq 1\)</span>, pour tout
+<span class="math inline">\(n \geq 3\)</span> (car <span
+class="math inline">\(3 &gt; e\)</span>), <span
+class="math inline">\(\frac{\ln n}{n^\beta} \geq \frac{1}{n^\beta} \geq
+0\)</span>. Comme <span class="math inline">\(\sum
+\frac{1}{n^\beta}\)</span> diverge, <span class="math inline">\(\sum
+\frac{\ln n}{n^\beta}\)</span> diverge aussi par comparaison.</p></li>
+<li><p>Si <span class="math inline">\(\beta &gt; 1\)</span>, choisissons
+<span class="math inline">\(\gamma \in ]1, \beta[\)</span>. Alors <span
+class="math display">\[\frac{n^{\gamma}\ln n}{n^\beta} = \frac{\ln
+n}{n^{\underbrace{\beta-\gamma}_{&gt;0}}} \xrightarrow[n \to +\infty]{}
+0,\]</span> donc <span class="math inline">\(\frac{\ln n}{n^\beta} =
+\underset{n\to +\infty}{o}\left(\frac{1}{n^\gamma}\right)\)</span>. Or
+<span class="math inline">\(\sum \frac{1}{n^\gamma}\)</span> converge
+car <span class="math inline">\(\gamma &gt; 1\)</span>, donc <span
+class="math inline">\(\sum \frac{\ln n}{n^\beta}\)</span>
+converge.</p></li>
+</ul></li>
+</ol>
+</details>
 </div>
 <h1 data-number="3" id="séries-absolument-convergentes"><span
 class="header-section-number">3</span> Séries absolument
@@ -802,35 +858,57 @@ converge.</p></li>
 <div class="wrem">
 <p>En revanche, la convergence n’implique pas la convergence
 absolue.</p>
-<div class="wex">
-<p>Considérons <span class="math inline">\(\sum
-\frac{(-1)^n}{n}\)</span>. Cette série ne converge pas absolument car
-<span class="math inline">\(\left|\frac{(-1)^n}{n}\right| =
-\frac{1}{n}\)</span>.</p>
-<p>En revanche, en considérant <span
-class="math inline">\(\left(S_n\right)\)</span> la suite des sommes
-partielles associées à <span class="math inline">\(\sum
-\frac{(-1)^n}{n}\)</span>, montrons que <span
-class="math inline">\(\left(S_{2n}\right)\)</span> et <span
-class="math inline">\(\left(S_{2n+1}\right)\)</span> sont deux suites
-adjacentes et donc que <span
-class="math inline">\(\left(S_n\right)\)</span> donc <span
-class="math inline">\(\sum \frac{(-1)^n}{n}\)</span> converge.</p>
+<div class="wexoc">
+<p>On considère la série harmonique alternée <span
+class="math inline">\(\sum_{n \geq 1} \frac{(-1)^n}{n}\)</span> et on
+note <span class="math inline">\(\left(S_n\right)_{n \geq 1}\)</span> la
+suite de ses sommes partielles.</p>
 <ol>
-<li><p><span class="math inline">\(S_{2n+2}-S_{2n} =
+<li><p>La série <span class="math inline">\(\sum_{n \geq 1}
+\frac{(-1)^n}{n}\)</span> est-elle absolument convergente ?</p></li>
+<li><p>Montrer que les suites <span
+class="math inline">\(\left(S_{2n}\right)\)</span> et <span
+class="math inline">\(\left(S_{2n+1}\right)\)</span> sont adjacentes. En
+déduire que <span class="math inline">\(\sum_{n \geq 1}
+\frac{(-1)^n}{n}\)</span> converge.</p></li>
+</ol>
+<details><summary>Corrigé</summary>
+<ol>
+<li><p>Pour tout <span class="math inline">\(n \geq 1\)</span>, <span
+class="math inline">\(\left|\frac{(-1)^n}{n}\right| =
+\frac{1}{n}\)</span>. Comme la série harmonique <span
+class="math inline">\(\sum \frac{1}{n}\)</span> diverge, la série <span
+class="math inline">\(\sum \frac{(-1)^n}{n}\)</span> ne converge pas
+absolument.</p></li>
+<li><p>Vérifions que <span
+class="math inline">\(\left(S_{2n}\right)\)</span> et <span
+class="math inline">\(\left(S_{2n+1}\right)\)</span> sont adjacentes
+:</p>
+<ul>
+<li><p>Pour tout <span class="math inline">\(n \geq 1\)</span>, <span
+class="math display">\[S_{2n+2}-S_{2n} =
 \sum_{k=1}^{2n+2}\frac{(-1)^k}{k} - \sum_{k=1}^{2n}\frac{(-1)^k}{k} =
-\frac{1}{2n+2}-\frac{1}{2n+1} \leq 0\)</span> donc <span
+\frac{1}{2n+2}-\frac{1}{2n+1} \leq 0,\]</span> donc <span
 class="math inline">\(\left(S_{2n}\right)\)</span> est
 décroissante.</p></li>
-<li><p><span class="math inline">\(S_{2n+3}-S_{2n+1} =
+<li><p>Pour tout <span class="math inline">\(n \geq 1\)</span>, <span
+class="math display">\[S_{2n+3}-S_{2n+1} =
 \sum_{k=1}^{2n+3}\frac{(-1)^k}{k} - \sum_{k=1}^{2n+1}\frac{(-1)^k}{k} =
--\frac{1}{2n+3}+\frac{1}{2n+2} \geq 0\)</span> donc <span
+-\frac{1}{2n+3}+\frac{1}{2n+2} \geq 0,\]</span> donc <span
 class="math inline">\(\left(S_{2n+1}\right)\)</span> est
 croissante.</p></li>
-<li><p><span class="math inline">\(S_{2n+1}-S_{2n} = -\frac{1}{2n+1}
-\xrightarrow[n \to +\infty]{} 0\)</span>.</p></li>
+<li><p>Pour tout <span class="math inline">\(n \geq 1\)</span>, <span
+class="math inline">\(S_{2n+1}-S_{2n} = -\frac{1}{2n+1} \xrightarrow[n
+\to +\infty]{} 0\)</span>.</p></li>
+</ul>
+<p>Les suites <span class="math inline">\(\left(S_{2n}\right)\)</span>
+et <span class="math inline">\(\left(S_{2n+1}\right)\)</span> sont donc
+adjacentes : elles convergent vers une même limite. Par conséquent, la
+suite <span class="math inline">\(\left(S_n\right)\)</span> converge,
+c’est-à-dire que la série <span class="math inline">\(\sum
+\frac{(-1)^n}{n}\)</span> converge.</p></li>
 </ol>
-<p>Donc on a bien le résultat voulu.</p>
+</details>
 </div>
 </div>
 <h1 data-number="4" id="développement-décimal-dun-réel"><span

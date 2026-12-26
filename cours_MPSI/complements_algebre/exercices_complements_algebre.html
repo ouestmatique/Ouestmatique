@@ -1,0 +1,478 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="fr" xml:lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>Exercices du cours « Compléments d’algèbre  »</title>
+  <style>
+    code{white-space: pre-wrap;}
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: min(4vw, 1.5em);}
+    div.column{flex: auto; overflow-x: auto;}
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+  </style>
+  <link rel="stylesheet" href="../style.css" />
+  <script
+  src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml-full.js"
+  type="text/javascript"></script>
+</head>
+<body>
+
+<link rel="stylesheet" type="text/css" href="https://tikzjax.com/v1/fonts.css">
+<script src="https://tikzjax.com/v1/tikzjax.js"></script>
+
+
+
+<style>
+  /* Correctif MathJax : fusion des bordures pour les divisions de polynômes (array + cline) */
+  mjx-container mjx-mtable {
+    border-collapse: collapse !important;
+  }
+  mjx-container mjx-mtd {
+    padding-top: 0.25em !important;
+    padding-bottom: 0.25em !important;
+  }
+
+  body[data-md-color-scheme="slate"] svg {
+    filter: invert(1) hue-rotate(180deg);
+  }
+  body[data-md-color-scheme="slate"] .site-logo {
+    filter: none;
+  }
+  
+</style>
+
+<header class="site-header">
+
+   <div class="site-header-left">
+      <a href="../../index.html">
+        <img src="../../assets/logo.svg"
+             class="site-logo"
+             alt="Logo">
+      </a>
+    </div>
+
+<div class="site-header-right">
+   <button id="theme-toggle"
+style="
+margin-right: 15px;
+cursor: pointer;
+background: transparent;
+border: none;
+font-size: 1.1rem;
+color: var(--md-primary-bg-color);
+">
+🌙 / ☀️
+</button>
+
+<a href="../../index.html" class="home-link">
+   Retour à l’accueil
+ </a>
+</div>
+
+</header>
+
+
+<header id="title-block-header">
+
+<h1 class="title">Exercices du cours<br />
+« Compléments d’algèbre  »</h1>
+<p class="pdf-link">
+<a href="complements_algebre.html">[Cours]</a> <a href="exercices_complements_algebre.pdf" target="_blank">[PDF]</a>
+</p>
+
+</header>
+<div class="wexoc">
+<p>On munit <span class="math inline">\(G = \mathbb{R}\setminus
+\left\{-1\right\}\)</span> de la loi de composition interne <span
+class="math inline">\(\star\)</span> définie par : <span
+class="math display">\[\forall x,y \in G, \quad x \star y = x + y +
+xy.\]</span></p>
+<ol>
+<li><p>Vérifier que <span class="math inline">\(\star\)</span> est bien
+une loi de composition interne dans <span
+class="math inline">\(G\)</span>.</p></li>
+<li><p>Montrer que <span class="math inline">\((G,\star)\)</span> est un
+groupe commutatif.</p></li>
+</ol>
+<details><summary>Corrigé</summary>
+<ol>
+<li><p>Soient <span class="math inline">\(x,y \in G\)</span>. On a <span
+class="math inline">\(x \neq -1\)</span> et <span
+class="math inline">\(y \neq -1\)</span>, donc <span
+class="math inline">\(x+1 \neq 0\)</span> et <span
+class="math inline">\(y+1 \neq 0\)</span>. Or : <span
+class="math display">\[x \star y + 1 = x + y + xy + 1 = (x+1)(y+1) \neq
+0,\]</span> d’où <span class="math inline">\(x \star y \neq -1\)</span>,
+c’est-à-dire <span class="math inline">\(x \star y \in G\)</span>. La
+loi <span class="math inline">\(\star\)</span> est donc bien interne
+dans <span class="math inline">\(G\)</span>.</p></li>
+<li><p>Vérifions les axiomes d’un groupe commutatif :</p>
+<ul>
+<li><p><u>Commutativité.</u> Pour tous <span class="math inline">\(x,y
+\in G\)</span>, <span class="math inline">\(x \star y = x+y+xy = y+x+yx
+= y \star x\)</span>.</p></li>
+<li><p><u>Associativité.</u> Pour tous <span class="math inline">\(x,y,z
+\in G\)</span>, <span class="math display">\[\begin{aligned}
+                    (x \star y) \star z &amp; = (x+y+xy) + z + (x+y+xy)z
+= x+y+z+xy+xz+yz+xyz, \\
+                    x \star (y \star z) &amp; = x + (y+z+yz) + x(y+z+yz)
+= x+y+z+xy+xz+yz+xyz,
+                \end{aligned}\]</span> donc <span
+class="math inline">\((x \star y) \star z = x \star (y \star
+z)\)</span>.</p></li>
+<li><p><u>Élément neutre.</u> Pour tout <span class="math inline">\(x
+\in G\)</span>, <span class="math inline">\(x \star 0 = x + 0 + 0 =
+x\)</span>. Par commutativité, <span class="math inline">\(0 \in
+G\)</span> est l’élément neutre de <span
+class="math inline">\(\star\)</span>.</p></li>
+<li><p><u>Symétrique.</u> Soit <span class="math inline">\(x \in
+G\)</span>. On cherche <span class="math inline">\(x&#39; \in G\)</span>
+tel que <span class="math inline">\(x \star x&#39; = 0\)</span>, soit :
+<span class="math display">\[x + x&#39; + xx&#39; = 0 \iff x&#39;(1+x) =
+-x \iff x&#39; = \frac{-x}{1+x} \quad \text{(car $x \neq -1$)}.\]</span>
+De plus, <span class="math inline">\(\frac{-x}{1+x} = -1 \iff -x = -1-x
+\iff 0 = -1\)</span>, ce qui est absurde, donc <span
+class="math inline">\(x&#39; \in G\)</span>. Par commutativité, tout
+élément de <span class="math inline">\(G\)</span> est
+symétrisable.</p></li>
+</ul>
+<p>Ainsi, <span class="math inline">\((G,\star)\)</span> est un groupe
+commutatif.</p></li>
+</ol>
+</details>
+</div>
+<div class="wexoc">
+<p>Soient <span class="math inline">\((G,\star)\)</span> un groupe et
+<span class="math inline">\(H_1, H_2\)</span> deux sous-groupes de <span
+class="math inline">\(G\)</span>. Montrer que : <span
+class="math display">\[H_1 \cup H_2 \text{ est un sous-groupe de } G
+\iff H_1 \subset H_2 \text{ ou }H_2 \subset H_1.\]</span></p>
+<details><summary>Corrigé</summary>
+<ul>
+<li><p><span class="math inline">\((\Longleftarrow)\)</span> Si <span
+class="math inline">\(H_1 \subset H_2\)</span>, alors <span
+class="math inline">\(H_1 \cup H_2 = H_2\)</span> qui est un sous-groupe
+de <span class="math inline">\(G\)</span>. De même, si <span
+class="math inline">\(H_2 \subset H_1\)</span>, alors <span
+class="math inline">\(H_1 \cup H_2 = H_1\)</span> est un sous-groupe de
+<span class="math inline">\(G\)</span>.</p></li>
+<li><p><span class="math inline">\((\Longrightarrow)\)</span> Supposons
+que <span class="math inline">\(H_1 \cup H_2\)</span> soit un
+sous-groupe de <span class="math inline">\(G\)</span>, et raisonnons par
+l’absurde en supposant que <span class="math inline">\(H_1 \not\subset
+H_2\)</span> et <span class="math inline">\(H_2 \not\subset
+H_1\)</span>.</p>
+<p>Il existe alors <span class="math inline">\(x \in H_1 \setminus
+H_2\)</span> et <span class="math inline">\(y \in H_2 \setminus
+H_1\)</span>. Comme <span class="math inline">\(x,y \in H_1 \cup
+H_2\)</span> et que <span class="math inline">\(H_1 \cup H_2\)</span>
+est un sous-groupe, on a <span class="math inline">\(x \star y \in H_1
+\cup H_2\)</span>.</p>
+<ul>
+<li><p>Si <span class="math inline">\(x \star y \in H_1\)</span>, comme
+<span class="math inline">\(x \in H_1\)</span> et que <span
+class="math inline">\(H_1\)</span> est un sous-groupe, <span
+class="math inline">\(x&#39; \in H_1\)</span> puis <span
+class="math inline">\(y = x&#39; \star (x \star y) \in H_1\)</span>, ce
+qui est absurde.</p></li>
+<li><p>Si <span class="math inline">\(x \star y \in H_2\)</span>, comme
+<span class="math inline">\(y \in H_2\)</span> et que <span
+class="math inline">\(H_2\)</span> est un sous-groupe, <span
+class="math inline">\(y&#39; \in H_2\)</span> puis <span
+class="math inline">\(x = (x \star y) \star y&#39; \in H_2\)</span>, ce
+qui est également absurde.</p></li>
+</ul>
+<p>On en déduit que <span class="math inline">\(H_1 \subset H_2\)</span>
+ou <span class="math inline">\(H_2 \subset H_1\)</span>.</p></li>
+</ul>
+</details>
+</div>
+<div class="wexoc">
+<p>Montrer que <span class="math inline">\(B = \left\{a+ib / a,b \in
+\mathbb{Z}\right\}\)</span> est un sous-anneau de <span
+class="math inline">\((\mathbb{C},+,\times)\)</span>.</p>
+<details><summary>Corrigé</summary>
+<p>Vérifions les trois points de la définition d’un sous-anneau :</p>
+<ol>
+<li><p><span class="math inline">\(B\)</span> est un sous-groupe de
+<span class="math inline">\((\mathbb{C},+)\)</span> car :</p>
+<ul>
+<li><p><span class="math inline">\(0 = 0+0i \in B\)</span>,</p></li>
+<li><p>pour <span class="math inline">\(z,z&#39; \in B\)</span> tels que
+<span class="math inline">\(z = a+ib\)</span> et <span
+class="math inline">\(z&#39; = a&#39;+ib&#39;\)</span> avec <span
+class="math inline">\(a,a&#39;,b,b&#39; \in \mathbb{Z}\)</span>, <span
+class="math display">\[z+z&#39; = \underbrace{(a+a&#39;)}_{\in
+\mathbb{Z}} + i\underbrace{(b+b&#39;)}_{\in \mathbb{Z}} \in
+B,\]</span></p></li>
+<li><p>pour <span class="math inline">\(z = a+ib \in B\)</span> avec
+<span class="math inline">\(a,b \in \mathbb{Z}\)</span>, <span
+class="math display">\[-z = \underbrace{(-a)}_{\in \mathbb{Z}} +
+i\underbrace{(-b)}_{\in \mathbb{Z}} \in B.\]</span></p></li>
+</ul></li>
+<li><p><span class="math inline">\(1 = 1+0i \in B\)</span>.</p></li>
+<li><p><span class="math inline">\(B\)</span> est stable par <span
+class="math inline">\(\times\)</span> car pour <span
+class="math inline">\(z = a+ib \in B\)</span> et <span
+class="math inline">\(z&#39; = a&#39;+ib&#39; \in B\)</span> avec <span
+class="math inline">\(a,a&#39;,b,b&#39; \in \mathbb{Z}\)</span>, <span
+class="math display">\[zz&#39; = (a+ib)(a&#39;+ib&#39;) =
+\underbrace{(aa&#39;-bb&#39;)}_{\in \mathbb{Z}} +
+i\underbrace{(ab&#39;+a&#39;b)}_{\in \mathbb{Z}} \in
+B.\]</span></p></li>
+</ol>
+<p>Ainsi, <span class="math inline">\(B\)</span> est bien un sous-anneau
+de <span class="math inline">\(\mathbb{C}\)</span>.</p>
+</details>
+</div>
+<div class="wexoc">
+<p>Montrer que <span class="math inline">\(\mathbb{L} =
+\left\{a+b\sqrt{2} / a,b \in \mathbb{Q}\right\}\)</span> est un
+sous-corps de <span
+class="math inline">\((\mathbb{R},+,\times)\)</span>.</p>
+<details><summary>Corrigé</summary>
+<ol>
+<li><p>Montrons d’abord que <span
+class="math inline">\(\mathbb{L}\)</span> est un sous-anneau de <span
+class="math inline">\(\mathbb{R}\)</span> :</p>
+<ul>
+<li><p><span class="math inline">\(\mathbb{L}\)</span> est un
+sous-groupe de <span class="math inline">\((\mathbb{R},+)\)</span> :</p>
+<ul>
+<li><p><span class="math inline">\(0 = 0+0\sqrt{2} \in
+\mathbb{L}\)</span>,</p></li>
+<li><p>pour <span class="math inline">\(x = a+b\sqrt{2} \in
+\mathbb{L}\)</span> et <span class="math inline">\(x&#39; =
+a&#39;+b&#39;\sqrt{2} \in \mathbb{L}\)</span> avec <span
+class="math inline">\(a,a&#39;,b,b&#39; \in \mathbb{Q}\)</span>, <span
+class="math display">\[x+x&#39; = \underbrace{(a+a&#39;)}_{\in
+\mathbb{Q}}+\underbrace{(b+b&#39;)}_{\in \mathbb{Q}}\sqrt{2} \in
+\mathbb{L},\]</span></p></li>
+<li><p>pour <span class="math inline">\(x = a+b\sqrt{2} \in
+\mathbb{L}\)</span> avec <span class="math inline">\(a,b \in
+\mathbb{Q}\)</span>, <span class="math display">\[-x =
+\underbrace{(-a)}_{\in \mathbb{Q}}+\underbrace{(-b)}_{\in
+\mathbb{Q}}\sqrt{2} \in \mathbb{L}.\]</span></p></li>
+</ul></li>
+<li><p><span class="math inline">\(1 = 1+0\sqrt{2} \in
+\mathbb{L}\)</span>.</p></li>
+<li><p><span class="math inline">\(\mathbb{L}\)</span> est stable par
+<span class="math inline">\(\times\)</span> car pour <span
+class="math inline">\(x = a+b\sqrt{2}\)</span> et <span
+class="math inline">\(x&#39; = a&#39;+b&#39;\sqrt{2}\)</span> avec <span
+class="math inline">\(a,a&#39;,b,b&#39; \in \mathbb{Q}\)</span>, <span
+class="math display">\[xx&#39; = (a+b\sqrt{2})(a&#39;+b&#39;\sqrt{2}) =
+\underbrace{(aa&#39;+2bb&#39;)}_{\in
+\mathbb{Q}}+\underbrace{(ab&#39;+a&#39;b)}_{\in \mathbb{Q}}\sqrt{2} \in
+\mathbb{L}.\]</span></p></li>
+</ul></li>
+<li><p>Soit <span class="math inline">\(x = a+b\sqrt{2} \in \mathbb{L}
+\setminus \left\{0\right\}\)</span> avec <span class="math inline">\(a,b
+\in \mathbb{Q}\)</span>.</p>
+<p>On a <span class="math inline">\(a-b\sqrt{2} \neq 0\)</span> (car
+sinon, comme <span class="math inline">\(x \neq 0\)</span>, on aurait
+<span class="math inline">\(b \neq 0\)</span> puis <span
+class="math inline">\(\sqrt{2} = \frac{a}{b} \in \mathbb{Q}\)</span>, ce
+qui est absurde). En multipliant par la quantité conjuguée, on obtient :
+<span class="math display">\[\frac{1}{x} = \frac{1}{a+b\sqrt{2}} =
+\frac{a-b\sqrt{2}}{(a+b\sqrt{2})(a-b\sqrt{2})} =
+\frac{a-b\sqrt{2}}{a^2-2b^2} = \underbrace{\frac{a}{a^2-2b^2}}_{\in
+\mathbb{Q}} + \underbrace{\frac{-b}{a^2-2b^2}}_{\in \mathbb{Q}}\sqrt{2}
+\in \mathbb{L}.\]</span></p></li>
+</ol>
+<p>Donc <span class="math inline">\(\mathbb{L}\)</span> est un
+sous-corps de <span class="math inline">\(\mathbb{R}\)</span>.</p>
+</details>
+</div>
+</body>
+</html>
+
+<script>
+
+const toggle = document.getElementById('theme-toggle');
+const body = document.body;
+
+// Appliquer le thème au chargement
+const currentTheme = localStorage.getItem('theme') || 'default';
+body.setAttribute('data-md-color-scheme', currentTheme);
+
+toggle.addEventListener('click', () => {
+    let scheme = body.getAttribute('data-md-color-scheme');
+    let newScheme = (scheme === 'default') ? 'slate' : 'default';
+    
+    body.setAttribute('data-md-color-scheme', newScheme);
+    localStorage.setItem('theme', newScheme);
+});
+
+// 4. CONVERSION TIKZ POUR TIKZJAX
+    document.querySelectorAll('pre').forEach(pre => {
+        let code = pre.querySelector('code');
+        if (code && code.textContent.includes('\\begin{tikzpicture}')) {
+            let script = document.createElement('script');
+            script.type = 'text/tikz';
+            // On force le chargement des librairies nécessaires pour vos matrices
+            script.innerHTML = '\\usetikzlibrary{matrix, calc}\n' + code.textContent;
+            pre.replaceWith(script);
+        }
+    });
+
+document.addEventListener("DOMContentLoaded", function() {
+
+    let secCount = -1;
+    let thmCount = -1;
+    let labels = {};
+
+    const noms = {
+        'wthm':'Théorème', 'wprop':'Proposition', 'wdefi':'Définition',
+        'wlem':'Lemme', 'wcor':'Corollaire', 'wappli':'Application',
+        'wrem':'Remarque', 'wrappel': 'Rappel', 'wex':'Exemple',
+        'wexs':'Exemples', 'wproof':'Preuve', 'wexoc':'Exercice','wcorrc':'Corrigé'
+    };
+
+    // Numérotation des environnements
+    document.querySelectorAll("h1, .wthm, .wprop, .wdefi, .wlem, .wcor, .wappli, .wrem, .wex,.wexs,.wexoc,.wcorrc, .wrappel,.wproof").forEach(el => {
+        if (el.tagName.toLowerCase() === "h1" && !el.closest("#TOC")) {
+            secCount++;
+            thmCount = 0;
+        } else if (noms[Array.from(el.classList).find(c => noms[c])]) {
+            let type = Array.from(el.classList).find(c => noms[c]);
+            if (type !== 'wproof') {
+                thmCount++;
+                let num = (secCount > 0) ? (secCount + "." + thmCount) : String(thmCount);
+                let id = el.querySelector("span[id]") ? el.querySelector("span[id]").id : null;
+                if(id) labels[id] = { num: num, type: type.substring(1) };
+                
+                let p = el.querySelector("p");
+                if (p) {
+                    let strong = p.querySelector("strong");
+                    let title = (strong && strong.innerText.includes("(")) ? ` <span class="env-title">${strong.outerHTML}</span>` : "";
+                    if (title) strong.remove();
+                    p.innerHTML = `<strong class="env-header">${noms[type]} ${num}</strong>` + title + " — " + p.innerHTML;
+                }
+            } else {
+                let p = el.querySelector("p");
+                if (p) p.innerHTML = `<strong class="env-header">Preuve</strong> — ` + p.innerHTML;
+            }
+        }
+    });
+
+    // Fonction lancée une fois MathJax terminé
+    function executerApresMathJax() {
+        
+        // 1. Capture des équations
+        document.querySelectorAll("mjx-math[display='true']").forEach((el, index) => {
+            let num = el.querySelector(".mjx-eqn-number");
+            if (num) {
+                let val = num.innerText.replace(/[()]/g, '');
+                let id = el.id || "eq-" + index;
+                el.id = id;
+                labels[id] = { num: val, type: 'eq' };
+            }
+        });
+
+        // 2. TRACÉ DES LIGNES PARTIELLES
+        document.querySelectorAll("mjx-mtext").forEach(el => {
+            let text = el.textContent;
+            
+            // DÉCODAGE MAGIQUE : si MathJax cache le texte dans les classes CSS
+            if (!text || text.trim() === "") {
+                text = Array.from(el.children).map(c => {
+                    let cls = Array.from(c.classList).find(className => className.startsWith('mjx-c'));
+                    return cls ? String.fromCharCode(parseInt(cls.replace('mjx-c', ''), 16)) : '';
+                }).join('');
+            }
+
+            // Remplacement des \ref{type:id} à l'intérieur de \text{} en mode math
+            const refRegex = /\\ref\{(prop|thm|def|cor|lem|appli|rem|rappel|ex|exs|exoc|corrc):(.*?)\}/g;
+
+            if (refRegex.test(text)) {
+                const nouveauTexte = text.replace(refRegex, (m, t, id) => {
+                    const f = t + ":" + id;
+                    return labels[f] ? labels[f].num : m;
+                });
+
+                if (nouveauTexte !== text) {
+                    el.textContent = nouveauTexte;
+                }
+            }
+
+            if (text.includes("CLINEX")) {
+                let regex = /CLINEX(\d+)X(\d+)X/g;
+                let match;
+                let row = el.closest("mjx-mtr");
+                let prevRow = row ? row.previousElementSibling : null;
+
+                while ((match = regex.exec(text)) !== null) {
+                    let start = parseInt(match[1]);
+                    let end = parseInt(match[2]);
+
+                    if (prevRow) {
+                        let cells = prevRow.querySelectorAll("mjx-mtd");
+                        for (let i = start - 1; i < end; i++) {
+                            if (cells[i]) {
+                                cells[i].style.borderBottom = "max(1px, 0.08em) solid currentColor";
+                                cells[i].style.paddingBottom = "0.2em";
+                            }
+                        }
+                    }
+                }
+                // On fait disparaître le marqueur texte
+                el.style.display = "none";
+            }
+        });
+
+       // 3. Remplacement des références
+        document.querySelectorAll("body *").forEach(el => {
+            if (el.childNodes.length === 1 && el.childNodes[0].nodeType === Node.TEXT_NODE) {
+                el.innerHTML = el.innerHTML
+                // Remplace les \eqref{...}
+                .replace(/\\eqref\{(.*?)\}/g, (m, id) => labels[id] ? `<a href="#${id}">(${labels[id].num})</a>` : m)
+                // NOUVEAU : Remplace les \ref{...} classiques (souvent utilisés dans les \text{} de MathJax)
+                .replace(/\\ref\{(prop|thm|def|cor|lem|appli|rem|rappel|ex|exs|exoc|corrc):(.*?)\}/g, (m, t, id) => {
+                    let f = t + ":" + id;
+                    return labels[f] ? `<a href="#${f}" class="ref-${t}">${labels[f].num}</a>` : m;
+                })
+                // Remplace ta syntaxe personnalisée entre crochets [...]
+                .replace(/\[(prop|thm|def|cor|lem|appli|rem|rappel|ex|exs|exoc|corrc):(.*?)\]/g, (m, t, id) => {
+                    let f = t + ":" + id;
+                    return labels[f] ? `<a href="#${f}" class="ref-${t}">${labels[f].num}</a>` : m;
+                });
+            }
+        });
+
+        // 3. Remplacement des références 
+        document.querySelectorAll("body *").forEach(el => { 
+            if (el.childNodes.length === 1 && el.childNodes[0].nodeType === Node.TEXT_NODE) {
+                 el.innerHTML = el.innerHTML 
+                 .replace(/\\eqref\{(.*?)\}/g, (m, id) => labels[id] ? `<a href="#${id}">(${labels[id].num})</a>` : m) 
+                .replace(/\[(prop|thm|def|cor|lem|appli|rem|rappel|ex|exs|exoc|corrc):(.*?)\]/g, (m, t, id) => { 
+                    let f = t + ":" + id; 
+                    return labels[f] ? `<a href="#${f}" class="ref-${t}">${labels[f].num}</a>` : m; }); } }); } 
+
+    // Attente robuste de MathJax
+    function waitForMathJax() {
+        if (window.MathJax && window.MathJax.startup && window.MathJax.startup.promise) {
+            window.MathJax.startup.promise.then(() => {
+                setTimeout(executerApresMathJax, 50); 
+            }).catch(err => console.log('Erreur MathJax', err));
+        } else {
+            setTimeout(waitForMathJax, 100);
+        }
+    }
+
+    waitForMathJax();
+
+});
+</script>
+

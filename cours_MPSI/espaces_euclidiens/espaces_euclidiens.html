@@ -87,7 +87,7 @@ color: var(--md-primary-bg-color);
 
 <h1 class="title">Espaces euclidiens</h1>
 <p class="pdf-link">
-<a href="espaces_euclidiens.pdf" target="_blank">[PDF]</a>
+<a href="exercices_espaces_euclidiens.html">[Exercices]</a> <a href="espaces_euclidiens.pdf" target="_blank">[PDF]</a>
 </p>
 
 </header>
@@ -1491,70 +1491,94 @@ base orthonormée de <span class="math inline">\(E\)</span> qui
 convient.</p></li>
 </ul>
 </div>
-<div class="wex">
-<p>Dans <span class="math inline">\(E = \mathbb{R}_2[X]\)</span>, <span
-class="math inline">\(\begin{array}{lllll}
+<div class="wexoc">
+<p>Dans <span class="math inline">\(E = \mathbb{R}_2[X]\)</span>, on
+considère l’application <span
+class="math display">\[\begin{array}{lllll}
 \varphi &amp; : &amp; E \times E &amp; \to &amp; \mathbb{R} \\
-   &amp;   &amp; (P,Q) &amp; \mapsto &amp; P(0)Q(0)+P(1)Q(1)+P(2)Q(2)
-\end{array}\)</span> est un produit scalaire.</p>
-<p>En effet,</p>
+   &amp;   &amp; (P,Q) &amp; \mapsto &amp; P(0)Q(0)+P(1)Q(1)+P(2)Q(2).
+\end{array}\]</span></p>
+<ol>
+<li><p>Montrer que <span class="math inline">\(\varphi\)</span> définit
+un produit scalaire sur <span class="math inline">\(E\)</span>.</p></li>
+<li><p>Appliquer l’algorithme de Gram-Schmidt à la base canonique <span
+class="math inline">\((1,X,X^2)\)</span> de <span
+class="math inline">\(E\)</span> pour construire une base orthonormée
+<span class="math inline">\((v_1,v_2,v_3)\)</span> de <span
+class="math inline">\(E\)</span>.</p></li>
+</ol>
+<details><summary>Corrigé</summary>
+<ol>
+<li><p>Montrons que <span class="math inline">\(\varphi\)</span> est une
+forme bilinéaire symétrique définie positive sur <span
+class="math inline">\(E\)</span>.</p>
 <ul>
 <li><p><span class="math inline">\(\varphi\)</span> est clairement
-symétrique,</p></li>
+symétrique.</p></li>
 <li><p><span class="math inline">\(\varphi\)</span> est linéaire à
-gauche car pour <span class="math inline">\(P_1,P_2 \in E\)</span> et
+gauche car pour <span class="math inline">\(P_1,P_2,Q \in E\)</span> et
 <span class="math inline">\(\lambda \in \mathbb{R}\)</span>, <span
-class="math display">\[\varphi(P_1+\lambda P_2,Q)  =
-\varphi(P_1,Q)+\lambda \varphi(P_2,Q).\]</span></p></li>
+class="math display">\[\varphi(P_1+\lambda P_2,Q) =
+\varphi(P_1,Q)+\lambda \varphi(P_2,Q).\]</span> Par symétrie, <span
+class="math inline">\(\varphi\)</span> est bilinéaire.</p></li>
 <li><p><span class="math inline">\(\varphi\)</span> est définie positive
-car pour <span class="math inline">\(P \in \mathbb{R}_2[X]\)</span>,
-<span class="math inline">\(\varphi(P,P) = P(0)^2+P(1)^2+P(2)^2 \geq
-0\)</span> et <span class="math inline">\(\varphi(P,P) = 0\)</span>
-implique <span class="math inline">\(P(0) = P(1) = P(2) = 0\)</span>
-(comme somme de réels positifs) donc <span
-class="math inline">\(P\)</span> admet trois racines distinctes malgré
-<span class="math inline">\(\deg(P) \leq 2\)</span> donc <span
-class="math inline">\(P = 0\)</span>.</p></li>
+car pour tout <span class="math inline">\(P \in
+\mathbb{R}_2[X]\)</span>, <span class="math display">\[\varphi(P,P) =
+P(0)^2+P(1)^2+P(2)^2 \geq 0,\]</span> et <span
+class="math inline">\(\varphi(P,P) = 0\)</span> implique <span
+class="math inline">\(P(0) = P(1) = P(2) = 0\)</span> (comme somme de
+réels positifs). Ainsi, <span class="math inline">\(P\)</span> admet
+trois racines distinctes alors que <span class="math inline">\(\deg(P)
+\leq 2\)</span>, donc <span class="math inline">\(P =
+0\)</span>.</p></li>
 </ul>
-<p>Appliquons l’algorithme de Gram-Schmidt à <span
-class="math inline">\((1,X,X^2)\)</span>. On construit <span
-class="math inline">\((v_1,v_2,v_3)\)</span>.</p>
-<ol>
-<li><p>D’abord, <span class="math inline">\(v_1 =
-\frac{1}{\left\|1\right\|}1 = \frac{1}{\sqrt{3}}\)</span>.</p></li>
-<li><p>Ensuite, <span class="math inline">\(v&#39;_2 = X-
-P_{F_1}(X)\)</span> avec <span class="math inline">\(F_1 =
-\mathop{\mathrm{Vect}}(v_1)\)</span> et <span
-class="math inline">\((v_1)\)</span> orthonormée.</p>
-<p>On a donc <span class="math inline">\(P_{F_1}(X) = \varphi(X,v_1).v_1
-= \frac{3}{\sqrt{3}}.\frac{1}{\sqrt{3}} = 1\)</span> puis <span
-class="math inline">\(v&#39;_2 = X-1\)</span></p>
-<p>et <span class="math inline">\(v_2 =
+<p>Donc <span class="math inline">\(\varphi\)</span> est bien un produit
+scalaire sur <span class="math inline">\(E\)</span>.</p></li>
+<li><p>Appliquons l’algorithme de Gram-Schmidt à <span
+class="math inline">\((1,X,X^2)\)</span> pour construire la base
+orthonormée <span class="math inline">\((v_1,v_2,v_3)\)</span>.</p>
+<ul>
+<li><p><u>Calcul de <span class="math inline">\(v_1\)</span>.</u> On a
+<span class="math inline">\(\left\|1\right\|^2 = \varphi(1,1) =
+1^2+1^2+1^2 = 3\)</span>, donc <span class="math display">\[v_1 =
+\frac{1}{\left\|1\right\|}1 = \frac{1}{\sqrt{3}}.\]</span></p></li>
+<li><p><u>Calcul de <span class="math inline">\(v_2\)</span>.</u> On
+pose <span class="math inline">\(v&#39;_2 = X - P_{F_1}(X)\)</span> avec
+<span class="math inline">\(F_1 = \mathop{\mathrm{Vect}}(v_1)\)</span>
+et <span class="math inline">\((v_1)\)</span> orthonormée.</p>
+<p>On a donc <span class="math display">\[P_{F_1}(X) = \varphi(X,v_1)v_1
+= \frac{3}{\sqrt{3}} \cdot \frac{1}{\sqrt{3}} = 1,\]</span> puis <span
+class="math inline">\(v&#39;_2 = X-1\)</span>. Comme <span
+class="math inline">\(\left\|v&#39;_2\right\|^2 = (-1)^2+0^2+1^2 =
+2\)</span>, on obtient <span class="math display">\[v_2 =
 \frac{1}{\left\|v&#39;_2\right\|}v&#39;_2 =
-\frac{1}{\sqrt{2}}\left(X-1\right)\)</span>.</p></li>
-<li><p>Enfin, <span class="math inline">\(v&#39;_3 = X^2-
-P_{F_2}(X^2)\)</span> avec <span class="math inline">\(F_2 =
+\frac{1}{\sqrt{2}}\left(X-1\right).\]</span></p></li>
+<li><p><u>Calcul de <span class="math inline">\(v_3\)</span>.</u> On
+pose <span class="math inline">\(v&#39;_3 = X^2 - P_{F_2}(X^2)\)</span>
+avec <span class="math inline">\(F_2 =
 \mathop{\mathrm{Vect}}(v_1,v_2)\)</span> et <span
 class="math inline">\((v_1,v_2)\)</span> orthonormée.</p>
 <p>On a donc <span class="math display">\[\begin{aligned}
-            P_{F_2}(X^2)
-            &amp; = \varphi(X^2,v_1).v_1+\varphi(X^2,v_2).v_2 \\
-            &amp;
-=  \varphi(X^2,\frac{1}{\sqrt{3}}).\frac{1}{\sqrt{3}}+\varphi(X^2,\frac{X-1}{\sqrt{2}}).\frac{X-1}{\sqrt{2}}
+                    P_{F_2}(X^2)
+                    &amp; = \varphi(X^2,v_1)v_1+\varphi(X^2,v_2)v_2 \\
+                    &amp; =
+\varphi\left(X^2,\frac{1}{\sqrt{3}}\right)\frac{1}{\sqrt{3}}+\varphi\left(X^2,\frac{X-1}{\sqrt{2}}\right)\frac{X-1}{\sqrt{2}}
 \\
-            &amp;
-=  \frac{1}{3}\varphi(X^2,1)+\frac{1}{2}\varphi(X^2,X-1)(X-1) \\
-            &amp; =  \frac{5}{3}+\frac{4}{2}(X-1) \\
-            &amp;  = 2X-\frac{1}{3}
-        \end{aligned}\]</span></p>
-<p>puis <span class="math inline">\(v&#39;_3 =
-X^2-2X+\frac{1}{3}\)</span></p>
-<p>et <span class="math inline">\(\left\|v&#39;_3\right\|^2 =
-\frac{1}{9}+\frac{4}{9}+\frac{1}{9} = \frac{6}{9} = \frac{2}{3}\)</span>
-donc <span class="math inline">\(v_3 =
-\frac{1}{\left\|v&#39;_3\right\|}v&#39;_3=
-\sqrt{\frac{3}{2}}\left(X^2-2X+\frac{1}{3}\right)\)</span>.</p></li>
+                    &amp; =
+\frac{1}{3}\varphi(X^2,1)+\frac{1}{2}\varphi(X^2,X-1)(X-1) \\
+                    &amp; = \frac{5}{3}+\frac{4}{2}(X-1) \\
+                    &amp; = 2X-\frac{1}{3},
+                \end{aligned}\]</span> puis <span
+class="math inline">\(v&#39;_3 = X^2-2X+\frac{1}{3}\)</span>.</p>
+<p>Enfin, <span class="math inline">\(\left\|v&#39;_3\right\|^2 =
+\left(\frac{1}{3}\right)^2+\left(-\frac{2}{3}\right)^2+\left(\frac{1}{3}\right)^2
+= \frac{1}{9}+\frac{4}{9}+\frac{1}{9} = \frac{6}{9} =
+\frac{2}{3}\)</span>, donc <span class="math display">\[v_3 =
+\frac{1}{\left\|v&#39;_3\right\|}v&#39;_3 =
+\sqrt{\frac{3}{2}}\left(X^2-2X+\frac{1}{3}\right).\]</span></p></li>
+</ul></li>
 </ol>
+</details>
 </div>
 <h1 data-number="3" id="isométries-dun-espace-euclidien"><span
 class="header-section-number">3</span> Isométries d’un espace
@@ -1900,35 +1924,42 @@ data-reference="prop:iso_et_mat_ortho">[prop:iso_et_mat_ortho]</a>,
 <span class="math inline">\(M \in O_n(\mathbb{R})\)</span>.</p></li>
 </ul>
 </div>
-<div class="wex">
-<p><span class="math inline">\(M = \frac{1}{3}\begin{pmatrix}
-            -1 &amp; -2 &amp; 2 \\
-            2 &amp; 1 &amp; 2 \\
-            2 &amp; -2 &amp; -1
-        \end{pmatrix} \in O_3(\mathbb{R})\)</span>.</p>
-<p>En effet, en considérant <span class="math inline">\(E =
-\mathbb{R}^3\)</span> muni du produit scalaire usuel et <span
-class="math inline">\(\mathscr{B}= (e_1,e_2,e_3)\)</span> la base
-canonique, il suffit de montrer que <span
+<div class="wexoc">
+<p>Montrer que la matrice <span class="math display">\[M =
+\frac{1}{3}\begin{pmatrix}
+        -1 &amp; -2 &amp; 2 \\
+        2 &amp; 1 &amp; 2 \\
+        2 &amp; -2 &amp; -1
+    \end{pmatrix}\]</span> appartient à <span
+class="math inline">\(O_3(\mathbb{R})\)</span>.</p>
+<details><summary>Corrigé</summary>
+<p>En considérant <span class="math inline">\(E = \mathbb{R}^3\)</span>
+muni du produit scalaire canonique et <span
+class="math inline">\(\mathscr{B}= (e_1,e_2,e_3)\)</span> sa base
+canonique, il suffit de montrer que la famille formée par les colonnes
+de <span class="math inline">\(M\)</span>, à savoir <span
 class="math inline">\(\mathscr{B}&#39; =
-(e&#39;_1,e&#39;_2,e&#39;_3)\)</span> telle que <span
-class="math inline">\(\left\{\begin{array}{ll}
-            e&#39;_1 &amp; =  \frac{1}{3}(-e_1+2e_2+2e_3) \\
-            e&#39;_2 &amp; =  \frac{1}{3}(-2e_1+e_2-2e_3 )\\
-            e&#39;_3 &amp; =  \frac{1}{3}(2e_1+2e_2-e_3 )
-        \end{array}\right.\)</span> est une base orthonormée de <span
+(e&#39;_1,e&#39;_2,e&#39;_3)\)</span> avec <span
+class="math display">\[\left\{\begin{array}{ll}
+            e&#39;_1 &amp; = \frac{1}{3}\left(-e_1+2e_2+2e_3\right) \\
+            e&#39;_2 &amp; = \frac{1}{3}\left(-2e_1+e_2-2e_3\right) \\
+            e&#39;_3 &amp; = \frac{1}{3}\left(2e_1+2e_2-e_3\right)
+        \end{array}\right.\]</span> est une base orthonormée de <span
 class="math inline">\(E\)</span>.</p>
-<p>On a <span class="math display">\[\begin{aligned}
-            \left\|e&#39;_1\right\|^2 &amp; = \frac{1+4+4}{9} = 1 \\
-            \left\|e&#39;_2\right\|^2 &amp; = \frac{4+1+4}{9} = 1 \\
-             \left\|e&#39;_3\right\|^2 &amp; = \frac{4+4+1}{9} = 1 \\
-             (e&#39;_1 \mid e&#39;_2) &amp; = \frac{2+2-4}{9}= 0 \\
-              (e&#39;_1 \mid e&#39;_3) &amp; = \frac{-2+4-2}{9}= 0 \\
-               (e&#39;_1 \mid e&#39;_2) &amp; = \frac{-4+2+2}{9}= 0
-        \end{aligned}\]</span></p>
-<p>donc effectivement <span class="math inline">\(M \in
-O_3(\mathbb{R})\)</span>. On peut vérifier <span
-class="math inline">\({}^tMM = I_3\)</span> par le calcul.</p>
+<p>On a : <span class="math display">\[\begin{aligned}
+            \left\|e&#39;_1\right\|^2 &amp; = \frac{1+4+4}{9} = 1, \\
+            \left\|e&#39;_2\right\|^2 &amp; = \frac{4+1+4}{9} = 1, \\
+            \left\|e&#39;_3\right\|^2 &amp; = \frac{4+4+1}{9} = 1, \\
+            ({e&#39;_1}\mid {e&#39;_2}) &amp; = \frac{2+2-4}{9} = 0, \\
+            ({e&#39;_1}\mid{e&#39;_3}) &amp; = \frac{-2+4-2}{9} = 0, \\
+            ({e&#39;_2}\mid{e&#39;_3}) &amp; = \frac{-4+2+2}{9} = 0.
+        \end{aligned}\]</span> La famille <span
+class="math inline">\(\mathscr{B}&#39;\)</span> est donc une base
+orthonormée de <span class="math inline">\(\mathbb{R}^3\)</span>, d’où
+<span class="math inline">\(M \in O_3(\mathbb{R})\)</span>. (On peut
+également vérifier directement par le calcul que <span
+class="math inline">\(M^TM = I_3\)</span>.)</p>
+</details>
 </div>
 <h2 data-number="3.5" id="déterminant-dune-isométrie"><span
 class="header-section-number">3.5</span> Déterminant d’une

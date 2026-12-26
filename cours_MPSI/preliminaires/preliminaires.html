@@ -87,7 +87,7 @@ color: var(--md-primary-bg-color);
 
 <h1 class="title">Préliminaires</h1>
 <p class="pdf-link">
-<a href="preliminaires.pdf" target="_blank">[PDF]</a>
+<a href="exercices_preliminaires.html">[Exercices]</a> <a href="preliminaires.pdf" target="_blank">[PDF]</a>
 </p>
 
 </header>
@@ -233,58 +233,75 @@ class="math inline">\(\underbrace{\text{\textbf{au
 moins}}}_{\text{éventuellement plusieurs}}\)</span> un élément de <span
 class="math inline">\(E\)</span>"</p></li>
 </ul>
-<div class="wex">
-<ul>
-<li><p><span class="math inline">\(E = \mathbb{R}\)</span><br />
-A-t-on : <span class="math inline">\(\forall x \in \mathbb{R}^+, \exists
-y \in \mathbb{R}^+ / y^2=x\)</span> ?<br />
-VRAI : on a l’existence d’une racine carrée</p></li>
-<li><p><span class="math inline">\(E = \mathbb{Q}\)</span><br />
-A-t-on : <span class="math inline">\(\forall x \in \mathbb{Q}^+, \exists
-y \in \mathbb{Q}^+ / y^2=x\)</span> ?<br />
-FAUX : <span class="math inline">\(2 \in \mathbb{Q}^+\)</span> et <span
-class="math inline">\(y = \sqrt{2}\notin\mathbb{Q}^+\)</span>.</p></li>
+<div class="wexoc">
+<p>Dire si les assertions suivantes sont vraies ou fausses, en
+justifiant.</p>
+<ol>
+<li><p><span class="math inline">\(\forall x \in \mathbb{R}^+, \exists y
+\in \mathbb{R}^+ / y^2 = x\)</span>.</p></li>
+<li><p><span class="math inline">\(\forall x \in \mathbb{Q}^+, \exists y
+\in \mathbb{Q}^+ / y^2 = x\)</span>.</p></li>
 <li><p>Soit <span class="math inline">\(E\)</span> l’ensemble des
 fonctions de <span class="math inline">\(\mathbb{R}\)</span> dans <span
 class="math inline">\(\mathbb{R}\)</span> non nulles (la fonction nulle
-est <span class="math inline">\(g_0\)</span> telle que <span
-class="math inline">\(\forall x \in \mathbb{R}, g_0(x) = 0\)</span>)</p>
-<p>A-t-on :</p>
+étant <span class="math inline">\(g_0 : x \mapsto 0\)</span>) :</p>
 <ol>
 <li><p><span class="math inline">\(\forall f \in E, \forall x \in
-\mathbb{R}, f(x) \neq 0\)</span> ?</p>
-<p>FAUX : par exemple, soit <span class="math inline">\(h \text{ tel que
-}\forall x \in \mathbb{R}, h(x) =  x\)</span>, <span
-class="math inline">\(h(0) =0 \text{ et }h \in E\)</span>.</p></li>
+\mathbb{R}, f(x) \neq 0\)</span>.</p></li>
 <li><p><span class="math inline">\(\forall f \in E, \exists x \in
-\mathbb{R}, f(x) \neq 0\)</span> ?</p>
-<p>VRAI.</p></li>
+\mathbb{R}, f(x) \neq 0\)</span>.</p></li>
 <li><p><span class="math inline">\(\exists x \in \mathbb{R}, \forall f
-\in E, f(x) \neq 0\)</span>,</p>
-<p>FAUX en considérant <span class="math inline">\(h_1 : x \in
-\mathbb{R}\mapsto x\)</span> et <span class="math inline">\(h_2 : x \in
-\mathbb{R}\mapsto x - 1\)</span>, on ne peut pas trouver <span
-class="math inline">\(x_0 \in \mathbb{R}\)</span> tel que <span
-class="math inline">\(h_1(x_0) = h_2(x_0) = 0\)</span>.</p></li>
-</ol>
-<div class="wrem">
-<p>Dans 2., <span class="math inline">\(x\)</span> dépend de <span
-class="math inline">\(f\)</span> donc on aurait pu le noter <span
-class="math inline">\(x_f\)</span> pour le montrer.</p>
-</div></li>
+\in E, f(x) \neq 0\)</span>.</p></li>
+</ol></li>
 <li><p>Soit <span class="math inline">\(f\)</span> une fonction de <span
 class="math inline">\(\mathbb{R}\)</span> dans <span
-class="math inline">\(\mathbb{R}\)</span></p>
+class="math inline">\(\mathbb{R}\)</span> :</p>
 <ol>
-<li><p><span class="math inline">\(\forall x \in \mathbb{R}, (f(x) \geq
-0 \text{ ou } f(x) \leq 0 )\)</span><br />
-VRAI.</p></li>
-<li><p>(<span class="math inline">\(\forall x \in \mathbb{R}, f(x) \geq
-0)\)</span> ou (<span class="math inline">\(\forall x \in \mathbb{R},
-f(x) \leq 0)\)</span><br />
-FAUX, en général.</p></li>
+<li><p><span class="math inline">\(\forall x \in \mathbb{R}, \left(f(x)
+\geq 0 \text{ ou }f(x) \leq 0\right)\)</span>.</p></li>
+<li><p><span class="math inline">\(\left(\forall x \in \mathbb{R}, f(x)
+\geq 0\right) \text{ ou }\left(\forall x \in \mathbb{R}, f(x) \leq
+0\right)\)</span>.</p></li>
 </ol></li>
-</ul>
+</ol>
+<details><summary>Corrigé</summary>
+<ol>
+<li><p><strong>VRAI</strong> : tout réel positif possède une racine
+carrée dans <span class="math inline">\(\mathbb{R}^+\)</span>.</p></li>
+<li><p><strong>FAUX</strong> : pour <span class="math inline">\(x = 2
+\in \mathbb{Q}^+\)</span>, il n’existe pas de <span
+class="math inline">\(y \in \mathbb{Q}^+\)</span> tel que <span
+class="math inline">\(y^2 = 2\)</span> (car <span
+class="math inline">\(\sqrt{2} \notin \mathbb{Q}\)</span>).</p></li>
+<li><ol>
+<li><p><strong>FAUX</strong> : la fonction <span class="math inline">\(h
+: x \mapsto x\)</span> appartient à <span
+class="math inline">\(E\)</span> (elle n’est pas nulle) mais <span
+class="math inline">\(h(0) = 0\)</span>.</p></li>
+<li><p><strong>VRAI</strong> : par définition, une fonction non nulle ne
+s’annule pas partout. (Ici <span class="math inline">\(x\)</span> dépend
+de <span class="math inline">\(f\)</span> ; on pourrait le noter <span
+class="math inline">\(x_f\)</span>.)</p></li>
+<li><p><strong>FAUX</strong> : si un tel <span class="math inline">\(x_0
+\in \mathbb{R}\)</span> existait, il devrait convenir pour <span
+class="math inline">\(h_1 : x \mapsto x\)</span> et <span
+class="math inline">\(h_2 : x \mapsto x-1\)</span> (qui sont dans <span
+class="math inline">\(E\)</span>), ou encore pour <span
+class="math inline">\(h : x \mapsto x-x_0 \in E\)</span>, ce qui est
+impossible car <span class="math inline">\(h(x_0) = 0\)</span>.</p></li>
+</ol></li>
+<li><ol>
+<li><p><strong>VRAI</strong> : pour tout <span class="math inline">\(x
+\in \mathbb{R}\)</span>, le réel <span
+class="math inline">\(f(x)\)</span> est soit positif, soit
+négatif.</p></li>
+<li><p><strong>FAUX</strong> en général : cela signifierait que <span
+class="math inline">\(f\)</span> est de signe constant sur <span
+class="math inline">\(\mathbb{R}\)</span>, ce qui est faux par exemple
+pour <span class="math inline">\(f : x \mapsto x\)</span>.</p></li>
+</ol></li>
+</ol>
+</details>
 </div>
 <h2 data-number="2.2" id="implication-equivalence-rightarrow-iff"><span
 class="header-section-number">2.2</span> Implication-Equivalence : <span
@@ -321,41 +338,75 @@ vrai.</p>
 class="math inline">\(A\)</span> est vrai donc <span
 class="math inline">\(A\)</span> est faux : Contradiction.</p>
 </div>
-<div class="wex">
-<ul>
-<li><p>Soit <span class="math inline">\(n \in \mathbb{N}\)</span>, <span
-class="math inline">\(A : n^2\)</span> est pair, <span
-class="math inline">\(B : n\)</span> est pair.<br />
-<span class="math inline">\(A \Rightarrow B\)</span> ?<br />
-Montrons non <span class="math inline">\(B \Rightarrow\)</span> non
-<span class="math inline">\(A\)</span><br />
-Soit <span class="math inline">\(p \in \mathbb{Z}\)</span> un entier
-impair, <span class="math inline">\(p =2q+1\)</span> avec <span
-class="math inline">\(q \in \mathbb{Z}\)</span> alors <span
-class="math inline">\(p^2 = (2q+1)^2 = 2(2q^2+2q) +1\)</span> est
-impair.</p></li>
-<li><p>Soit <span class="math inline">\(x \in \mathbb{Q}\)</span>, <span
-class="math inline">\(A :\)</span> il existe <span
-class="math inline">\(q \in \mathbb{Q}, x = y^2\)</span>, <span
-class="math inline">\(B : x \in \mathbb{Q}^+\)</span><br />
-<span class="math inline">\(A \Rightarrow B\)</span> ? VRAI<br />
-<span class="math inline">\(B \Rightarrow A\)</span> ? FAUX</p></li>
-<li><p>Soient <span class="math inline">\(f,g\)</span> fonctions
+<div class="wexoc">
+<p>Dans chacun des cas suivants, déterminer si l’on a <span
+class="math inline">\(A \Rightarrow B\)</span>, <span
+class="math inline">\(B \Rightarrow A\)</span>, ou <span
+class="math inline">\(A \iff B\)</span> :</p>
+<ol>
+<li><p>Soit <span class="math inline">\(n \in \mathbb{N}\)</span>. <span
+class="math inline">\(A\)</span> : « <span
+class="math inline">\(n^2\)</span> est pair » et <span
+class="math inline">\(B\)</span> : « <span
+class="math inline">\(n\)</span> est pair ».</p></li>
+<li><p>Soit <span class="math inline">\(x \in \mathbb{Q}\)</span>. <span
+class="math inline">\(A\)</span> : « <span class="math inline">\(\exists
+y \in \mathbb{Q}/ x = y^2\)</span> » et <span
+class="math inline">\(B\)</span> : « <span class="math inline">\(x \in
+\mathbb{Q}^+\)</span> ».</p></li>
+<li><p>Soient <span class="math inline">\(f,g\)</span> deux fonctions
 continues de <span class="math inline">\([0,1]\)</span> dans <span
-class="math inline">\(\mathbb{R}\)</span>,<br />
-<span class="math inline">\(A : \int_0^1 f(x)dx \leq \int_0^1
-g(x)dx\)</span><br />
-<span class="math inline">\(B : \forall x \in [0,1], f(x) \leq
-g(x)\)</span><br />
-On a <span class="math inline">\(B \Rightarrow A\)</span> mais <span
-class="math inline">\(A\)</span> et <span
-class="math inline">\(B\)</span> ne sont pas équivalents.</p></li>
-<li><p>Soit <span class="math inline">\(a \in \mathbb{R}\)</span>,<br />
-<span class="math inline">\(A : |a| \leq 1\)</span><br />
-<span class="math inline">\(B :\)</span> l’équation <span
-class="math inline">\(\sin x = a\)</span> possède une solution.<br />
-On a <span class="math inline">\(A \iff B\)</span></p></li>
-</ul>
+class="math inline">\(\mathbb{R}\)</span>. <span
+class="math inline">\(A\)</span> : « <span
+class="math inline">\(\int_0^1 f(x)dx \leq \int_0^1 g(x)dx\)</span> » et
+<span class="math inline">\(B\)</span> : « <span
+class="math inline">\(\forall x \in [0,1], f(x) \leq g(x)\)</span>
+».</p></li>
+<li><p>Soit <span class="math inline">\(a \in \mathbb{R}\)</span>. <span
+class="math inline">\(A\)</span> : « <span
+class="math inline">\(\left|a\right| \leq 1\)</span> » et <span
+class="math inline">\(B\)</span> : « l’équation <span
+class="math inline">\(\sin x = a\)</span> possède une solution dans
+<span class="math inline">\(\mathbb{R}\)</span> ».</p></li>
+</ol>
+<details><summary>Corrigé</summary>
+<ol>
+<li><p>On a <span class="math inline">\(A \iff B\)</span>.</p>
+<ul>
+<li><p><span class="math inline">\(B \Rightarrow A\)</span> : si <span
+class="math inline">\(n\)</span> est pair, il existe <span
+class="math inline">\(q \in \mathbb{N}\)</span> tel que <span
+class="math inline">\(n = 2q\)</span>, d’où <span
+class="math inline">\(n^2 = 4q^2 = 2(2q^2)\)</span> est pair.</p></li>
+<li><p><span class="math inline">\(A \Rightarrow B\)</span> : raisonnons
+par contraposition et montrons que <span class="math inline">\(\text{non
+} B \Rightarrow \text{non } A\)</span>. Si <span
+class="math inline">\(n\)</span> est impair, il existe <span
+class="math inline">\(q \in \mathbb{N}\)</span> tel que <span
+class="math inline">\(n = 2q+1\)</span>, alors <span
+class="math inline">\(n^2 = (2q+1)^2 = 2(2q^2+2q)+1\)</span> est
+impair.</p></li>
+</ul></li>
+<li><p>On a <span class="math inline">\(A \Rightarrow B\)</span> (un
+carré de rationnel est un rationnel positif), mais <span
+class="math inline">\(B \Rightarrow A\)</span> est <strong>FAUX</strong>
+(pour <span class="math inline">\(x = 2 \in \mathbb{Q}^+\)</span>, il
+n’existe pas de <span class="math inline">\(y \in \mathbb{Q}\)</span>
+tel que <span class="math inline">\(y^2 = 2\)</span>).</p></li>
+<li><p>On a <span class="math inline">\(B \Rightarrow A\)</span> (par
+croissance de l’intégrale), mais <span class="math inline">\(A
+\Rightarrow B\)</span> est <strong>FAUX</strong> en général (par exemple
+<span class="math inline">\(f(x) = x\)</span> et <span
+class="math inline">\(g(x) = \frac{1}{2}\)</span> vérifient <span
+class="math inline">\(\int_0^1 f(x)dx = \frac{1}{2} = \int_0^1
+g(x)dx\)</span>, pourtant <span class="math inline">\(f(1) &gt;
+g(1)\)</span>).</p></li>
+<li><p>On a <span class="math inline">\(A \iff B\)</span> (car l’image
+de <span class="math inline">\(\mathbb{R}\)</span> par la fonction <span
+class="math inline">\(\sin\)</span> est <span
+class="math inline">\([-1,1]\)</span>).</p></li>
+</ol>
+</details>
 </div>
 <h2 data-number="2.3" id="condition-nécessaire-suffisante"><span
 class="header-section-number">2.3</span> Condition nécessaire,
@@ -403,104 +454,112 @@ entier <span class="math inline">\(n \geq n_0\)</span>.</p>
 <p>L’hypothèse "<span class="math inline">\(A(n)\)</span> est vrai pour
 <span class="math inline">\(n\)</span> donné" est appelée l’hypothèse de
 récurrence.</p>
-<div class="wex">
-<p>Soit <span class="math inline">\((u_n)_{n \in \mathbb{N}}\)</span>
-définie par la donnée de <span class="math inline">\(u_0 \in
-\mathbb{R}^{+}\)</span> et <span class="math inline">\(\forall n \in
-\mathbb{N}, u_{n+1} = \frac{1}{1+u_n}\)</span>.</p>
-<ul>
-<li><p>Montrons par récurrence que pour tout <span
+<div class="wexoc">
+<p>Soit <span class="math inline">\((u_n)_{n \in \mathbb{N}}\)</span> la
+suite définie par <span class="math inline">\(u_0 \in
+\mathbb{R}^+\)</span> et, pour tout <span class="math inline">\(n \in
+\mathbb{N}\)</span>, <span class="math inline">\(u_{n+1} =
+\frac{1}{1+u_n}\)</span>.</p>
+<ol>
+<li><p>Montrer par récurrence que, pour tout <span
 class="math inline">\(n \in \mathbb{N}\)</span>, <span
-class="math inline">\(u_n\)</span> est défini et <span
-class="math inline">\(u_n \in \mathbb{R}^{+}\)</span> par récurrence sur
-<span class="math inline">\(n\)</span>. (Il y a en effet un risque que
-<span class="math inline">\(u_n\)</span> ne soit pas définie pour tout
-<span class="math inline">\(n\)</span>. Par exemple, <span
-class="math inline">\(u_{n+1}\)</span> n’est pas défini si <span
-class="math inline">\(u_n = -1\)</span>) <strong>INITIALISATION
-:</strong> Si <span class="math inline">\(n = 0\)</span>, <span
-class="math inline">\(u_0\)</span> est donné tel que <span
-class="math inline">\(u_0 \in \mathbb{R}^{+}\)</span></p>
-<p><strong>HÉRÉDITÉ :</strong> Pour <span class="math inline">\(n\in
-\mathbb{N}\)</span> fixé, supposons que <span
-class="math inline">\(u_n\)</span> est défini et <span
-class="math inline">\(u_n \in \mathbb{R}^{+}\)</span>.</p>
-<p>On a alors <span class="math inline">\(u_{n+1} =
-\frac{1}{1+u_n}\)</span> qui est défini car <span
-class="math inline">\(u_n \neq -1\)</span> car <span
-class="math inline">\(u_n \geq 0\)</span>. De plus, <span
-class="math inline">\(u_{n+1} \geq 0\)</span>.</p>
-<p><strong>CONCLUSION :</strong> <span class="math inline">\(\forall n
-\in \mathbb{N}\)</span>, <span class="math inline">\(u_n\)</span> est
-défini et <span class="math inline">\(u_n \in
-\mathbb{R}^{+}\)</span>.</p></li>
-<li><p>Montrons par récurrence que pour <span class="math inline">\(u_0
-= 0\)</span>, <span class="math inline">\(\forall n \in \mathbb{N},
-u_{n+1} - u_n\)</span> est du signe de <span
-class="math inline">\((-1)^n\)</span></p>
-<p><strong>INITIALISATION :</strong> Pour <span class="math inline">\(n
-= 0\)</span>, <span class="math inline">\(u_1 = \frac{1}{1+0} =
-1\)</span> donc <span class="math inline">\(u_1 - u_0 = 1 \geq
-0\)</span> et <span class="math inline">\((-1)^0=1 \geq 0\)</span>.</p>
-<p><strong>HÉRÉDITÉ :</strong> Pour <span class="math inline">\(n \in
-\mathbb{N}\)</span>, on suppose que <span
+class="math inline">\(u_n\)</span> est bien défini et <span
+class="math inline">\(u_n \in \mathbb{R}^+\)</span>.</p></li>
+<li><p>On suppose désormais que <span class="math inline">\(u_0 =
+0\)</span>. Montrer par récurrence que, pour tout <span
+class="math inline">\(n \in \mathbb{N}\)</span>, <span
 class="math inline">\(u_{n+1}-u_n\)</span> est du signe de <span
-class="math inline">\((-1)^n\)</span>. Alors, <span
-class="math display">\[\begin{aligned}
-        u_{n+2}-u_{n+1}
-        &amp; = \frac{1}{u_{n+1}+1}-\frac{1}{u_{n}+1} \\
-        &amp; = \frac{u_n-u_{n+1}}{(u_n+1)(u_{n+1}+1)} \\
-        &amp; = (-1)\frac{u_{n+1}-u_n}{(u_n+1)(u_{n+1}+1)}
-    
-\end{aligned}\]</span> Or, par hypothèse de récurrence, <span
-class="math inline">\(u_{n+1}-u_n\)</span> est du signe de <span
-class="math inline">\((-1)^n\)</span> et de plus, <span
-class="math inline">\((u_n+1)(u_{n+1}+1) &gt; 0\)</span> (car <span
-class="math inline">\(u_n \geq 0\)</span> et <span
-class="math inline">\(u_{n+1} \geq 0\)</span> par la récurrence
-précédente).</p>
-<p>Donc <span class="math inline">\(u_{n+2}-u_{n+1}\)</span> est du
-signe de <span class="math inline">\((-1)^{n+1}\)</span>.</p>
-<p><strong>CONCLUSION :</strong> Donc pour tout <span
-class="math inline">\(n \in \mathbb{N}, u_{n+1} - u_n\)</span> est du
-signe de <span class="math inline">\((-1)^n\)</span></p></li>
-</ul>
-</div>
-<div class="wex">
-<p>Montrons un exemple de <strong>récurrence forte</strong> où
-l’hypothèse de récurrence est plus forte.<br />
-Soit <span class="math inline">\((u_n)_{n\in\mathbb{N}}\)</span> définie
-par <span class="math inline">\(u_0 = 1,u_1 = 2\)</span> et <span
-class="math inline">\(\forall n \in \mathbb{N}, u_{n+2} =
-\frac{3}{2}u_{n+1} + 2 u_n\)</span>. Montrons par récurrence que <span
-class="math inline">\(\forall n \in \mathbb{N}, u_n \geq
-2^n\)</span></p>
-<div class="wproof">
+class="math inline">\((-1)^n\)</span>.</p></li>
+</ol>
+<details><summary>Corrigé</summary>
+<ol>
+<li><p>Montrons par récurrence sur <span class="math inline">\(n \in
+\mathbb{N}\)</span> que <span class="math inline">\(u_n\)</span> est
+défini et <span class="math inline">\(u_n \in \mathbb{R}^+\)</span>.</p>
 <ul>
-<li><p><strong>INITIALISATION :</strong> Pour <span
-class="math inline">\(n = 0\)</span>, <span class="math inline">\(u_0 =
-1  \geq 1 = 2^0\)</span>.</p>
-<p>Pour <span class="math inline">\(n = 1, u_1 = 2 \geq 2 =
-2^1\)</span></p></li>
-<li><p><strong>HÉRÉDITÉ :</strong> Supposons <span
-class="math inline">\(u_n \geq 2^n\)</span> et <span
-class="math inline">\(u_{n+1} \geq 2^{n+1}\)</span> pour <span
-class="math inline">\(n \in \mathbb{N}\)</span> fixé (c’est ici que
-l’hypothèse est plus forte, on inclut deux rangs).<br />
-Alors, <span class="math display">\[\begin{aligned}
-        u_{n+2}
-        &amp; = \frac{3}{2}u_{n+1} + 2 u_n \\
-        &amp; \geq \frac{3}{2}\times 2^{n+1} + 2 \times 2^n \\
-        &amp; \geq 2^{n+1}+2^{n+1}\\
-        &amp; = 2\times 2^{n+1}\\
-        &amp; \geq 2^{n+2}.
-    
-\end{aligned}\]</span></p></li>
-<li><p><strong>CONCLUSION :</strong> Donc : <span
-class="math inline">\(\forall n \in \mathbb{N}, u_n \geq
-2^n\)</span>.</p></li>
-</ul>
+<li><p><strong>Initialisation :</strong> pour <span
+class="math inline">\(n = 0\)</span>, <span
+class="math inline">\(u_0\)</span> est donné tel que <span
+class="math inline">\(u_0 \in \mathbb{R}^+\)</span>.</p></li>
+<li><p><strong>Hérédité :</strong> pour <span class="math inline">\(n
+\in \mathbb{N}\)</span> fixé, supposons que <span
+class="math inline">\(u_n\)</span> est défini et <span
+class="math inline">\(u_n \in \mathbb{R}^+\)</span>. Alors <span
+class="math inline">\(u_n \geq 0\)</span>, donc <span
+class="math inline">\(1+u_n \geq 1 &gt; 0\)</span> (en particulier <span
+class="math inline">\(u_n \neq -1\)</span>). Ainsi <span
+class="math inline">\(u_{n+1} = \frac{1}{1+u_n}\)</span> est bien défini
+et <span class="math inline">\(u_{n+1} \geq 0\)</span>.</p></li>
+<li><p><strong>Conclusion :</strong> pour tout <span
+class="math inline">\(n \in \mathbb{N}\)</span>, <span
+class="math inline">\(u_n\)</span> est bien défini et <span
+class="math inline">\(u_n \in \mathbb{R}^+\)</span>.</p></li>
+</ul></li>
+<li><p>Montrons par récurrence sur <span class="math inline">\(n \in
+\mathbb{N}\)</span> que <span class="math inline">\(u_{n+1}-u_n\)</span>
+est du signe de <span class="math inline">\((-1)^n\)</span>.</p>
+<ul>
+<li><p><strong>Initialisation :</strong> pour <span
+class="math inline">\(n = 0\)</span>, <span class="math inline">\(u_1 =
+\frac{1}{1+0} = 1\)</span>, donc <span class="math inline">\(u_1 - u_0 =
+1 \geq 0\)</span>, qui est bien du signe de <span
+class="math inline">\((-1)^0 = 1\)</span>.</p></li>
+<li><p><strong>Hérédité :</strong> pour <span class="math inline">\(n
+\in \mathbb{N}\)</span> fixé, supposons que <span
+class="math inline">\(u_{n+1}-u_n\)</span> est du signe de <span
+class="math inline">\((-1)^n\)</span>. On a : <span
+class="math display">\[\begin{aligned}
+                    u_{n+2}-u_{n+1}
+                    &amp; = \frac{1}{u_{n+1}+1}-\frac{1}{u_n+1} \\
+                    &amp; = \frac{u_n-u_{n+1}}{(u_n+1)(u_{n+1}+1)} \\
+                    &amp; = (-1)\frac{u_{n+1}-u_n}{(u_n+1)(u_{n+1}+1)}.
+                \end{aligned}\]</span> Or, par hypothèse de récurrence,
+<span class="math inline">\(u_{n+1}-u_n\)</span> est du signe de <span
+class="math inline">\((-1)^n\)</span>, et d’après la question 1, <span
+class="math inline">\((u_n+1)(u_{n+1}+1) &gt; 0\)</span>. Donc <span
+class="math inline">\(u_{n+2}-u_{n+1}\)</span> est du signe de <span
+class="math inline">\((-1)^{n+1}\)</span>.</p></li>
+<li><p><strong>Conclusion :</strong> pour tout <span
+class="math inline">\(n \in \mathbb{N}\)</span>, <span
+class="math inline">\(u_{n+1}-u_n\)</span> est du signe de <span
+class="math inline">\((-1)^n\)</span>.</p></li>
+</ul></li>
+</ol>
+</details>
 </div>
+<div class="wexoc">
+<p>Soit <span class="math inline">\((u_n)_{n \in \mathbb{N}}\)</span> la
+suite définie par <span class="math inline">\(u_0 = 1\)</span>, <span
+class="math inline">\(u_1 = 2\)</span> et, pour tout <span
+class="math inline">\(n \in \mathbb{N}\)</span>, <span
+class="math inline">\(u_{n+2} = \frac{3}{2}u_{n+1} + 2u_n\)</span>.</p>
+<p>Montrer par récurrence que, pour tout <span class="math inline">\(n
+\in \mathbb{N}\)</span>, <span class="math inline">\(u_n \geq
+2^n\)</span>.</p>
+<details><summary>Corrigé</summary>
+<p>On utilise une récurrence à deux pas (ou récurrence forte), où
+l’hypothèse de récurrence porte sur deux rangs consécutifs.</p>
+<ul>
+<li><p><strong>Initialisation :</strong> pour <span
+class="math inline">\(n = 0\)</span>, <span class="math inline">\(u_0 =
+1 \geq 2^0\)</span>, et pour <span class="math inline">\(n = 1\)</span>,
+<span class="math inline">\(u_1 = 2 \geq 2^1\)</span>.</p></li>
+<li><p><strong>Hérédité :</strong> soit <span class="math inline">\(n
+\in \mathbb{N}\)</span> fixé. Supposons que <span
+class="math inline">\(u_n \geq 2^n\)</span> et <span
+class="math inline">\(u_{n+1} \geq 2^{n+1}\)</span>. Alors : <span
+class="math display">\[\begin{aligned}
+                u_{n+2}
+                &amp; = \frac{3}{2}u_{n+1} + 2u_n \\
+                &amp; \geq \frac{3}{2} \times 2^{n+1} + 2 \times 2^n \\
+                &amp; \geq 2^{n+1} + 2^{n+1} \\
+                &amp; = 2 \times 2^{n+1} = 2^{n+2}.
+            \end{aligned}\]</span></p></li>
+<li><p><strong>Conclusion :</strong> pour tout <span
+class="math inline">\(n \in \mathbb{N}\)</span>, <span
+class="math inline">\(u_n \geq 2^n\)</span>.</p></li>
+</ul>
+</details>
 </div>
 </body>
 </html>

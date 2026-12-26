@@ -87,7 +87,7 @@ color: var(--md-primary-bg-color);
 
 <h1 class="title">Compléments d’algèbre</h1>
 <p class="pdf-link">
-<a href="complements_algebre.pdf" target="_blank">[PDF]</a>
+<a href="exercices_complements_algebre.html">[Exercices]</a> <a href="complements_algebre.pdf" target="_blank">[PDF]</a>
 </p>
 
 </header>
@@ -599,6 +599,66 @@ sont des groupes commutatifs.</p></li>
 n’est pas un groupe.</p></li>
 </ul>
 </div>
+<div class="wexoc">
+<p>On munit <span class="math inline">\(G = \mathbb{R}\setminus
+\left\{-1\right\}\)</span> de la loi de composition interne <span
+class="math inline">\(\star\)</span> définie par : <span
+class="math display">\[\forall x,y \in G, \quad x \star y = x + y +
+xy.\]</span></p>
+<ol>
+<li><p>Vérifier que <span class="math inline">\(\star\)</span> est bien
+une loi de composition interne dans <span
+class="math inline">\(G\)</span>.</p></li>
+<li><p>Montrer que <span class="math inline">\((G,\star)\)</span> est un
+groupe commutatif.</p></li>
+</ol>
+<details><summary>Corrigé</summary>
+<ol>
+<li><p>Soient <span class="math inline">\(x,y \in G\)</span>. On a <span
+class="math inline">\(x \neq -1\)</span> et <span
+class="math inline">\(y \neq -1\)</span>, donc <span
+class="math inline">\(x+1 \neq 0\)</span> et <span
+class="math inline">\(y+1 \neq 0\)</span>. Or : <span
+class="math display">\[x \star y + 1 = x + y + xy + 1 = (x+1)(y+1) \neq
+0,\]</span> d’où <span class="math inline">\(x \star y \neq -1\)</span>,
+c’est-à-dire <span class="math inline">\(x \star y \in G\)</span>. La
+loi <span class="math inline">\(\star\)</span> est donc bien interne
+dans <span class="math inline">\(G\)</span>.</p></li>
+<li><p>Vérifions les axiomes d’un groupe commutatif :</p>
+<ul>
+<li><p><u>Commutativité.</u> Pour tous <span class="math inline">\(x,y
+\in G\)</span>, <span class="math inline">\(x \star y = x+y+xy = y+x+yx
+= y \star x\)</span>.</p></li>
+<li><p><u>Associativité.</u> Pour tous <span class="math inline">\(x,y,z
+\in G\)</span>, <span class="math display">\[\begin{aligned}
+                    (x \star y) \star z &amp; = (x+y+xy) + z + (x+y+xy)z
+= x+y+z+xy+xz+yz+xyz, \\
+                    x \star (y \star z) &amp; = x + (y+z+yz) + x(y+z+yz)
+= x+y+z+xy+xz+yz+xyz,
+                \end{aligned}\]</span> donc <span
+class="math inline">\((x \star y) \star z = x \star (y \star
+z)\)</span>.</p></li>
+<li><p><u>Élément neutre.</u> Pour tout <span class="math inline">\(x
+\in G\)</span>, <span class="math inline">\(x \star 0 = x + 0 + 0 =
+x\)</span>. Par commutativité, <span class="math inline">\(0 \in
+G\)</span> est l’élément neutre de <span
+class="math inline">\(\star\)</span>.</p></li>
+<li><p><u>Symétrique.</u> Soit <span class="math inline">\(x \in
+G\)</span>. On cherche <span class="math inline">\(x&#39; \in G\)</span>
+tel que <span class="math inline">\(x \star x&#39; = 0\)</span>, soit :
+<span class="math display">\[x + x&#39; + xx&#39; = 0 \iff x&#39;(1+x) =
+-x \iff x&#39; = \frac{-x}{1+x} \quad \text{(car $x \neq -1$)}.\]</span>
+De plus, <span class="math inline">\(\frac{-x}{1+x} = -1 \iff -x = -1-x
+\iff 0 = -1\)</span>, ce qui est absurde, donc <span
+class="math inline">\(x&#39; \in G\)</span>. Par commutativité, tout
+élément de <span class="math inline">\(G\)</span> est
+symétrisable.</p></li>
+</ul>
+<p>Ainsi, <span class="math inline">\((G,\star)\)</span> est un groupe
+commutatif.</p></li>
+</ol>
+</details>
+</div>
 <h2 data-number="2.2" id="sous-groupe"><span
 class="header-section-number">2.2</span> Sous-groupe</h2>
 <h3 data-number="2.2.1" id="définition-2"><span
@@ -753,6 +813,52 @@ class="math inline">\(G = \mathbb{Z}, \star = +, H_1 = 2\mathbb{Z}, H_2
 = 3\mathbb{Z}\)</span> alors <span class="math inline">\(2,3 \in H_1
 \cup H_2\)</span> mais <span class="math inline">\(2+3 =5 \notin H_1
 \cup H_2\)</span>.</p>
+</div>
+<div class="wexoc">
+<p>Soient <span class="math inline">\((G,\star)\)</span> un groupe et
+<span class="math inline">\(H_1, H_2\)</span> deux sous-groupes de <span
+class="math inline">\(G\)</span>. Montrer que : <span
+class="math display">\[H_1 \cup H_2 \text{ est un sous-groupe de } G
+\iff H_1 \subset H_2 \text{ ou }H_2 \subset H_1.\]</span></p>
+<details><summary>Corrigé</summary>
+<ul>
+<li><p><span class="math inline">\((\Longleftarrow)\)</span> Si <span
+class="math inline">\(H_1 \subset H_2\)</span>, alors <span
+class="math inline">\(H_1 \cup H_2 = H_2\)</span> qui est un sous-groupe
+de <span class="math inline">\(G\)</span>. De même, si <span
+class="math inline">\(H_2 \subset H_1\)</span>, alors <span
+class="math inline">\(H_1 \cup H_2 = H_1\)</span> est un sous-groupe de
+<span class="math inline">\(G\)</span>.</p></li>
+<li><p><span class="math inline">\((\Longrightarrow)\)</span> Supposons
+que <span class="math inline">\(H_1 \cup H_2\)</span> soit un
+sous-groupe de <span class="math inline">\(G\)</span>, et raisonnons par
+l’absurde en supposant que <span class="math inline">\(H_1 \not\subset
+H_2\)</span> et <span class="math inline">\(H_2 \not\subset
+H_1\)</span>.</p>
+<p>Il existe alors <span class="math inline">\(x \in H_1 \setminus
+H_2\)</span> et <span class="math inline">\(y \in H_2 \setminus
+H_1\)</span>. Comme <span class="math inline">\(x,y \in H_1 \cup
+H_2\)</span> et que <span class="math inline">\(H_1 \cup H_2\)</span>
+est un sous-groupe, on a <span class="math inline">\(x \star y \in H_1
+\cup H_2\)</span>.</p>
+<ul>
+<li><p>Si <span class="math inline">\(x \star y \in H_1\)</span>, comme
+<span class="math inline">\(x \in H_1\)</span> et que <span
+class="math inline">\(H_1\)</span> est un sous-groupe, <span
+class="math inline">\(x&#39; \in H_1\)</span> puis <span
+class="math inline">\(y = x&#39; \star (x \star y) \in H_1\)</span>, ce
+qui est absurde.</p></li>
+<li><p>Si <span class="math inline">\(x \star y \in H_2\)</span>, comme
+<span class="math inline">\(y \in H_2\)</span> et que <span
+class="math inline">\(H_2\)</span> est un sous-groupe, <span
+class="math inline">\(y&#39; \in H_2\)</span> puis <span
+class="math inline">\(x = (x \star y) \star y&#39; \in H_2\)</span>, ce
+qui est également absurde.</p></li>
+</ul>
+<p>On en déduit que <span class="math inline">\(H_1 \subset H_2\)</span>
+ou <span class="math inline">\(H_2 \subset H_1\)</span>.</p></li>
+</ul>
+</details>
 </div>
 <h2 data-number="2.3" id="morphisme-de-groupes"><span
 class="header-section-number">2.3</span> Morphisme de groupes</h2>
@@ -1107,36 +1213,43 @@ class="math inline">\(A\)</span> si</p>
 class="math inline">\(\times\)</span>.</p></li>
 </ol>
 </div>
-<div class="wex">
-<p>Montrons que <span class="math inline">\(B = \left\{a+ib / a,b \in
+<div class="wexoc">
+<p>Montrer que <span class="math inline">\(B = \left\{a+ib / a,b \in
 \mathbb{Z}\right\}\)</span> est un sous-anneau de <span
-class="math inline">\(\mathbb{C}\)</span>.</p>
+class="math inline">\((\mathbb{C},+,\times)\)</span>.</p>
+<details><summary>Corrigé</summary>
+<p>Vérifions les trois points de la définition d’un sous-anneau :</p>
 <ol>
 <li><p><span class="math inline">\(B\)</span> est un sous-groupe de
-<span class="math inline">\(\mathbb{C}\)</span> car</p>
+<span class="math inline">\((\mathbb{C},+)\)</span> car :</p>
 <ul>
 <li><p><span class="math inline">\(0 = 0+0i \in B\)</span>,</p></li>
-<li><p>Pour <span class="math inline">\(z,z&#39; \in B\)</span> tels que
-<span class="math inline">\(z=a+ib\)</span> et <span
+<li><p>pour <span class="math inline">\(z,z&#39; \in B\)</span> tels que
+<span class="math inline">\(z = a+ib\)</span> et <span
 class="math inline">\(z&#39; = a&#39;+ib&#39;\)</span> avec <span
 class="math inline">\(a,a&#39;,b,b&#39; \in \mathbb{Z}\)</span>, <span
-class="math inline">\(z+z&#39; = \underbrace{a+a&#39;}_{\in \mathbb{Z}}
-+ i\underbrace{b+b&#39;}_{\in \mathbb{Z}} \in B\)</span>.</p></li>
-<li><p>Pour <span class="math inline">\(z \in B\)</span> tels que <span
-class="math inline">\(z=a+ib\)</span> avec <span
-class="math inline">\(a,b, \in \mathbb{Z}\)</span>, <span
-class="math inline">\(-z = \underbrace{-a}_{\in \mathbb{Z}} +
-i\underbrace{(-b)}_{\in \mathbb{Z}} \in B\)</span>.</p></li>
+class="math display">\[z+z&#39; = \underbrace{(a+a&#39;)}_{\in
+\mathbb{Z}} + i\underbrace{(b+b&#39;)}_{\in \mathbb{Z}} \in
+B,\]</span></p></li>
+<li><p>pour <span class="math inline">\(z = a+ib \in B\)</span> avec
+<span class="math inline">\(a,b \in \mathbb{Z}\)</span>, <span
+class="math display">\[-z = \underbrace{(-a)}_{\in \mathbb{Z}} +
+i\underbrace{(-b)}_{\in \mathbb{Z}} \in B.\]</span></p></li>
 </ul></li>
 <li><p><span class="math inline">\(1 = 1+0i \in B\)</span>.</p></li>
-<li><p>Pour <span class="math inline">\(z,z&#39; \in B\)</span> tels que
-<span class="math inline">\(z=a+ib\)</span> et <span
-class="math inline">\(z&#39; = a&#39;+ib&#39;\)</span> avec <span
-class="math inline">\(a,a&#39;,b,b&#39; \in \mathbb{Z}\)</span>,</p>
-<p><span class="math inline">\(zz&#39; = (a+ib)(a&#39;+ib&#39;) =
-\underbrace{aa&#39;-bb&#39;}_{\in\mathbb{Z}}+i\underbrace{(ab+a&#39;b)}_{\in\mathbb{Z}}
-\in B\)</span>.</p></li>
+<li><p><span class="math inline">\(B\)</span> est stable par <span
+class="math inline">\(\times\)</span> car pour <span
+class="math inline">\(z = a+ib \in B\)</span> et <span
+class="math inline">\(z&#39; = a&#39;+ib&#39; \in B\)</span> avec <span
+class="math inline">\(a,a&#39;,b,b&#39; \in \mathbb{Z}\)</span>, <span
+class="math display">\[zz&#39; = (a+ib)(a&#39;+ib&#39;) =
+\underbrace{(aa&#39;-bb&#39;)}_{\in \mathbb{Z}} +
+i\underbrace{(ab&#39;+a&#39;b)}_{\in \mathbb{Z}} \in
+B.\]</span></p></li>
 </ol>
+<p>Ainsi, <span class="math inline">\(B\)</span> est bien un sous-anneau
+de <span class="math inline">\(\mathbb{C}\)</span>.</p>
+</details>
 </div>
 <h1 data-number="4" id="structure-de-corps"><span
 class="header-section-number">4</span> Structure de corps</h1>
@@ -1181,58 +1294,64 @@ sous-anneau de <span class="math inline">\(\mathbb{K}\)</span>,</p></li>
 \mathbb{K}\)</span>.</p></li>
 </ol>
 </div>
-<div class="wex">
-<p>Montrons que <span class="math inline">\(\mathbb{L} =
+<div class="wexoc">
+<p>Montrer que <span class="math inline">\(\mathbb{L} =
 \left\{a+b\sqrt{2} / a,b \in \mathbb{Q}\right\}\)</span> est un
-sous-corps de <span class="math inline">\(\mathbb{R}\)</span>.</p>
+sous-corps de <span
+class="math inline">\((\mathbb{R},+,\times)\)</span>.</p>
+<details><summary>Corrigé</summary>
 <ol>
-<li><p><span class="math inline">\(\mathbb{L}\)</span> est un
-sous-anneau de <span class="math inline">\(\mathbb{R}\)</span> :</p>
+<li><p>Montrons d’abord que <span
+class="math inline">\(\mathbb{L}\)</span> est un sous-anneau de <span
+class="math inline">\(\mathbb{R}\)</span> :</p>
 <ul>
 <li><p><span class="math inline">\(\mathbb{L}\)</span> est un
-sous-groupe de <span class="math inline">\(\mathbb{R}\)</span> :</p>
+sous-groupe de <span class="math inline">\((\mathbb{R},+)\)</span> :</p>
 <ul>
 <li><p><span class="math inline">\(0 = 0+0\sqrt{2} \in
 \mathbb{L}\)</span>,</p></li>
-<li><p>Pour <span class="math inline">\(x,x&#39; \in \mathbb{L}\)</span>
-tels que <span class="math inline">\(x = a+b\sqrt{2}, x&#39;
-=a&#39;+b&#39;\sqrt{2}\)</span> avec <span
+<li><p>pour <span class="math inline">\(x = a+b\sqrt{2} \in
+\mathbb{L}\)</span> et <span class="math inline">\(x&#39; =
+a&#39;+b&#39;\sqrt{2} \in \mathbb{L}\)</span> avec <span
 class="math inline">\(a,a&#39;,b,b&#39; \in \mathbb{Q}\)</span>, <span
-class="math inline">\(x+x&#39; = \underbrace{a+a&#39;}_{\in
-\mathbb{Q}}+\underbrace{b+b&#39;}_{\in \mathbb{Q}}\sqrt{2} \in
-\mathbb{L}\)</span>,</p></li>
-<li><p>Pour <span class="math inline">\(x \in \mathbb{L}\)</span> tel
-que <span class="math inline">\(x = a+b\sqrt{2}\)</span> avec <span
-class="math inline">\(a,b \in \mathbb{Q}\)</span>, <span
-class="math inline">\(-x = \underbrace{-a}_{\in
-\mathbb{Q}}+\underbrace{-b}_{\in \mathbb{Q}}\sqrt{2} \in
-\mathbb{L}\)</span>.</p></li>
+class="math display">\[x+x&#39; = \underbrace{(a+a&#39;)}_{\in
+\mathbb{Q}}+\underbrace{(b+b&#39;)}_{\in \mathbb{Q}}\sqrt{2} \in
+\mathbb{L},\]</span></p></li>
+<li><p>pour <span class="math inline">\(x = a+b\sqrt{2} \in
+\mathbb{L}\)</span> avec <span class="math inline">\(a,b \in
+\mathbb{Q}\)</span>, <span class="math display">\[-x =
+\underbrace{(-a)}_{\in \mathbb{Q}}+\underbrace{(-b)}_{\in
+\mathbb{Q}}\sqrt{2} \in \mathbb{L}.\]</span></p></li>
 </ul></li>
-<li><p><span class="math inline">\(1= 1+0\sqrt{2} \in
+<li><p><span class="math inline">\(1 = 1+0\sqrt{2} \in
 \mathbb{L}\)</span>.</p></li>
-<li><p>Pour <span class="math inline">\(x,x&#39; \in \mathbb{L}\)</span>
-tels que <span class="math inline">\(x = a+b\sqrt{2}, x&#39;
-=a&#39;+b&#39;\sqrt{2}\)</span> avec <span
-class="math inline">\(a,a&#39;,b,b&#39; \in \mathbb{Q}\)</span>,</p>
-<p><span class="math inline">\(xx&#39; =
-(a+b\sqrt{2})(a&#39;+b&#39;\sqrt{2}) =
-\underbrace{aa&#39;+2bb&#39;}_{\in
-\mathbb{Q}}+\underbrace{ab&#39;+a&#39;b}_{\in \mathbb{Q}}\sqrt{2} \in
-\mathbb{L}.\)</span></p></li>
+<li><p><span class="math inline">\(\mathbb{L}\)</span> est stable par
+<span class="math inline">\(\times\)</span> car pour <span
+class="math inline">\(x = a+b\sqrt{2}\)</span> et <span
+class="math inline">\(x&#39; = a&#39;+b&#39;\sqrt{2}\)</span> avec <span
+class="math inline">\(a,a&#39;,b,b&#39; \in \mathbb{Q}\)</span>, <span
+class="math display">\[xx&#39; = (a+b\sqrt{2})(a&#39;+b&#39;\sqrt{2}) =
+\underbrace{(aa&#39;+2bb&#39;)}_{\in
+\mathbb{Q}}+\underbrace{(ab&#39;+a&#39;b)}_{\in \mathbb{Q}}\sqrt{2} \in
+\mathbb{L}.\]</span></p></li>
 </ul></li>
-<li><p>Pour <span class="math inline">\(x \in \mathbb{L}\)</span> tel
-que <span class="math inline">\(x = a+b\sqrt{2}\)</span> avec <span
-class="math inline">\(a,b \in \mathbb{Q}\)</span> tel que <span
-class="math inline">\(a+b\sqrt{2} \neq 0\)</span>. On a <span
-class="math inline">\(a-b\sqrt{2} \neq 0\)</span> car sinon on aurait
-<span class="math inline">\(\sqrt{2} \in \mathbb{Q}\)</span>. Donc en
-multipliant par la quantité conjuguée, <span
-class="math inline">\(\frac{1}{x} = \frac{1}{a+b\sqrt{2}} =
+<li><p>Soit <span class="math inline">\(x = a+b\sqrt{2} \in \mathbb{L}
+\setminus \left\{0\right\}\)</span> avec <span class="math inline">\(a,b
+\in \mathbb{Q}\)</span>.</p>
+<p>On a <span class="math inline">\(a-b\sqrt{2} \neq 0\)</span> (car
+sinon, comme <span class="math inline">\(x \neq 0\)</span>, on aurait
+<span class="math inline">\(b \neq 0\)</span> puis <span
+class="math inline">\(\sqrt{2} = \frac{a}{b} \in \mathbb{Q}\)</span>, ce
+qui est absurde). En multipliant par la quantité conjuguée, on obtient :
+<span class="math display">\[\frac{1}{x} = \frac{1}{a+b\sqrt{2}} =
 \frac{a-b\sqrt{2}}{(a+b\sqrt{2})(a-b\sqrt{2})} =
-\frac{a-b\sqrt{2}}{a^2-2b^2} =\underbrace{ \frac{a}{a^2-2b^2}}_{\in
-\mathbb{Q}}+\underbrace{ \frac{-b}{a^2-2b^2}}_{\in \mathbb{Q}}\sqrt{2}
-\in \mathbb{L}.\)</span></p></li>
+\frac{a-b\sqrt{2}}{a^2-2b^2} = \underbrace{\frac{a}{a^2-2b^2}}_{\in
+\mathbb{Q}} + \underbrace{\frac{-b}{a^2-2b^2}}_{\in \mathbb{Q}}\sqrt{2}
+\in \mathbb{L}.\]</span></p></li>
 </ol>
+<p>Donc <span class="math inline">\(\mathbb{L}\)</span> est un
+sous-corps de <span class="math inline">\(\mathbb{R}\)</span>.</p>
+</details>
 </div>
 </body>
 </html>
