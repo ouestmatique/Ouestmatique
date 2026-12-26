@@ -4,7 +4,7 @@
   <meta charset="utf-8" />
   <meta name="generator" content="pandoc" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
-  <title>Préliminaires</title>
+  <title>Préliminaires : Nombres, Logique et Raisonnement</title>
   <style>
     code{white-space: pre-wrap;}
     span.smallcaps{font-variant: small-caps;}
@@ -85,7 +85,7 @@ color: var(--md-primary-bg-color);
 
 <header id="title-block-header">
 
-<h1 class="title">Préliminaires</h1>
+<h1 class="title">Préliminaires : Nombres, Logique et Raisonnement</h1>
 <p class="pdf-link">
 <a href="exercices_preliminaires.html">[Exercices]</a> <a href="preliminaires.pdf" target="_blank">[PDF]</a>
 </p>
@@ -96,467 +96,729 @@ color: var(--md-primary-bg-color);
 <li><a href="#ensembles-usuels-de-nombres"
 id="toc-ensembles-usuels-de-nombres"><span
 class="toc-section-number">1</span> Ensembles usuels de nombres</a></li>
-<li><a href="#notions-de-logique" id="toc-notions-de-logique"><span
-class="toc-section-number">2</span> Notions de logique</a>
+<li><a href="#le-langage-logique-quantificateurs-et-connecteurs"
+id="toc-le-langage-logique-quantificateurs-et-connecteurs"><span
+class="toc-section-number">2</span> Le langage logique : quantificateurs
+et connecteurs</a>
 <ul>
-<li><a href="#utilisation-des-symboles-in-forallexists"
-id="toc-utilisation-des-symboles-in-forallexists"><span
-class="toc-section-number">2.1</span> Utilisation des symboles : <span
-class="math inline">\(\in, /, \forall,\exists\)</span></a></li>
-<li><a href="#implication-equivalence-rightarrow-iff"
-id="toc-implication-equivalence-rightarrow-iff"><span
-class="toc-section-number">2.2</span> Implication-Equivalence : <span
-class="math inline">\(\Rightarrow, \iff\)</span></a></li>
-<li><a href="#condition-nécessaire-suffisante"
-id="toc-condition-nécessaire-suffisante"><span
-class="toc-section-number">2.3</span> Condition nécessaire,
-suffisante</a></li>
+<li><a href="#quantificateurs-forall-exists-exists"
+id="toc-quantificateurs-forall-exists-exists"><span
+class="toc-section-number">2.1</span> Quantificateurs : <span
+class="math inline">\(\forall, \exists, \exists!\)</span></a></li>
+<li><a href="#connecteurs-et-négation"
+id="toc-connecteurs-et-négation"><span
+class="toc-section-number">2.2</span> Connecteurs et négation</a></li>
+</ul></li>
+<li><a href="#implication-équivalence-cn-et-cs"
+id="toc-implication-équivalence-cn-et-cs"><span
+class="toc-section-number">3</span> Implication, équivalence, CN et
+CS</a>
+<ul>
+<li><a href="#implication-et-équivalence"
+id="toc-implication-et-équivalence"><span
+class="toc-section-number">3.1</span> Implication et
+équivalence</a></li>
+<li><a href="#condition-nécessaire-cn-et-condition-suffisante-cs"
+id="toc-condition-nécessaire-cn-et-condition-suffisante-cs"><span
+class="toc-section-number">3.2</span> Condition nécessaire (CN) et
+condition suffisante (CS)</a></li>
+</ul></li>
+<li><a href="#les-grands-modes-de-raisonnement"
+id="toc-les-grands-modes-de-raisonnement"><span
+class="toc-section-number">4</span> Les grands modes de raisonnement</a>
+<ul>
+<li><a href="#raisonnement-direct-et-disjonction-des-cas"
+id="toc-raisonnement-direct-et-disjonction-des-cas"><span
+class="toc-section-number">4.1</span> Raisonnement direct et disjonction
+des cas</a></li>
+<li><a href="#contraposition-et-raisonnement-par-labsurde"
+id="toc-contraposition-et-raisonnement-par-labsurde"><span
+class="toc-section-number">4.2</span> Contraposition et raisonnement par
+l’absurde</a></li>
+<li><a href="#analyse-synthèse-unicité-si-existence-puis-existence"
+id="toc-analyse-synthèse-unicité-si-existence-puis-existence"><span
+class="toc-section-number">4.3</span> Analyse-Synthèse : « Unicité si
+existence » puis « Existence »</a></li>
+<li><a href="#raisonnement-par-double-inclusion"
+id="toc-raisonnement-par-double-inclusion"><span
+class="toc-section-number">4.4</span> Raisonnement par double
+inclusion</a></li>
 <li><a href="#raisonnement-par-récurrence"
 id="toc-raisonnement-par-récurrence"><span
-class="toc-section-number">2.4</span> Raisonnement par
+class="toc-section-number">4.5</span> Raisonnement par
 récurrence</a></li>
 </ul></li>
 </ul>
 </nav>
 <h1 data-number="1" id="ensembles-usuels-de-nombres"><span
 class="header-section-number">1</span> Ensembles usuels de nombres</h1>
-<p>On introduit</p>
+<p>On rappelle les ensembles de nombres utilisés tout au long de l’année
+:</p>
 <ul>
-<li><p>Les entiers naturels <span class="math inline">\(\mathbb{N}:
-0,1,2,3,\ldots\)</span> Pour exclure zéro, on note <span
-class="math inline">\(\mathbb{N}^\star\)</span>.</p></li>
-<li><p>Les entiers relatifs <span
-class="math inline">\(\mathbb{Z}\)</span> : <span
-class="math inline">\(\ldots,-3,-2,-1,0,1,2,3,\ldots\)</span></p></li>
-<li><p>Les nombres rationnels <span
-class="math inline">\(\mathbb{Q}\)</span> : <span
-class="math inline">\(r\)</span> est un nombre rationnel s’il existe
-<span class="math inline">\(p\)</span> entier dans <span
-class="math inline">\(\mathbb{Z}\)</span> et <span
-class="math inline">\(q\)</span> entier dans <span
-class="math inline">\(\mathbb{N}^\star\)</span> tel que <span
-class="math inline">\(r = \frac{p}{q}\)</span></p></li>
-<li><p>Les nombres décimaux <span
-class="math inline">\(\mathbb{D}\)</span> : <span
-class="math inline">\(r\)</span> rationnel décimal s’il existe <span
-class="math inline">\(p\)</span> entier dans <span
-class="math inline">\(\mathbb{Z}\)</span> et <span
-class="math inline">\(n\)</span> entier dans <span
-class="math inline">\(\mathbb{N}\)</span> tel que <span
-class="math inline">\(r = \frac{p}{10^n}\)</span></p>
-<div class="wex">
-<ul>
-<li><p><span class="math inline">\(\frac{1}{4} =
-\frac{25}{10^2}\)</span> est un rationnel décimal.</p></li>
-<li><p><span class="math inline">\(\frac{1}{3}\)</span> n’est pas un
-décimal.</p></li>
+<li><p><span class="math inline">\(\mathbb{N}= \left\{0, 1, 2, 3,
+\ldots\right\}\)</span> : les <strong>entiers naturels</strong>. On note
+<span class="math inline">\(\mathbb{N}^{\star}= \mathbb{N}\setminus
+\left\{0\right\}\)</span>.</p></li>
+<li><p><span class="math inline">\(\mathbb{Z}= \left\{\ldots, -2, -1, 0,
+1, 2, \ldots\right\}\)</span> : les <strong>entiers
+relatifs</strong>.</p></li>
+<li><p><span class="math inline">\(\mathbb{D}= \left\{\dfrac{p}{10^n}
+\;\middle|\; p \in \mathbb{Z},\; n \in \mathbb{N}\right\}\)</span> : les
+<strong>nombres décimaux</strong>.</p></li>
+<li><p><span class="math inline">\(\mathbb{Q}= \left\{\dfrac{p}{q}
+\;\middle|\; p \in \mathbb{Z},\; q \in
+\mathbb{N}^{\star}\right\}\)</span> : les <strong>nombres
+rationnels</strong>.</p></li>
+<li><p><span class="math inline">\(\mathbb{R}\)</span> : les
+<strong>nombres réels</strong> (on note <span
+class="math inline">\(\mathbb{R}^{+}= [0,+\infty[\)</span> et <span
+class="math inline">\(\mathbb{R}^{+\star}=
+]0,+\infty[\)</span>).</p></li>
+<li><p><span class="math inline">\(\mathbb{C}\)</span> : les
+<strong>nombres complexes</strong>.</p></li>
 </ul>
-</div></li>
-<li><p>Les réels <span
-class="math inline">\((\mathbb{R})\)</span></p></li>
-<li><p>Les complexes <span
-class="math inline">\(\mathbb{C}\)</span></p></li>
-</ul>
-<p>Les entiers naturels pairs <span class="math inline">\(2 = 2\times
-1,4 = 2 \times 2,6 = 2\times 3,8=2\times 4, \ldots\)</span> s’écrivent
-<span class="math inline">\(2p\)</span> avec <span
-class="math inline">\(p \in \mathbb{N}^{\star}\)</span> tandis que les
-entiers naturels impairs <span class="math inline">\(1 = 2\times 0+1,3 =
-2 \times 1+1,5 = 2 \times 2+1,7 = 2\times 3+1, \ldots\)</span>
-s’écrivent <span class="math inline">\(2p+1\)</span> avec <span
-class="math inline">\(p \in \mathbb{N}^{\star}\)</span>.</p>
-<div class="wdefi">
-<p>Soit <span class="math inline">\(a\)</span> un élément de <span
-class="math inline">\(\mathbb{R}^+\)</span>, il existe <span
-class="math inline">\(b\)</span> élément de <span
-class="math inline">\(\mathbb{R}^+\)</span> unique tel que <span
-class="math inline">\(b^2 = a\)</span>. On nomme <span
-class="math inline">\(b\)</span>, "la racine carrée de a", notée <span
-class="math inline">\(\sqrt{a}\)</span>.</p>
-<p>Plus généralement, soit <span class="math inline">\(n\)</span> un
-élément de <span class="math inline">\(\mathbb{N}^\star\)</span>, il
-existe un unique élément <span class="math inline">\(c\)</span> de <span
-class="math inline">\(\mathbb{R}^+\)</span> tel que <span
-class="math inline">\(c^n = a\)</span>, on nomme <span
-class="math inline">\(c\)</span> "la racine n-ième de <span
-class="math inline">\(a\)</span>", noté <span
-class="math inline">\(^n\sqrt{a}\)</span>.</p>
-</div>
+<p>On a la chaîne d’inclusions : <span
+class="math inline">\(\mathbb{N}\subset \mathbb{Z}\subset
+\mathbb{D}\subset \mathbb{Q}\subset \mathbb{R}\subset
+\mathbb{C}\)</span>.</p>
 <div class="wrem">
-<p>Nous aurons l’occasion ultérieurement de reprendre cette définition
-plus formellement.</p>
+<p><strong>(Parité)</strong> Un entier <span class="math inline">\(n \in
+\mathbb{Z}\)</span> est <strong>pair</strong> s’il existe <span
+class="math inline">\(k \in \mathbb{Z}\)</span> tel que <span
+class="math inline">\(n = 2k\)</span>, et <strong>impair</strong> s’il
+existe <span class="math inline">\(k \in \mathbb{Z}\)</span> tel que
+<span class="math inline">\(n = 2k+1\)</span>. (Pour <span
+class="math inline">\(n \in \mathbb{N}\)</span>, on prend <span
+class="math inline">\(k \in \mathbb{N}\)</span>.)</p>
 </div>
-<div class="wprop">
-<p>Il n’existe pas de rationnels positifs <span
-class="math inline">\(r\)</span> tel que <span class="math inline">\(r^2
-= 2\)</span> (donc <span class="math inline">\(\sqrt{2}\)</span> n’est
-pas rationnel).</p>
-</div>
-<div class="wproof">
-<p>Dans un chapitre ultérieur.</p>
-</div>
-<h1 data-number="2" id="notions-de-logique"><span
-class="header-section-number">2</span> Notions de logique</h1>
-<h2 data-number="2.1"
-id="utilisation-des-symboles-in-forallexists"><span
-class="header-section-number">2.1</span> Utilisation des symboles :
-<span class="math inline">\(\in, /, \forall,\exists\)</span></h2>
-<ul>
-<li><p>On considère un ensemble <span class="math inline">\(E\)</span>,
-non vide, quelconque. Ecrire "<span class="math inline">\(x \in
-E\)</span>" signifie que <span class="math inline">\(x\)</span> est un
-élément de <span class="math inline">\(E\)</span>.</p>
-<p>Soit <span class="math inline">\(P\)</span> une proposition sur les
-éléments de <span class="math inline">\(E\)</span>, les sous-ensembles
-de <span class="math inline">\(E\)</span> formés des éléments de <span
-class="math inline">\(E\)</span> possédant <span
-class="math inline">\(P\)</span> est noté <span
-class="math inline">\(\{x \in E, \underbrace{/}_{\text{remplace
-&quot;tel que&quot;}} x \text{ possède } P\}\)</span></p>
 <div class="wex">
-<p>Si <span class="math inline">\(E\)</span> est l’ensemble des
-fonctions de <span class="math inline">\(\mathbb{R}\)</span> dans <span
-class="math inline">\(\mathbb{R}\)</span>, le sous-ensemble des
-fonctions de <span class="math inline">\(E\)</span> formé des fonctions
-continues sur <span class="math inline">\(\mathbb{R}\)</span> est noté :
-<span class="math inline">\(\{f \in E / f \text{ est continue sur }
-\mathbb{R}\}\)</span></p>
-</div></li>
-<li><p>Ecrire "<span class="math inline">\(\forall x \in E\)</span>",
-signifie "Quelque soit <span class="math inline">\(x\)</span> élément de
-<span class="math inline">\(E\)</span>" ou "Pour tout <span
-class="math inline">\(x\)</span> élément de <span
-class="math inline">\(E&quot;\)</span>.</p></li>
-<li><p>Ecrire "<span class="math inline">\(\exists x \in E\)</span>",
-signifie "Il existe <span
-class="math inline">\(\underbrace{\text{\textbf{au
-moins}}}_{\text{éventuellement plusieurs}}\)</span> un élément de <span
-class="math inline">\(E\)</span>"</p></li>
+<p><span class="math inline">\(\frac{1}{4} = \frac{25}{10^2} \in
+\mathbb{D}\)</span>, mais <span class="math inline">\(\frac{1}{3} \notin
+\mathbb{D}\)</span> (nous le démontrerons plus loin) et <span
+class="math inline">\(\sqrt{2} \notin \mathbb{Q}\)</span>.</p>
+</div>
+<div class="wdefi">
+<p><strong>(Racine <span class="math inline">\(n\)</span>-ième)</strong>
+Soient <span class="math inline">\(a \in \mathbb{R}^{+}\)</span> et
+<span class="math inline">\(n \in \mathbb{N}^{\star}\)</span>. Il existe
+un <strong>unique</strong> réel <span class="math inline">\(b \in
+\mathbb{R}^{+}\)</span> tel que <span class="math inline">\(b^n =
+a\)</span>. On le note <span class="math inline">\(\sqrt[n]{a}\)</span>
+(et simplement <span class="math inline">\(\sqrt{a}\)</span> pour <span
+class="math inline">\(n=2\)</span>).</p>
+</div>
+<h1 data-number="2"
+id="le-langage-logique-quantificateurs-et-connecteurs"><span
+class="header-section-number">2</span> Le langage logique :
+quantificateurs et connecteurs</h1>
+<h2 data-number="2.1" id="quantificateurs-forall-exists-exists"><span
+class="header-section-number">2.1</span> Quantificateurs : <span
+class="math inline">\(\forall, \exists, \exists!\)</span></h2>
+<p>Soit <span class="math inline">\(E\)</span> un ensemble et <span
+class="math inline">\(P(x)\)</span> une propriété portant sur un élément
+<span class="math inline">\(x \in E\)</span>.</p>
+<ul>
+<li><p><strong>Quantificateur universel (<span
+class="math inline">\(\forall\)</span>)</strong> : « <span
+class="math inline">\(\forall x \in E,\; P(x)\)</span> » signifie « pour
+tout <span class="math inline">\(x\)</span> dans <span
+class="math inline">\(E\)</span>, <span
+class="math inline">\(P(x)\)</span> est vraie ».</p></li>
+<li><p><strong>Quantificateur existentiel (<span
+class="math inline">\(\exists\)</span>)</strong> : « <span
+class="math inline">\(\exists x \in E,\; P(x)\)</span> » signifie « il
+existe <strong>au moins un</strong> <span
+class="math inline">\(x\)</span> dans <span
+class="math inline">\(E\)</span> tel que <span
+class="math inline">\(P(x)\)</span> soit vraie ».</p></li>
+<li><p><strong>Existence et unicité (<span
+class="math inline">\(\exists!\)</span>)</strong> : « <span
+class="math inline">\(\exists! x \in E,\; P(x)\)</span> » signifie « il
+existe un <strong>unique</strong> <span class="math inline">\(x\)</span>
+dans <span class="math inline">\(E\)</span> tel que <span
+class="math inline">\(P(x)\)</span> soit vraie ».</p></li>
 </ul>
+<div class="wrem">
+<p><strong>(Règles d’or)</strong></p>
+<ol>
+<li><p>Les symboles <span class="math inline">\(\forall\)</span> et
+<span class="math inline">\(\exists\)</span> ne sont
+<strong>jamais</strong> des abréviations dans une phrase en français. On
+écrit « Pour tout <span class="math inline">\(x \in
+\mathbb{R}\)</span>... » ou bien une formule entièrement
+symbolique.</p></li>
+<li><p><strong>L’ordre des quantificateurs compte !</strong> « <span
+class="math inline">\(\forall x, \exists y\)</span> » signifie que <span
+class="math inline">\(y\)</span> peut dépendre de <span
+class="math inline">\(x\)</span> (chaque serrure a sa clé). « <span
+class="math inline">\(\exists y, \forall x\)</span> » signifie que le
+même <span class="math inline">\(y\)</span> fonctionne pour tous les
+<span class="math inline">\(x\)</span> (un passe-partout).</p></li>
+</ol>
+</div>
+<h2 data-number="2.2" id="connecteurs-et-négation"><span
+class="header-section-number">2.2</span> Connecteurs et négation</h2>
+<p>Soient <span class="math inline">\(A\)</span> et <span
+class="math inline">\(B\)</span> deux propositions. On note <span
+class="math inline">\(\text{non } A\)</span> la négation de <span
+class="math inline">\(A\)</span>.</p>
+<ul>
+<li><p><strong>Lois de De Morgan</strong> : <span
+class="math display">\[\text{non}(A \text{ et }B) \iff (\text{non } A)
+\text{ ou }(\text{non } B)
+    \qquad \text{ et }\qquad
+    \text{non}(A \text{ ou }B) \iff (\text{non } A) \text{ et
+}(\text{non } B).\]</span></p></li>
+<li><p><strong>Négation d’une proposition quantifiée</strong> : on
+inverse les quantificateurs (<span class="math inline">\(\forall
+\leftrightarrow \exists\)</span>) et on nie la propriété finale : <span
+class="math display">\[\text{non}\left(\forall x \in E,\; P(x)\right)
+\iff \exists x \in E,\; \text{non } P(x)\]</span> <span
+class="math display">\[\text{non}\left(\exists x \in E,\; P(x)\right)
+\iff \forall x \in E,\; \text{non } P(x).\]</span></p></li>
+</ul>
+<div class="wrem">
+<p><strong>(Image mentale)</strong> Pour réfuter « tous les cygnes sont
+blancs » (<span class="math inline">\(\forall\)</span>), il suffit
+d’exhiber <strong>un seul</strong> cygne noir (<span
+class="math inline">\(\exists\)</span> un contre-exemple).</p>
+</div>
 <div class="wexoc">
 <p>Dire si les assertions suivantes sont vraies ou fausses, en
-justifiant.</p>
+justifiant, puis écrire leur négation.</p>
 <ol>
-<li><p><span class="math inline">\(\forall x \in \mathbb{R}^+, \exists y
-\in \mathbb{R}^+ / y^2 = x\)</span>.</p></li>
-<li><p><span class="math inline">\(\forall x \in \mathbb{Q}^+, \exists y
-\in \mathbb{Q}^+ / y^2 = x\)</span>.</p></li>
+<li><p><span class="math inline">\(\forall x \in \mathbb{R}^{+},\;
+\exists y \in \mathbb{R}^{+},\; y^2 = x\)</span>.</p></li>
+<li><p><span class="math inline">\(\forall x \in \mathbb{Q}^+,\; \exists
+y \in \mathbb{Q}^+,\; y^2 = x\)</span>.</p></li>
 <li><p>Soit <span class="math inline">\(E\)</span> l’ensemble des
 fonctions de <span class="math inline">\(\mathbb{R}\)</span> dans <span
-class="math inline">\(\mathbb{R}\)</span> non nulles (la fonction nulle
-étant <span class="math inline">\(g_0 : x \mapsto 0\)</span>) :</p>
+class="math inline">\(\mathbb{R}\)</span> non nulles :</p>
 <ol>
-<li><p><span class="math inline">\(\forall f \in E, \forall x \in
-\mathbb{R}, f(x) \neq 0\)</span>.</p></li>
-<li><p><span class="math inline">\(\forall f \in E, \exists x \in
-\mathbb{R}, f(x) \neq 0\)</span>.</p></li>
-<li><p><span class="math inline">\(\exists x \in \mathbb{R}, \forall f
-\in E, f(x) \neq 0\)</span>.</p></li>
+<li><p><span class="math inline">\(\forall f \in E,\; \exists x \in
+\mathbb{R},\; f(x) \neq 0\)</span>.</p></li>
+<li><p><span class="math inline">\(\exists x \in \mathbb{R},\; \forall f
+\in E,\; f(x) \neq 0\)</span>.</p></li>
 </ol></li>
-<li><p>Soit <span class="math inline">\(f\)</span> une fonction de <span
-class="math inline">\(\mathbb{R}\)</span> dans <span
-class="math inline">\(\mathbb{R}\)</span> :</p>
+<li><p>Soit <span class="math inline">\(f : \mathbb{R}\to
+\mathbb{R}\)</span> :</p>
 <ol>
-<li><p><span class="math inline">\(\forall x \in \mathbb{R}, \left(f(x)
-\geq 0 \text{ ou }f(x) \leq 0\right)\)</span>.</p></li>
-<li><p><span class="math inline">\(\left(\forall x \in \mathbb{R}, f(x)
-\geq 0\right) \text{ ou }\left(\forall x \in \mathbb{R}, f(x) \leq
-0\right)\)</span>.</p></li>
+<li><p><span class="math inline">\(\forall x \in \mathbb{R},\;
+\left(f(x) \geq 0 \text{ ou }f(x) \leq 0\right)\)</span>.</p></li>
+<li><p><span class="math inline">\(\left(\forall x \in \mathbb{R},\;
+f(x) \geq 0\right) \text{ ou }\left(\forall x \in \mathbb{R},\; f(x)
+\leq 0\right)\)</span>.</p></li>
 </ol></li>
 </ol>
 <details><summary>Corrigé</summary>
 <ol>
 <li><p><strong>VRAI</strong> : tout réel positif possède une racine
-carrée dans <span class="math inline">\(\mathbb{R}^+\)</span>.</p></li>
-<li><p><strong>FAUX</strong> : pour <span class="math inline">\(x = 2
-\in \mathbb{Q}^+\)</span>, il n’existe pas de <span
-class="math inline">\(y \in \mathbb{Q}^+\)</span> tel que <span
-class="math inline">\(y^2 = 2\)</span> (car <span
-class="math inline">\(\sqrt{2} \notin \mathbb{Q}\)</span>).</p></li>
+carrée dans <span class="math inline">\(\mathbb{R}^{+}\)</span>.<br />
+Négation : <span class="math inline">\(\exists x \in \mathbb{R}^{+},\;
+\forall y \in \mathbb{R}^{+},\; y^2 \neq x\)</span>.</p></li>
+<li><p><strong>FAUX</strong> : contre-exemple <span
+class="math inline">\(x = 2 \in \mathbb{Q}^+\)</span> (car <span
+class="math inline">\(\sqrt{2} \notin \mathbb{Q}\)</span>).<br />
+Négation : <span class="math inline">\(\exists x \in \mathbb{Q}^+,\;
+\forall y \in \mathbb{Q}^+,\; y^2 \neq x\)</span>.</p></li>
 <li><ol>
-<li><p><strong>FAUX</strong> : la fonction <span class="math inline">\(h
-: x \mapsto x\)</span> appartient à <span
-class="math inline">\(E\)</span> (elle n’est pas nulle) mais <span
-class="math inline">\(h(0) = 0\)</span>.</p></li>
 <li><p><strong>VRAI</strong> : par définition, une fonction non nulle ne
-s’annule pas partout. (Ici <span class="math inline">\(x\)</span> dépend
-de <span class="math inline">\(f\)</span> ; on pourrait le noter <span
-class="math inline">\(x_f\)</span>.)</p></li>
-<li><p><strong>FAUX</strong> : si un tel <span class="math inline">\(x_0
-\in \mathbb{R}\)</span> existait, il devrait convenir pour <span
-class="math inline">\(h_1 : x \mapsto x\)</span> et <span
-class="math inline">\(h_2 : x \mapsto x-1\)</span> (qui sont dans <span
-class="math inline">\(E\)</span>), ou encore pour <span
-class="math inline">\(h : x \mapsto x-x_0 \in E\)</span>, ce qui est
-impossible car <span class="math inline">\(h(x_0) = 0\)</span>.</p></li>
+s’annule pas partout (<span class="math inline">\(x\)</span> dépend de
+<span class="math inline">\(f\)</span>).<br />
+Négation : <span class="math inline">\(\exists f \in E,\; \forall x \in
+\mathbb{R},\; f(x) = 0\)</span>.</p></li>
+<li><p><strong>FAUX</strong> : aucun réel <span
+class="math inline">\(x_0\)</span> ne convient pour toutes les fonctions
+de <span class="math inline">\(E\)</span> (il suffit de prendre <span
+class="math inline">\(h : x \mapsto x - x_0 \in E\)</span>, qui s’annule
+en <span class="math inline">\(x_0\)</span>).<br />
+Négation : <span class="math inline">\(\forall x \in \mathbb{R},\;
+\exists f \in E,\; f(x) = 0\)</span>.</p></li>
 </ol></li>
 <li><ol>
-<li><p><strong>VRAI</strong> : pour tout <span class="math inline">\(x
-\in \mathbb{R}\)</span>, le réel <span
-class="math inline">\(f(x)\)</span> est soit positif, soit
+<li><p><strong>VRAI</strong> : tout réel est positif ou
 négatif.</p></li>
-<li><p><strong>FAUX</strong> en général : cela signifierait que <span
+<li><p><strong>FAUX</strong> en général : cela signifie que <span
 class="math inline">\(f\)</span> est de signe constant sur <span
-class="math inline">\(\mathbb{R}\)</span>, ce qui est faux par exemple
-pour <span class="math inline">\(f : x \mapsto x\)</span>.</p></li>
+class="math inline">\(\mathbb{R}\)</span> (faux pour <span
+class="math inline">\(f : x \mapsto x\)</span>).</p></li>
 </ol></li>
 </ol>
 </details>
 </div>
-<h2 data-number="2.2" id="implication-equivalence-rightarrow-iff"><span
-class="header-section-number">2.2</span> Implication-Equivalence : <span
-class="math inline">\(\Rightarrow, \iff\)</span></h2>
-<p>Soient <span class="math inline">\(A,B\)</span> deux énoncés,</p>
-<p>"<span class="math inline">\(A\)</span> implique <span
-class="math inline">\(B\)</span>" s’écrit "<span class="math inline">\(A
-\Rightarrow B\)</span>" ce qui signifie que dès que <span
-class="math inline">\(A\)</span> est vrai, <span
-class="math inline">\(B\)</span> l’est nécessairement aussi.</p>
-<p><span class="math inline">\(A\)</span> et <span
-class="math inline">\(B\)</span> sont équivalents si <span
-class="math inline">\(A \Rightarrow B\)</span> et <span
-class="math inline">\(B \Rightarrow A\)</span> et s’écrit "<span
-class="math inline">\(A \iff B\)</span>".</p>
-<div class="wprop">
-<p><strong>(Raisonnement par contraposition)</strong> Pour montrer <span
-class="math inline">\(A \Rightarrow B\)</span>, il suffit de montrer que
-non <span class="math inline">\(B \Rightarrow\)</span> non <span
-class="math inline">\(A\)</span>.</p>
-</div>
-<div class="wproof">
-<p>En ayant montrer que non <span class="math inline">\(B
-\Rightarrow\)</span> non <span class="math inline">\(A\)</span>, on
-cherche à en déduire <span class="math inline">\(A \Rightarrow
-B\)</span>, ou encore "si <span class="math inline">\(A\)</span> est
-vrai alors <span class="math inline">\(B\)</span> est vrai".</p>
-<p>Par l’absurde, si <span class="math inline">\(A\)</span> est vrai et
-<span class="math inline">\(B\)</span> est faux.</p>
-<p>On a alors non <span class="math inline">\(B\)</span> qui est
-vrai.</p>
-<p>Donc par non <span class="math inline">\(B \Rightarrow\)</span> non
-<span class="math inline">\(A\)</span>, non <span
-class="math inline">\(A\)</span> est vrai donc <span
-class="math inline">\(A\)</span> est faux : Contradiction.</p>
-</div>
-<div class="wexoc">
-<p>Dans chacun des cas suivants, déterminer si l’on a <span
-class="math inline">\(A \Rightarrow B\)</span>, <span
-class="math inline">\(B \Rightarrow A\)</span>, ou <span
-class="math inline">\(A \iff B\)</span> :</p>
-<ol>
-<li><p>Soit <span class="math inline">\(n \in \mathbb{N}\)</span>. <span
-class="math inline">\(A\)</span> : « <span
-class="math inline">\(n^2\)</span> est pair » et <span
-class="math inline">\(B\)</span> : « <span
-class="math inline">\(n\)</span> est pair ».</p></li>
-<li><p>Soit <span class="math inline">\(x \in \mathbb{Q}\)</span>. <span
-class="math inline">\(A\)</span> : « <span class="math inline">\(\exists
-y \in \mathbb{Q}/ x = y^2\)</span> » et <span
-class="math inline">\(B\)</span> : « <span class="math inline">\(x \in
-\mathbb{Q}^+\)</span> ».</p></li>
-<li><p>Soient <span class="math inline">\(f,g\)</span> deux fonctions
-continues de <span class="math inline">\([0,1]\)</span> dans <span
-class="math inline">\(\mathbb{R}\)</span>. <span
-class="math inline">\(A\)</span> : « <span
-class="math inline">\(\int_0^1 f(x)dx \leq \int_0^1 g(x)dx\)</span> » et
-<span class="math inline">\(B\)</span> : « <span
-class="math inline">\(\forall x \in [0,1], f(x) \leq g(x)\)</span>
-».</p></li>
-<li><p>Soit <span class="math inline">\(a \in \mathbb{R}\)</span>. <span
-class="math inline">\(A\)</span> : « <span
-class="math inline">\(\left|a\right| \leq 1\)</span> » et <span
-class="math inline">\(B\)</span> : « l’équation <span
-class="math inline">\(\sin x = a\)</span> possède une solution dans
-<span class="math inline">\(\mathbb{R}\)</span> ».</p></li>
-</ol>
-<details><summary>Corrigé</summary>
-<ol>
-<li><p>On a <span class="math inline">\(A \iff B\)</span>.</p>
-<ul>
-<li><p><span class="math inline">\(B \Rightarrow A\)</span> : si <span
-class="math inline">\(n\)</span> est pair, il existe <span
-class="math inline">\(q \in \mathbb{N}\)</span> tel que <span
-class="math inline">\(n = 2q\)</span>, d’où <span
-class="math inline">\(n^2 = 4q^2 = 2(2q^2)\)</span> est pair.</p></li>
-<li><p><span class="math inline">\(A \Rightarrow B\)</span> : raisonnons
-par contraposition et montrons que <span class="math inline">\(\text{non
-} B \Rightarrow \text{non } A\)</span>. Si <span
-class="math inline">\(n\)</span> est impair, il existe <span
-class="math inline">\(q \in \mathbb{N}\)</span> tel que <span
-class="math inline">\(n = 2q+1\)</span>, alors <span
-class="math inline">\(n^2 = (2q+1)^2 = 2(2q^2+2q)+1\)</span> est
-impair.</p></li>
-</ul></li>
-<li><p>On a <span class="math inline">\(A \Rightarrow B\)</span> (un
-carré de rationnel est un rationnel positif), mais <span
-class="math inline">\(B \Rightarrow A\)</span> est <strong>FAUX</strong>
-(pour <span class="math inline">\(x = 2 \in \mathbb{Q}^+\)</span>, il
-n’existe pas de <span class="math inline">\(y \in \mathbb{Q}\)</span>
-tel que <span class="math inline">\(y^2 = 2\)</span>).</p></li>
-<li><p>On a <span class="math inline">\(B \Rightarrow A\)</span> (par
-croissance de l’intégrale), mais <span class="math inline">\(A
-\Rightarrow B\)</span> est <strong>FAUX</strong> en général (par exemple
-<span class="math inline">\(f(x) = x\)</span> et <span
-class="math inline">\(g(x) = \frac{1}{2}\)</span> vérifient <span
-class="math inline">\(\int_0^1 f(x)dx = \frac{1}{2} = \int_0^1
-g(x)dx\)</span>, pourtant <span class="math inline">\(f(1) &gt;
-g(1)\)</span>).</p></li>
-<li><p>On a <span class="math inline">\(A \iff B\)</span> (car l’image
-de <span class="math inline">\(\mathbb{R}\)</span> par la fonction <span
-class="math inline">\(\sin\)</span> est <span
-class="math inline">\([-1,1]\)</span>).</p></li>
-</ol>
-</details>
-</div>
-<h2 data-number="2.3" id="condition-nécessaire-suffisante"><span
-class="header-section-number">2.3</span> Condition nécessaire,
-suffisante</h2>
+<h1 data-number="3" id="implication-équivalence-cn-et-cs"><span
+class="header-section-number">3</span> Implication, équivalence, CN et
+CS</h1>
+<h2 data-number="3.1" id="implication-et-équivalence"><span
+class="header-section-number">3.1</span> Implication et équivalence</h2>
 <p>Soient <span class="math inline">\(A\)</span> et <span
-class="math inline">\(B\)</span> deux énoncés,</p>
+class="math inline">\(B\)</span> deux énoncés.</p>
+<ul>
+<li><p><strong>Implication</strong> (<span class="math inline">\(A
+\Rightarrow B\)</span>) : « si <span class="math inline">\(A\)</span>
+est vrai, alors <span class="math inline">\(B\)</span> est vrai ».<br />
+<em>Attention</em> : si <span class="math inline">\(A\)</span> est faux,
+<span class="math inline">\(A \Rightarrow B\)</span> est toujours vraie
+(du faux, on peut tout déduire).</p></li>
+<li><p><strong>Négation d’une implication</strong> : <span
+class="math display">\[\text{non}(A \Rightarrow B) \iff \left(A \text{
+et }\text{non } B\right).\]</span> (Pour montrer que <span
+class="math inline">\(A \Rightarrow B\)</span> est fausse, on exhibe un
+cas où <span class="math inline">\(A\)</span> est vrai mais <span
+class="math inline">\(B\)</span> est faux.)</p></li>
+<li><p><strong>Réciproque</strong> de <span class="math inline">\(A
+\Rightarrow B\)</span> : c’est <span class="math inline">\(B \Rightarrow
+A\)</span>.</p></li>
+<li><p><strong>Équivalence</strong> (<span class="math inline">\(A \iff
+B\)</span>) : signifie <span class="math inline">\((A \Rightarrow B)
+\text{ et }(B \Rightarrow A)\)</span>.</p></li>
+</ul>
+<h2 data-number="3.2"
+id="condition-nécessaire-cn-et-condition-suffisante-cs"><span
+class="header-section-number">3.2</span> Condition nécessaire (CN) et
+condition suffisante (CS)</h2>
+<p>Lorsque <span class="math inline">\(A \Rightarrow B\)</span> est
+vraie :</p>
 <ul>
 <li><p><span class="math inline">\(B\)</span> est une <strong>condition
-nécessaire</strong> pour avoir <span class="math inline">\(A\)</span> si
-<span class="math inline">\(A \Rightarrow B\)</span></p></li>
+nécessaire</strong> (CN) pour <span class="math inline">\(A\)</span> :
+<em>il faut</em> que <span class="math inline">\(B\)</span> soit vrai
+pour espérer avoir <span class="math inline">\(A\)</span>.</p></li>
 <li><p><span class="math inline">\(A\)</span> est une <strong>condition
-suffisante</strong> pour avoir <span class="math inline">\(B\)</span> si
-<span class="math inline">\(A \Rightarrow B\)</span></p></li>
-<li><p><span class="math inline">\(B\)</span> est une <strong>condition
-nécessaire et nécessaire</strong> pour avoir <span
-class="math inline">\(A\)</span> si <span class="math inline">\(A \iff
-B\)</span></p></li>
+suffisante</strong> (CS) pour <span class="math inline">\(B\)</span> :
+<em>il suffit</em> d’avoir <span class="math inline">\(A\)</span> pour
+être sûr d’avoir <span class="math inline">\(B\)</span>.</p></li>
+</ul>
+<p>Lorsque <span class="math inline">\(A \iff B\)</span>, <span
+class="math inline">\(A\)</span> est une <strong>condition nécessaire et
+suffisante</strong> (CNS) pour <span class="math inline">\(B\)</span> («
+<span class="math inline">\(A\)</span> si et seulement si <span
+class="math inline">\(B\)</span> »).</p>
+<div class="wex">
+<p><strong>(Image mentale : la pluie et les nuages)</strong> « Il pleut
+» <span class="math inline">\(\Rightarrow\)</span> « Il y a des nuages
+».</p>
+<ul>
+<li><p>Avoir des nuages est <strong>nécessaire</strong> pour qu’il
+pleuve (pas de nuage <span class="math inline">\(\Rightarrow\)</span>
+pas de pluie).</p></li>
+<li><p>Qu’il pleuve est <strong>suffisant</strong> pour affirmer qu’il y
+a des nuages.</p></li>
+<li><p>En revanche, avoir des nuages ne <em>suffit</em> pas pour qu’il
+pleuve : la réciproque est fausse.</p></li>
+</ul>
+</div>
+<div class="wex">
+<p><strong>(En analyse)</strong> Pour <span class="math inline">\(f :
+\mathbb{R}\to \mathbb{R}\)</span>, « <span
+class="math inline">\(f\)</span> dérivable » <span
+class="math inline">\(\Rightarrow\)</span> « <span
+class="math inline">\(f\)</span> continue ». La dérivabilité est une CS
+de continuité ; la continuité est une CN de dérivabilité (mais pas une
+CS, voir <span class="math inline">\(x \mapsto
+\left|x\right|\)</span>).</p>
+</div>
+<h1 data-number="4" id="les-grands-modes-de-raisonnement"><span
+class="header-section-number">4</span> Les grands modes de
+raisonnement</h1>
+<h2 data-number="4.1"
+id="raisonnement-direct-et-disjonction-des-cas"><span
+class="header-section-number">4.1</span> Raisonnement direct et
+disjonction des cas</h2>
+<ul>
+<li><p><strong>Raisonnement direct</strong> : pour montrer <span
+class="math inline">\(A \Rightarrow B\)</span>, on suppose <span
+class="math inline">\(A\)</span> vrai et on enchaîne des déductions
+jusqu’à obtenir <span class="math inline">\(B\)</span>.</p></li>
+<li><p><strong>Disjonction des cas</strong> : pour montrer <span
+class="math inline">\(P(x)\)</span> pour tout <span
+class="math inline">\(x \in E\)</span>, on découpe <span
+class="math inline">\(E\)</span> en plusieurs cas qui recouvrent tout
+<span class="math inline">\(E\)</span> (ex. <span
+class="math inline">\(n\)</span> pair / <span
+class="math inline">\(n\)</span> impair, ou <span
+class="math inline">\(x \geq 0\)</span> / <span class="math inline">\(x
+&lt; 0\)</span>) et on prouve <span class="math inline">\(P(x)\)</span>
+dans chaque cas.</p></li>
 </ul>
 <div class="wex">
-<p>Soit <span class="math inline">\(f\)</span> fonction de <span
-class="math inline">\(\mathbb{R}\)</span> dans <span
-class="math inline">\(\mathbb{R}\)</span>,<br />
-<span class="math inline">\(A : f\)</span> est continue sur <span
-class="math inline">\(\mathbb{R}\)</span><br />
-<span class="math inline">\(B : f\)</span> est dérivable sur <span
-class="math inline">\(\mathbb{R}\)</span><br />
-<span class="math inline">\(B \Rightarrow A\)</span> : <span
-class="math inline">\(B\)</span> est une condition suffisante pour avoir
-<span class="math inline">\(A\)</span><br />
-Mais <span class="math inline">\(B\)</span> n’est pas une condition
-nécessaire pour avoir <span class="math inline">\(A\)</span>.</p>
+<p>Pour tout <span class="math inline">\(n \in \mathbb{N}\)</span>,
+<span class="math inline">\(n(n+1)\)</span> est pair.</p>
+<ul>
+<li><p><em>Cas 1 : <span class="math inline">\(n\)</span> pair</em>
+(<span class="math inline">\(n=2k\)</span>). Alors <span
+class="math inline">\(n(n+1) = 2\left(k(2k+1)\right)\)</span> est
+pair.</p></li>
+<li><p><em>Cas 2 : <span class="math inline">\(n\)</span> impair</em>
+(<span class="math inline">\(n=2k+1\)</span>). Alors <span
+class="math inline">\(n+1 = 2(k+1)\)</span>, donc <span
+class="math inline">\(n(n+1) = 2\left((2k+1)(k+1)\right)\)</span> est
+pair.</p></li>
+</ul>
 </div>
-<h2 data-number="2.4" id="raisonnement-par-récurrence"><span
-class="header-section-number">2.4</span> Raisonnement par
+<h2 data-number="4.2"
+id="contraposition-et-raisonnement-par-labsurde"><span
+class="header-section-number">4.2</span> Contraposition et raisonnement
+par l’absurde</h2>
+<div class="wprop">
+<p><strong>(Contraposition)</strong> L’implication <span
+class="math inline">\(A \Rightarrow B\)</span> est équivalente à sa
+<strong>contraposée</strong> : <span class="math inline">\((\text{non }
+B) \Rightarrow (\text{non } A)\)</span>.</p>
+</div>
+<div class="wrem">
+<p><strong>(Quand l’utiliser ?)</strong> Quand l’hypothèse <span
+class="math inline">\(A\)</span> est difficile à manipuler directement
+(ex. <span class="math inline">\(n^2\)</span> pair), alors que <span
+class="math inline">\(\text{non } B\)</span> est très simple à écrire
+(ex. <span class="math inline">\(n\)</span> impair).</p>
+</div>
+<div class="wex">
+<p>Montrons que pour <span class="math inline">\(n \in
+\mathbb{N}\)</span>, « <span class="math inline">\(n^2\)</span> pair
+<span class="math inline">\(\Rightarrow\)</span> <span
+class="math inline">\(n\)</span> pair ».<br />
+Par contraposition : si <span class="math inline">\(n\)</span> est
+impair, <span class="math inline">\(n = 2k+1\)</span> avec <span
+class="math inline">\(k \in \mathbb{N}\)</span>, donc <span
+class="math inline">\(n^2 = 2(2k^2+2k)+1\)</span> est impair.</p>
+</div>
+<div class="wprop">
+<p><strong>(Raisonnement par l’absurde)</strong> Pour démontrer qu’une
+proposition <span class="math inline">\(P\)</span> est vraie, on suppose
+<span class="math inline">\(\text{non } P\)</span> vraie et on en déduit
+une contradiction (du type <span class="math inline">\(Q \text{ et
+}\text{non } Q\)</span>).</p>
+</div>
+<div class="wex">
+<p><strong>(Irrationalité de <span
+class="math inline">\(\sqrt{2}\)</span>)</strong> Montrons par l’absurde
+que <span class="math inline">\(\sqrt{2} \notin
+\mathbb{Q}\)</span>.<br />
+Supposons <span class="math inline">\(\sqrt{2} = \frac{p}{q}\)</span>
+avec <span class="math inline">\(p \in \mathbb{N}\)</span>, <span
+class="math inline">\(q \in \mathbb{N}^{\star}\)</span> et la fraction
+<strong>irréductible</strong>. Alors <span class="math inline">\(p^2 =
+2q^2\)</span>, donc <span class="math inline">\(p^2\)</span> est pair,
+d’où <span class="math inline">\(p\)</span> est pair (d’après l’exemple
+précédent) : <span class="math inline">\(p = 2p&#39;\)</span>. On
+obtient <span class="math inline">\(4p&#39;^2 = 2q^2\)</span>, soit
+<span class="math inline">\(q^2 = 2p&#39;^2\)</span>, donc <span
+class="math inline">\(q\)</span> est aussi pair. La fraction <span
+class="math inline">\(\frac{p}{q}\)</span> est simplifiable par <span
+class="math inline">\(2\)</span> : <strong>contradiction</strong>. Donc
+<span class="math inline">\(\sqrt{2} \notin \mathbb{Q}\)</span>.</p>
+</div>
+<h2 data-number="4.3"
+id="analyse-synthèse-unicité-si-existence-puis-existence"><span
+class="header-section-number">4.3</span> Analyse-Synthèse : « Unicité si
+existence » puis « Existence »</h2>
+<p>C’est l’un des raisonnements les plus puissants de la prépa. Il sert
+à <strong>trouver</strong> tous les objets vérifiant une propriété, ou à
+démontrer un théorème d’<strong>existence et unicité</strong> (<span
+class="math inline">\(\exists!\)</span>).</p>
+<div class="wrem">
+<p><strong>(Image mentale : l’enquête policière)</strong> On cherche le
+(ou les) coupable(s) d’un problème.</p>
+<ol>
+<li><p><strong>Analyse (Condition Nécessaire — Portrait-robot)</strong>
+: on suppose qu’une solution <span class="math inline">\(x\)</span>
+<em>existe</em>. En exploitant les indices (les hypothèses), on
+restreint la liste des suspects.<br />
+<span class="math inline">\(\longrightarrow\)</span> Si l’analyse ne
+laisse qu’un seul suspect <span class="math inline">\(x_0\)</span>, on a
+déjà prouvé l’<strong>unicité si existence</strong> !</p></li>
+<li><p><strong>Synthèse (Condition Suffisante — Vérification)</strong> :
+un suspect n’est pas forcément coupable ! On injecte chaque candidat
+trouvé dans le problème initial pour vérifier s’il convient
+vraiment.<br />
+<span class="math inline">\(\longrightarrow\)</span> Si le suspect <span
+class="math inline">\(x_0\)</span> convient, on a prouvé
+l’<strong>existence</strong>. Bilan : <strong>existence et
+unicité</strong>.</p></li>
+</ol>
+</div>
+<div class="wex">
+<p><strong>(Résolution d’une équation : <span
+class="math inline">\(\sqrt{x+2} = x\)</span> dans <span
+class="math inline">\(\mathbb{R}\)</span>)</strong></p>
+<ul>
+<li><p><strong>Analyse :</strong> Soit <span class="math inline">\(x \in
+\mathbb{R}\)</span> une solution. Nécessairement <span
+class="math inline">\(x+2 \geq 0\)</span> et <span
+class="math inline">\(x = \sqrt{x+2} \geq 0\)</span>. En élevant au
+carré, on obtient <span class="math inline">\(x^2 = x+2\)</span>, soit
+<span class="math inline">\(x^2 - x - 2 = 0\)</span>, dont les racines
+sont <span class="math inline">\(-1\)</span> et <span
+class="math inline">\(2\)</span>. Comme <span class="math inline">\(x
+\geq 0\)</span>, le seul candidat possible est <span
+class="math inline">\(x = 2\)</span>.</p></li>
+<li><p><strong>Synthèse :</strong> On vérifie pour <span
+class="math inline">\(x = 2\)</span> : <span
+class="math inline">\(\sqrt{2+2} = \sqrt{4} = 2\)</span>. Le candidat
+convient !</p></li>
+<li><p><strong>Conclusion :</strong> L’équation admet une unique
+solution dans <span class="math inline">\(\mathbb{R}\)</span>, qui est
+<span class="math inline">\(2\)</span>.</p></li>
+</ul>
+</div>
+<div class="wex">
+<p><strong>(Un grand classique de MPSI : décomposition pair +
+impair)</strong> Montrons que toute fonction <span
+class="math inline">\(f : \mathbb{R}\to \mathbb{R}\)</span> s’écrit de
+manière <strong>unique</strong> sous la forme <span
+class="math inline">\(f = p + i\)</span>, où <span
+class="math inline">\(p\)</span> est paire et <span
+class="math inline">\(i\)</span> est impaire.</p>
+<ul>
+<li><p><strong>Analyse (unicité si existence) :</strong> Supposons qu’il
+existe <span class="math inline">\(p\)</span> paire et <span
+class="math inline">\(i\)</span> impaire telles que <span
+class="math inline">\(f = p + i\)</span>. Alors, pour tout <span
+class="math inline">\(x \in \mathbb{R}\)</span> : <span
+class="math display">\[\begin{cases}
+            f(x) = p(x) + i(x) \\
+            f(-x) = p(-x) + i(-x) = p(x) - i(x).
+        \end{cases}\]</span> En additionnant puis en soustrayant ces
+deux égalités, on obtient nécessairement : <span
+class="math display">\[\forall x \in \mathbb{R}, \quad p(x) = \frac{f(x)
++ f(-x)}{2} \quad \text{ et }\quad i(x) = \frac{f(x) -
+f(-x)}{2}.\]</span> S’il existe une décomposition, elle est donc
+<strong>unique</strong>.</p></li>
+<li><p><strong>Synthèse (existence) :</strong> On pose <span
+class="math inline">\(p(x) = \frac{f(x)+f(-x)}{2}\)</span> et <span
+class="math inline">\(i(x) = \frac{f(x)-f(-x)}{2}\)</span> pour tout
+<span class="math inline">\(x \in \mathbb{R}\)</span>. On vérifie
+immédiatement que :</p>
+<ol>
+<li><p><span class="math inline">\(p(-x) = p(x)\)</span> (<span
+class="math inline">\(p\)</span> est paire) ;</p></li>
+<li><p><span class="math inline">\(i(-x) = -i(x)\)</span> (<span
+class="math inline">\(i\)</span> est impaire) ;</p></li>
+<li><p><span class="math inline">\(p(x) + i(x) = f(x)\)</span> (donc
+<span class="math inline">\(f = p+i\)</span>).</p></li>
+</ol></li>
+<li><p><strong>Conclusion :</strong> Le couple <span
+class="math inline">\((p, i)\)</span> existe et est unique.</p></li>
+</ul>
+</div>
+<div class="wexoc">
+<p>Déterminer toutes les fonctions <span class="math inline">\(f :
+\mathbb{R}\to \mathbb{R}\)</span> telles que : <span
+class="math display">\[\forall (x,y) \in \mathbb{R}^2, \quad f(x+y) =
+f(x) + y.\]</span></p>
+<details><summary>Corrigé</summary>
+<p>Procédons par analyse-synthèse.</p>
+<ul>
+<li><p><strong>Analyse :</strong> Soit <span
+class="math inline">\(f\)</span> une solution. En posant <span
+class="math inline">\(x = 0\)</span>, on obtient pour tout <span
+class="math inline">\(y \in \mathbb{R}\)</span> : <span
+class="math display">\[f(y) = f(0) + y.\]</span> Ainsi, il existe
+nécessairement une constante <span class="math inline">\(c \in
+\mathbb{R}\)</span> (ici <span class="math inline">\(c = f(0)\)</span>)
+telle que <span class="math inline">\(\forall x \in \mathbb{R},\; f(x) =
+x + c\)</span>.</p></li>
+<li><p><strong>Synthèse :</strong> Soit <span class="math inline">\(c
+\in \mathbb{R}\)</span> et <span class="math inline">\(f : x \mapsto x +
+c\)</span>. Pour tous <span class="math inline">\((x,y) \in
+\mathbb{R}^2\)</span>, on a <span class="math inline">\(f(x+y) = x+y+c =
+(x+c)+y = f(x)+y\)</span>. Toutes ces fonctions conviennent.</p></li>
+<li><p><strong>Conclusion :</strong> Les solutions sont exactement les
+fonctions de la forme <span class="math inline">\(x \mapsto x +
+c\)</span> avec <span class="math inline">\(c \in
+\mathbb{R}\)</span>.</p></li>
+</ul>
+</details>
+</div>
+<h2 data-number="4.4" id="raisonnement-par-double-inclusion"><span
+class="header-section-number">4.4</span> Raisonnement par double
+inclusion</h2>
+<p>Pour montrer que deux ensembles <span
+class="math inline">\(A\)</span> et <span
+class="math inline">\(B\)</span> sont <strong>égaux</strong> (<span
+class="math inline">\(A = B\)</span>), on procède très souvent en deux
+temps : <span class="math display">\[A = B \iff (A \subset B \text{ et
+}B \subset A).\]</span> Concrètement :</p>
+<ol>
+<li><p><strong>Inclusion <span class="math inline">\(A \subset
+B\)</span></strong> : on prend un élément quelconque <span
+class="math inline">\(x \in A\)</span> et on montre que <span
+class="math inline">\(x \in B\)</span>.</p></li>
+<li><p><strong>Inclusion <span class="math inline">\(B \subset
+A\)</span></strong> : on prend un élément quelconque <span
+class="math inline">\(x \in B\)</span> et on montre que <span
+class="math inline">\(x \in A\)</span>.</p></li>
+</ol>
+<div class="wrem">
+<p><strong>(Lien avec la logique)</strong> La double inclusion est la
+traduction ensembliste de la <strong>double implication</strong> (<span
+class="math inline">\(P \iff Q\)</span>). Elle est aussi au cœur de
+l’analyse-synthèse : l’analyse montre <span
+class="math inline">\(\mathcal{S}\subset \mathcal{C}\)</span> (toute
+solution est parmi nos candidats) et la synthèse montre <span
+class="math inline">\(\mathcal{C} \subset \mathcal{S}\)</span> (chaque
+candidat est bien solution).</p>
+</div>
+<div class="wex">
+<p>Notons <span class="math inline">\(2\mathbb{Z}= \left\{2k \mid k \in
+\mathbb{Z}\right\}\)</span>, <span class="math inline">\(3\mathbb{Z}=
+\left\{3k \mid k \in \mathbb{Z}\right\}\)</span> et <span
+class="math inline">\(6\mathbb{Z}= \left\{6k \mid k \in
+\mathbb{Z}\right\}\)</span>. Montrons par double inclusion que <span
+class="math inline">\(6\mathbb{Z}= 2\mathbb{Z}\cap
+3\mathbb{Z}\)</span>.</p>
+<ul>
+<li><p><strong>(<span class="math inline">\(\subset\)</span>)</strong>
+Soit <span class="math inline">\(n \in 6\mathbb{Z}\)</span>. Il existe
+<span class="math inline">\(k \in \mathbb{Z}\)</span> tel que <span
+class="math inline">\(n = 6k\)</span>. Alors <span
+class="math inline">\(n = 2(3k) \in 2\mathbb{Z}\)</span> et <span
+class="math inline">\(n = 3(2k) \in 3\mathbb{Z}\)</span>, donc <span
+class="math inline">\(n \in 2\mathbb{Z}\cap
+3\mathbb{Z}\)</span>.</p></li>
+<li><p><strong>(<span class="math inline">\(\supset\)</span>)</strong>
+Soit <span class="math inline">\(n \in 2\mathbb{Z}\cap
+3\mathbb{Z}\)</span>. Il existe <span class="math inline">\(p, q \in
+\mathbb{Z}\)</span> tels que <span class="math inline">\(n = 2p\)</span>
+et <span class="math inline">\(n = 3q\)</span>. Alors : <span
+class="math display">\[n = 3n - 2n = 3(2p) - 2(3q) = 6(p-q) \in
+6\mathbb{Z}.\]</span></p></li>
+<li><p><strong>Conclusion :</strong> Par double inclusion, <span
+class="math inline">\(6\mathbb{Z}= 2\mathbb{Z}\cap
+3\mathbb{Z}\)</span>.</p></li>
+</ul>
+</div>
+<h2 data-number="4.5" id="raisonnement-par-récurrence"><span
+class="header-section-number">4.5</span> Raisonnement par
 récurrence</h2>
-<p>On considère <span class="math inline">\(A(n)\)</span> énoncé
-dépendant d’un entier <span class="math inline">\(n\)</span></p>
-<p>On suppose <span class="math inline">\(A(n_0)\)</span> vrai et si
-"<span class="math inline">\(A(n)\)</span> est vrai pour <span
-class="math inline">\(n\)</span> donné alors <span
-class="math inline">\(A(n+1)\)</span> est vrai" ie "<span
-class="math inline">\(A(n)\text{ vrai }\Rightarrow A(n+1)\)</span>".</p>
-<p>Alors <span class="math inline">\(A(n)\)</span> est vrai pour tout
-entier <span class="math inline">\(n \geq n_0\)</span>.</p>
-<p>L’hypothèse "<span class="math inline">\(A(n)\)</span> est vrai pour
-<span class="math inline">\(n\)</span> donné" est appelée l’hypothèse de
-récurrence.</p>
+<p>Pour démontrer une propriété <span
+class="math inline">\(\mathscr{P}(n)\)</span> pour tout entier <span
+class="math inline">\(n \geq n_0\)</span>, on utilise l’image d’une
+<strong>file infinie de dominos</strong> :</p>
+<ol>
+<li><p><strong>Initialisation</strong> : on fait tomber le premier
+domino (<span class="math inline">\(\mathscr{P}(n_0)\)</span> est
+vraie).</p></li>
+<li><p><strong>Hérédité</strong> : on montre que la chute d’un domino
+entraîne celle du suivant.</p></li>
+<li><p><strong>Conclusion</strong> : tous les dominos tombent (<span
+class="math inline">\(\forall n \geq n_0,\; \mathscr{P}(n)\)</span> est
+vraie).</p></li>
+</ol>
+<p>Selon le problème, on distingue trois variantes pour l’hérédité :</p>
+<ul>
+<li><p><strong>Récurrence simple</strong> : on suppose <span
+class="math inline">\(\mathscr{P}(n)\)</span> vraie et on montre <span
+class="math inline">\(\mathscr{P}(n+1)\)</span>.</p></li>
+<li><p><strong>Récurrence double (à deux pas)</strong> : on initialise à
+<span class="math inline">\(n_0\)</span> <strong>et</strong> <span
+class="math inline">\(n_0+1\)</span>, puis on suppose <span
+class="math inline">\(\mathscr{P}(n)\)</span> et <span
+class="math inline">\(\mathscr{P}(n+1)\)</span> vraies pour montrer
+<span class="math inline">\(\mathscr{P}(n+2)\)</span>.</p></li>
+<li><p><strong>Récurrence forte</strong> : on suppose <span
+class="math inline">\(\mathscr{P}(k)\)</span> vraie pour
+<strong>tous</strong> les entiers <span class="math inline">\(k \in [\![
+n_0, n ]\!]\)</span> et on montre <span
+class="math inline">\(\mathscr{P}(n+1)\)</span> (un domino lourd qui a
+besoin de tous les précédents pour tomber).</p></li>
+</ul>
+<div class="wrem">
+<p><strong>(Lien avec <span
+class="math inline">\(\mathbb{N}\)</span>)</strong> Le principe de
+récurrence est équivalent au fait que toute partie non vide de <span
+class="math inline">\(\mathbb{N}\)</span> possède un plus petit
+élément.</p>
+</div>
 <div class="wexoc">
 <p>Soit <span class="math inline">\((u_n)_{n \in \mathbb{N}}\)</span> la
 suite définie par <span class="math inline">\(u_0 \in
-\mathbb{R}^+\)</span> et, pour tout <span class="math inline">\(n \in
+\mathbb{R}^{+}\)</span> et, pour tout <span class="math inline">\(n \in
 \mathbb{N}\)</span>, <span class="math inline">\(u_{n+1} =
 \frac{1}{1+u_n}\)</span>.</p>
 <ol>
-<li><p>Montrer par récurrence que, pour tout <span
+<li><p>Montrer par récurrence simple que, pour tout <span
 class="math inline">\(n \in \mathbb{N}\)</span>, <span
 class="math inline">\(u_n\)</span> est bien défini et <span
-class="math inline">\(u_n \in \mathbb{R}^+\)</span>.</p></li>
-<li><p>On suppose désormais que <span class="math inline">\(u_0 =
-0\)</span>. Montrer par récurrence que, pour tout <span
-class="math inline">\(n \in \mathbb{N}\)</span>, <span
-class="math inline">\(u_{n+1}-u_n\)</span> est du signe de <span
+class="math inline">\(u_n \in \mathbb{R}^{+}\)</span>.</p></li>
+<li><p>On suppose <span class="math inline">\(u_0 = 0\)</span>. Montrer
+que, pour tout <span class="math inline">\(n \in \mathbb{N}\)</span>,
+<span class="math inline">\(u_{n+1}-u_n\)</span> est du signe de <span
 class="math inline">\((-1)^n\)</span>.</p></li>
 </ol>
 <details><summary>Corrigé</summary>
 <ol>
-<li><p>Montrons par récurrence sur <span class="math inline">\(n \in
-\mathbb{N}\)</span> que <span class="math inline">\(u_n\)</span> est
-défini et <span class="math inline">\(u_n \in \mathbb{R}^+\)</span>.</p>
-<ul>
-<li><p><strong>Initialisation :</strong> pour <span
-class="math inline">\(n = 0\)</span>, <span
-class="math inline">\(u_0\)</span> est donné tel que <span
-class="math inline">\(u_0 \in \mathbb{R}^+\)</span>.</p></li>
-<li><p><strong>Hérédité :</strong> pour <span class="math inline">\(n
-\in \mathbb{N}\)</span> fixé, supposons que <span
+<li><p>Pour <span class="math inline">\(n \in \mathbb{N}\)</span>,
+notons <span class="math inline">\(\mathscr{P}(n)\)</span> : « <span
 class="math inline">\(u_n\)</span> est défini et <span
-class="math inline">\(u_n \in \mathbb{R}^+\)</span>. Alors <span
-class="math inline">\(u_n \geq 0\)</span>, donc <span
-class="math inline">\(1+u_n \geq 1 &gt; 0\)</span> (en particulier <span
-class="math inline">\(u_n \neq -1\)</span>). Ainsi <span
-class="math inline">\(u_{n+1} = \frac{1}{1+u_n}\)</span> est bien défini
-et <span class="math inline">\(u_{n+1} \geq 0\)</span>.</p></li>
-<li><p><strong>Conclusion :</strong> pour tout <span
-class="math inline">\(n \in \mathbb{N}\)</span>, <span
-class="math inline">\(u_n\)</span> est bien défini et <span
-class="math inline">\(u_n \in \mathbb{R}^+\)</span>.</p></li>
-</ul></li>
-<li><p>Montrons par récurrence sur <span class="math inline">\(n \in
-\mathbb{N}\)</span> que <span class="math inline">\(u_{n+1}-u_n\)</span>
-est du signe de <span class="math inline">\((-1)^n\)</span>.</p>
+class="math inline">\(u_n \in \mathbb{R}^{+}\)</span> ».</p>
 <ul>
-<li><p><strong>Initialisation :</strong> pour <span
-class="math inline">\(n = 0\)</span>, <span class="math inline">\(u_1 =
-\frac{1}{1+0} = 1\)</span>, donc <span class="math inline">\(u_1 - u_0 =
-1 \geq 0\)</span>, qui est bien du signe de <span
+<li><p><strong>Initialisation :</strong> <span class="math inline">\(u_0
+\in \mathbb{R}^{+}\)</span> par hypothèse, donc <span
+class="math inline">\(\mathscr{P}(0)\)</span> est vraie.</p></li>
+<li><p><strong>Hérédité :</strong> soit <span class="math inline">\(n
+\in \mathbb{N}\)</span> tel que <span
+class="math inline">\(\mathscr{P}(n)\)</span> soit vraie. Alors <span
+class="math inline">\(1+u_n \geq 1 &gt; 0\)</span>, donc <span
+class="math inline">\(u_{n+1} = \frac{1}{1+u_n}\)</span> est bien défini
+et positif. Ainsi <span class="math inline">\(\mathscr{P}(n+1)\)</span>
+est vraie.</p></li>
+<li><p><strong>Conclusion :</strong> par récurrence, <span
+class="math inline">\(\forall n \in \mathbb{N},\; u_n\)</span> est
+défini et <span class="math inline">\(u_n \in
+\mathbb{R}^{+}\)</span>.</p></li>
+</ul></li>
+<li><p>Pour <span class="math inline">\(n \in \mathbb{N}\)</span>,
+notons <span class="math inline">\(\mathcal{Q}(n)\)</span> : « <span
+class="math inline">\(u_{n+1}-u_n\)</span> est du signe de <span
+class="math inline">\((-1)^n\)</span> ».</p>
+<ul>
+<li><p><strong>Initialisation :</strong> <span class="math inline">\(u_1
+- u_0 = 1 - 0 = 1 \geq 0\)</span>, qui est du signe de <span
 class="math inline">\((-1)^0 = 1\)</span>.</p></li>
-<li><p><strong>Hérédité :</strong> pour <span class="math inline">\(n
-\in \mathbb{N}\)</span> fixé, supposons que <span
+<li><p><strong>Hérédité :</strong> soit <span class="math inline">\(n
+\in \mathbb{N}\)</span> tel que <span
+class="math inline">\(\mathcal{Q}(n)\)</span> soit vraie. On a : <span
+class="math display">\[u_{n+2}-u_{n+1} = \frac{1}{1+u_{n+1}} -
+\frac{1}{1+u_n} = (-1)\frac{u_{n+1}-u_n}{(1+u_n)(1+u_{n+1})}.\]</span>
+Or <span class="math inline">\((1+u_n)(1+u_{n+1}) &gt; 0\)</span>
+d’après la question 1, et <span
 class="math inline">\(u_{n+1}-u_n\)</span> est du signe de <span
-class="math inline">\((-1)^n\)</span>. On a : <span
-class="math display">\[\begin{aligned}
-                    u_{n+2}-u_{n+1}
-                    &amp; = \frac{1}{u_{n+1}+1}-\frac{1}{u_n+1} \\
-                    &amp; = \frac{u_n-u_{n+1}}{(u_n+1)(u_{n+1}+1)} \\
-                    &amp; = (-1)\frac{u_{n+1}-u_n}{(u_n+1)(u_{n+1}+1)}.
-                \end{aligned}\]</span> Or, par hypothèse de récurrence,
-<span class="math inline">\(u_{n+1}-u_n\)</span> est du signe de <span
-class="math inline">\((-1)^n\)</span>, et d’après la question 1, <span
-class="math inline">\((u_n+1)(u_{n+1}+1) &gt; 0\)</span>. Donc <span
-class="math inline">\(u_{n+2}-u_{n+1}\)</span> est du signe de <span
-class="math inline">\((-1)^{n+1}\)</span>.</p></li>
-<li><p><strong>Conclusion :</strong> pour tout <span
-class="math inline">\(n \in \mathbb{N}\)</span>, <span
-class="math inline">\(u_{n+1}-u_n\)</span> est du signe de <span
-class="math inline">\((-1)^n\)</span>.</p></li>
+class="math inline">\((-1)^n\)</span> par hypothèse de récurrence. Donc
+<span class="math inline">\(u_{n+2}-u_{n+1}\)</span> est du signe de
+<span class="math inline">\((-1)^{n+1}\)</span>.</p></li>
+<li><p><strong>Conclusion :</strong> par récurrence, <span
+class="math inline">\(\mathcal{Q}(n)\)</span> est vraie pour tout <span
+class="math inline">\(n \in \mathbb{N}\)</span>.</p></li>
 </ul></li>
 </ol>
 </details>
 </div>
 <div class="wexoc">
-<p>Soit <span class="math inline">\((u_n)_{n \in \mathbb{N}}\)</span> la
-suite définie par <span class="math inline">\(u_0 = 1\)</span>, <span
+<p><strong>(Récurrence double)</strong> Soit <span
+class="math inline">\((u_n)_{n \in \mathbb{N}}\)</span> définie par
+<span class="math inline">\(u_0 = 1\)</span>, <span
 class="math inline">\(u_1 = 2\)</span> et, pour tout <span
 class="math inline">\(n \in \mathbb{N}\)</span>, <span
-class="math inline">\(u_{n+2} = \frac{3}{2}u_{n+1} + 2u_n\)</span>.</p>
-<p>Montrer par récurrence que, pour tout <span class="math inline">\(n
-\in \mathbb{N}\)</span>, <span class="math inline">\(u_n \geq
+class="math inline">\(u_{n+2} = \frac{3}{2}u_{n+1} + 2u_n\)</span>.
+Montrer que pour tout <span class="math inline">\(n \in
+\mathbb{N}\)</span>, <span class="math inline">\(u_n \geq
 2^n\)</span>.</p>
 <details><summary>Corrigé</summary>
-<p>On utilise une récurrence à deux pas (ou récurrence forte), où
-l’hypothèse de récurrence porte sur deux rangs consécutifs.</p>
 <ul>
-<li><p><strong>Initialisation :</strong> pour <span
-class="math inline">\(n = 0\)</span>, <span class="math inline">\(u_0 =
-1 \geq 2^0\)</span>, et pour <span class="math inline">\(n = 1\)</span>,
-<span class="math inline">\(u_1 = 2 \geq 2^1\)</span>.</p></li>
+<li><p><strong>Initialisation :</strong> <span class="math inline">\(u_0
+= 1 \geq 2^0\)</span> et <span class="math inline">\(u_1 = 2 \geq
+2^1\)</span>.</p></li>
 <li><p><strong>Hérédité :</strong> soit <span class="math inline">\(n
-\in \mathbb{N}\)</span> fixé. Supposons que <span
-class="math inline">\(u_n \geq 2^n\)</span> et <span
-class="math inline">\(u_{n+1} \geq 2^{n+1}\)</span>. Alors : <span
-class="math display">\[\begin{aligned}
-                u_{n+2}
-                &amp; = \frac{3}{2}u_{n+1} + 2u_n \\
-                &amp; \geq \frac{3}{2} \times 2^{n+1} + 2 \times 2^n \\
-                &amp; \geq 2^{n+1} + 2^{n+1} \\
-                &amp; = 2 \times 2^{n+1} = 2^{n+2}.
-            \end{aligned}\]</span></p></li>
-<li><p><strong>Conclusion :</strong> pour tout <span
-class="math inline">\(n \in \mathbb{N}\)</span>, <span
+\in \mathbb{N}\)</span> fixé. Supposons <span class="math inline">\(u_n
+\geq 2^n\)</span> et <span class="math inline">\(u_{n+1} \geq
+2^{n+1}\)</span>. Alors : <span class="math display">\[u_{n+2} =
+\frac{3}{2}u_{n+1} + 2u_n \geq \frac{3}{2} \cdot 2^{n+1} + 2 \cdot 2^n =
+\frac{3}{2}\cdot 2^{n+1} + 2^{n+1} = \frac{5}{2} \cdot 2^{n+1} \geq 2
+\cdot 2^{n+1} = 2^{n+2}.\]</span></p></li>
+<li><p><strong>Conclusion :</strong> par récurrence double, pour tout
+<span class="math inline">\(n \in \mathbb{N}\)</span>, <span
 class="math inline">\(u_n \geq 2^n\)</span>.</p></li>
 </ul>
 </details>
