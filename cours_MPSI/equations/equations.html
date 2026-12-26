@@ -1,0 +1,1143 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="fr" xml:lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>Équations, inéquations et systèmes linéaires</title>
+  <style>
+    code{white-space: pre-wrap;}
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: min(4vw, 1.5em);}
+    div.column{flex: auto; overflow-x: auto;}
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+  </style>
+  <link rel="stylesheet" href="../style.css" />
+  <script
+  src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml-full.js"
+  type="text/javascript"></script>
+</head>
+<body>
+
+<link rel="stylesheet" type="text/css" href="https://tikzjax.com/v1/fonts.css">
+<script src="https://tikzjax.com/v1/tikzjax.js"></script>
+
+
+
+<style>
+  /* Correctif MathJax : fusion des bordures pour les divisions de polynômes (array + cline) */
+  mjx-container mjx-mtable {
+    border-collapse: collapse !important;
+  }
+  mjx-container mjx-mtd {
+    padding-top: 0.25em !important;
+    padding-bottom: 0.25em !important;
+  }
+
+  body[data-md-color-scheme="slate"] svg {
+    filter: invert(1) hue-rotate(180deg);
+  }
+  body[data-md-color-scheme="slate"] .site-logo {
+    filter: none;
+  }
+  
+</style>
+
+<header class="site-header">
+
+   <div class="site-header-left">
+      <a href="../../index.html">
+        <img src="../../assets/logo.svg"
+             class="site-logo"
+             alt="Logo">
+      </a>
+    </div>
+
+<div class="site-header-right">
+   <button id="theme-toggle"
+style="
+margin-right: 15px;
+cursor: pointer;
+background: transparent;
+border: none;
+font-size: 1.1rem;
+color: var(--md-primary-bg-color);
+">
+🌙 / ☀️
+</button>
+
+<a href="../../index.html" class="home-link">
+   Retour à l’accueil
+ </a>
+</div>
+
+</header>
+
+
+<header id="title-block-header">
+
+<h1 class="title">Équations, inéquations et systèmes linéaires</h1>
+<p class="pdf-link">
+<a href="exercices_equations.html">[Exercices]</a> <a href="equations.pdf" target="_blank">[PDF]</a>
+</p>
+
+</header>
+<nav id="TOC" role="doc-toc">
+<ul>
+<li><a href="#résolution-déquations"
+id="toc-résolution-déquations"><span class="toc-section-number">1</span>
+Résolution d’équations</a>
+<ul>
+<li><a href="#réflexe-n1-le-domaine-de-validité"
+id="toc-réflexe-n1-le-domaine-de-validité"><span
+class="toc-section-number">1.1</span> Réflexe n°1 : le domaine de
+validité</a></li>
+<li><a href="#équivalences-ou-analyse-synthèse"
+id="toc-équivalences-ou-analyse-synthèse"><span
+class="toc-section-number">1.2</span> Équivalences ou analyse-synthèse
+?</a></li>
+<li><a href="#factorisation-et-équations-polynomiales"
+id="toc-factorisation-et-équations-polynomiales"><span
+class="toc-section-number">1.3</span> Factorisation et équations
+polynomiales</a></li>
+<li><a href="#équations-avec-valeur-absolue-ou-paramètre"
+id="toc-équations-avec-valeur-absolue-ou-paramètre"><span
+class="toc-section-number">1.4</span> Équations avec valeur absolue ou
+paramètre</a></li>
+</ul></li>
+<li><a href="#résolution-dinéquations"
+id="toc-résolution-dinéquations"><span
+class="toc-section-number">2</span> Résolution d’inéquations</a>
+<ul>
+<li><a href="#les-règles-dor-sur-les-inégalités"
+id="toc-les-règles-dor-sur-les-inégalités"><span
+class="toc-section-number">2.1</span> Les règles d’or sur les
+inégalités</a></li>
+<li><a href="#inéquations-produits-et-quotients-le-tableau-de-signes"
+id="toc-inéquations-produits-et-quotients-le-tableau-de-signes"><span
+class="toc-section-number">2.2</span> Inéquations produits et quotients
+: le tableau de signes</a></li>
+<li><a href="#inéquations-avec-valeur-absolue-limage-de-la-distance"
+id="toc-inéquations-avec-valeur-absolue-limage-de-la-distance"><span
+class="toc-section-number">2.3</span> Inéquations avec valeur absolue :
+l’image de la distance</a></li>
+<li><a href="#inéquations-irrationnelles"
+id="toc-inéquations-irrationnelles"><span
+class="toc-section-number">2.4</span> Inéquations
+irrationnelles</a></li>
+</ul></li>
+<li><a href="#systèmes-linéaires-et-méthode-du-pivot-de-gauss"
+id="toc-systèmes-linéaires-et-méthode-du-pivot-de-gauss"><span
+class="toc-section-number">3</span> Systèmes linéaires et méthode du
+pivot de Gauss</a>
+<ul>
+<li><a href="#définition-et-interprétation-géométrique"
+id="toc-définition-et-interprétation-géométrique"><span
+class="toc-section-number">3.1</span> Définition et interprétation
+géométrique</a></li>
+<li><a href="#opérations-élémentaires-réversibles"
+id="toc-opérations-élémentaires-réversibles"><span
+class="toc-section-number">3.2</span> Opérations élémentaires
+réversibles</a></li>
+<li><a href="#lalgorithme-du-pivot-de-gauss-mettre-en-escalier"
+id="toc-lalgorithme-du-pivot-de-gauss-mettre-en-escalier"><span
+class="toc-section-number">3.3</span> L’algorithme du pivot de Gauss («
+mettre en escalier »)</a></li>
+<li><a href="#les-3-situations-possibles-en-exemples"
+id="toc-les-3-situations-possibles-en-exemples"><span
+class="toc-section-number">3.4</span> Les 3 situations possibles en
+exemples</a></li>
+<li><a href="#discussion-dun-système-à-paramètre"
+id="toc-discussion-dun-système-à-paramètre"><span
+class="toc-section-number">3.5</span> Discussion d’un système à
+paramètre</a></li>
+</ul></li>
+</ul>
+</nav>
+<h1 data-number="1" id="résolution-déquations"><span
+class="header-section-number">1</span> Résolution d’équations</h1>
+<p>Résoudre une équation d’inconnue <span
+class="math inline">\(x\)</span> dans un ensemble <span
+class="math inline">\(E\)</span> (souvent <span
+class="math inline">\(\mathbb{R}\)</span>), c’est déterminer
+l’<strong>ensemble <span class="math inline">\(\mathcal{S}\)</span> de
+toutes les valeurs de <span class="math inline">\(x \in
+E\)</span></strong> qui rendent l’égalité vraie.</p>
+<h2 data-number="1.1" id="réflexe-n1-le-domaine-de-validité"><span
+class="header-section-number">1.1</span> Réflexe n°1 : le domaine de
+validité</h2>
+<p>Avant tout calcul, on détermine le <strong>domaine de
+validité</strong> <span class="math inline">\(\mathscr{D}\)</span> (les
+valeurs de <span class="math inline">\(x\)</span> pour lesquelles toutes
+les expressions de l’équation ont un sens) :</p>
+<ul>
+<li><p><strong>Dénominateur</strong> : <span class="math inline">\(B(x)
+\neq 0\)</span> dans <span
+class="math inline">\(\dfrac{A(x)}{B(x)}\)</span>.</p></li>
+<li><p><strong>Racine carrée</strong> : <span class="math inline">\(A(x)
+\geq 0\)</span> dans <span
+class="math inline">\(\sqrt{A(x)}\)</span>.</p></li>
+<li><p><strong>Logarithme</strong> : <span class="math inline">\(A(x)
+&gt; 0\)</span> dans <span
+class="math inline">\(\ln(A(x))\)</span>.</p></li>
+</ul>
+<div class="wex">
+<p>Pour l’équation <span class="math inline">\(\dfrac{\sqrt{x+1}}{x-2} =
+1\)</span>, le domaine de validité est <span
+class="math inline">\(\mathscr{D}= [-1, +\infty[ \setminus
+\left\{2\right\}\)</span>.</p>
+</div>
+<h2 data-number="1.2" id="équivalences-ou-analyse-synthèse"><span
+class="header-section-number">1.2</span> Équivalences ou
+analyse-synthèse ?</h2>
+<p>Pour trouver <span class="math inline">\(\mathcal{S}\)</span>, on
+dispose de deux stratégies :</p>
+<ol>
+<li><p><strong>Raisonner par équivalences (<span
+class="math inline">\(\iff\)</span>)</strong> : on transforme l’équation
+en conservant exactement le même ensemble de solutions à chaque
+étape.</p></li>
+<li><p><strong>Raisonner par analyse-synthèse (<span
+class="math inline">\(\implies\)</span> puis vérification)</strong> : on
+utilise des implications pour trouver des <em>candidats</em>, puis on
+vérifie lesquels conviennent vraiment.</p></li>
+</ol>
+<div class="wrem">
+<p><strong>(<span
+class="math inline"><span class="icon-warning">⚠️</span></span> Le piège de
+l’élévation au carré)</strong></p>
+<div class="webtextfigure">
+<div class="webtext">
+<p>La fonction <span class="math inline">\(x \mapsto x^2\)</span> n’est
+pas injective sur <span class="math inline">\(\mathbb{R}\)</span> : deux
+nombres opposés ont le même carré. Ainsi, on a seulement une
+<strong>implication</strong> : <span class="math display">\[A = B
+\Longrightarrow A^2 = B^2.\]</span> La réciproque est fausse (par
+exemple <span class="math inline">\((-2)^2 = 2^2\)</span> mais <span
+class="math inline">\(-2 \neq 2\)</span>). Élever au carré peut donc
+créer des <strong>solutions parasites</strong> !</p>
+</div>
+<div class="webimg">
+<p><img src="eq_carre_parabole.png" alt="image" /></p>
+</div>
+</div>
+</div>
+<div class="wprop">
+<p><strong>(Équation irrationnelle <span class="math inline">\(\sqrt{A}
+= B\)</span>)</strong> Pour tous réels <span
+class="math inline">\(A\)</span> et <span
+class="math inline">\(B\)</span> : <span class="math display">\[\sqrt{A}
+= B \iff \begin{cases} B \geq 0 \\ A = B^2. \end{cases}\]</span></p>
+</div>
+<div class="wrem">
+<p>Dans le système ci-dessus, la condition <span class="math inline">\(A
+\geq 0\)</span> est automatiquement assurée puisque <span
+class="math inline">\(A = B^2 \geq 0\)</span>.</p>
+</div>
+<div class="wexoc">
+<p>Résoudre dans <span class="math inline">\(\mathbb{R}\)</span>
+l’équation <span class="math inline">\(\sqrt{2x+3} = x\)</span>.</p>
+<details><summary>Corrigé</summary>
+<p><strong>Méthode 1 (par équivalences) :</strong> Pour tout <span
+class="math inline">\(x \in \mathbb{R}\)</span>, <span
+class="math display">\[\begin{aligned}
+            \sqrt{2x+3} = x
+            &amp; \iff \begin{cases} x \geq 0 \\ 2x+3 = x^2 \end{cases}
+\\
+            &amp; \iff \begin{cases} x \geq 0 \\ x^2 - 2x - 3 = 0
+\end{cases} \\
+            &amp; \iff \begin{cases} x \geq 0 \\ (x-3)(x+1) = 0
+\end{cases} \\
+            &amp; \iff x = 3.
+        \end{aligned}\]</span> Donc <span
+class="math inline">\(\mathcal{S}= \left\{3\right\}\)</span>.</p>
+<p><strong>Méthode 2 (par analyse-synthèse) :</strong></p>
+<ul>
+<li><p><em>Analyse :</em> Si <span class="math inline">\(x\)</span> est
+solution, alors <span class="math inline">\(2x+3 = x^2\)</span>, soit
+<span class="math inline">\(x^2-2x-3 = 0\)</span>, d’où <span
+class="math inline">\(x \in \left\{-1, 3\right\}\)</span>.</p></li>
+<li><p><em>Synthèse :</em> Pour <span class="math inline">\(x =
+-1\)</span>, <span class="math inline">\(\sqrt{1} = 1 \neq -1\)</span>
+(rejeté). Pour <span class="math inline">\(x = 3\)</span>, <span
+class="math inline">\(\sqrt{9} = 3\)</span> (accepté).</p></li>
+</ul>
+<p>Conclusion : <span class="math inline">\(\mathcal{S}=
+\left\{3\right\}\)</span>.</p>
+</details>
+</div>
+<h2 data-number="1.3" id="factorisation-et-équations-polynomiales"><span
+class="header-section-number">1.3</span> Factorisation et équations
+polynomiales</h2>
+<div class="wrem">
+<p><strong>(Réflexe n°2 : ne jamais diviser par une expression qui peut
+s’annuler)</strong> Pour résoudre <span class="math inline">\(A(x)B(x) =
+A(x)C(x)\)</span>, on ne simplifie <strong>jamais</strong> par <span
+class="math inline">\(A(x)\)</span> ! On passe tout d’un même côté et on
+factorise : <span class="math display">\[A(x)B(x) = A(x)C(x) \iff
+A(x)\left(B(x) - C(x)\right) = 0 \iff A(x) = 0 \text{ ou }B(x) =
+C(x).\]</span></p>
+</div>
+<div class="wex">
+<p>Résoudre <span class="math inline">\(x(x-1) = 2x\)</span> dans <span
+class="math inline">\(\mathbb{R}\)</span> : <span
+class="math display">\[x(x-1) = 2x \iff x(x-1) - 2x = 0 \iff x(x-3) = 0
+\iff x = 0 \text{ ou }x = 3.\]</span> Donc <span
+class="math inline">\(\mathcal{S}= \left\{0, 3\right\}\)</span>.
+(Diviser par <span class="math inline">\(x\)</span> aurait fait perdre
+la solution <span class="math inline">\(0\)</span>.)</p>
+</div>
+<div class="wprop">
+<p><strong>(Équation du second degré dans <span
+class="math inline">\(\mathbb{R}\)</span>)</strong> Soient <span
+class="math inline">\(a \in \mathbb{R}^{\star}\)</span>, <span
+class="math inline">\(b, c \in \mathbb{R}\)</span> et <span
+class="math inline">\(\Delta = b^2 - 4ac\)</span>. L’équation <span
+class="math inline">\(ax^2 + bx + c = 0\)</span> admet :</p>
+<ul>
+<li><p>si <span class="math inline">\(\Delta &gt; 0\)</span> : deux
+racines réelles distinctes <span class="math inline">\(x_1 =
+\dfrac{-b-\sqrt{\Delta}}{2a}\)</span> et <span class="math inline">\(x_2
+= \dfrac{-b+\sqrt{\Delta}}{2a}\)</span> ;</p></li>
+<li><p>si <span class="math inline">\(\Delta = 0\)</span> : une unique
+racine réelle (double) <span class="math inline">\(x_0 =
+-\dfrac{b}{2a}\)</span> ;</p></li>
+<li><p>si <span class="math inline">\(\Delta &lt; 0\)</span> : aucune
+racine réelle (<span class="math inline">\(\mathcal{S}=
+\emptyset\)</span>).</p></li>
+</ul>
+</div>
+<div class="wexoc">
+<p><strong>(Changement de variable)</strong> Résoudre dans <span
+class="math inline">\(\mathbb{R}\)</span> l’équation bicarrée <span
+class="math inline">\(x^4 - 5x^2 + 4 = 0\)</span>.</p>
+<details><summary>Corrigé</summary>
+<p>En posant <span class="math inline">\(X = x^2\)</span> (avec <span
+class="math inline">\(X \geq 0\)</span>), l’équation devient <span
+class="math inline">\(X^2 - 5X + 4 = 0\)</span>, soit <span
+class="math inline">\((X-1)(X-4) = 0\)</span>. Donc <span
+class="math inline">\(X = 1 \text{ ou }X = 4\)</span>, c’est-à-dire
+<span class="math inline">\(x^2 = 1 \text{ ou }x^2 = 4\)</span>. On
+obtient <span class="math inline">\(\mathcal{S}= \left\{-2, -1, 1,
+2\right\}\)</span>.</p>
+</details>
+</div>
+<h2 data-number="1.4"
+id="équations-avec-valeur-absolue-ou-paramètre"><span
+class="header-section-number">1.4</span> Équations avec valeur absolue
+ou paramètre</h2>
+<p>Pour éliminer une valeur absolue, on utilise soit <span
+class="math inline">\(\left|A\right| = \left|B\right| \iff (A = B \text{
+ou }A = -B)\)</span>, soit une <strong>disjonction de cas</strong> selon
+le signe de l’expression à l’intérieur.</p>
+<div class="wexoc">
+<p><strong>(Équation à paramètre)</strong> Soit <span
+class="math inline">\(m \in \mathbb{R}\)</span>. Résoudre dans <span
+class="math inline">\(\mathbb{R}\)</span> l’équation <span
+class="math inline">\((m-1)x = m^2 - 1\)</span>.</p>
+<details><summary>Corrigé</summary>
+<p>On ne peut diviser par <span class="math inline">\(m-1\)</span> que
+si <span class="math inline">\(m \neq 1\)</span>. On distingue deux cas
+:</p>
+<ul>
+<li><p><strong>Si <span class="math inline">\(m \neq 1\)</span></strong>
+: <span class="math inline">\(x = \dfrac{m^2-1}{m-1} =
+\dfrac{(m-1)(m+1)}{m-1} = m+1\)</span>. Donc <span
+class="math inline">\(\mathcal{S}= \left\{m+1\right\}\)</span>.</p></li>
+<li><p><strong>Si <span class="math inline">\(m = 1\)</span></strong> :
+l’équation devient <span class="math inline">\(0 \cdot x = 0\)</span>,
+vraie pour tout réel <span class="math inline">\(x\)</span>. Donc <span
+class="math inline">\(\mathcal{S}= \mathbb{R}\)</span>.</p></li>
+</ul>
+</details>
+</div>
+<h1 data-number="2" id="résolution-dinéquations"><span
+class="header-section-number">2</span> Résolution d’inéquations</h1>
+<h2 data-number="2.1" id="les-règles-dor-sur-les-inégalités"><span
+class="header-section-number">2.1</span> Les règles d’or sur les
+inégalités</h2>
+<p>Soient <span class="math inline">\(a, b, c, d \in
+\mathbb{R}\)</span>.</p>
+<ol>
+<li><p><strong>Addition</strong> : on peut toujours ajouter un même
+réel, ou additionner deux inégalités de même sens : <span
+class="math display">\[(a \leq b \text{ et }c \leq d) \Longrightarrow
+a+c \leq b+d.\]</span> <span
+class="math inline"><span class="icon-warning">⚠️</span></span> On ne
+<strong>soustrait jamais</strong> deux inégalités membre à membre ! (On
+multiplie par <span class="math inline">\(-1\)</span> puis on
+additionne.)</p></li>
+<li><p><strong>Multiplication par un réel</strong> :</p>
+<ul>
+<li><p>si <span class="math inline">\(c &gt; 0\)</span> : <span
+class="math inline">\(a \leq b \iff ac \leq bc\)</span> (sens conservé)
+;</p></li>
+<li><p>si <span class="math inline">\(c &lt; 0\)</span> : <span
+class="math inline">\(a \leq b \iff ac \geq bc\)</span> (sens
+inversé).</p></li>
+</ul>
+<p><span class="math inline"><span class="icon-warning">⚠️</span></span> On
+ne multiplie <strong>jamais</strong> une inégalité par une expression
+dont on ne connaît pas le signe !</p></li>
+<li><p><strong>Application d’une fonction monotone</strong> :</p>
+<div class="webtextfigure">
+<div class="webtext">
+<p>Soit <span class="math inline">\(f : I \to \mathbb{R}\)</span> et
+<span class="math inline">\(a, b \in I\)</span>.</p>
+<ul>
+<li><p>Si <span class="math inline">\(f\)</span> est <strong>strictement
+croissante</strong> sur <span class="math inline">\(I\)</span> : <span
+class="math inline">\(a \leq b \iff f(a) \leq f(b)\)</span>.</p></li>
+<li><p>Si <span class="math inline">\(f\)</span> est <strong>strictement
+décroissante</strong> sur <span class="math inline">\(I\)</span> : <span
+class="math inline">\(a \leq b \iff f(a) \geq f(b)\)</span> (l’ordre
+s’inverse, comme pour <span class="math inline">\(x \mapsto
+\frac{1}{x}\)</span> sur <span
+class="math inline">\(\mathbb{R}^{+\star}\)</span>).</p></li>
+</ul>
+</div>
+<div class="webimg">
+<p><img src="ineq_fonction_decroissante.png" alt="image" /></p>
+</div>
+</div></li>
+</ol>
+<h2 data-number="2.2"
+id="inéquations-produits-et-quotients-le-tableau-de-signes"><span
+class="header-section-number">2.2</span> Inéquations produits et
+quotients : le tableau de signes</h2>
+<div class="wrem">
+<p><strong>(Méthode)</strong> Pour résoudre une inéquation avec des
+quotients (du type <span class="math inline">\(\dfrac{A(x)}{B(x)} \leq
+\dfrac{C(x)}{D(x)}\)</span>) :</p>
+<ol>
+<li><p>On détermine les valeurs interdites.</p></li>
+<li><p>On passe <strong>tout du même côté</strong> pour comparer à <span
+class="math inline">\(0\)</span> (ne jamais faire de produit en croix si
+le signe du dénominateur dépend de <span
+class="math inline">\(x\)</span> !).</p></li>
+<li><p>On réduit au même dénominateur, on factorise numérateur et
+dénominateur, puis on dresse un <strong>tableau de
+signes</strong>.</p></li>
+</ol>
+</div>
+<div class="wexoc">
+<p>Résoudre dans <span class="math inline">\(\mathbb{R}\)</span>
+l’inéquation <span class="math inline">\(\dfrac{2x+1}{x-1} \leq
+1\)</span>.</p>
+<details><summary>Corrigé</summary>
+<p>Le domaine de validité est <span class="math inline">\(\mathscr{D}=
+\mathbb{R}\setminus \left\{1\right\}\)</span>. Pour tout <span
+class="math inline">\(x \in \mathscr{D}\)</span> : <span
+class="math display">\[\frac{2x+1}{x-1} \leq 1 \iff \frac{2x+1}{x-1} - 1
+\leq 0 \iff \frac{(2x+1)-(x-1)}{x-1} \leq 0 \iff \frac{x+2}{x-1} \leq
+0.\]</span> Le numérateur <span class="math inline">\(x+2\)</span>
+s’annule en <span class="math inline">\(-2\)</span>, le dénominateur
+<span class="math inline">\(x-1\)</span> s’annule en <span
+class="math inline">\(1\)</span> (valeur interdite). Un tableau de
+signes donne que <span class="math inline">\(\dfrac{x+2}{x-1} \leq
+0\)</span> pour <span class="math inline">\(x \in [-2, 1[\)</span>.
+Ainsi, <span class="math inline">\(\mathcal{S}= [-2, 1[\)</span>.</p>
+</details>
+</div>
+<h2 data-number="2.3"
+id="inéquations-avec-valeur-absolue-limage-de-la-distance"><span
+class="header-section-number">2.3</span> Inéquations avec valeur absolue
+: l’image de la distance</h2>
+<p>Pour tous réels <span class="math inline">\(x\)</span> et <span
+class="math inline">\(a\)</span>, <span
+class="math inline">\(\left|x-a\right|\)</span> représente la
+<strong>distance</strong> entre <span class="math inline">\(x\)</span>
+et <span class="math inline">\(a\)</span> sur la droite réelle.</p>
+<div class="wprop">
+<p>Soient <span class="math inline">\(a \in \mathbb{R}\)</span> et <span
+class="math inline">\(r \in \mathbb{R}^{+}\)</span>.</p>
+<div class="webtextfigure">
+<div class="webtext">
+<ul>
+<li><p><span class="math inline">\(\left|x-a\right| \leq r \iff a - r
+\leq x \leq a + r \iff x \in [a-r, a+r]\)</span>.</p></li>
+<li><p><span class="math inline">\(\left|x-a\right| \geq r \iff (x \leq
+a-r \text{ ou }x \geq a+r)\)</span>.</p></li>
+</ul>
+</div>
+<div class="webimg">
+<p><img src="ineq_val_abs.png" alt="image" /></p>
+</div>
+</div>
+</div>
+<div class="wex">
+<p><span class="math inline">\(\left|x-3\right| &lt; 2 \iff 3-2 &lt; x
+&lt; 3+2 \iff x \in ]1, 5[\)</span>.</p>
+</div>
+<div class="wexoc">
+<p>Résoudre dans <span class="math inline">\(\mathbb{R}\)</span>
+l’inéquation <span class="math inline">\(\left|x-1\right| +
+\left|x+2\right| \leq 5\)</span>.</p>
+<details><summary>Corrigé</summary>
+<p>On découpe <span class="math inline">\(\mathbb{R}\)</span> selon les
+signes de <span class="math inline">\(x+2\)</span> et <span
+class="math inline">\(x-1\)</span> (valeurs charnières : <span
+class="math inline">\(-2\)</span> et <span
+class="math inline">\(1\)</span>) :</p>
+<ul>
+<li><p><strong>Si <span class="math inline">\(x \leq
+-2\)</span></strong> : <span class="math inline">\(-(x-1)-(x+2) \leq 5
+\iff -2x-1 \leq 5 \iff x \geq -3\)</span>. Solutions dans ce cas : <span
+class="math inline">\([-3, -2]\)</span>.</p></li>
+<li><p><strong>Si <span class="math inline">\(x \in [-2,
+1]\)</span></strong> : <span class="math inline">\(-(x-1)+(x+2) \leq 5
+\iff 3 \leq 5\)</span> (toujours vrai). Solutions : <span
+class="math inline">\([-2, 1]\)</span>.</p></li>
+<li><p><strong>Si <span class="math inline">\(x \geq 1\)</span></strong>
+: <span class="math inline">\((x-1)+(x+2) \leq 5 \iff 2x+1 \leq 5 \iff x
+\leq 2\)</span>. Solutions : <span class="math inline">\([1,
+2]\)</span>.</p></li>
+</ul>
+<p>En réunissant les trois cas : <span
+class="math inline">\(\mathcal{S}= [-3, 2]\)</span>.</p>
+</details>
+</div>
+<h2 data-number="2.4" id="inéquations-irrationnelles"><span
+class="header-section-number">2.4</span> Inéquations irrationnelles</h2>
+<p>Contrairement aux équations, il faut distinguer le sens de
+l’inégalité et le signe du second membre <span
+class="math inline">\(B\)</span> :</p>
+<div class="wprop">
+<p>Pour tous réels <span class="math inline">\(A\)</span> et <span
+class="math inline">\(B\)</span> :</p>
+<ol>
+<li><p><span class="math inline">\(\sqrt{A} \leq B \iff \begin{cases} A
+\geq 0 \\ B \geq 0 \\ A \leq B^2. \end{cases}\)</span></p></li>
+<li><p><span class="math inline">\(\sqrt{A} \geq B \iff \begin{cases} A
+\geq 0 \\ B &lt; 0 \end{cases} \text{ ou }\begin{cases} B \geq 0 \\ A
+\geq B^2. \end{cases}\)</span></p></li>
+</ol>
+</div>
+<div class="wrem">
+<p><strong>(Image mentale)</strong> Dans le cas 2 (<span
+class="math inline">\(\sqrt{A} \geq B\)</span>), si <span
+class="math inline">\(B &lt; 0\)</span>, l’inégalité est
+<strong>automatiquement gagnée</strong> dès que la racine existe (<span
+class="math inline">\(A \geq 0\)</span>), car une racine carrée est
+toujours positive !</p>
+</div>
+<div class="wexoc">
+<p>Résoudre dans <span class="math inline">\(\mathbb{R}\)</span>
+l’inéquation <span class="math inline">\(\sqrt{x+2} \geq x\)</span>.</p>
+<details><summary>Corrigé</summary>
+<p>Le domaine de validité est <span class="math inline">\(x \geq
+-2\)</span>. On distingue selon le signe de <span
+class="math inline">\(x\)</span> :</p>
+<ul>
+<li><p><strong>Si <span class="math inline">\(x \in [-2,
+0[\)</span></strong> : <span class="math inline">\(\sqrt{x+2} \geq 0
+&gt; x\)</span>, donc tout <span class="math inline">\(x \in [-2,
+0[\)</span> est solution.</p></li>
+<li><p><strong>Si <span class="math inline">\(x \geq 0\)</span></strong>
+: les deux membres sont positifs, on peut élever au carré par
+équivalence : <span class="math display">\[\sqrt{x+2} \geq x \iff x+2
+\geq x^2 \iff x^2 - x - 2 \leq 0 \iff (x-2)(x+1) \leq 0 \iff x \in [-1,
+2].\]</span> Avec la condition <span class="math inline">\(x \geq
+0\)</span>, on obtient <span class="math inline">\([0,
+2]\)</span>.</p></li>
+</ul>
+<p>En réunissant les deux cas : <span class="math inline">\(\mathcal{S}=
+[-2, 2]\)</span>.</p>
+</details>
+</div>
+<h1 data-number="3"
+id="systèmes-linéaires-et-méthode-du-pivot-de-gauss"><span
+class="header-section-number">3</span> Systèmes linéaires et méthode du
+pivot de Gauss</h1>
+<h2 data-number="3.1"
+id="définition-et-interprétation-géométrique"><span
+class="header-section-number">3.1</span> Définition et interprétation
+géométrique</h2>
+<div class="wdefi">
+<p><strong>(Système linéaire)</strong> Soient <span
+class="math inline">\(n, p \in \mathbb{N}^{\star}\)</span>. Un
+<strong>système linéaire</strong> de <span
+class="math inline">\(n\)</span> équations à <span
+class="math inline">\(p\)</span> inconnues <span
+class="math inline">\(x_1, \ldots, x_p\)</span> dans <span
+class="math inline">\(\mathbb{K}\)</span> (<span
+class="math inline">\(\mathbb{R}\)</span> ou <span
+class="math inline">\(\mathbb{C}\)</span>) est un système de la forme :
+<span class="math display">\[(S) \quad \begin{cases}
+        a_{1,1}x_1 + a_{1,2}x_2 + \cdots + a_{1,p}x_p = b_1 &amp; (L_1)
+\\
+        a_{2,1}x_1 + a_{2,2}x_2 + \cdots + a_{2,p}x_p = b_2 &amp; (L_2)
+\\
+        \qquad\qquad\qquad \vdots &amp; \\
+        a_{n,1}x_1 + a_{n,2}x_2 + \cdots + a_{n,p}x_p = b_n &amp; (L_n)
+    \end{cases}\]</span> où les <span class="math inline">\(a_{i,j} \in
+\mathbb{K}\)</span> sont les <strong>coefficients</strong> et <span
+class="math inline">\((b_1, \ldots, b_n)\)</span> est le <strong>second
+membre</strong>. Si tous les <span class="math inline">\(b_i\)</span>
+sont nuls, le système est dit <strong>homogène</strong>.</p>
+</div>
+<div class="wrem">
+<p><strong>(Image géométrique dans le plan)</strong> Un système de <span
+class="math inline">\(2\)</span> équations à <span
+class="math inline">\(2\)</span> inconnues correspond à l’intersection
+de deux droites du plan. Il n’y a que <strong>trois situations
+possibles</strong> :</p>
+<div class="center">
+<p><img src="sys_droites_3cas.png" alt="image" /></p>
+</div>
+<ol>
+<li><p><strong>Unique solution</strong> (droites sécantes).</p></li>
+<li><p><strong>Aucune solution</strong> (droites strictement parallèles
+— système <em>incompatible</em>).</p></li>
+<li><p><strong>Infinité de solutions</strong> (droites
+confondues).</p></li>
+</ol>
+<p>Ce résultat (0, 1 ou une infinité de solutions) reste vrai pour
+<strong>tout</strong> système linéaire de taille quelconque !</p>
+</div>
+<h2 data-number="3.2" id="opérations-élémentaires-réversibles"><span
+class="header-section-number">3.2</span> Opérations élémentaires
+réversibles</h2>
+<p>Pour résoudre <span class="math inline">\((S)\)</span> par
+équivalences, on n’autorise que les <strong>opérations élémentaires sur
+les lignes</strong> qui sont <strong>réversibles</strong> :</p>
+<div class="wprop">
+<p><strong>(Opérations élémentaires)</strong> Les trois opérations
+suivantes transforment un système <span
+class="math inline">\((S)\)</span> en un système équivalent :</p>
+<ol>
+<li><p><strong>Échange de deux lignes</strong> : <span
+class="math inline">\(L_i \leftrightarrow L_j\)</span>.</p></li>
+<li><p><strong>Dilatation</strong> : <span class="math inline">\(L_i
+\leftarrow \lambda L_i\)</span> avec <span class="math inline">\(\lambda
+\neq 0\)</span>.</p></li>
+<li><p><strong>Transvection</strong> : <span class="math inline">\(L_i
+\leftarrow L_i + \lambda L_j\)</span> avec <span class="math inline">\(i
+\neq j\)</span> et <span class="math inline">\(\lambda \in
+\mathbb{K}\)</span>.</p></li>
+</ol>
+</div>
+<div class="wrem">
+<p><strong>(<span
+class="math inline"><span class="icon-warning">⚠️</span></span> Erreurs
+classiques à éviter)</strong></p>
+<ul>
+<li><p>On peut combiner (2) et (3) en <span class="math inline">\(L_i
+\leftarrow \alpha L_i + \beta L_j\)</span> (<span
+class="math inline">\(i \neq j\)</span>) à condition impérative que
+<strong><span class="math inline">\(\alpha \neq 0\)</span></strong>
+(sinon on efface la ligne <span class="math inline">\(L_i\)</span> et on
+perd l’équivalence !).</p></li>
+<li><p>On ne modifie pas deux lignes en utilisant la version déjà
+modifiée dans la même étape : on garde toujours la ligne pivot intacte
+pendant une étape.</p></li>
+</ul>
+</div>
+<h2 data-number="3.3"
+id="lalgorithme-du-pivot-de-gauss-mettre-en-escalier"><span
+class="header-section-number">3.3</span> L’algorithme du pivot de Gauss
+(« mettre en escalier »)</h2>
+<p>Pour alléger l’écriture (et éviter de recopier les inconnues <span
+class="math inline">\(x_1, \ldots, x_p\)</span> à chaque étape), on peut
+représenter un système par son <strong>tableau augmenté</strong>, en
+séparant les coefficients du second membre par une barre verticale :
+<span class="math display">\[\begin{cases}
+    a_{1,1}x_1 + \cdots + a_{1,p}x_p = b_1 \\
+    \qquad\qquad \vdots \\
+    a_{n,1}x_1 + \cdots + a_{n,p}x_p = b_n
+\end{cases}
+\quad \longleftrightarrow \quad
+\left(
+\begin{array}{cccc|c}
+    a_{1,1} &amp; a_{1,2} &amp; \cdots &amp; a_{1,p} &amp; b_1 \\
+    \vdots &amp; \vdots &amp; \ddots &amp; \vdots &amp; \vdots \\
+    a_{n,1} &amp; a_{n,2} &amp; \cdots &amp; a_{n,p} &amp; b_n
+\end{array}
+\right).\]</span></p>
+<p>L’objectif du <strong>pivot de Gauss</strong> est de transformer ce
+tableau par opérations élémentaires sur les lignes pour faire apparaître
+un <strong>escalier de zéros</strong> sous les pivots (en rouge
+ci-dessous) :</p>
+<div class="center">
+<pre><code>\begin{tikzpicture}[
+  pivot/.style={
+    draw=red,
+    thick,
+    rounded corners=2pt,
+    text=red,
+    minimum width=6.5mm,
+    minimum height=5.5mm,
+    inner sep=1pt
+  }
+]
+\matrix (M) [
+  matrix of math nodes,
+  left delimiter={(},
+  right delimiter={)},
+  nodes={minimum width=9mm, minimum height=7mm, anchor=center},
+  row sep=3mm,
+  column sep=4mm
+]{
+  |[pivot]| \boldsymbol{p_1} &amp; * &amp; * &amp; * &amp; * &amp; b&#39;_1 \\
+  0 &amp; |[pivot]| \boldsymbol{p_2} &amp; * &amp; * &amp; * &amp; b&#39;_2 \\
+  0 &amp; 0 &amp; 0 &amp; |[pivot]| \boldsymbol{p_3} &amp; * &amp; b&#39;_3 \\
+  0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; b&#39;_4 \\
+};
+
+\coordinate (x12) at ($(M-1-1.center)!0.5!(M-1-2.center)$);
+\coordinate (x34) at ($(M-1-3.center)!0.5!(M-1-4.center)$);
+\coordinate (x56) at ($(M-1-5.center)!0.5!(M-1-6.center)$);
+
+\coordinate (y12) at ($(M-1-1.center)!0.5!(M-2-1.center)$);
+\coordinate (y23) at ($(M-2-1.center)!0.5!(M-3-1.center)$);
+\coordinate (y34) at ($(M-3-1.center)!0.5!(M-4-1.center)$);
+
+\draw[thick] ($(x56 |- M-1-6.north)+(0,0.1)$) -- ($(x56 |- M-4-6.south)+(0,-0.1)$);
+
+\draw[cyan!70!black, very thick]
+  (M-2-1.west |- y12) -- (x12 |- y12)
+                      -- (x12 |- y23)
+                      -- (x34 |- y23)
+                      -- (x34 |- y34)
+                      -- (x56 |- y34);
+
+\coordinate (top) at ($(M.north)+(0,0.3)$);
+\node[red, font=\footnotesize\bfseries, anchor=base] at (M-1-1 |- top) {princ.};
+\node[red, font=\footnotesize\bfseries, anchor=base] at (M-1-2 |- top) {princ.};
+\node[OliveGreen, font=\footnotesize\bfseries, anchor=base] at (M-1-3 |- top) {param.};
+\node[red, font=\footnotesize\bfseries, anchor=base] at (M-1-4 |- top) {princ.};
+\node[OliveGreen, font=\footnotesize\bfseries, anchor=base] at (M-1-5 |- top) {param.};
+
+\draw[&lt;-, purple!70!black, thick]
+  ($(M.east |- M-4-6.center)+(0.25,0)$) -- ++(0.9,0)
+  node[right, font=\footnotesize] {compatibilité ($b&#39;_4 = 0$ ?)};
+\end{tikzpicture}</code></pre>
+</div>
+<p><strong>Méthode en 4 étapes :</strong></p>
+<ol>
+<li><p><strong>Choisir un pivot</strong> : dans la première colonne non
+nulle, on choisit un coefficient non nul (idéalement <span
+class="math inline">\(1\)</span> ou <span
+class="math inline">\(-1\)</span> pour éviter les fractions) et on place
+sa ligne en haut par échange (<span class="math inline">\(L_1
+\leftrightarrow L_i\)</span>).</p></li>
+<li><p><strong>Descente (éliminer sous le pivot)</strong> : à l’aide de
+transvections <span class="math inline">\(L_k \leftarrow L_k -
+\dfrac{a_{k,1}}{a_{1,1}} L_1\)</span>, on annule tous les coefficients
+situés <em>sous</em> le pivot.</p></li>
+<li><p><strong>Recommencer</strong> sur le sous-tableau restant jusqu’à
+obtenir la forme en escalier.</p></li>
+<li><p><strong>Lecture des solutions (remontée)</strong> :</p>
+<ul>
+<li><p>S’il apparaît une ligne du type <span class="math inline">\(0 =
+c\)</span> avec <span class="math inline">\(c \neq 0\)</span> : le
+système est <strong>incompatible</strong> (<span
+class="math inline">\(\mathcal{S}= \emptyset\)</span>).</p></li>
+<li><p>Sinon, les inconnues associées aux colonnes de pivots sont les
+<strong>inconnues principales</strong> ; les autres sont les
+<strong>paramètres</strong> (inconnues libres). On exprime les
+principales en fonction des paramètres en remontant de bas en
+haut.</p></li>
+</ul></li>
+</ol>
+<h2 data-number="3.4" id="les-3-situations-possibles-en-exemples"><span
+class="header-section-number">3.4</span> Les 3 situations possibles en
+exemples</h2>
+<div class="wexoc">
+<p><strong>(Cas 1 : solution unique (système de Cramer))</strong>
+Résoudre dans <span class="math inline">\(\mathbb{R}^3\)</span> le
+système : <span class="math display">\[(S_1) \quad \begin{cases}
+        x - y + z = 2 &amp; (L_1) \\
+        2x + y + 6z = 1 &amp; (L_2) \\
+        3x - 2y + 4z = 1 &amp; (L_3)
+    \end{cases}\]</span></p>
+<details><summary>Corrigé</summary>
+<p>On applique le pivot de Gauss sur le tableau augmenté (les pivots
+successifs sont encadrés) : <span class="math display">\[\begin{aligned}
+            \left(
+            \begin{array}{ccc|c}
+                {\color{red}\enclose{roundedbox}{1}} &amp; -1 &amp; 1
+&amp; 2 \\
+                2 &amp; 1 &amp; 6 &amp; 1 \\
+                3 &amp; -2 &amp; 4 &amp; 1
+            \end{array}
+            \right)
+            &amp; \overset{\substack{L_2 \leftarrow L_2 - 2L_1 \\ L_3
+\leftarrow L_3 - 3L_1}}{\longrightarrow}
+            \left(
+            \begin{array}{ccc|c}
+                1 &amp; -1 &amp; 1 &amp; 2 \\
+                0 &amp; 3 &amp; 4 &amp; -3 \\
+                0 &amp; {\color{red}\enclose{roundedbox}{1}} &amp; 1
+&amp; -5
+            \end{array}
+            \right) \\
+            &amp; \overset{L_2 \leftrightarrow L_3}{\longrightarrow}
+            \left(
+            \begin{array}{ccc|c}
+                1 &amp; -1 &amp; 1 &amp; 2 \\
+                0 &amp; {\color{red}\enclose{roundedbox}{1}} &amp; 1
+&amp; -5 \\
+                0 &amp; 3 &amp; 4 &amp; -3
+            \end{array}
+            \right)
+            \overset{L_3 \leftarrow L_3 - 3L_2}{\longrightarrow}
+            \left(
+            \begin{array}{ccc|c}
+                1 &amp; -1 &amp; 1 &amp; 2 \\
+                0 &amp; 1 &amp; 1 &amp; -5 \\
+                0 &amp; 0 &amp; {\color{red}\enclose{roundedbox}{1}}
+&amp; 12
+            \end{array}
+            \right).
+        \end{aligned}\]</span> Les trois pivots sont non nuls : le
+système admet une <strong>unique solution</strong>. On remonte de bas en
+haut : <span class="math display">\[z = 12, \qquad
+        y = -5 - z = -17, \qquad
+        x = 2 + y - z = 2 - 17 - 12 = -27.\]</span> Donc <span
+class="math inline">\(\mathcal{S}= \left\{(-27, -17,
+12)\right\}\)</span>.</p>
+</details>
+</div>
+<div class="wexoc">
+<p><strong>(Cas 2 : aucune solution (système incompatible))</strong>
+Résoudre dans <span class="math inline">\(\mathbb{R}^3\)</span> le
+système : <span class="math display">\[(S_2) \quad \begin{cases}
+        x + 2y - z = 1 &amp; (L_1) \\
+        2x + 3y + z = 2 &amp; (L_2) \\
+        3x + 5y = 4 &amp; (L_3)
+    \end{cases}\]</span></p>
+<details><summary>Corrigé</summary>
+<p>On échelonne le tableau augmenté : <span
+class="math display">\[\begin{aligned}
+            \left(
+            \begin{array}{ccc|c}
+                {\color{red}\enclose{roundedbox}{1}} &amp; 2 &amp; -1
+&amp; 1 \\
+                2 &amp; 3 &amp; 1 &amp; 2 \\
+                3 &amp; 5 &amp; 0 &amp; 4
+            \end{array}
+            \right)
+            &amp; \overset{\substack{L_2 \leftarrow L_2 - 2L_1 \\ L_3
+\leftarrow L_3 - 3L_1}}{\longrightarrow}
+            \left(
+            \begin{array}{ccc|c}
+                1 &amp; 2 &amp; -1 &amp; 1 \\
+                0 &amp; {\color{red}\enclose{roundedbox}{-1}} &amp; 3
+&amp; 0 \\
+                0 &amp; -1 &amp; 3 &amp; 1
+            \end{array}
+            \right) \\
+            &amp; \overset{L_3 \leftarrow L_3 - L_2}{\longrightarrow}
+            \left(
+            \begin{array}{ccc|c}
+                1 &amp; 2 &amp; -1 &amp; 1 \\
+                0 &amp; -1 &amp; 3 &amp; 0 \\
+                0 &amp; 0 &amp; 0 &amp; {\color{red}1}
+            \end{array}
+            \right).
+        \end{aligned}\]</span> La dernière ligne se lit <span
+class="math inline">\(0x + 0y + 0z = 1\)</span>, soit <span
+class="math inline">\(0 = 1\)</span>, ce qui est
+<strong>impossible</strong>. Le système est incompatible : <span
+class="math inline">\(\mathcal{S}= \emptyset\)</span>.</p>
+</details>
+</div>
+<div class="wexoc">
+<p><strong>(Cas 3 : infinité de solutions (présence de
+paramètres))</strong> Résoudre dans <span
+class="math inline">\(\mathbb{R}^3\)</span> le système : <span
+class="math display">\[(S_3) \quad \begin{cases}
+        x + y + z = 2 &amp; (L_1) \\
+        2x + 3y + z = 5 &amp; (L_2) \\
+        x + 2y = 3 &amp; (L_3)
+    \end{cases}\]</span></p>
+<details><summary>Corrigé</summary>
+<p><span class="math display">\[\left(
+        \begin{array}{ccc|c}
+            {\color{red}\enclose{roundedbox}{1}} &amp; 1 &amp; 1 &amp; 2
+\\
+            2 &amp; 3 &amp; 1 &amp; 5 \\
+            1 &amp; 2 &amp; 0 &amp; 3
+        \end{array}
+        \right)
+        \overset{\substack{L_2 \leftarrow L_2 - 2L_1 \\ L_3 \leftarrow
+L_3 - L_1}}{\longrightarrow}
+        \left(
+        \begin{array}{ccc|c}
+            1 &amp; 1 &amp; 1 &amp; 2 \\
+            0 &amp; {\color{red}\enclose{roundedbox}{1}} &amp; -1 &amp;
+1 \\
+            0 &amp; 1 &amp; -1 &amp; 1
+        \end{array}
+        \right)
+        \overset{L_3 \leftarrow L_3 - L_2}{\longrightarrow}
+        \left(
+        \begin{array}{ccc|c}
+            1 &amp; 1 &amp; 1 &amp; 2 \\
+            0 &amp; 1 &amp; -1 &amp; 1 \\
+            0 &amp; 0 &amp; 0 &amp; 0
+        \end{array}
+        \right).\]</span> La dernière ligne <span
+class="math inline">\(0 = 0\)</span> est toujours vérifiée. Il y a <span
+class="math inline">\(2\)</span> pivots (<span
+class="math inline">\(x\)</span> et <span
+class="math inline">\(y\)</span> sont les inconnues principales) et
+<span class="math inline">\(1\)</span> colonne sans pivot (<span
+class="math inline">\(z\)</span> est le <strong>paramètre</strong>
+libre). On remonte : <span class="math display">\[y = 1 + z \qquad
+\text{ et }\qquad x = 2 - y - z = 2 - (1+z) - z = 1 - 2z.\]</span> Donc
+<span class="math inline">\(\mathcal{S}= \left\{\left(1 - 2z,\; 1 + z,\;
+z\right) \;\middle|\; z \in \mathbb{R}\right\}\)</span>.</p>
+</details>
+</div>
+<h2 data-number="3.5" id="discussion-dun-système-à-paramètre"><span
+class="header-section-number">3.5</span> Discussion d’un système à
+paramètre</h2>
+<div class="wexoc">
+<p><strong>(Les 3 cas réunis dans un même système)</strong> Soit <span
+class="math inline">\(m \in \mathbb{R}\)</span>. Résoudre dans <span
+class="math inline">\(\mathbb{R}^3\)</span> le système : <span
+class="math display">\[(S_m) \quad \begin{cases}
+        x + y + z = 1 &amp; (L_1) \\
+        x + 2y + z = 2 &amp; (L_2) \\
+        x + y + mz = m^2 &amp; (L_3)
+    \end{cases}\]</span></p>
+<details><summary>Corrigé</summary>
+<p><span class="math display">\[\left(
+        \begin{array}{ccc|c}
+            {\color{red}\enclose{roundedbox}{1}} &amp; 1 &amp; 1 &amp; 1
+\\
+            1 &amp; 2 &amp; 1 &amp; 2 \\
+            1 &amp; 1 &amp; m &amp; m^2
+        \end{array}
+        \right)
+        \overset{\substack{L_2 \leftarrow L_2 - L_1 \\ L_3 \leftarrow
+L_3 - L_1}}{\longrightarrow}
+        \left(
+        \begin{array}{ccc|c}
+            1 &amp; 1 &amp; 1 &amp; 1 \\
+            0 &amp; {\color{red}\enclose{roundedbox}{1}} &amp; 0 &amp; 1
+\\
+            0 &amp; 0 &amp; m-1 &amp; m^2-1
+        \end{array}
+        \right).\]</span> La dernière ligne s’écrit <span
+class="math inline">\((m-1)z = (m-1)(m+1)\)</span>. On discute selon la
+nullité du pivot <span class="math inline">\(m-1\)</span> :</p>
+<ul>
+<li><p><strong>Si <span class="math inline">\(m \neq 1\)</span></strong>
+: on peut diviser par <span class="math inline">\(m-1 \neq 0\)</span>,
+d’où <span class="math inline">\(z = m+1\)</span>, <span
+class="math inline">\(y = 1\)</span> et <span class="math inline">\(x =
+1 - y - z = -m-1\)</span>.<br />
+<span class="math inline">\(\longrightarrow\)</span> <strong>Unique
+solution</strong> : <span class="math inline">\(\mathcal{S}=
+\left\{(-m-1,\; 1,\; m+1)\right\}\)</span>.</p></li>
+<li><p><strong>Si <span class="math inline">\(m = 1\)</span></strong> :
+la dernière ligne devient <span class="math inline">\(0z = 0\)</span>,
+donc <span class="math inline">\(z \in \mathbb{R}\)</span> est libre,
+<span class="math inline">\(y = 1\)</span> et <span
+class="math inline">\(x = -z\)</span>.<br />
+<span class="math inline">\(\longrightarrow\)</span> <strong>Infinité de
+solutions</strong> : <span class="math inline">\(\mathcal{S}=
+\left\{(-z,\; 1,\; z) \mid z \in \mathbb{R}\right\}\)</span>.</p></li>
+</ul>
+<p><em>Variante :</em> si le second membre de <span
+class="math inline">\((L_3)\)</span> avait été <span
+class="math inline">\(2\)</span> au lieu de <span
+class="math inline">\(m^2\)</span>, la dernière ligne aurait donné <span
+class="math inline">\(0z = 1\)</span> pour <span class="math inline">\(m
+= 1\)</span>, soit <strong>aucune solution</strong> (<span
+class="math inline">\(\mathcal{S}= \emptyset\)</span>).</p>
+</details>
+</div>
+</body>
+</html>
+
+<script>
+
+const toggle = document.getElementById('theme-toggle');
+const body = document.body;
+
+// Appliquer le thème au chargement
+const currentTheme = localStorage.getItem('theme') || 'default';
+body.setAttribute('data-md-color-scheme', currentTheme);
+
+toggle.addEventListener('click', () => {
+    let scheme = body.getAttribute('data-md-color-scheme');
+    let newScheme = (scheme === 'default') ? 'slate' : 'default';
+    
+    body.setAttribute('data-md-color-scheme', newScheme);
+    localStorage.setItem('theme', newScheme);
+});
+
+// 4. CONVERSION TIKZ POUR TIKZJAX
+    document.querySelectorAll('pre').forEach(pre => {
+        let code = pre.querySelector('code');
+        if (code && code.textContent.includes('\\begin{tikzpicture}')) {
+            let script = document.createElement('script');
+            script.type = 'text/tikz';
+            // On force le chargement des librairies nécessaires pour vos matrices
+            script.innerHTML = '\\usetikzlibrary{matrix, calc}\n' + code.textContent;
+            pre.replaceWith(script);
+        }
+    });
+
+document.addEventListener("DOMContentLoaded", function() {
+
+    let secCount = -1;
+    let thmCount = -1;
+    let labels = {};
+
+    const noms = {
+        'wthm':'Théorème', 'wprop':'Proposition', 'wdefi':'Définition',
+        'wlem':'Lemme', 'wcor':'Corollaire', 'wappli':'Application',
+        'wrem':'Remarque', 'wrappel': 'Rappel', 'wex':'Exemple',
+        'wexs':'Exemples', 'wproof':'Preuve', 'wexoc':'Exercice','wcorrc':'Corrigé'
+    };
+
+    // Numérotation des environnements
+    document.querySelectorAll("h1, .wthm, .wprop, .wdefi, .wlem, .wcor, .wappli, .wrem, .wex,.wexs,.wexoc,.wcorrc, .wrappel,.wproof").forEach(el => {
+        if (el.tagName.toLowerCase() === "h1" && !el.closest("#TOC")) {
+            secCount++;
+            thmCount = 0;
+        } else if (noms[Array.from(el.classList).find(c => noms[c])]) {
+            let type = Array.from(el.classList).find(c => noms[c]);
+            if (type !== 'wproof') {
+                thmCount++;
+                let num = (secCount > 0) ? (secCount + "." + thmCount) : String(thmCount);
+                let id = el.querySelector("span[id]") ? el.querySelector("span[id]").id : null;
+                if(id) labels[id] = { num: num, type: type.substring(1) };
+                
+                let p = el.querySelector("p");
+                if (p) {
+                    let strong = p.querySelector("strong");
+                    let title = (strong && strong.innerText.includes("(")) ? ` <span class="env-title">${strong.outerHTML}</span>` : "";
+                    if (title) strong.remove();
+                    p.innerHTML = `<strong class="env-header">${noms[type]} ${num}</strong>` + title + " — " + p.innerHTML;
+                }
+            } else {
+                let p = el.querySelector("p");
+                if (p) p.innerHTML = `<strong class="env-header">Preuve</strong> — ` + p.innerHTML;
+            }
+        }
+    });
+
+    // Fonction lancée une fois MathJax terminé
+    function executerApresMathJax() {
+        
+        // 1. Capture des équations
+        document.querySelectorAll("mjx-math[display='true']").forEach((el, index) => {
+            let num = el.querySelector(".mjx-eqn-number");
+            if (num) {
+                let val = num.innerText.replace(/[()]/g, '');
+                let id = el.id || "eq-" + index;
+                el.id = id;
+                labels[id] = { num: val, type: 'eq' };
+            }
+        });
+
+        // 2. TRACÉ DES LIGNES PARTIELLES
+        document.querySelectorAll("mjx-mtext").forEach(el => {
+            let text = el.textContent;
+            
+            // DÉCODAGE MAGIQUE : si MathJax cache le texte dans les classes CSS
+            if (!text || text.trim() === "") {
+                text = Array.from(el.children).map(c => {
+                    let cls = Array.from(c.classList).find(className => className.startsWith('mjx-c'));
+                    return cls ? String.fromCharCode(parseInt(cls.replace('mjx-c', ''), 16)) : '';
+                }).join('');
+            }
+
+            // Remplacement des \ref{type:id} à l'intérieur de \text{} en mode math
+            const refRegex = /\\ref\{(prop|thm|def|cor|lem|appli|rem|rappel|ex|exs|exoc|corrc):(.*?)\}/g;
+
+            if (refRegex.test(text)) {
+                const nouveauTexte = text.replace(refRegex, (m, t, id) => {
+                    const f = t + ":" + id;
+                    return labels[f] ? labels[f].num : m;
+                });
+
+                if (nouveauTexte !== text) {
+                    el.textContent = nouveauTexte;
+                }
+            }
+
+            if (text.includes("CLINEX")) {
+                let regex = /CLINEX(\d+)X(\d+)X/g;
+                let match;
+                let row = el.closest("mjx-mtr");
+                let prevRow = row ? row.previousElementSibling : null;
+
+                while ((match = regex.exec(text)) !== null) {
+                    let start = parseInt(match[1]);
+                    let end = parseInt(match[2]);
+
+                    if (prevRow) {
+                        let cells = prevRow.querySelectorAll("mjx-mtd");
+                        for (let i = start - 1; i < end; i++) {
+                            if (cells[i]) {
+                                cells[i].style.borderBottom = "max(1px, 0.08em) solid currentColor";
+                                cells[i].style.paddingBottom = "0.2em";
+                            }
+                        }
+                    }
+                }
+                // On fait disparaître le marqueur texte
+                el.style.display = "none";
+            }
+        });
+
+       // 3. Remplacement des références
+        document.querySelectorAll("body *").forEach(el => {
+            if (el.childNodes.length === 1 && el.childNodes[0].nodeType === Node.TEXT_NODE) {
+                el.innerHTML = el.innerHTML
+                // Remplace les \eqref{...}
+                .replace(/\\eqref\{(.*?)\}/g, (m, id) => labels[id] ? `<a href="#${id}">(${labels[id].num})</a>` : m)
+                // NOUVEAU : Remplace les \ref{...} classiques (souvent utilisés dans les \text{} de MathJax)
+                .replace(/\\ref\{(prop|thm|def|cor|lem|appli|rem|rappel|ex|exs|exoc|corrc):(.*?)\}/g, (m, t, id) => {
+                    let f = t + ":" + id;
+                    return labels[f] ? `<a href="#${f}" class="ref-${t}">${labels[f].num}</a>` : m;
+                })
+                // Remplace ta syntaxe personnalisée entre crochets [...]
+                .replace(/\[(prop|thm|def|cor|lem|appli|rem|rappel|ex|exs|exoc|corrc):(.*?)\]/g, (m, t, id) => {
+                    let f = t + ":" + id;
+                    return labels[f] ? `<a href="#${f}" class="ref-${t}">${labels[f].num}</a>` : m;
+                });
+            }
+        });
+
+        // 3. Remplacement des références 
+        document.querySelectorAll("body *").forEach(el => { 
+            if (el.childNodes.length === 1 && el.childNodes[0].nodeType === Node.TEXT_NODE) {
+                 el.innerHTML = el.innerHTML 
+                 .replace(/\\eqref\{(.*?)\}/g, (m, id) => labels[id] ? `<a href="#${id}">(${labels[id].num})</a>` : m) 
+                .replace(/\[(prop|thm|def|cor|lem|appli|rem|rappel|ex|exs|exoc|corrc):(.*?)\]/g, (m, t, id) => { 
+                    let f = t + ":" + id; 
+                    return labels[f] ? `<a href="#${f}" class="ref-${t}">${labels[f].num}</a>` : m; }); } }); } 
+
+    // Attente robuste de MathJax
+    function waitForMathJax() {
+        if (window.MathJax && window.MathJax.startup && window.MathJax.startup.promise) {
+            window.MathJax.startup.promise.then(() => {
+                setTimeout(executerApresMathJax, 50); 
+            }).catch(err => console.log('Erreur MathJax', err));
+        } else {
+            setTimeout(waitForMathJax, 100);
+        }
+    }
+
+    waitForMathJax();
+
+});
+</script>
+
