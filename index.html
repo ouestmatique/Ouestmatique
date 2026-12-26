@@ -2173,11 +2173,20 @@
   </span></li>
 </ul>
 <hr />
-<hr />
-<p class="contact-footer">
-  Une question ou une coquille à signaler<sup><a href="#note-relecture" title="Pourquoi votre aide compte">*</a></sup> ?
-  N'hésitez pas à <a href="mailto:ouestmatique01@gmail.com">me contacter</a>.
-</p>
+<div id="contactModal" class="contact-modal">
+  <div class="contact-modal-content">
+    <h2>Me contacter</h2>
+    <p>
+      Pour toute question — et surtout pour me signaler une coquille<sup><a href="#note-relecture" onclick="closeContactModal()">*</a></sup>, n'hésitez pas !
+    </p>
+    <a
+      href="mailto:ouestmatique01@gmail.com"
+      class="md-button"
+    >
+      Envoyer un email
+    </a>
+  </div>
+</div>
 
 <div id="note-relecture" class="proofreading-note">
   <p>
@@ -2199,30 +2208,10 @@
   </p>
 </div>
 
-<div id="contactModal" class="contact-modal">
-  <div class="contact-modal-content">
-    <h2>Me contacter</h2>
-    <p>
-      Pour toute question — et surtout pour me signaler une coquille<sup><a href="#note-relecture" onclick="closeContactModal()">*</a></sup>, n'hésitez pas !
-    </p>
-    <a
-      href="mailto:ouestmatique01@gmail.com"
-      class="md-button"
-    >
-      Envoyer un email
-    </a>
-  </div>
-</div>
-
 <style>
-.contact-footer {
-  font-size: 0.92em;
-  margin-bottom: 1.2em;
-}
-
 .proofreading-note {
   scroll-margin-top: 4rem;
-  margin-top: 1em;
+  margin-top: 2.5em;
   padding: 0.85em 1.1em;
   border-left: 2px solid var(--md-primary-fg-color, #4051b5);
   background: rgba(64, 81, 181, 0.04);
