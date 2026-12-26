@@ -1832,7 +1832,7 @@ document.addEventListener("DOMContentLoaded", function() {
             let type = Array.from(el.classList).find(c => noms[c]);
             if (type !== 'wproof') {
                 thmCount++;
-                let num = secCount + "." + thmCount;
+                let num = (secCount > 0) ? (secCount + "." + thmCount) : String(thmCount);
                 let id = el.querySelector("span[id]") ? el.querySelector("span[id]").id : null;
                 if(id) labels[id] = { num: num, type: type.substring(1) };
                 

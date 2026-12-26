@@ -88,7 +88,7 @@ color: var(--md-primary-bg-color);
 <h1 class="title">Limite et continuité de fonctions d’une variable
 réelle</h1>
 <p class="pdf-link">
-<a href="fonctions_p1.pdf" target="_blank">[PDF]</a>
+<a href="exercices_fonctions_p1.html">[Exercices]</a> <a href="fonctions_p1.pdf" target="_blank">[PDF]</a>
 </p>
 
 </header>
@@ -2990,7 +2990,7 @@ document.addEventListener("DOMContentLoaded", function() {
             let type = Array.from(el.classList).find(c => noms[c]);
             if (type !== 'wproof') {
                 thmCount++;
-                let num = secCount + "." + thmCount;
+                let num = (secCount > 0) ? (secCount + "." + thmCount) : String(thmCount);
                 let id = el.querySelector("span[id]") ? el.querySelector("span[id]").id : null;
                 if(id) labels[id] = { num: num, type: type.substring(1) };
                 
