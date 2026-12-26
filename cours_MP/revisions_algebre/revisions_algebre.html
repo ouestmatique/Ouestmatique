@@ -164,10 +164,10 @@ hyperplans</a></li>
 <li><a href="#endomorphismes-nilpotents"
 id="toc-endomorphismes-nilpotents"><span
 class="toc-section-number">2.9</span> Endomorphismes nilpotents</a></li>
-<li><a href="#etude-des-suites-des-noyaux-itérés-et-des-images-itérés"
-id="toc-etude-des-suites-des-noyaux-itérés-et-des-images-itérés"><span
+<li><a href="#etude-des-suites-des-noyaux-itérés-et-des-images-itérées"
+id="toc-etude-des-suites-des-noyaux-itérés-et-des-images-itérées"><span
 class="toc-section-number">2.10</span> Etude des suites des noyaux
-itérés et des images itérés</a></li>
+itérés et des images itérées</a></li>
 <li><a href="#equation-linéaire" id="toc-equation-linéaire"><span
 class="toc-section-number">2.11</span> Equation linéaire</a></li>
 <li><a href="#sous-espace-affine" id="toc-sous-espace-affine"><span
@@ -184,9 +184,9 @@ class="toc-section-number">3.2</span> Produit matriciel</a></li>
 id="toc-matrices-dapplications-linéaires"><span
 class="toc-section-number">3.3</span> Matrices d’applications
 linéaires</a></li>
-<li><a href="#matrice-colonne-associé-à-un-vecteur"
-id="toc-matrice-colonne-associé-à-un-vecteur"><span
-class="toc-section-number">3.4</span> Matrice colonne associé à un
+<li><a href="#matrice-colonne-associée-à-un-vecteur"
+id="toc-matrice-colonne-associée-à-un-vecteur"><span
+class="toc-section-number">3.4</span> Matrice colonne associée à un
 vecteur</a></li>
 <li><a href="#matrice-dune-famille-de-vecteurs-dans-une-base"
 id="toc-matrice-dune-famille-de-vecteurs-dans-une-base"><span
@@ -311,7 +311,7 @@ class="math inline">\(\lambda x = 0 \iff \lambda = 0 \text{ ou }x =
 0.\)</span></p></li>
 <li><p>Si <span class="math inline">\(y = \lambda x\)</span> avec <span
 class="math inline">\(\lambda \neq 0\)</span> alors <span
-class="math inline">\(x = \frac{1}{\lambda} x.\)</span></p></li>
+class="math inline">\(x = \frac{1}{\lambda} y.\)</span></p></li>
 <li><p>Si <span class="math inline">\(\mathbb{K}&#39;\)</span> est un
 sous-corps de <span class="math inline">\(\mathbb{K},\)</span> <span
 class="math inline">\(E\)</span> est aussi un <span
@@ -333,7 +333,7 @@ class="math inline">\(+,\)</span> ie pour tout <span
 class="math inline">\(u,v \in F, u+v \in F,\)</span></p></li>
 <li><p><span class="math inline">\(F\)</span> est stable par .<span
 class="math inline">\(,\)</span> ie pour tout <span
-class="math inline">\(\alpha \in K, u \in F,\)</span> <span
+class="math inline">\(\alpha \in \mathbb{K}, u \in F,\)</span> <span
 class="math inline">\(\alpha.u \in F.\)</span></p></li>
 </ol>
 </div>
@@ -543,7 +543,7 @@ est fausse.</p>
 <span class="math inline">\(e_1 = (1,0),\)</span> <span
 class="math inline">\(e_2 = (0,1)\)</span> et <span
 class="math inline">\(e_3 = (1,1),\)</span> <span
-class="math inline">\((e_1,e_2,e_3)\)</span> est libre car <span
+class="math inline">\((e_1,e_2,e_3)\)</span> est liée car <span
 class="math inline">\(e_3 = e_1+e_2\)</span> tandis que <span
 class="math inline">\((e_1,e_2),\)</span> <span
 class="math inline">\((e_1,e_3)\)</span> et <span
@@ -589,8 +589,8 @@ mais plutôt <span class="math display">\[(x,y) \text{ liée} \iff
 une famille de <span class="math inline">\(E\)</span> (avec <span
 class="math inline">\(I\)</span> infini).</p>
 <p><span class="math display">\[\left(e_i\right)_{i \in I}\text{ est
-libre } \iff \forall J \subset I \text{fini}, \left(e_i\right)_{i \in J}
-\text{ est libre}.\]</span></p>
+libre } \iff \forall J \subset I \text{ fini}, \left(e_i\right)_{i \in
+J} \text{ est libre}.\]</span></p>
 </div>
 <div class="wproof">
 <ul>
@@ -765,10 +765,9 @@ f_\alpha &amp; : &amp; I &amp; \to &amp; \mathbb{C} \\
 <p>Montrer que <span
 class="math inline">\(\left(f_{\alpha}\right)_{\alpha \in
 \mathbb{C}}\)</span> est libre.</p></li>
-<li><p>Soit <span class="math inline">\(I\)</span> un intervalle de
-<span class="math inline">\(\mathbb{R}^{+\star},\)</span> on considère
-la famille <span class="math inline">\(\left(g_{\alpha}\right)_{\alpha
-\in \mathbb{C}}\)</span> avec <span
+<li><p>On considère la famille <span
+class="math inline">\(\left(g_{\alpha}\right)_{\alpha \in
+\mathbb{C}}\)</span> avec <span
 class="math inline">\(\begin{array}{lllll}
 g_\alpha &amp; : &amp; \mathbb{R} &amp; \to &amp; \mathbb{C} \\
    &amp;   &amp; t &amp; \mapsto &amp; \cos(\alpha t)
@@ -776,7 +775,7 @@ g_\alpha &amp; : &amp; \mathbb{R} &amp; \to &amp; \mathbb{C} \\
 .\)</span></p>
 <ol>
 <li><p>Montrer que <span
-class="math inline">\(\left(f_{\alpha}\right)_{\alpha \in
+class="math inline">\(\left(g_{\alpha}\right)_{\alpha \in
 \mathbb{C}}\)</span> est liée.</p></li>
 <li><div class="webtextfigure">
 <div class="webtext">
@@ -784,7 +783,7 @@ class="math inline">\(\left(f_{\alpha}\right)_{\alpha \in
 \mathop{\mathrm{Re}}(\alpha) &gt; 0\right\} \cup
 i\mathbb{R}^{+}.\)</span></p>
 <p>Montrer que <span
-class="math inline">\(\left(f_{\alpha}\right)_{\alpha \in
+class="math inline">\(\left(g_{\alpha}\right)_{\alpha \in
 \mathbb{C}}\)</span> est libre.</p>
 </div>
 <div class="webimg">
@@ -1004,7 +1003,7 @@ vectoriels</h2>
 <div class="wdefi">
 <p>Soient <span class="math inline">\(J\)</span> un ensemble fini non
 vide et <span class="math inline">\(\left(F_j\right)_{j \in J}\)</span>
-une famille de sous-espace vectoriels de <span
+une famille de sous-espaces vectoriels de <span
 class="math inline">\(E.\)</span></p>
 <p>On appelle somme de <span class="math inline">\(\left(F_j\right)_{j
 \in J}\)</span> l’ensemble <span class="math display">\[F = \left\{x =
@@ -1048,9 +1047,9 @@ F_2.\)</span></p>
 </ul>
 </div>
 <div class="wdefi">
-<p>Soient <span class="math inline">\(J\)</span> un ensemble non vide et
-<span class="math inline">\(\left(F_j\right)_{j \in J}\)</span> une
-famille de sous-espace vectoriels de <span
+<p>Soient <span class="math inline">\(J\)</span> un ensemble fini non
+vide et <span class="math inline">\(\left(F_j\right)_{j \in J}\)</span>
+une famille de sous-espaces vectoriels de <span
 class="math inline">\(E.\)</span></p>
 <p>On dit que la somme <span class="math inline">\(\sum_{j \in J}
 F_j\)</span> de <span class="math inline">\(\left(F_j\right)_{j \in
@@ -1085,7 +1084,7 @@ directe.</p></li>
 <div class="wprop">
 <p>Soient <span class="math inline">\(J\)</span> un ensemble fini non
 vide et <span class="math inline">\(\left(F_j\right)_{j \in J}\)</span>
-une famille de sous-espace vectoriels de <span
+une famille de sous-espaces vectoriels de <span
 class="math inline">\(E.\)</span></p>
 <p><span class="math display">\[\sum_{j \in J} F_j \text{ est directe}
 \iff \left\{
@@ -1143,7 +1142,7 @@ directe car <span class="math inline">\((0,0) =
 <div class="wprop">
 <p>Soient <span class="math inline">\(J\)</span> un ensemble fini non
 vide et <span class="math inline">\(\left(F_j\right)_{j \in J}\)</span>
-une famille de sous-espace vectoriels de <span
+une famille de sous-espaces vectoriels de <span
 class="math inline">\(E.\)</span></p>
 <p><span class="math display">\[\sum_{j \in J} F_j \text{ est directe}
 \iff
@@ -1226,7 +1225,7 @@ class="math inline">\((e_1,\ldots,e_n)\)</span> est libre.</p></li>
 id="prop:associativite_sommes" label="prop:associativite_sommes"></span>
 Soient <span class="math inline">\(J\)</span> un ensemble fini non vide
 et <span class="math inline">\(\left(F_j\right)_{j \in J}\)</span> une
-famille de sous-espace vectoriels de <span
+famille de sous-espaces vectoriels de <span
 class="math inline">\(E.\)</span></p>
 <p>On considère <span class="math inline">\(J_1,\ldots,J_n\)</span> une
 partition de <span class="math inline">\(J\)</span> (telle que <span
@@ -1321,7 +1320,7 @@ class="math inline">\(F_j = \mathop{\mathrm{Vect}}(e_i)_{i \in
 I_j}\)</span> pour <span class="math inline">\(1 \leq j \leq
 n.\)</span></p>
 <p>Alors, <span class="math inline">\(\mathop{\mathrm{Vect}}(e_i)_{i \in
-I} = F_1+\ldots+F_n)\)</span> et de plus,</p>
+I} = F_1+\ldots+F_n\)</span> et de plus,</p>
 <ul>
 <li><p>Si <span class="math inline">\((e_i)_{i \in I}\)</span> est
 libre, <span class="math inline">\(F_1+\ldots+F_n\)</span> est
@@ -1331,7 +1330,7 @@ directe.</p></li>
 F_1+\ldots+F_n.\)</span></p></li>
 <li><p>Si <span class="math inline">\((e_i)_{i \in I}\)</span> est une
 base de <span class="math inline">\(E,\)</span> <span
-class="math inline">\(E = F_1\odot\ldots\odot F_n.\)</span></p></li>
+class="math inline">\(E = F_1\oplus\ldots\oplus F_n.\)</span></p></li>
 </ul>
 </div>
 <div class="wproof">
@@ -1499,7 +1498,7 @@ class="math inline">\(G=G&#39;.\)</span></p>
 \neq G&#39;.\)</span></p>
 </div></li>
 <li><p>Il ne faut pas confondre complémentaire et supplémentaire. Le
-complémentaire <span class="math inline">\(E \times F\)</span> est
+complémentaire <span class="math inline">\(E \setminus F\)</span> est
 unique par exemple.</p>
 <p>En particulier, aussi, si <span class="math inline">\(x \in E = F
 \oplus G\)</span> et <span class="math inline">\(x \notin F,\)</span> on
@@ -1519,7 +1518,7 @@ class="math inline">\((1,1) \notin G.\)</span></p>
 class="header-section-number">1.5</span> Espace vectoriel de dimension
 finie</h2>
 <div class="wdefi">
-<p><span class="math inline">\(E\)</span> est de dit de dimension finie
+<p><span class="math inline">\(E\)</span> est dit de dimension finie
 s’il existe <span class="math inline">\((v_1,\ldots,v_n) \in
 E^n\)</span> telle que <span
 class="math inline">\((v_1,\ldots,v_n)\)</span> est une famille
@@ -1547,7 +1546,7 @@ famille libre de <span class="math inline">\(E,\)</span> non
 génératrice.</p>
 <p>Alors, il existe <span class="math inline">\(k_1, \ldots, k_p \in
 [\![ 1,n ]\!]\)</span> tels que <span
-class="math inline">\((u_1,\ldots,u_r,v_{k_1},\ldots,v_{k_r})\)</span>
+class="math inline">\((u_1,\ldots,u_r,v_{k_1},\ldots,v_{k_p})\)</span>
 est une base de <span class="math inline">\(E.\)</span></p>
 </div>
 <div class="wthm">
@@ -1566,11 +1565,11 @@ famille libre de <span class="math inline">\(E\)</span> alors <span
 class="math inline">\(q \leq n.\)</span></p></li>
 <li><p>Toute famille génératrice de <span
 class="math inline">\(E\)</span> de cardinal <span
-class="math inline">\(n\)</span> est est une base de <span
+class="math inline">\(n\)</span> est une base de <span
 class="math inline">\(E.\)</span></p></li>
 <li><p>Toute famille libre de <span class="math inline">\(E\)</span> de
-cardinal <span class="math inline">\(n\)</span> est est une base de
-<span class="math inline">\(E.\)</span></p></li>
+cardinal <span class="math inline">\(n\)</span> est une base de <span
+class="math inline">\(E.\)</span></p></li>
 </ul>
 </div>
 <div class="wdefi">
@@ -1622,9 +1621,8 @@ sous-espace vectoriel de <span class="math inline">\(E\)</span> tel que
 dimension finie et <span class="math inline">\(F_1,\ldots,F_n\)</span>
 des sous-espaces vectoriels de <span class="math inline">\(E\)</span>
 tels que <span class="math inline">\(E = F_1\oplus \ldots \oplus
-F_n\)</span> alors</p>
-<p>Alors, <span class="math inline">\(\dim E = \sum_{j=1}^n \dim
-F_j.\)</span></p>
+F_n\)</span> alors <span class="math inline">\(\dim E = \sum_{j=1}^n
+\dim F_j.\)</span></p>
 </div>
 <div class="wprop">
 <p><strong>(Formule de Grassmann)</strong> Soit <span
@@ -1640,8 +1638,7 @@ F+G \text{ est directe}.\)</span></p>
 <p>Soit <span class="math inline">\(E\)</span> un espace vectoriel de
 dimension finie et <span class="math inline">\(F_1,\ldots,F_n\)</span>
 des sous-espaces vectoriels de <span class="math inline">\(E\)</span>
-alors</p>
-<p>Alors, <span class="math inline">\(\dim (F_1+\ldots+F_n) \leq
+alors <span class="math inline">\(\dim (F_1+\ldots+F_n) \leq
 \sum_{j=1}^n \dim F_j\)</span> avec égalité si et seulement si <span
 class="math inline">\(F_1+\ldots+F_n\)</span> est directe.</p>
 </div>
@@ -1678,8 +1675,8 @@ class="math inline">\(\mathop{\mathrm{rg}}(e_1,\ldots,e_i,\ldots,e_k,\ldots,e_p)
 class="math inline">\(\mathop{\mathrm{rg}}(e_1,\ldots,e_i,\ldots,e_p) =
 \mathop{\mathrm{rg}}(e_1,\ldots,\alpha
 e_i,\ldots,e_p).\)</span></p></li>
-<li><p>Pour <span class="math inline">\(1 \leq i,k \leq p\)</span> et
-<span class="math inline">\(\alpha \in \mathbb{K},\)</span> <span
+<li><p>Pour <span class="math inline">\(1 \leq i \neq k \leq p\)</span>
+et <span class="math inline">\(\alpha \in \mathbb{K},\)</span> <span
 class="math inline">\(\mathop{\mathrm{rg}}(e_1,\ldots,e_i,\ldots,e_p) =
 \mathop{\mathrm{rg}}(e_1,\ldots, e_i+\alpha
 e_k,\ldots,e_p).\)</span></p></li>
@@ -1739,11 +1736,11 @@ libre.</p></li>
 <li><p><span class="math inline">\(\vdots\)</span></p></li>
 <li><p>Soit <span class="math inline">\(n \in
 \mathbb{N}^{\star},\)</span> supposons <span
-class="math inline">\((e_1,\ldots,e_{n-1})\)</span> construite et
+class="math inline">\((e_0,\ldots,e_{n-1})\)</span> construite et
 libre.</p>
-<p>Alors, on sélection <span class="math inline">\(e_{n} \in E \setminus
-\mathop{\mathrm{Vect}}(e_0,\ldots,e_{n-1}).\)</span> Notons que <span
-class="math inline">\(e_1\)</span> existe car <span
+<p>Alors, on sélectionne <span class="math inline">\(e_{n} \in E
+\setminus \mathop{\mathrm{Vect}}(e_0,\ldots,e_{n-1}).\)</span> Notons
+que <span class="math inline">\(e_n\)</span> existe car <span
 class="math inline">\(E \neq
 \mathop{\mathrm{Vect}}(e_0,\ldots,e_{n-1})\)</span> (sinon il serait de
 dimension finie <span class="math inline">\(n\)</span>) et qu’alors
@@ -1787,7 +1784,7 @@ rang alors il existe <span class="math inline">\(N \in
 \mathbb{N}\)</span> tel que pour tout <span class="math inline">\(n \geq
 N,\)</span> <span class="math inline">\(u_n = 0.\)</span></p>
 <p>Donc <span class="math inline">\(u = \sum_{k=0}^{N-1} u_k
-\delta_k.\)</span></p></li>
+\delta^k.\)</span></p></li>
 <li><p><span class="math inline">\((\subset).\)</span> Soit <span
 class="math inline">\(u \in
 \mathop{\mathrm{Vect}}\left(\delta^k\right)_{k \in \mathbb{N}},\)</span>
@@ -1833,7 +1830,7 @@ class="math inline">\(E\)</span> dans <span
 class="math inline">\(F.\)</span></p>
 <p>Si <span class="math inline">\(E = F,\)</span> on note cet ensemble
 <span class="math inline">\(\mathscr{L}(E)\)</span> et les éléments de
-<span class="math inline">\(E\)</span> sont appelés les
+<span class="math inline">\(\mathscr{L}(E)\)</span> sont appelés les
 <u>endomorphismes</u> de <span class="math inline">\(E.\)</span></p>
 </div>
 <div class="wrem">
@@ -1864,7 +1861,7 @@ f(v).$}\]</span></p>
 </div>
 <div class="wprop">
 <p>Soient <span class="math inline">\(E,F,G\)</span> trois <span
-class="math inline">\(\mathbb{K}\)</span>-espace vectoriels, <span
+class="math inline">\(\mathbb{K}\)</span>-espaces vectoriels, <span
 class="math inline">\(f \in \mathscr{L}(E,F)\)</span> et <span
 class="math inline">\(g \in \mathscr{L}(F,G).\)</span></p>
 <p>Alors <span class="math inline">\(g \circ f \in
@@ -1872,7 +1869,7 @@ class="math inline">\(g \in \mathscr{L}(F,G).\)</span></p>
 </div>
 <div class="wprop">
 <p>Soient <span class="math inline">\(E,F\)</span> deux <span
-class="math inline">\(\mathbb{K}\)</span>-espace vectoriels.</p>
+class="math inline">\(\mathbb{K}\)</span>-espaces vectoriels.</p>
 <p>Alors,</p>
 <ul>
 <li><p><span class="math inline">\((\mathscr{L}(E,F),+,.)\)</span> est
@@ -1887,7 +1884,7 @@ class="header-section-number">2.2</span> Noyau, image, injectivité,
 surjectivité</h2>
 <div class="wprop">
 <p>Soient <span class="math inline">\(E,F\)</span> deux <span
-class="math inline">\(\mathbb{K}\)</span>-espace vectoriels et <span
+class="math inline">\(\mathbb{K}\)</span>-espaces vectoriels et <span
 class="math inline">\(f \in \mathscr{L}(E,F).\)</span></p>
 <ul>
 <li><p>Soit <span class="math inline">\(A\)</span> un sous-espace
@@ -1895,17 +1892,17 @@ vectoriel de <span class="math inline">\(E,\)</span> <span
 class="math inline">\(f(A)\)</span> est un sous-espace vectoriel de
 <span class="math inline">\(F.\)</span></p></li>
 <li><p>Soit <span class="math inline">\(B\)</span> un sous-espace
-vectoriel de <span class="math inline">\(B,\)</span> <span
+vectoriel de <span class="math inline">\(F,\)</span> <span
 class="math inline">\(f^{-1}(B)\)</span> est un sous-espace vectoriel de
 <span class="math inline">\(E.\)</span></p></li>
 </ul>
 <p>En particulier, <span
 class="math inline">\(\mathop{\mathrm{Im}}f\)</span> est un sous-espace
-vectoriel de <span class="math inline">\(f.\)</span></p>
+vectoriel de <span class="math inline">\(F.\)</span></p>
 </div>
 <div class="wdefi">
 <p>Soient <span class="math inline">\(E,F\)</span> deux <span
-class="math inline">\(\mathbb{K}\)</span>-espace vectoriels et <span
+class="math inline">\(\mathbb{K}\)</span>-espaces vectoriels et <span
 class="math inline">\(f \in \mathscr{L}(E,F).\)</span></p>
 <p>On définit le noyau de <span class="math inline">\(f\)</span> comme
 son noyau en tant que morphisme de groupes de <span
@@ -1919,14 +1916,14 @@ class="math inline">\(\left\{0_{F}\right\}\)</span>).</p>
 </div>
 <div class="wprop">
 <p>Soient <span class="math inline">\(E,F\)</span> deux <span
-class="math inline">\(\mathbb{K}\)</span>-espace vectoriels et <span
+class="math inline">\(\mathbb{K}\)</span>-espaces vectoriels et <span
 class="math inline">\(f \in \mathscr{L}(E,F).\)</span> Alors, <span
 class="math display">\[\text{$f$ injective $\iff $
 $\mathop{\mathrm{Ker}}f = \left\{0_{E}\right\}.$}\]</span></p>
 </div>
 <div class="wprop">
 <p>Soient <span class="math inline">\(E,F,G\)</span> trois <span
-class="math inline">\(\mathbb{K}\)</span>-espace vectoriels, <span
+class="math inline">\(\mathbb{K}\)</span>-espaces vectoriels, <span
 class="math inline">\(f \in \mathscr{L}(E,F)\)</span> et <span
 class="math inline">\(g \in \mathscr{L}(F,G).\)</span> Alors,</p>
 <ul>
@@ -1934,7 +1931,7 @@ class="math inline">\(g \in \mathscr{L}(F,G).\)</span> Alors,</p>
 g(\mathop{\mathrm{Im}}f) \subset
 \mathop{\mathrm{Im}}g,\)</span></p></li>
 <li><p><span class="math inline">\(\mathop{\mathrm{Ker}}(g\circ f) =
-f^{-1}(\mathop{\mathrm{Ker}}g) \subset
+f^{-1}(\mathop{\mathrm{Ker}}g) \supset
 \mathop{\mathrm{Ker}}f,\)</span></p></li>
 <li><p><span class="math inline">\(g \circ f = 0 \iff
 \mathop{\mathrm{Im}}f \subset \mathop{\mathrm{Ker}}g,\)</span></p></li>
@@ -2003,8 +2000,8 @@ f \circ g &amp; : &amp; E &amp; \to &amp; E \\
 g \circ f &amp; : &amp; E &amp; \to &amp; E \\
    &amp;   &amp; (x,y) &amp; \mapsto &amp; (0,0)
 \end{array}\)</span> mais <span class="math inline">\(f \neq
-0_{\mathscr{L}(E)}\)</span> et <span class="math inline">\(g \neq
-\mathscr{L}(E).\)</span></p>
+0_{\mathscr{L}(E)}\)</span> et <span class="math inline">\(\neq
+0_{\mathscr{L}(E)}.\)</span></p>
 </div></li>
 </ul>
 </div>
@@ -2024,7 +2021,7 @@ deux éléments qui commutent. Pour <span class="math inline">\(n \in
 \circ f,\)</span> <span class="math display">\[(f+g)^n = \sum_{k=0}^n
 \binom{n}{k} f^k g^{n-k}\]</span> mais aussi, toujours si <span
 class="math inline">\(f \circ g=g \circ f,\)</span> <span
-class="math display">\[f^n-g-n = (f-g)\circ \left(\sum_{k=0}^{n-1} f^k
+class="math display">\[f^n-g^n = (f-g)\circ \left(\sum_{k=0}^{n-1} f^k
 \circ g^{n-1-k}\right).\]</span></p></li>
 </ul>
 </div>
@@ -2110,7 +2107,7 @@ F.\)</span></p></li>
 </div>
 <div class="wprop">
 <p>Soient <span class="math inline">\(f \in \mathscr{L}(E)\)</span> et
-<span class="math inline">\(\left(A_i\right)_{i \in I}\)</span> ses
+<span class="math inline">\(\left(A_i\right)_{i \in I}\)</span> des
 sous-espaces vectoriels de <span class="math inline">\(E\)</span>
 stables par <span class="math inline">\(f\)</span> (avec <span
 class="math inline">\(I\)</span> quelconque). Alors,</p>
@@ -2118,7 +2115,8 @@ class="math inline">\(I\)</span> quelconque). Alors,</p>
 <li><p><span class="math inline">\(\bigcap_{i \in I} A_i\)</span> est
 stable par <span class="math inline">\(f,\)</span></p></li>
 <li><p><span class="math inline">\(\sum_{i \in I} A_i\)</span> est
-stable par <span class="math inline">\(f.\)</span></p></li>
+stable par <span class="math inline">\(f\)</span> (avec <span
+class="math inline">\(I\)</span> fini).</p></li>
 </ul>
 </div>
 <div class="wprop">
@@ -2198,8 +2196,8 @@ libre,</p></li>
             &amp; \left(e_i\right)_{i \in I} \text{ est libre} \\
             \text{ et }&amp; f \text{ est injective}
         \end{array}
-        \right\}\Longrightarrow \left(e_i\right)_{i \in I} \text{ est
-libre}.\)</span></p></li>
+        \right\} \Longrightarrow \left(f(e_i)\right)_{i \in I} \text{
+est libre}.\)</span></p></li>
 </ul>
 </div>
 <div class="wprop">
@@ -2212,7 +2210,7 @@ class="math inline">\(\left(e_i\right)_{i \in I}\)</span> une base de
 class="math inline">\(F\)</span> un <span
 class="math inline">\(\mathbb{K}\)</span>-espace vectoriel et <span
 class="math inline">\(\left(v_i\right)_{i \in I}\)</span> une famille de
-<span class="math inline">\(E.\)</span></p>
+<span class="math inline">\(F.\)</span></p>
 <p>Alors, il existe <span class="math inline">\(f \in
 \mathscr{L}(E,F)\)</span> unique telle que pour tout <span
 class="math inline">\(i \in I,\)</span> <span
@@ -2299,10 +2297,10 @@ class="math display">\[\begin{aligned}
                 f^2(e_{2p}) &amp; = -f(e_{2p-1})=-e_{2p}
             \end{aligned}\]</span> donc <span class="math inline">\(f^2
 = -\mathop{\mathrm{Id}}.\)</span></p></li>
+</ul></li>
 <li><p>En toute dimension, <span class="math inline">\(f^2 =
 -\mathop{\mathrm{Id}}\)</span> avec <span class="math inline">\(f =
 i\mathop{\mathrm{Id}}.\)</span></p></li>
-</ul></li>
 </ol>
 </details>
 </div>
@@ -2350,7 +2348,7 @@ class="math inline">\(g\)</span> est injective.</p>
 y.\)</span></p>
 <p>De plus, comme <span class="math inline">\(E = S \oplus
 \mathop{\mathrm{Ker}}f,\)</span> <span class="math inline">\(x =
-x_S+x_{\mathop{\mathrm{Ker}}f}\)</span> sonc <span
+x_S+x_{\mathop{\mathrm{Ker}}f}\)</span> donc <span
 class="math inline">\(y =
 f(x_S)+\underbrace{f(x_{\mathop{\mathrm{Ker}}f})}_{=0}= g(x_S)\)</span>
 donc <span class="math inline">\(g\)</span> est surjective.</p>
@@ -2436,9 +2434,9 @@ f&#39;&#39;(t_n) = \gamma_n.
     \end{array}
     \right.\]</span></p>
 <details><summary>Corrigé</summary>
-<p>On va naturellement chercher une fonction polynomiale qui sont des
-fonctions de classe <span
-class="math inline">\(\mathscr{C}^\infty.\)</span></p>
+<p>On va naturellement chercher une fonction polynomiale une fonction
+polynomiale, qui est de classe <span
+class="math inline">\(\mathscr{C}^\infty\)</span>.</p>
 <p>Pour rappel, <span class="math inline">\(\mathbb{R}\)</span> étant
 infini, une fonction polynomiale de <span
 class="math inline">\(\mathbb{R}\)</span> dans <span
@@ -2448,7 +2446,7 @@ href="#rem:polynomes_vs_fcts_polynomiales" data-reference-type="ref"
 data-reference="rem:polynomes_vs_fcts_polynomiales">[rem:polynomes_vs_fcts_polynomiales]</a>).
 Il suffit donc de montrer que <span
 class="math display">\[\begin{array}{lllll}
-u &amp; : &amp; \mathbb{C}_{3n+1}[X] &amp; \to &amp; \mathbb{C}^{3n+3}
+u &amp; : &amp; \mathbb{C}_{3n+2}[X] &amp; \to &amp; \mathbb{C}^{3n+3}
 \\
    &amp;   &amp; P &amp; \mapsto &amp;
 \left(P(t_0),\ldots,P(t_{n}),P&#39;(t_0),\ldots,P&#39;(t_{n}),P&#39;&#39;(t_0),\ldots,P&#39;&#39;(t_{n})\right)
@@ -2460,18 +2458,18 @@ linéaire.</p></li>
 soit <span class="math inline">\(P \in \mathbb{C}_{3n+1}[X],\)</span>
 <span class="math display">\[\begin{aligned}
                 P \in \mathop{\mathrm{Ker}}u
-                &amp; \iff P(t_0)=\ldots=P(t_{n})=P&#39;(t_0),
+                &amp; \iff P(t_0)=\ldots=P(t_{n})=P&#39;(t_0)=
 \ldots=P&#39;(t_{n})=P&#39;&#39;(t_0)=\ldots=P&#39;&#39;(t_{n})=0 \\
                 &amp; \iff t_0,\ldots,t_n \text{ sont des zéros
 d&#39;ordre $\geq 3$ de $P$} \\
                 &amp; \iff \text{Pour tout $1 \leq j \leq n,$} (X-t_j)^3
 |P \\
-                &amp; \iff \prod_{j=1}^n (X-t_j)^3 |P \text{(ces
+                &amp; \iff \prod_{j=0}^n (X-t_j)^3 |P \text{(ces
 polynômes sont deux à deux premiers entre eux)} \\
                 &amp; \iff \exists Q \in \mathbb{C}[X] / P =
-Q\prod_{j=1}^n (X-t_j)^3.
+Q\prod_{j=0}^n (X-t_j)^3.
             \end{aligned}\]</span> Or, <span
-class="math inline">\(\deg\Big(\prod_{j=1}^n (X-t_j)^3\Big) = 3n+3 &gt;
+class="math inline">\(\deg\Big(\prod_{j=0}^n (X-t_j)^3\Big) = 3n+3 &gt;
 \deg(P)\)</span> donc cela impose <span class="math inline">\(Q =
 0\)</span> donc <span class="math inline">\(P = 0.\)</span></p></li>
 </ol>
@@ -2497,7 +2495,7 @@ y_n.\)</span> On l’appelle le polynôme d’interpolation de Lagrange
 associé à <span class="math inline">\(x_1,\ldots,x_n\)</span> et <span
 class="math inline">\(y_1,\ldots,y_n.\)</span> Il s’écrit <span
 class="math display">\[P = \sum_{j=1}^n y_j L_j\]</span> avec pour <span
-class="math inline">\(1 \leq y \leq n,\)</span> <span
+class="math inline">\(1 \leq j \leq n,\)</span> <span
 class="math inline">\(L_j = \frac{\prod_{i \neq j}(X-x_i)}{\prod_{i \neq
 j}(x_j-x_i)}.\)</span></p>
 <p>En particulier, dans un corps fini <span
@@ -2606,7 +2604,7 @@ symétries</h2>
 <span class="math inline">\(\begin{array}{lllll}
 h_\lambda &amp; : &amp; E &amp; \to &amp; E \\
    &amp;   &amp; x &amp; \mapsto &amp; \lambda x
-\end{array}\)</span> est appelé l’homothétie de rapport <span
+\end{array}\)</span> est appelée l’homothétie de rapport <span
 class="math inline">\(\lambda.\)</span></p>
 </div>
 <div class="wprop">
@@ -2627,7 +2625,7 @@ class="math display">\[\begin{array}{lllll}
 p &amp; : &amp; E &amp; \to &amp; E \\
    &amp;   &amp; w &amp; \mapsto &amp; u \text{ avec
 $w=\underbrace{u}_{\in A} + \underbrace{v}_{\in B},$ l&#39;unique
-décomposition de $w$ dans $F\oplus G$}
+décomposition de $w$ dans $A\oplus B$}
 \end{array}\]</span> et <span
 class="math display">\[\begin{array}{lllll}
 q &amp; : &amp; E &amp; \to &amp; E \\
@@ -2739,7 +2737,7 @@ class="math display">\[\begin{array}{lllll}
 s &amp; : &amp; E &amp; \to &amp; E \\
    &amp;   &amp; w &amp; \mapsto &amp; u-v \text{ avec
 $w=\underbrace{u}_{\in A} + \underbrace{v}_{\in B},$ l&#39;unique
-décomposition de $w$ dans $F\oplus G$}
+décomposition de $w$ dans $A\oplus B$}
 \end{array}\]</span> et <span
 class="math display">\[\begin{array}{lllll}
 t &amp; : &amp; E &amp; \to &amp; E \\
@@ -2748,10 +2746,10 @@ $w=\underbrace{u}_{\in A} + \underbrace{v}_{\in B},$ l&#39;unique
 décomposition de $w$ dans $A\oplus B.$}
 \end{array}\]</span> Alors,</p>
 <ul>
-<li><p><span class="math inline">\(p \in \mathscr{L}(E)\)</span> est
+<li><p><span class="math inline">\(t \in \mathscr{L}(E)\)</span> est
 appelée la symétrie sur <span class="math inline">\(A\)</span>
 parallèlement à <span class="math inline">\(B,\)</span></p></li>
-<li><p><span class="math inline">\(q \in \mathscr{L}(E)\)</span> est
+<li><p><span class="math inline">\(s \in \mathscr{L}(E)\)</span> est
 appelée la symétrie sur <span class="math inline">\(B\)</span>
 parallèlement à <span class="math inline">\(A.\)</span></p></li>
 </ul>
@@ -2765,7 +2763,7 @@ class="math inline">\(21_\mathbb{K}= 1_\mathbb{K}+1_\mathbb{K}=
 0,\)</span> on a <span class="math inline">\(u=-u\)</span> pour tout
 <span class="math inline">\(u \in E\)</span> donc <span
 class="math inline">\(t=s=\mathop{\mathrm{Id}}.\)</span></p>
-<p>Dans les propositions suivantes concernant les symétrie, on suppose
+<p>Dans les propositions suivantes concernant les symétries, on suppose
 parfois <span class="math inline">\(21_\mathbb{K}\neq 0\)</span> pour
 garantir <span class="math inline">\(2x = 0 \iff x=0.\)</span></p></li>
 <li><div class="webtextfigure">
@@ -3009,8 +3007,8 @@ E^\star.\)</span></p>
 de <span class="math inline">\(E.\)</span> On considère <span
 class="math inline">\(e_i^\star\)</span> la forme linéaire qui donne la
 coordonnée selon <span class="math inline">\(e_i\)</span> dans la base
-<span class="math inline">\(\mathscr{B}\)</span> pour <span
-class="math inline">\(i \in I.\)</span></p>
+<span class="math inline">\(\left(e_i\right)_{i \in I}\)</span> pour
+<span class="math inline">\(i \in I.\)</span></p>
 <ol>
 <li><p>Montrer que <span class="math inline">\(\left(e_i^\star\right)_{i
 \in I}\)</span> est libre dans <span
@@ -3144,7 +3142,7 @@ class="math inline">\(\lambda = \frac{\varphi(x)}{\varphi(a)}\)</span>
 convient.</p>
 <p>On a donc bien pour tout <span class="math inline">\(x \in
 E,\)</span> <span class="math display">\[x =
-\underbrace{x-\frac{\varphi(x)}{\varphi(a)}}_{\in
+\underbrace{x-\frac{\varphi(x)}{\varphi(a)}a}_{\in
 \mathop{\mathrm{Ker}}\varphi
 =H}+\underbrace{\frac{\varphi(x)}{\varphi(a)}a}_{\in
 \mathop{\mathrm{Vect}}(a)}.\]</span></p></li>
@@ -3172,7 +3170,7 @@ class="math inline">\(E.\)</span></p>
 <div class="wproof">
 <p>Soit <span class="math inline">\(a \in E\)</span> tel que <span
 class="math inline">\(D = \mathop{\mathrm{Vect}}(a)\)</span> alors <span
-class="math inline">\(H = \mathop{\mathrm{Ker}}\varphi\)</span> avec
+class="math inline">\(F = \mathop{\mathrm{Ker}}\varphi\)</span> avec
 <span class="math display">\[\begin{array}{lllll}
 \varphi &amp; : &amp; E &amp; \to &amp; \mathbb{K} \\
    &amp;   &amp; x &amp; \mapsto &amp; \lambda \text{ avec }x =
@@ -3227,7 +3225,7 @@ class="math inline">\(v = \sum_{k=1}^n x_k e_k,\)</span></p>
 <p><span class="math display">\[v \in H \iff \sum_{k=1}^n a_k x_k =
 0.\]</span></p>
 <p>Ceci est appelé une équation cartésienne de <span
-class="math inline">\(H\)</span> dans le base <span
+class="math inline">\(H\)</span> dans la base <span
 class="math inline">\(\mathscr{B}.\)</span></p>
 <p>De plus, s’il existe <span class="math inline">\(b_1,\ldots,b_n \in
 \mathbb{K}\)</span> non tous nuls tels que pour tout <span
@@ -3495,7 +3493,7 @@ class="math inline">\(\lambda_1 = 0.\)</span></p></li>
 </ul>
 <p>On obtient ainsi <span class="math inline">\(\lambda_0 = \ldots =
 \lambda_{p-1} = 0\)</span> donc <span
-class="math inline">\((x,f(x)\ldots,f^{n-1}(x))\)</span> est libre.</p>
+class="math inline">\((x,f(x)\ldots,f^{p-1}(x))\)</span> est libre.</p>
 </div>
 <div class="wcor">
 <p>Si <span class="math inline">\(E\)</span> est de dimension <span
@@ -3512,7 +3510,9 @@ cardinal <span class="math inline">\(p\)</span> donc <span
 class="math inline">\(p \leq n.\)</span></p>
 </div>
 <div class="wexoc">
-<p>Soient <span class="math inline">\(E\)</span> un <span
+<p><span id="exoc_nilpotent_cyclique"
+label="exoc_nilpotent_cyclique"></span> Soient <span
+class="math inline">\(E\)</span> un <span
 class="math inline">\(\mathbb{K}\)</span>-espace vectoriel de dimension
 finie <span class="math inline">\(n\)</span> et <span
 class="math inline">\(f \in \mathscr{L}(E).\)</span></p>
@@ -3567,7 +3567,7 @@ donc une base de <span class="math inline">\(E.\)</span></p>
 1 &amp; 0 &amp; \cdots &amp; 0 &amp; 0  &amp; f(x)\\
 0 &amp; 1 &amp; \ddots &amp; \vdots &amp; 0  &amp; f^2(x) \\
 \vdots &amp; \ddots &amp; \ddots &amp; 0 &amp; \vdots &amp; \vdots\\
-0 &amp; \cdots &amp; 0 &amp; 1 &amp; 0 &amp; f^{n-1(x)}
+0 &amp; \cdots &amp; 0 &amp; 1 &amp; 0 &amp; f^{n-1}(x)
 \end{array}.\]</span></p></li>
 <li><p><span class="math inline">\((\Longleftarrow).\)</span> Supposons
 qu’il existe une base <span class="math inline">\(\mathscr{B}\)</span>
@@ -3629,7 +3629,7 @@ est une famille libre de cardinal <span class="math inline">\(n\)</span>
 donc une base de <span class="math inline">\(E.\)</span></p>
 <p>Soit <span class="math inline">\(g \in \mathscr{C}(f)\)</span> alors
 <span class="math inline">\(g(x) \in E\)</span> et donc on peut le
-décomposer dans le base <span class="math inline">\(\mathscr{B}\)</span>
+décomposer dans la base <span class="math inline">\(\mathscr{B}\)</span>
 sous la forme <span class="math display">\[g(x) = \sum_{k=0}^{n-1}
 \alpha_k f^k(x)\]</span> avec <span
 class="math inline">\(\alpha_0,\ldots,\alpha_{n-1} \in
@@ -3654,15 +3654,15 @@ f^k(x)\Big) = f^\ell(0) = 0.
 \alpha_k f^k\)</span> donc <span class="math inline">\(\mathscr{C}(f)
 \subset
 \mathop{\mathrm{Vect}}(\mathop{\mathrm{Id}},\ldots,f^{n-1})\)</span> et
-l’inclusion inverse est évident donc <span
+l’inclusion inverse est évidente donc <span
 class="math inline">\(\mathscr{C}(f) =
 \mathop{\mathrm{Vect}}(\mathop{\mathrm{Id}},\ldots,f^{n-1}).\)</span></p></li>
 <li><p>Par la question précédente, il suffit de montrer que <span
 class="math inline">\(\mathop{\mathrm{Id}},\ldots,f^{n-1}\)</span> est
 libre.</p>
-<p>Or, soit <span class="math inline">\(\lambda_0,\ldots,\lambda_n \in
+<p>Or, soient <span class="math inline">\(\lambda_0,\ldots,\lambda_n \in
 \mathbb{K}\)</span> tels que <span
-class="math inline">\(\sum_{k=0}^{n-1}\lambda_k f^k = 0,\)</span> on
+class="math inline">\(\sum_{k=0}^{n-1}\lambda_k f^k = 0,\)</span> en
 évaluant en <span class="math inline">\(x \in E \setminus
 \mathop{\mathrm{Ker}}f^{n-1},\)</span> on a <span
 class="math inline">\(\sum_{k=0}^{n-1}\lambda_k f^k(x) = 0.\)</span></p>
@@ -3678,9 +3678,9 @@ class="math inline">\(\dim \mathscr{C}(f) = n.\)</span></p></li>
 </details>
 </div>
 <h2 data-number="2.10"
-id="etude-des-suites-des-noyaux-itérés-et-des-images-itérés"><span
+id="etude-des-suites-des-noyaux-itérés-et-des-images-itérées"><span
 class="header-section-number">2.10</span> Etude des suites des noyaux
-itérés et des images itérés</h2>
+itérés et des images itérées</h2>
 <div class="wprop">
 <p><span id="prop:stationnarite_croissanceS_KEr_imf"
 label="prop:stationnarite_croissanceS_KEr_imf"></span> Soit <span
@@ -3793,7 +3793,7 @@ class="math inline">\(p=0.\)</span></p></li>
 \mathop{\mathrm{Im}}f^{k+1}\right\},\)</span> on a <span
 class="math display">\[E = \mathop{\mathrm{Im}}\mathop{\mathrm{Id}}=
 \mathop{\mathrm{Im}}f^0 \supsetneq\mathop{\mathrm{Im}}f \supsetneq
-\ldots \supsetneq \mathop{\mathrm{Im}}f^p =  \mathop{\mathrm{Im}}f^{p+1}
+\ldots \supsetneq \mathop{\mathrm{Im}}f^q =  \mathop{\mathrm{Im}}f^{q+1}
 = \ldots\]</span> et en particulier, <span
 class="math inline">\(f\)</span> est surjective si et seulement si <span
 class="math inline">\(q=0.\)</span></p></li>
@@ -3852,8 +3852,8 @@ class="math inline">\(\left(\mathop{\mathrm{Im}}f^k\right)_{k \geq
 <ul>
 <li><p>La suite <span class="math inline">\(\left(\dim
 \mathop{\mathrm{Ker}}f^k\right)_{k \geq 0}\)</span> à valeurs entières
-est croissante et majorée par <span class="math inline">\(n\)</span>
-donc elle ne peut pas être strictement croissante.</p>
+est croissante et majorée par <span class="math inline">\(\dim
+E\)</span> donc elle ne peut pas être strictement croissante.</p>
 <p>Il existe donc <span class="math inline">\(k \in \mathbb{N}\)</span>
 tel que <span class="math inline">\(\dim \mathop{\mathrm{Ker}}f^{k+1} =
 \dim \mathop{\mathrm{Ker}}f^k\)</span> et par <span
@@ -3867,7 +3867,7 @@ data-reference="prop:stationnarite_croissanceS_KEr_imf">[prop:stationnarite_croi
 \geq 0}\)</span> stationne.</p>
 <p>De même, <span class="math inline">\(\left(\dim
 \mathop{\mathrm{Im}}f^k\right)_{k \geq 0}\)</span> à valeurs entières
-est décroissante dans <span class="math inline">\([\![ 0, n
+est décroissante dans <span class="math inline">\([\![ 0, \dim E
 ]\!]\)</span> donc elle ne peut pas être strictement décroissante.</p>
 <p>Il existe donc <span class="math inline">\(k \in \mathbb{N}\)</span>
 tel que <span class="math inline">\(\dim \mathop{\mathrm{Im}}f^{k+1} =
@@ -3889,6 +3889,11 @@ class="math display">\[\dim E = \dim \mathop{\mathrm{Ker}}f^{k+1}+\dim
 class="math display">\[\dim \mathop{\mathrm{Ker}}f^{k+1}- \dim
 \mathop{\mathrm{Ker}}f^{k} = \dim \mathop{\mathrm{Im}}f^{k}-\dim
 \mathop{\mathrm{Im}}f^{k+1}.\]</span></p></li>
+<li><p>On en déduit que <span class="math inline">\(\dim
+\mathop{\mathrm{Ker}}f^{k+1}= \dim \mathop{\mathrm{Ker}}f^{k} =
+         \iff \dim \mathop{\mathrm{Im}}f^{k}=\dim
+\mathop{\mathrm{Im}}f^{k+1}\)</span> donc les suites stationnent au même
+rang.</p></li>
 <li><p>Soit <span class="math inline">\(k \in \mathbb{N},\)</span> on
 considère l’induit <span class="math inline">\(g\)</span> par <span
 class="math inline">\(f\)</span> sur <span
@@ -3929,7 +3934,7 @@ class="math inline">\(k=0\)</span> à <span
 class="math inline">\(\ell-1,\)</span> <span class="math display">\[\dim
 \mathop{\mathrm{Ker}}f^{\ell} = \sum_{k=0}^{\ell-1}\left(\dim
 \mathop{\mathrm{Ker}}f^{k+1}- \dim \mathop{\mathrm{Ker}}f^{k}\right)
-\leq \sum_{k=0}^{\ell-1} \dim \mathop{\mathrm{Ker}}f = k\dim
+\leq \sum_{k=0}^{\ell-1} \dim \mathop{\mathrm{Ker}}f = \ell\dim
 \mathop{\mathrm{Ker}}f.\]</span></p></li>
 </ul>
 </div>
@@ -4088,9 +4093,12 @@ class="math display">\[\mathscr{M}_{\mathscr{B}}(f) = \begin{pmatrix}
             0 &amp; 0 &amp; 0
         \end{pmatrix}.\]</span></p></li>
 <li><p><strong>Cas <span class="math inline">\(p = 3.\)</span></strong>
-D’après l’exercice précédent (avec <span class="math inline">\(n =
-3\)</span>), en choisissant <span class="math inline">\(x \in E
-\setminus \mathop{\mathrm{Ker}}f^2,\)</span> la famille <span
+D’après l’exercice <a href="#exoc_nilpotent_cyclique"
+data-reference-type="ref"
+data-reference="exoc_nilpotent_cyclique">[exoc_nilpotent_cyclique]</a>
+(avec <span class="math inline">\(n = 3\)</span>), en choisissant <span
+class="math inline">\(x \in E \setminus
+\mathop{\mathrm{Ker}}f^2,\)</span> la famille <span
 class="math inline">\(\mathscr{B}= (x, f(x), f^2(x))\)</span> est une
 base de <span class="math inline">\(E\)</span> (d’après la
 proposition <a href="#prop:libre_indice_de_nil"
@@ -4187,9 +4195,10 @@ endomorphisme nilpotent d’indice <span class="math inline">\(p \in
 \mathbb{N}^{\star}.\)</span></p>
 <ol>
 <li><p>On suppose <span class="math inline">\(\dim E = 3.\)</span>
-Déterminer l’indice de nilpotence <span class="math inline">\(p\)</span>
-de <span class="math inline">\(u\)</span> en fonction de <span
-class="math inline">\(\dim \mathop{\mathrm{Ker}}u.\)</span></p></li>
+Montrer que de <span class="math inline">\(\dim
+\mathop{\mathrm{Ker}}u\)</span> détermine l’indice de nilpotence <span
+class="math inline">\(p\)</span> de <span
+class="math inline">\(u.\)</span></p></li>
 <li><p>Montrer que cette détermination tombe en défaut en dimension
 <span class="math inline">\(4\)</span> à l’aide de
 contre-exemples.</p></li>
@@ -4260,9 +4269,9 @@ donnée de <span class="math inline">\(\dim \mathop{\mathrm{Ker}}u =
 2\)</span> ne permet plus de déterminer <span
 class="math inline">\(p.\)</span> Plaçons-nous dans <span
 class="math inline">\(E = \mathbb{K}^4\)</span> muni de sa base
-canonique <span class="math inline">\((\varepsilon_1, \varepsilon_2,
-\varepsilon_3, \varepsilon_4)\)</span> et considérons les deux
-endomorphismes <span class="math inline">\(u_1, u_2 \in
+canonique <span class="math inline">\(\mathscr{B}= (\varepsilon_1,
+\varepsilon_2, \varepsilon_3, \varepsilon_4)\)</span> et considérons les
+deux endomorphismes <span class="math inline">\(u_1, u_2 \in
 \mathscr{L}(E)\)</span> définis par leurs matrices : <span
 class="math display">\[A_1 = \mathscr{M}_{\mathscr{B}}(u_1) =
 \begin{pmatrix}
@@ -4370,7 +4379,7 @@ class="math inline">\(\eqref{eq:equation_lin_homo}\)</span></p>
 <p>On se place dans <span class="math inline">\(E=\left\{u =
 \left(u_n\right)_{n \geq 0} \text{ suite de réels}\right\} =
 \mathscr{F}(\mathbb{N},\mathbb{R}).\)</span></p>
-<p>Soit <span class="math inline">\(b \in E,\)</span> on cherche toute
+<p>Soit <span class="math inline">\(b \in E,\)</span> on cherche toutes
 les suite <span class="math inline">\(u \in E\)</span> telle que pour
 tout <span class="math inline">\(n \in \mathbb{N},\)</span> <span
 class="math display">\[u_{n+1}-2u_n = b_n.\]</span> On reconnaît une
@@ -4445,9 +4454,7 @@ class="header-section-number">3</span> Matrices</h1>
 class="header-section-number">3.1</span> Définition</h2>
 <div class="wdefi">
 <p>Soient <span class="math inline">\(n,p \in
-\mathbb{N}^{\star}\)</span> et <span
-class="math inline">\(\mathbb{K}\)</span> un sous-corps de <span
-class="math inline">\(\mathbb{C}.\)</span></p>
+\mathbb{N}^{\star}.\)</span></p>
 <p>Une matrice à <span class="math inline">\(n\)</span> lignes et <span
 class="math inline">\(p\)</span> colonnes à coefficients dans <span
 class="math inline">\(\mathbb{K}\)</span> est une famille d’éléments de
@@ -4546,7 +4553,7 @@ class="math inline">\(A = \begin{pmatrix}
      &amp; (0) &amp;  &amp; \ddots &amp; a_{n-1,n} \\
      &amp; &amp;  &amp;  &amp; a_{n,n} \\
 \end{pmatrix}.\)</span></p>
-<p>De même, on peut dit que <span class="math inline">\(A\)</span> est
+<p>De même, on dit que <span class="math inline">\(A\)</span> est
 triangulaire inférieure si <span
 class="math display">\[\begin{array}{ll}
     \forall i \in [\![1,n]\!],&amp; \\
@@ -4563,7 +4570,7 @@ a_{n1} &amp; a_{n2} &amp; \ldots &amp; a_{n,n-1} &amp; a_{nn}
 <p><strong>Matrice colonne/ligne.</strong> </p>
 <p>Soit <span class="math inline">\(A \in
 \mathscr{M}_{n,1}(\mathbb{K}),\)</span> alors <span
-class="math inline">\(A\)</span> est dire "matrice colonne" et <span
+class="math inline">\(A\)</span> est dite "matrice colonne" et <span
 class="math inline">\(A = \begin{pmatrix}
     a_{1} \\
     \vdots \\
@@ -4571,7 +4578,7 @@ class="math inline">\(A = \begin{pmatrix}
 \end{pmatrix}.\)</span></p>
 <p>De même, <span class="math inline">\(A \in
 \mathscr{M}_{1,n}(\mathbb{K}),\)</span> alors <span
-class="math inline">\(A\)</span> est dire "matrice ligne" et <span
+class="math inline">\(A\)</span> est dite "matrice ligne" et <span
 class="math inline">\(A = \begin{pmatrix}
     a_{1} &amp;
     \ldots &amp;
@@ -4588,13 +4595,14 @@ colonne.</p>
 <div class="wdefi">
 <p>Soit <span class="math inline">\(A = (a_{i,j}) \in
 \mathscr{M}_{n,p}(\mathbb{K}),\)</span></p>
-<p>la transpoée de <span class="math inline">\(A\)</span> est la matrice
-de <span class="math inline">\(\mathscr{M}_{p,n}(\mathbb{K}),\)</span>
-notée <span class="math inline">\(^tA\)</span> (ou <span
+<p>la transposée de <span class="math inline">\(A\)</span> est la
+matrice de <span
+class="math inline">\(\mathscr{M}_{p,n}(\mathbb{K}),\)</span> notée
+<span class="math inline">\(^tA\)</span> (ou <span
 class="math inline">\(A^T\)</span>) définie par <span
 class="math inline">\(^tA = (b_{k\ell})\)</span> avec <span
 class="math inline">\(b_{k\ell} = a_{\ell k}\)</span> pour tout <span
-class="math inline">\(\leq k \leq p\)</span> et <span
+class="math inline">\(1 \leq k \leq p\)</span> et <span
 class="math inline">\(1 \leq \ell \leq n.\)</span></p>
 </div>
 <p>Autrement dit, pour</p>
@@ -4669,13 +4677,13 @@ class="math inline">\(^tA = \begin{pmatrix}
 class="header-section-number">3.2</span> Produit matriciel</h2>
 <div class="wdefi">
 <p>Soient <span class="math inline">\(A \in
-\mathscr{M}_{m,\underline{n}}(\mathbb{K}),B\in
-\mathscr{M}_{\underline{n},p}(\mathbb{K}),\)</span> on définit leur
+\mathscr{M}_{n,\underline{p}}(\mathbb{K}),B\in
+\mathscr{M}_{\underline{p},m}(\mathbb{K}),\)</span> on définit leur
 produit <span class="math inline">\(AB \in
-\mathscr{M}_{m,p}(\mathbb{K})\)</span> tel que</p>
-<p><span class="math display">\[AB = \left(\sum_{k=1}^n b_{kj}
-a_{ik}\right)_{\substack{ 1 \leq i \leq m\\ 1 \leq j \leq
-p}}.\]</span></p>
+\mathscr{M}_{n,m}(\mathbb{K})\)</span> tel que</p>
+<p><span class="math display">\[AB = \left(\sum_{k=1}^p b_{kj}
+a_{ik}\right)_{\substack{ 1 \leq i \leq n\\ 1 \leq j \leq
+m}}.\]</span></p>
 </div>
 <p>Comme illustré ci-dessous, le coefficient <span
 class="math inline">\((i,j)\)</span> de <span class="math inline">\(C =
@@ -4752,8 +4760,8 @@ class="math inline">\(B.\)</span></p>
 <li><p>Soit <span class="math inline">\(A \in
 \mathscr{M}_{n,p}(\mathbb{K}),\)</span> en notant <span
 class="math inline">\((\varepsilon_1,\ldots,\varepsilon_p)\)</span> la
-base canonique de <span class="math inline">\(\mathbb{K}^p\)</span> tel
-que <span class="math inline">\(\varepsilon_j = \begin{pmatrix}
+base canonique de <span class="math inline">\(\mathbb{K}^p\)</span>
+telle que <span class="math inline">\(\varepsilon_j = \begin{pmatrix}
         0
         \\
         \vdots \\
@@ -4782,8 +4790,7 @@ class="math inline">\(A.\)</span></p></li>
 <li><p>De même, en renotant <span
 class="math inline">\((\varepsilon_1,\ldots,\varepsilon_n)\)</span> la
 base canonique de <span class="math inline">\(\mathbb{K}^n,\)</span>
-pour <span class="math inline">\(1 \leq i \leq n,\)</span> <span
-class="math inline">\(\varepsilon_i^TA\)</span> est la <span
+<span class="math inline">\(\varepsilon_i^TA\)</span> est la <span
 class="math inline">\(i\)</span>-ème ligne de <span
 class="math inline">\(A\)</span> pour <span class="math inline">\(1 \leq
 i \leq n.\)</span></p></li>
@@ -4839,7 +4846,7 @@ class="math inline">\(f({\color{CornflowerBlue} e_j}) \in F\)</span> et
 (e&#39;_1,\ldots,e&#39;_n)\)</span> </span> est une base de <span
 class="math inline">\(F.\)</span> Donc il existe <span
 class="math inline">\((a_{ij})_{1 \leq i \leq n}\)</span> tels que pour
-<span class="math inline">\(1 \leq j \leq n,\)</span> <span
+<span class="math inline">\(1 \leq j \leq p,\)</span> <span
 class="math inline">\(f({\color{CornflowerBlue} e_j}) = a_{1j}
 {\color{Orchid}e&#39;_1} + a_{2j}{\color{Orchid}e&#39;_2}  + \ldots +
 a_{nj}{\color{Orchid}e&#39;_n}  = \sum_{i=1}^n
@@ -4927,7 +4934,8 @@ de <span class="math inline">\(E\)</span> et <span
 class="math inline">\((u_1,u_2,u_3)\)</span> de <span
 class="math inline">\(F,\)</span> <span class="math inline">\(f \in
 \mathscr{L}(E,F)\)</span> vérifie <span
-class="math inline">\(\mathscr{M}_{\mathscr{B}}(f) = \begin{pmatrix}
+class="math inline">\(\mathscr{M}_{(e_1,e_2), (u_1,u_2,u_3)}(f) =
+\begin{pmatrix}
         1 &amp; 4 \\
         2 &amp; 5 \\
         3 &amp; 6
@@ -4960,8 +4968,8 @@ class="math inline">\(\mathbb{K}\)</span>-espaces vectoriels de bases
 <span class="math inline">\(\mathscr{B}, \mathscr{C},
 \mathscr{D}.\)</span></p>
 <p>Soient <span class="math inline">\(g \in \mathscr{L}(F,G)\)</span> et
-<span class="math inline">\(f\in \mathscr{L}(E,F)\)</span> alors telle
-que <span class="math inline">\(f: \overset{\dim p}{E} \to \overset{\dim
+<span class="math inline">\(f\in \mathscr{L}(E,F)\)</span> telles que
+<span class="math inline">\(f: \overset{\dim p}{E} \to \overset{\dim
 n}{F}\)</span> et <span class="math inline">\(g: \overset{\dim n}{F} \to
 \overset{\dim m}{G}\)</span> donc <span class="math inline">\(g \circ f:
 \overset{\dim p}{E} \to \overset{\dim m}{G},\)</span> on a <span
@@ -4979,10 +4987,10 @@ class="math inline">\(\mathbb{K}\)</span>-espace vectoriel de dimension
 <span class="math inline">\(n \geq 1\)</span> ainsi que <span
 class="math inline">\(\mathscr{B}\)</span> une base de <span
 class="math inline">\(E.\)</span></p>
-<p>Soient <span class="math inline">\(A \in
-\mathscr{M}_{n}(\mathbb{K})\)</span> et <span class="math inline">\(f
-\in \mathscr{L}(E)\)</span> alors <span class="math display">\[A \in
-GL_n(\mathbb{K}) \iff f \in GL(E).\]</span></p>
+<p>Soient <span class="math inline">\(f \in \mathscr{L}(E)\)</span> et
+<span class="math inline">\(A = \mathscr{M}_{\mathscr{B}}(f)\)</span>
+alors <span class="math display">\[A \in GL_n(\mathbb{K}) \iff f \in
+GL(E).\]</span></p>
 <p>De plus, dans ce cas, l’unique matrice <span class="math inline">\(B
 \in \mathscr{M}_{n}(\mathbb{K})\)</span> telle que <span
 class="math inline">\(AB=BA = I_n\)</span> est notée <span
@@ -5000,7 +5008,7 @@ class="math inline">\(n\)</span> et <span class="math inline">\(0 \leq r
 class="math display">\[\mathop{\mathrm{rg}}(f) = r \iff \left\{
     \begin{array}{l}
         \text{Il existe une base $\mathscr{B}&#39;$ de $E$}, \\
-        \text{il existe une $\mathscr{C}&#39;$ de $F$} \\
+        \text{il existe une base $\mathscr{C}&#39;$ de $F$} \\
         \text{telles que
 $\mathscr{M}_{\mathscr{B}&#39;,\mathscr{C}&#39;}(f) = J_r$}
     \end{array}
@@ -5089,7 +5097,7 @@ class="math inline">\(\mathscr{M}_{\mathscr{B}&#39;,\mathscr{C}&#39;}(f)
 class="math inline">\(\mathscr{B}&#39;.\)</span></strong> Par théorème
 du rang, <span class="math inline">\(\dim \mathop{\mathrm{Ker}}f =
 p-\mathop{\mathrm{rg}}f = p-r.\)</span> Il existe donc <span
-class="math inline">\(F\)</span> un sous-espace vectoriel de <span
+class="math inline">\(S\)</span> un sous-espace vectoriel de <span
 class="math inline">\(E,\)</span> de dimension <span
 class="math inline">\(r\)</span> tel que <span class="math inline">\(E =
 \mathop{\mathrm{Ker}}f \oplus S.\)</span></p>
@@ -5131,8 +5139,8 @@ class="math inline">\(\mathscr{M}_{\mathscr{B}&#39;,\mathscr{C}&#39;}(f)
 = J_{r}.\)</span></p></li>
 </ul>
 </div>
-<h2 data-number="3.4" id="matrice-colonne-associé-à-un-vecteur"><span
-class="header-section-number">3.4</span> Matrice colonne associé à un
+<h2 data-number="3.4" id="matrice-colonne-associée-à-un-vecteur"><span
+class="header-section-number">3.4</span> Matrice colonne associée à un
 vecteur</h2>
 <div class="wdefi">
 <p>Soit <span class="math inline">\(E\)</span> un <span
@@ -5250,7 +5258,7 @@ existe <span class="math inline">\(a_{1j},\ldots,a_{nj} \in
 class="math inline">\(\mathscr{C}\)</span> que l’on note <span
 class="math inline">\(\mathscr{M}_{\mathscr{C}}((v_1,\ldots,v_p)).\)</span></p>
 </div>
-<p>n décompose chaque vecteur sur les colonnes de la matrice.</p>
+<p>On décompose chaque vecteur sur les colonnes de la matrice.</p>
 <p><span class="math display">\[\begin{array}{cc}
   \begin{matrix}
     {v_1} &amp;
@@ -5281,7 +5289,7 @@ class="math inline">\(\mathscr{M}_{\mathscr{C}}((v_1,\ldots,v_p)).\)</span></p>
     {e&#39;_n}
   \end{matrix}
 \end{array}\]</span></p>
-<p>Cette matrice n’est pas carrée en générale.</p>
+<p>Cette matrice n’est pas carrée en général.</p>
 <div class="wex">
 <p>Soit <span class="math inline">\((e_1,e_2)\)</span> une base de <span
 class="math inline">\(F\)</span> et <span
@@ -5294,8 +5302,8 @@ class="math inline">\(\left\{
         u_3 &amp; = -e_1+4e_2
     \end{array}
     \right.\)</span> alors <span
-class="math inline">\(\mathscr{M}_{\mathscr{B}}(\mathbb{K})[(u_1,u_2,u_3)]
-= \begin{pmatrix}
+class="math inline">\(\mathscr{M}_{{(e_1,e_2)}}({(u_1,u_2,u_3)})=
+\begin{pmatrix}
         1 &amp; 3 &amp; -1 \\
         -5 &amp; 0 &amp; 4
     \end{pmatrix}.\)</span></p>
@@ -5551,7 +5559,7 @@ P^{-1}X_\mathscr{B}.\)</span></p>
 </div>
 <div class="wproof">
 <p><span class="math inline">\(P^{-1} =
-\mathscr{M}_{\mathscr{B},\mathscr{B}&#39;}(\mathop{\mathrm{Id}}_E)\)</span>
+\mathscr{M}_{\mathscr{B}&#39;,\mathscr{B}}(\mathop{\mathrm{Id}}_E)\)</span>
 donc <span class="math inline">\(X_{\mathscr{B}&#39;} =
 P^{-1}X_\mathscr{B}.\)</span></p>
 </div>
@@ -5720,7 +5728,7 @@ class="math display">\[\mathscr{M}_{\mathscr{B}}(p) = \begin{pmatrix}
 \end{matrix}
 }_{n-r}
 \end{pmatrix} \in \mathscr{M}_{n}(\mathbb{K}).\]</span></p>
-<p>Donc <span class="math inline">\(\mathop{\mathrm{Tr}}(P) = r = \dim A
+<p>Donc <span class="math inline">\(\mathop{\mathrm{Tr}}(p) = r = \dim A
 = \dim \mathop{\mathrm{Im}}p = \mathop{\mathrm{rg}}(p)\)</span> car
 <span class="math inline">\(A = \mathop{\mathrm{Im}}p.\)</span></p>
 <div class="wrem">
@@ -5756,26 +5764,29 @@ class="math inline">\(\mathop{\mathrm{Im}}p_1+\ldots+\mathop{\mathrm{Im}}p_k\)</
 qui est directe car alors <span
 class="math inline">\(\dim\left(\mathop{\mathrm{Im}}p_1+\ldots+\mathop{\mathrm{Im}}p_k\right)
 = \sum_{j=1}^k \dim \mathop{\mathrm{Im}}(p_j).\)</span></p>
-<p>Finalement, donc pour <span class="math inline">\(i \neq j,\)</span>
-soit <span class="math inline">\(x \in \mathop{\mathrm{Im}}p_j\)</span>
-tel que <span class="math inline">\(p_j(x) = x.\)</span></p>
-<p>Alors comme <span class="math inline">\(p_i\)</span> est un
-projecteur, <span class="math inline">\(E = \mathop{\mathrm{Ker}}p_i
-\oplus \mathop{\mathrm{Im}}p_i\)</span> et il existe <span
-class="math inline">\(x_1 \in \mathop{\mathrm{Ker}}p_i\)</span> et <span
-class="math inline">\(x_2 \in \mathop{\mathrm{Im}}p_i\)</span> tels que
-<span class="math inline">\(x=x_1+x_2.\)</span></p>
-<p>De plus, <span class="math inline">\(x = p_i(x) = p_i(x_2) =
-x_2\)</span> donc <span class="math inline">\(x_2 \in
-\mathop{\mathrm{Im}}p_i \cap \mathop{\mathrm{Im}}p_j.\)</span></p>
-<p>Or, <span class="math inline">\(\mathop{\mathrm{Im}}p_i \cap
-\mathop{\mathrm{Im}}p_j = \left\{0\right\}\)</span> (car <span
-class="math inline">\(\mathop{\mathrm{Im}}p_1+\ldots+\mathop{\mathrm{Im}}p_k\)</span>
-est directe) donc <span class="math inline">\(x = x_1 \in
-\mathop{\mathrm{Ker}}p_i.\)</span></p>
-<p>On en déduit <span class="math inline">\(\mathop{\mathrm{Im}}p_j
-\subset \mathop{\mathrm{Ker}}p_i\)</span> donc <span
-class="math inline">\(p_i \circ p_j = 0.\)</span></p></li>
+<p>Finalement, soient <span class="math inline">\(j \in [\![ 1, k
+]\!]\)</span> et <span class="math inline">\(x \in
+\mathop{\mathrm{Im}}p_j.\)</span></p>
+<p>Comme <span class="math inline">\(p_j\)</span> est un projecteur, on
+a <span class="math inline">\(p_j(x) = x.\)</span> De plus, <span
+class="math inline">\(x \in \mathop{\mathrm{Im}}p_j \subset
+\mathop{\mathrm{Im}}p\)</span> et <span class="math inline">\(p\)</span>
+est un projecteur, donc <span class="math inline">\(p(x) =
+x.\)</span></p>
+<p>Ainsi, <span class="math display">\[x = p(x) = \sum_{m=1}^k p_m(x) =
+p_j(x) + \sum_{m \neq j} p_m(x) = x + \sum_{m \neq j} p_m(x),\]</span>
+ce qui donne <span class="math display">\[\sum_{m \neq j}
+\underbrace{p_m(x)}_{\in \mathop{\mathrm{Im}}p_m} = 0.\]</span> Comme la
+somme <span class="math inline">\(\mathop{\mathrm{Im}}p_1 + \ldots +
+\mathop{\mathrm{Im}}p_k\)</span> est directe, on en déduit que <span
+class="math inline">\(p_i(x) = 0\)</span> pour tout <span
+class="math inline">\(i \neq j.\)</span></p>
+<p>Ceci étant vrai pour tout <span class="math inline">\(x \in
+\mathop{\mathrm{Im}}p_j,\)</span> on obtient <span
+class="math inline">\(\mathop{\mathrm{Im}}p_j \subset
+\mathop{\mathrm{Ker}}p_i,\)</span> donc <span class="math inline">\(p_i
+\circ p_j = 0\)</span> pour tous <span class="math inline">\(1 \leq i
+\neq j \leq k.\)</span></p></li>
 </ul></li>
 </ol>
 </details>
@@ -5789,7 +5800,7 @@ canoniquement associée à une matrice</h2>
 on confond <span class="math display">\[\begin{aligned}
     \mathbb{K}^p = \left\{\left(x_1,\ldots,x_p\right) / x_1,\ldots,x_p
 \in \mathbb{K}\right\}
-    &amp; \text{ et }\mathscr{M}_{1,p}(\mathbb{K}) =
+    &amp; \text{ et }\mathscr{M}_{p,1}(\mathbb{K}) =
 \left\{\begin{pmatrix}
         x_1 \\
         \vdots \\
@@ -5797,7 +5808,7 @@ on confond <span class="math display">\[\begin{aligned}
     \end{pmatrix} / x_1,\ldots,x_p \in \mathbb{K}\right\} \\
     \text{puis }    \mathbb{K}^n = \left\{\left(x_1,\ldots,x_n\right) /
 x_1,\ldots,x_n \in \mathbb{K}\right\}
-    &amp; \text{ et }\mathscr{M}_{1,n}(\mathbb{K}) =
+    &amp; \text{ et }\mathscr{M}_{n,1}(\mathbb{K}) =
 \left\{\begin{pmatrix}
         x_1 \\
         \vdots \\
@@ -5812,7 +5823,7 @@ class="math inline">\(\begin{array}{lllll}
 \end{array}
 .\)</span> On a alors <span class="math inline">\(A =
 \mathscr{M}_{\mathscr{C}_p,\mathscr{C}_n}(\widehat{A})\)</span> où <span
-class="math inline">\(\mathscr{C}_n,\mathscr{C}_p\)</span> sont les
+class="math inline">\(\mathscr{C}_p,\mathscr{C}_n\)</span> sont les
 bases canoniques de <span class="math inline">\(\mathbb{K}^p\)</span> et
 <span class="math inline">\(\mathbb{K}^n.\)</span></p>
 </div>
@@ -5869,7 +5880,7 @@ class="math inline">\(\widehat{A}\)</span> est un projecteur.</p></li>
         &amp; \subset \mathbb{K}^p,
         \end{aligned}\]</span></p></li>
 <li><p><span class="math inline">\(\mathop{\mathrm{Im}}A =
-\mathop{\mathrm{Im}}\widehat{A} = \left\{Ax / x \in \mathbb{K}^n\right\}
+\mathop{\mathrm{Im}}\widehat{A} = \left\{Ax / x \in \mathbb{K}^p\right\}
 \subset \mathbb{K}^n,\)</span></p></li>
 <li><p>On a alors <span class="math inline">\(\mathop{\mathrm{rg}}(A) =
 \mathop{\mathrm{rg}}\left(\widehat{A}\right) \leq
@@ -6077,7 +6088,7 @@ class="header-section-number">3.10</span> Matrices semblables</h2>
 \in \mathscr{M}_{n}(\mathbb{K}),\)</span> on dit que <span
 class="math inline">\(B\)</span> est semblable à <span
 class="math inline">\(A\)</span> s’il existe <span
-class="math inline">\(P \in GL_p(\mathbb{K})\)</span> telle que <span
+class="math inline">\(P \in GL_n(\mathbb{K})\)</span> telle que <span
 class="math inline">\(B = P^{-1}AP.\)</span></p>
 </div>
 <div class="wrem">
@@ -6115,7 +6126,7 @@ $B = \mathscr{M}_{\mathscr{B}&#39;}(f).$}
 à $B$} \iff
         \text{Il existe $\mathscr{B}&#39;$ base de $\mathbb{K}^n$ }
 \text{ telle que $B =
-\mathscr{M}_{\mathscr{B}}(\widehat{A}).$}\]</span></p>
+\mathscr{M}_{\mathscr{B}&#39;}(\widehat{A}).$}\]</span></p>
 </div>
 <div class="wex">
 <p><span class="math inline">\(A = \begin{pmatrix}
@@ -6126,7 +6137,7 @@ $B = \mathscr{M}_{\mathscr{B}&#39;}(f).$}
         4 &amp; 2 \\
         3 &amp; 1
     \end{pmatrix}\)</span> car <span
-class="math inline">\(\mathscr{M}_{\varepsilon_2,\varepsilon_1}(\widehat{A})\)</span>
+class="math inline">\(\mathscr{M}_{{(\varepsilon_2,\varepsilon_1)}}(\widehat{A})\)</span>
 avec <span class="math inline">\((\varepsilon_1,\varepsilon_2)\)</span>
 la base canonique de <span
 class="math inline">\(\mathbb{K}^2.\)</span></p>
@@ -6142,7 +6153,7 @@ semblables alors</p>
 \mathop{\mathrm{rg}}(B),\)</span></p></li>
 <li><p><span class="math inline">\(\det A = \det B.\)</span></p></li>
 </ul>
-<p>On dit que ce sont des invariants de similitudes.</p>
+<p>On dit que ce sont des invariants de similitude.</p>
 </div>
 <div class="wexoc">
 <p>Montrer que <span class="math display">\[A =
@@ -6250,7 +6261,8 @@ class="math inline">\(\eqref{eq:defi_syst_lin}\)</span>admet</p>
 <ul>
 <li><p><span class="math inline">\(0\)</span> solution</p></li>
 <li><p>ou une unique solution</p></li>
-<li><p>ou une infinité de solution.</p></li>
+<li><p>ou une infinité de solutions si <span
+class="math inline">\(\mathbb{K}\)</span> est infini.</p></li>
 </ul>
 </div>
 <div class="wproof">
@@ -6260,9 +6272,8 @@ class="math inline">\(\eqref{eq:defi_syst_lin}\)</span>admet</p>
 b\)</span> donc le système n’admet pas de solution,</p></li>
 <li><p>Soit il existe <span class="math inline">\(X_0 \in
 \mathbb{K}^p\)</span> tel que <span class="math inline">\(AX_0 =
-b.\)</span> Alors, sachant <span
-class="math inline">\(\mathcal{S}_{\text{$\eqref{eq:defi_syst_lin}$}}
-=\mathop{\mathrm{Ker}}A,\)</span></p>
+b.\)</span> Alors, sachant <span class="math inline">\(\mathcal{S}_{(L)}
+= X_0 + \mathop{\mathrm{Ker}}A,\)</span></p>
 <ul>
 <li><p>Soit <span class="math inline">\(\dim \mathop{\mathrm{Ker}}A =
 0\)</span> donc <span
@@ -6366,8 +6377,8 @@ compatibles : <span class="math display">\[\left(\begin{array}{c|c}
         A_1 B_1 + A_2 B_3 &amp; A_1 B_2 + A_2 B_4 \\ \hline
         A_3 B_1 + A_4 B_3 &amp; A_3 B_2 + A_4 B_4
     \end{array}\right).\]</span></p>
-<p>En revanche, par exemple en géneral, <span class="math inline">\(A_1
-B_1 + A_2 B_3 \neq B_1 A_1 + B_2 C_3\)</span></p></li>
+<p>En revanche, par exemple en général, <span class="math inline">\(A_1
+B_1 + A_2 B_3 \neq B_1 A_1 + B_3 A_2.\)</span></p></li>
 </ul>
 </div>
 <div class="wex">
@@ -6456,7 +6467,7 @@ class="math display">\[\begin{pmatrix}
      &amp; (0) &amp;  &amp; \ddots   \\
      &amp;  &amp;  &amp; b_{nn} \\
 \end{pmatrix}= \begin{pmatrix}
-    a_{11}a_{11} &amp;  &amp; &amp;    \\
+    a_{11}b_{11} &amp;  &amp; &amp;    \\
      &amp; \ddots &amp;  &amp; (0)   \\
      &amp; (0) &amp;  &amp; \ddots   \\
      &amp; &amp;    &amp; a_{nn}b_{nn} \\
@@ -6646,15 +6657,14 @@ class="math inline">\(f\)</span> et les induits correspondants vérifient
 class="header-section-number">3.14</span> Matrices triangulaires par
 blocs</h2>
 <div class="wdefi">
-<p><strong>(Matrices diagonales et triangulaires par blocs)</strong>
-Soit <span class="math inline">\(A \in
-\mathscr{M}_{n}(\mathbb{K})\)</span> une matrice carrée décomposée en
-blocs selon la <u>même</u> partition pour les lignes et les colonnes, de
-tailles <span class="math inline">\(n_1, \ldots, n_k \in
-\mathbb{N}^{\star}\)</span> (avec <span class="math inline">\(n_1 +
-\cdots + n_k = n\)</span>). Les blocs diagonaux <span
-class="math inline">\(A_{ii} \in \mathscr{M}_{n_i}(\mathbb{K})\)</span>
-sont donc tous carrés.</p>
+<p><strong>(Matrices triangulaires par blocs)</strong> Soit <span
+class="math inline">\(A \in \mathscr{M}_{n}(\mathbb{K})\)</span> une
+matrice carrée décomposée en blocs selon la <u>même</u> partition pour
+les lignes et les colonnes, de tailles <span class="math inline">\(n_1,
+\ldots, n_k \in \mathbb{N}^{\star}\)</span> (avec <span
+class="math inline">\(n_1 + \cdots + n_k = n\)</span>). Les blocs
+diagonaux <span class="math inline">\(A_{ii} \in
+\mathscr{M}_{n_i}(\mathbb{K})\)</span> sont donc tous carrés.</p>
 <ul>
 <li><p><span class="math inline">\(A\)</span> est dite <em>triangulaire
 supérieure par blocs</em> si pour tous <span class="math inline">\(i,j
@@ -6720,7 +6730,7 @@ class="math display">\[\begin{pmatrix}
      &amp; (0) &amp;  &amp; \ddots   \\
      &amp;  &amp;  &amp; b_{nn} \\
 \end{pmatrix}= \begin{pmatrix}
-    a_{11}a_{11} &amp;  &amp; &amp;    \\
+    a_{11}b_{11} &amp;  &amp; &amp;    \\
      &amp; \ddots &amp;  &amp; ??  \\
      &amp; (0) &amp;  &amp; \ddots   \\
      &amp; &amp;    &amp; a_{nn}b_{nn} \\
@@ -7010,7 +7020,7 @@ class="math inline">\(1 \leq i \neq j \leq n\)</span> tels que <span
 class="math inline">\(x_i = x_j,\)</span> alors <span
 class="math inline">\(\varphi(x_1,\ldots,x_n) = 0.\)</span></p></li>
 </ul>
-<p>On note <span class="math inline">\(\mathcal{A}_n(E)\)</span> désigne
+<p>On note <span class="math inline">\(\mathcal{A}_n(E)\)</span>
 l’espace des formes <span class="math inline">\(n\)</span>-linéaires
 alternées sur <span class="math inline">\(E.\)</span> C’est un <span
 class="math inline">\(\mathbb{K}\)</span>-espace vectoriel.</p>
@@ -7055,13 +7065,14 @@ class="math inline">\((-1)^\alpha,\)</span> avec <span
 class="math inline">\(\alpha\)</span> le nombre d’inversions de <span
 class="math inline">\(\sigma,\)</span> ie le nombre de couples <span
 class="math inline">\((i,j),\)</span> avec <span class="math inline">\(i
-&lt; j\)</span> <span class="math inline">\(\sigma(i) &gt;
+&lt; j\)</span> et <span class="math inline">\(\sigma(i) &gt;
 \sigma(j).\)</span></p></li>
 <li><p>On peut démontrer que l’application <span
 class="math inline">\(\varepsilon : \sigma \in S_n \mapsto
 \varepsilon(\sigma) \in \left\{-1,+1\right\}\)</span> est un morphisme
-de groupes, vérifie <span class="math inline">\(\varepsilon(\sigma\tau)
-= \varepsilon(\sigma)\varepsilon(\tau)\)</span> et qu’un cycle <span
+de groupes, ie vérifie <span
+class="math inline">\(\varepsilon(\sigma\tau) =
+\varepsilon(\sigma)\varepsilon(\tau)\)</span> et qu’un cycle <span
 class="math inline">\((a_1,\ldots,a_p)\)</span> de longueur <span
 class="math inline">\(p\)</span> est de signature <span
 class="math inline">\((-1)^{p-1}.\)</span> En particulier, une
@@ -7069,7 +7080,7 @@ transposition est de signature <span class="math inline">\(-1.\)</span>
 Pour calculer la signature d’une permutation <span
 class="math inline">\(\sigma,\)</span> il suffit donc de la décomposer
 en transpositions ou en cycles.</p></li>
-<li><p>Le noyau de ce morphisme (l’ensemble des <span
+<li><p>Le noyau de ce morphisme (ie l’ensemble des <span
 class="math inline">\(\sigma\)</span> tels que <span
 class="math inline">\(\varepsilon(\sigma) = 1\)</span>) est un
 sous-groupe de <span class="math inline">\(S_n,\)</span> usuellement
@@ -7103,7 +7114,7 @@ est antisymétrique.</p>
 class="math inline">\(\varphi\)</span> une forme <span
 class="math inline">\(n\)</span>-linéaire alternée sur <span
 class="math inline">\(E,\)</span> soient <span
-class="math inline">\((x_1,\ldots,x_n) \in E^n\)</span> <span
+class="math inline">\((x_1,\ldots,x_n) \in E^n\)</span> et <span
 class="math inline">\(\lambda \in \mathbb{K}.\)</span></p>
 <ul>
 <li><p><span class="math inline">\(\varphi(x_1,\ldots,\lambda
@@ -7119,9 +7130,9 @@ class="math inline">\(\varphi(x_{\sigma(1)},\ldots,x_{\sigma(n)}) =
 \varepsilon(\sigma)\varphi(x_1,\ldots,x_n).\)</span></p></li>
 <li><p><span class="math inline">\(\varphi\Big(x_1,\ldots,x_j + \sum_{i
 \neq j} \lambda_i x_i,\ldots,x_n\Big) = \varphi(x_1,\ldots,x_n)\)</span>
-pour tout <span class="math inline">\(j \in [\![ 1,n ]\!]\)</span> toute
-famille de scalaires <span class="math inline">\((\lambda_i)_{i \neq
-j}.\)</span></p></li>
+pour tout <span class="math inline">\(j \in [\![ 1,n ]\!]\)</span> et
+toute famille de scalaires <span class="math inline">\((\lambda_i)_{i
+\neq j}.\)</span></p></li>
 </ul>
 </div>
 <div class="wthm">
@@ -7197,7 +7208,9 @@ a_{21}a_{12}.\)</span></p></li>
 <div class="wprop">
 <p>Soient <span class="math inline">\(E\)</span> un <span
 class="math inline">\(\mathbb{K}\)</span>-espace vectoriel de dimension
-<span class="math inline">\(n.\)</span></p>
+<span class="math inline">\(n\)</span> et et <span
+class="math inline">\(\mathscr{B}\)</span> une base de <span
+class="math inline">\(E.\)</span></p>
 <p>Pour tout <span class="math inline">\(\varphi \in
 \mathcal{A}_n(E),\)</span> il existe un unique <span
 class="math inline">\(\lambda \in \mathbb{K}\)</span> tel que <span
@@ -7289,7 +7302,7 @@ class="math inline">\(n\)</span>-linéaire alternée sur <span
 class="math inline">\(\mathbb{K}^n\)</span> (en notant <span
 class="math inline">\((C_1\mid \ldots \mid C_n) \in
 \mathscr{M}_{n}(\mathbb{K})\)</span> la matrice dont les colonnes sont
-<span class="math inline">\((c_1,\ldots,c_n)\)</span>).</p>
+<span class="math inline">\((C_1,\ldots,C_n)\)</span>).</p>
 </div>
 <div class="wprop">
 <p>L’application <span class="math display">\[(L_1,\ldots,L_n) \in
@@ -7327,12 +7340,12 @@ en dimension finie</h2>
 <div class="wdefi">
 <p>Soit <span class="math inline">\(E\)</span> un <span
 class="math inline">\(\mathbb{K}\)</span>-espace vectoriel de dimension
-finie <span class="math inline">\(n\)</span> soit <span
+finie <span class="math inline">\(n\)</span> et soit <span
 class="math inline">\(f \in \mathscr{L}(E).\)</span> Il existe un unique
 scalaire, appelé déterminant de <span class="math inline">\(f\)</span>
-noté <span class="math inline">\(\det f,\)</span> tel que pour toute
+et noté <span class="math inline">\(\det f,\)</span> tel que pour toute
 base <span class="math inline">\(\mathscr{B}\)</span> de <span
-class="math inline">\(E\)</span> tous <span
+class="math inline">\(E\)</span> et tous <span
 class="math inline">\((x_1,\ldots,x_n) \in E^n,\)</span> <span
 class="math display">\[\det_\mathscr{B}(f(x_1),\ldots,f(x_n)) = (\det
 f)\det_\mathscr{B}(x_1,\ldots,x_n).\]</span> En particulier, pour toute
@@ -7344,7 +7357,7 @@ class="math inline">\(E,\)</span> <span class="math inline">\(\det f =
 <p>Un endomorphisme <span class="math inline">\(f\)</span> tel que <span
 class="math inline">\(\det f = 1\)</span> vérifie <span
 class="math inline">\(\det_\mathscr{B}(f(x_1),\ldots,f(x_n)) =
-\det_\mathscr{B}(x_1,\ldots,x_n),\)</span> <span
+\det_\mathscr{B}(x_1,\ldots,x_n),\)</span> ie <span
 class="math inline">\(f\)</span> conserve le déterminant.</p>
 </div>
 <div class="wprop">
@@ -7374,7 +7387,7 @@ s = (-1)^{\dim B}.\)</span></p></li>
 \neq 0.\)</span></p></li>
 <li><p><span class="math inline">\(\det \mathop{\mathrm{Id}}=
 1,\)</span> <span class="math inline">\(\det(\lambda f) = \lambda^n \det
-f\)</span> <span class="math inline">\(\det(\lambda
+f\)</span> et <span class="math inline">\(\det(\lambda
 \mathop{\mathrm{Id}}) = \lambda^n.\)</span></p></li>
 <li><p><span class="math inline">\(\det \widehat{A} = \det
 A.\)</span></p></li>
@@ -7391,9 +7404,9 @@ g \in \mathscr{L}(E).\)</span> Alors <span class="math inline">\(\det(f
 <p>Soient <span class="math inline">\(E\)</span> un <span
 class="math inline">\(\mathbb{K}\)</span>-espace vectoriel de dimension
 <span class="math inline">\(n\)</span> et <span class="math inline">\(f
-\in GL(E)\)</span> (<span class="math inline">\(\det f \neq 0\)</span>).
-Alors, <span class="math inline">\(\det(f^{-1}) = \frac{1}{\det
-f}.\)</span></p>
+\in GL(E)\)</span> (ie <span class="math inline">\(\det f \neq
+0\)</span>). Alors, <span class="math inline">\(\det(f^{-1}) =
+\frac{1}{\det f}.\)</span></p>
 </div>
 <div class="wprop">
 <p>Deux matrices semblables ont le même déterminant.</p>
@@ -7428,8 +7441,8 @@ développement de déterminant par rapport à une ligne/colonne</h2>
 \mathscr{M}_{n}(\mathbb{K}).\)</span> Pour <span
 class="math inline">\(i,j \in [\![ 1,n ]\!],\)</span> on considère <span
 class="math inline">\(A_{ij} \in \mathscr{M}_{n-1}(\mathbb{K})\)</span>
-est la matrice <span class="math inline">\(A\)</span> à laquelle on a
-retiré la <span class="math inline">\(i\)</span>-ième ligne et la <span
+la matrice <span class="math inline">\(A\)</span> à laquelle on a retiré
+la <span class="math inline">\(i\)</span>-ième ligne et la <span
 class="math inline">\(j\)</span>-ième colonne.</p>
 <ul>
 <li><p><span class="math inline">\((-1)^{i+j}\det(A_{ij})\)</span> est
@@ -7437,7 +7450,7 @@ appelé le cofacteur de <span
 class="math inline">\(a_{ij},\)</span></p></li>
 <li><p>La matrice <span
 class="math inline">\(\left((-1)^{i+j}\det(A_{ij})\right) \in
-\mathscr{M}_{n}(\mathbb{K})\)</span> est appelé la comatrice de <span
+\mathscr{M}_{n}(\mathbb{K})\)</span> est appelée la comatrice de <span
 class="math inline">\(A,\)</span> notée <span
 class="math inline">\(\mathop{\mathrm{Com}}(A).\)</span></p></li>
 </ul>
@@ -7524,7 +7537,7 @@ une sous-matrice <span class="math inline">\(B\)</span> de <span
 class="math inline">\(A\)</span> avec <span
 class="math inline">\(r\)</span> lignes, <span
 class="math inline">\(r\)</span> colonnes et de rang <span
-class="math inline">\(r\)</span> (qui appartient à <span
+class="math inline">\(r\)</span> (ie qui appartient à <span
 class="math inline">\(GL_r(\mathbb{K})\)</span> et est donc de
 déterminant non nul).</p>
 <div class="wprop">
@@ -7540,7 +7553,7 @@ class="math inline">\(A.\)</span></p>
 <li><p>Si <span class="math inline">\(\mathbb{K}\)</span> est un
 sous-corps de <span class="math inline">\(\mathbb{K}&#39;\)</span> et
 <span class="math inline">\(A \in \mathscr{M}_{n}(\mathbb{K}),\)</span>
-alors <span class="math inline">\(A\)</span> est à fortiori dans <span
+alors <span class="math inline">\(A\)</span> est a fortiori dans <span
 class="math inline">\(\mathscr{M}_n(\mathbb{K}&#39;).\)</span> On peut
 donc associer à <span class="math inline">\(A\)</span> à la fois un
 endomorphisme de <span class="math inline">\(\mathbb{K}^n\)</span> et un
@@ -7567,26 +7580,26 @@ class="header-section-number">4.6</span> Formules de Cramer</h2>
 <div class="wprop">
 <p><strong>(Formules de Cramer)</strong> Soient <span
 class="math inline">\(A = \left(a_{ij}\right)\in
-\mathscr{M}_{n,p}(\mathbb{K})\)</span> et <span class="math inline">\(b
-= \begin{pmatrix}
+\mathscr{M}_{n}(\mathbb{K})\)</span> et <span class="math inline">\(b =
+\begin{pmatrix}
         b_1 \\ \vdots \\ b_n
     \end{pmatrix}\in \mathscr{M}_{n,1}(\mathbb{K}).\)</span></p>
 <p>On considère le système linéaire associé à <span
 class="math inline">\(A\)</span> et <span
 class="math inline">\(b\)</span> d’inconnue <span
 class="math inline">\(X = \begin{pmatrix}
-        x_1 \\ \vdots \\ x_p
-    \end{pmatrix}\in \mathscr{M}_{p,1}(\mathbb{K})\)</span> (ou
+        x_1 \\ \vdots \\ x_n
+    \end{pmatrix}\in \mathscr{M}_{n,1}(\mathbb{K})\)</span> (ou
 d’inconnues <span class="math inline">\(x_1,\ldots,x_p\)</span>)</p>
 <p><span class="math display">\[(L)
             AX=b \iff \left\{\begin{array}{lllll}
-        a_{11}x_1 &amp; +a_{12}x_2 &amp; +\ldots &amp; +a_{1p}x_p &amp;
+        a_{11}x_1 &amp; +a_{12}x_2 &amp; +\ldots &amp; +a_{1p}x_n &amp;
 = b_1 \\
         \vdots &amp; \vdots &amp; \ldots &amp; \vdots &amp; = \vdots \\
-        a_{i1}x_1 &amp; +a_{i2}x_2 &amp; +\ldots &amp; +a_{ip}x_p &amp;
+        a_{i1}x_1 &amp; +a_{i2}x_2 &amp; +\ldots &amp; +a_{ip}x_n &amp;
 = b_i \\
         \vdots &amp; \vdots &amp; \ldots &amp; \vdots &amp; = \vdots \\
-        a_{n1}x_1 &amp; +a_{n2}x_2 &amp; +\ldots &amp; +a_{np}x_p &amp;
+        a_{n1}x_1 &amp; +a_{n2}x_2 &amp; +\ldots &amp; +a_{nn}x_n &amp;
 = b_n \\
     \end{array}\right..\]</span></p>
 <p>Si <span class="math inline">\((L)\)</span> est de Cramer, ie <span
@@ -7616,8 +7629,8 @@ id="déterminants-triangulaires-et-diagonaux-par-blocs"><span
 class="header-section-number">4.7</span> Déterminants triangulaires et
 diagonaux par blocs</h2>
 <div class="wprop">
-<p><strong>(Déterminant et inverse d’une matrice triangulaire par
-blocs)</strong> Soit <span class="math inline">\(A \in
+<p><strong>(Déterminant d’une matrice triangulaire par blocs)</strong>
+Soit <span class="math inline">\(A \in
 \mathscr{M}_{n}(\mathbb{K})\)</span> une matrice triangulaire supérieure
 (resp. inférieure) par blocs, décomposée selon la même partition <span
 class="math inline">\((n_1,\ldots,n_k)\)</span> des lignes et des
@@ -7673,7 +7686,7 @@ class="math inline">\(\varphi(U_1,\ldots,U_p) = 0.\)</span></p></li>
 class="math inline">\(\mathcal{A}_p(\mathbb{K}^p)\)</span> est de
 dimension <span class="math inline">\(1\)</span> et engendré par <span
 class="math inline">\(\det_{\mathscr{C}_p}\)</span> où <span
-class="math inline">\(\mathscr{C}_p\)</span> est le base canonique de
+class="math inline">\(\mathscr{C}_p\)</span> est la base canonique de
 <span class="math inline">\(\mathbb{K}^p,\)</span> il existe un unique
 <span class="math inline">\(\lambda \in \mathbb{K}\)</span> tel que
 <span class="math inline">\(\varphi = \lambda
@@ -7730,7 +7743,7 @@ GL_{n_j}(\mathbb{K})\)</span></p>
 <p><strong>(Cas des matrices diagonales et diagonales par
 blocs)</strong></p>
 <ul>
-<li><p>Une matrice diagonale est supérieure donc <span
+<li><p>Une matrice diagonale est triangulaire supérieure donc <span
 class="math display">\[D = \begin{pmatrix}
             d_{11} &amp; &amp; &amp; \\
              &amp; d_{22} &amp; (0) &amp; \\
@@ -7815,11 +7828,11 @@ class="math inline">\(\alpha_1,\ldots,\alpha_{n+1} \in
 class="math inline">\(V_{n+1}(\alpha_1,\ldots,\alpha_{n+1}) =
 P(\alpha_{n+1}).\)</span></p>
 <p>En développant <span class="math inline">\(P\)</span> selon la
-dernière ligne, on a <span class="math inline">\(P(x) = \sum_{j=1}^n
-(-1)^{j+n+1}x^j \Delta_j\)</span> où <span
+dernière ligne, on a <span class="math inline">\(P(x) = \sum_{j=0}^n
+(-1)^{j+1+n+1}x^j \Delta_j\)</span> où <span
 class="math inline">\(\Delta_j\)</span> est indépendant de <span
 class="math inline">\(x\)</span> (on a retiré la dernière ligne au
-déterminant). De plus, le coefficient en <span class="math inline">\(j =
+déterminant). De plus, le terme en <span class="math inline">\(j =
 n\)</span> est <span
 class="math inline">\(V_n(\alpha_1,\ldots,\alpha_n)x^n\)</span> (le
 déterminant auquel on a retiré la dernière ligne et la dernière
@@ -7882,9 +7895,9 @@ ce produit. Par exemple, si <span class="math inline">\(n = 3,\)</span>
 on a <span class="math inline">\((\lambda_2 - \lambda_1)(\lambda_3 -
 \lambda_1)(\lambda_3 - \lambda_2).\)</span></p></li>
 <li><p>On a un résultat identique pour la transposée de <span
-class="math inline">\(A,\)</span> puisque <span
-class="math inline">\(A\)</span> <span class="math inline">\({}^t
-A\)</span> ont le même déterminant.</p></li>
+class="math inline">\(V_n(\alpha_1,\ldots,\alpha_n),\)</span> puisque
+<span class="math inline">\(A\)</span> et <span
+class="math inline">\({}^t A\)</span> ont le même déterminant.</p></li>
 <li><p>Ces matrices sont appelées matrices de Vandermonde.</p></li>
 </ul>
 </div>
