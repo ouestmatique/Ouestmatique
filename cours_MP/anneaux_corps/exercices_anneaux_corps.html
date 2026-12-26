@@ -1,0 +1,1560 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="fr" xml:lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>Exercices du cours « Compléments sur les groupes, anneaux et corps  »</title>
+  <style>
+    code{white-space: pre-wrap;}
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: min(4vw, 1.5em);}
+    div.column{flex: auto; overflow-x: auto;}
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+  </style>
+  <link rel="stylesheet" href="../style.css" />
+  <script
+  src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml-full.js"
+  type="text/javascript"></script>
+</head>
+<body>
+
+<link rel="stylesheet" type="text/css" href="https://tikzjax.com/v1/fonts.css">
+<script src="https://tikzjax.com/v1/tikzjax.js"></script>
+
+
+
+<style>
+  /* Correctif MathJax : fusion des bordures pour les divisions de polynômes (array + cline) */
+  mjx-container mjx-mtable {
+    border-collapse: collapse !important;
+  }
+  mjx-container mjx-mtd {
+    padding-top: 0.25em !important;
+    padding-bottom: 0.25em !important;
+  }
+
+  body[data-md-color-scheme="slate"] svg {
+    filter: invert(1) hue-rotate(180deg);
+  }
+  body[data-md-color-scheme="slate"] .site-logo {
+    filter: none;
+  }
+  
+</style>
+
+<header class="site-header">
+
+   <div class="site-header-left">
+      <a href="../../index.html">
+        <img src="../../assets/logo.svg"
+             class="site-logo"
+             alt="Logo">
+      </a>
+    </div>
+
+<div class="site-header-right">
+   <button id="theme-toggle"
+style="
+margin-right: 15px;
+cursor: pointer;
+background: transparent;
+border: none;
+font-size: 1.1rem;
+color: var(--md-primary-bg-color);
+">
+🌙 / ☀️
+</button>
+
+<a href="../../index.html" class="home-link">
+   Retour à l’accueil
+ </a>
+</div>
+
+</header>
+
+
+<header id="title-block-header">
+
+<h1 class="title">Exercices du cours<br />
+« Compléments sur les groupes, anneaux et corps  »</h1>
+<p class="pdf-link">
+<a href="anneaux_corps.html">[Cours]</a> <a href="exercices_anneaux_corps.pdf" target="_blank">[PDF]</a>
+</p>
+
+</header>
+<div class="wexoc">
+<p>Soit <span class="math inline">\(G\)</span> un groupe commutatif fini
+d’ordre <span class="math inline">\(n.\)</span></p>
+<p>Montrer que <span class="math inline">\(\forall x \in G,\)</span>
+<span class="math inline">\(x^n = e.\)</span></p>
+<details><summary>Corrigé</summary>
+<p>Soit <span class="math inline">\(x \in G.\)</span> On considère la
+translation à gauche associée à <span class="math inline">\(x,\)</span>
+définie par <span class="math inline">\(\tau_x : g \in G \mapsto xg \in
+G.\)</span></p>
+<ul>
+<li><p>L’application <span class="math inline">\(\tau_x\)</span> est
+bijective, de bijection réciproque <span
+class="math inline">\(\tau_{x^{-1}}.\)</span></p></li>
+<li><p>Le produit des éléments d’un ensemble fini ne dépend pas de
+l’ordre puisque <span class="math inline">\(G\)</span> est commutatif.
+En posant <span class="math inline">\(P = \prod_{g \in G} g,\)</span> la
+bijectivité de <span class="math inline">\(\tau_x\)</span> permet
+d’effectuer le changement d’indice <span class="math inline">\(h =
+xg,\)</span> d’où <span class="math display">\[P = \prod_{g \in G}
+\tau_x(g) = \prod_{g \in G} (xg).\]</span></p></li>
+<li><p>Par commutativité et associativité dans <span
+class="math inline">\(G,\)</span> on regroupe les facteurs <span
+class="math inline">\(x\)</span> (au nombre de <span
+class="math inline">\(\mathop{\mathrm{card}}(G) = n\)</span>), ce qui
+donne <span class="math display">\[P = \left(\prod_{g \in G} x\right)
+\left(\prod_{g \in G} g\right) = x^n P.\]</span></p></li>
+</ul>
+<p>En multipliant cette égalité par <span
+class="math inline">\(P^{-1}\)</span> dans le groupe <span
+class="math inline">\(G,\)</span> on obtient finalement <span
+class="math inline">\(x^n = e.\)</span></p>
+</details>
+</div>
+<div class="wexoc">
+<p>On introduit le centre de <span class="math inline">\(G\)</span>
+<span class="math display">\[Z\left(G\right) = \left\{x \in G, \forall y
+\in G, xy = yx\right\}.\]</span> Montrer que <span
+class="math inline">\(Z\left(G\right)\)</span> est un sous-groupe
+commutatif de <span class="math inline">\(G.\)</span></p>
+<div class="wrem">
+<p>Il est égal à <span class="math inline">\(G\)</span> si et seulement
+si <span class="math inline">\(G\)</span> est lui-même commutatif.</p>
+</div>
+<details><summary>Corrigé</summary>
+<p>Notons <span class="math inline">\(e\)</span> l’élément neutre du
+groupe <span class="math inline">\(G\)</span> dont la loi est notée
+multiplicativement. Par définition, <span
+class="math inline">\(Z\left(G\right)\)</span> est une partie de <span
+class="math inline">\(G.\)</span> Montrons qu’il s’agit d’un sous-groupe
+en vérifiant les trois points de la définition.</p>
+<ol>
+<li><p>Pour tout <span class="math inline">\(y \in G,\)</span> on a
+<span class="math inline">\(e y = y = y e,\)</span> donc <span
+class="math inline">\(e \in Z\left(G\right).\)</span></p></li>
+<li><p>Soient <span class="math inline">\(x, z \in
+Z\left(G\right).\)</span> Pour tout <span class="math inline">\(y \in
+G,\)</span> par associativité dans <span
+class="math inline">\(G\)</span> et commutativité de <span
+class="math inline">\(x\)</span> et <span
+class="math inline">\(z\)</span> avec <span
+class="math inline">\(y,\)</span> on a <span
+class="math display">\[\left(xz\right)y = x\left(zy\right) =
+x\left(yz\right) = \left(xy\right)z = \left(yx\right)z =
+y\left(xz\right).\]</span> Ainsi <span class="math inline">\(xz \in
+Z\left(G\right).\)</span></p></li>
+<li><p>Soit <span class="math inline">\(x \in Z\left(G\right).\)</span>
+Pour tout <span class="math inline">\(y \in G,\)</span> on sait que
+<span class="math inline">\(xy = yx.\)</span> En multipliant à gauche et
+à droite par <span class="math inline">\(x^{-1},\)</span> il vient <span
+class="math inline">\(yx^{-1} = x^{-1}y.\)</span> Donc <span
+class="math inline">\(x^{-1} \in Z\left(G\right).\)</span></p></li>
+</ol>
+<p>Ainsi, <span class="math inline">\(Z\left(G\right)\)</span> est un
+sous-groupe de <span class="math inline">\(G.\)</span> De plus, pour
+tous <span class="math inline">\(x, z \in Z\left(G\right),\)</span>
+comme <span class="math inline">\(z \in G\)</span> et <span
+class="math inline">\(x \in Z\left(G\right),\)</span> on a <span
+class="math inline">\(xz = zx,\)</span> donc <span
+class="math inline">\(Z\left(G\right)\)</span> est commutatif.</p>
+</details>
+</div>
+<div class="wexoc">
+<p>Soit <span class="math inline">\(\sigma \in \mathcal{S}_n\)</span> et
+soit <span class="math inline">\(\tau =
+\left(a_1,\dots,a_p\right)\)</span> un cycle de <span
+class="math inline">\(\mathcal{S}_n.\)</span></p>
+<ol>
+<li><p>Montrer que <span class="math inline">\(\sigma \tau \sigma^{-1} =
+\left(\sigma\left(a_1\right),\dots,\sigma\left(a_p\right)\right).\)</span></p></li>
+<li><p>En déduire que, pour <span class="math inline">\(n \geq
+3,\)</span> <span class="math inline">\(Z\left(\mathcal{S}_n\right) =
+\left\{\mathop{\mathrm{Id}}\right\}.\)</span></p></li>
+</ol>
+<details><summary>Corrigé</summary>
+<ol>
+<li><p>Notons <span class="math inline">\(c =
+\left(\sigma\left(a_1\right),\dots,\sigma\left(a_p\right)\right)\)</span>
+et montrons que <span class="math inline">\(\sigma \tau
+\sigma^{-1}\)</span> et <span class="math inline">\(c\)</span> ont même
+image pour tout élément <span class="math inline">\(x \in {[\![ 1,n
+]\!]}.\)</span> Comme <span class="math inline">\(\sigma\)</span> est
+bijective, on peut poser <span class="math inline">\(x =
+\sigma\left(y\right)\)</span> avec <span class="math inline">\(y =
+\sigma^{-1}\left(x\right) \in {[\![ 1,n ]\!]},\)</span> ce qui revient à
+comparer <span class="math inline">\(\left(\sigma \tau
+\sigma^{-1}\right)\left(\sigma\left(y\right)\right) =
+\sigma\left(\tau\left(y\right)\right)\)</span> et <span
+class="math inline">\(c\left(\sigma\left(y\right)\right)\)</span> pour
+tout <span class="math inline">\(y \in {[\![ 1,n ]\!]}.\)</span></p>
+<ul>
+<li><p>Si <span class="math inline">\(y = a_k\)</span> avec <span
+class="math inline">\(k \in [\![ 1, p-1 ]\!],\)</span> alors <span
+class="math inline">\(\tau\left(a_k\right) = a_{k+1},\)</span> donc
+<span class="math inline">\(\sigma\left(\tau\left(a_k\right)\right) =
+\sigma\left(a_{k+1}\right).\)</span> De plus, par définition du cycle
+<span class="math inline">\(c,\)</span> on a <span
+class="math inline">\(c\left(\sigma\left(a_k\right)\right) =
+\sigma\left(a_{k+1}\right).\)</span></p></li>
+<li><p>Si <span class="math inline">\(y = a_p,\)</span> alors <span
+class="math inline">\(\tau\left(a_p\right) = a_1,\)</span> donc <span
+class="math inline">\(\sigma\left(\tau\left(a_p\right)\right) =
+\sigma\left(a_1\right) =
+c\left(\sigma\left(a_p\right)\right).\)</span></p></li>
+<li><p>Si <span class="math inline">\(y \notin
+\left\{a_1,\dots,a_p\right\},\)</span> alors <span
+class="math inline">\(\tau\left(y\right) = y\)</span> et donc <span
+class="math inline">\(\sigma\left(\tau\left(y\right)\right) =
+\sigma\left(y\right).\)</span> Par ailleurs, comme <span
+class="math inline">\(\sigma\)</span> est injective, <span
+class="math inline">\(\sigma\left(y\right) \notin
+\left\{\sigma\left(a_1\right),\dots,\sigma\left(a_p\right)\right\},\)</span>
+d’où <span class="math inline">\(c\left(\sigma\left(y\right)\right) =
+\sigma\left(y\right).\)</span></p></li>
+</ul>
+<p>On en déduit que <span class="math inline">\(\sigma \tau \sigma^{-1}
+=
+\left(\sigma\left(a_1\right),\dots,\sigma\left(a_p\right)\right).\)</span></p></li>
+<li><p>L’inclusion <span
+class="math inline">\(\left\{\mathop{\mathrm{Id}}\right\} \subset
+Z\left(\mathcal{S}_n\right)\)</span> est immédiate. Réciproquement, soit
+<span class="math inline">\(\sigma \in
+Z\left(\mathcal{S}_n\right),\)</span> montrons que <span
+class="math inline">\(\sigma = \mathop{\mathrm{Id}}.\)</span></p>
+<p>Soit <span class="math inline">\(i \in {[\![ 1,n ]\!]}.\)</span>
+Puisque <span class="math inline">\(n \geq 3,\)</span> on peut choisir
+deux éléments distincts <span class="math inline">\(j\)</span> et <span
+class="math inline">\(k\)</span> dans <span class="math inline">\({[\![
+1,n ]\!]} \setminus \left\{i\right\}.\)</span></p>
+<p>Considérons alors la transposition <span class="math inline">\(\tau =
+\left(i, j\right).\)</span> Comme <span class="math inline">\(\sigma \in
+Z\left(\mathcal{S}_n\right),\)</span> on a <span
+class="math inline">\(\sigma \tau = \tau \sigma,\)</span> soit <span
+class="math inline">\(\sigma \tau \sigma^{-1} = \tau.\)</span></p>
+<p>D’après la question précédente, cela s’écrit <span
+class="math inline">\(\left(\sigma\left(i\right),
+\sigma\left(j\right)\right) = \left(i, j\right).\)</span> L’égalité de
+ces deux cycles entraîne qu’ils ont même support, donc <span
+class="math inline">\(\sigma\left(i\right) \in \left\{i,
+j\right\}.\)</span> En reprenant exactement le même raisonnement avec la
+transposition <span class="math inline">\(\tau&#39; = \left(i,
+k\right),\)</span> on obtient <span
+class="math inline">\(\sigma\left(i\right) \in \left\{i,
+k\right\}.\)</span></p>
+<p>Ainsi, <span class="math inline">\(\sigma\left(i\right) \in \left\{i,
+j\right\} \cap \left\{i, k\right\} = \left\{i\right\},\)</span> d’où
+<span class="math inline">\(\sigma\left(i\right) = i.\)</span> Cela
+étant vrai pour tout <span class="math inline">\(i \in {[\![ 1,n
+]\!]},\)</span> on conclut que <span class="math inline">\(\sigma =
+\mathop{\mathrm{Id}},\)</span> puis que <span
+class="math inline">\(Z\left(\mathcal{S}_n\right) =
+\left\{\mathop{\mathrm{Id}}\right\}.\)</span></p></li>
+</ol>
+<div class="wrem">
+<p><span class="math inline">\(\mathcal{S}_1 =
+\left\{\mathop{\mathrm{Id}}_{\left\{1\right\}}\right\}\)</span> et <span
+class="math inline">\(\mathcal{S}_1 = \left\{\mathop{\mathrm{Id}}_{[\![
+1, 2 ]\!]},(1 2)\right\}\)</span> sont commutatifs.</p>
+</div>
+</details>
+</div>
+<div class="wexoc">
+<p>Soit <span class="math inline">\(a \in G.\)</span> On
+considère’application <span class="math display">\[\begin{array}{lllll}
+\sigma_a &amp; : &amp; G &amp; \to &amp; G \\
+   &amp;   &amp; x &amp; \mapsto &amp; a x a^{-1}
+\end{array}\]</span></p>
+<ol>
+<li><p>Montrer que <span class="math inline">\(\sigma_a\)</span> est un
+automorphisme de <span class="math inline">\(G.\)</span></p></li>
+<li><p>Montrer que pour <span class="math inline">\(a \in G \mapsto
+\sigma_a \in \mathrm{Aut}\left(G\right)\)</span> est un morphisme de
+groupes.</p></li>
+<li><p>Montrer que son noyau est <span
+class="math inline">\(Z\left(G\right).\)</span></p></li>
+</ol>
+<details><summary>Corrigé</summary>
+<ol>
+<li><p>Soient <span class="math inline">\(x, y \in G.\)</span> Par
+associativité de la loi de <span class="math inline">\(G,\)</span> on a
+<span class="math display">\[\sigma_a\left(xy\right) =
+a\left(xy\right)a^{-1} = \left(axa^{-1}\right)\left(aya^{-1}\right) =
+\sigma_a\left(x\right)\sigma_a\left(y\right).\]</span> Ainsi, <span
+class="math inline">\(\sigma_a\)</span> est un morphisme du groupe <span
+class="math inline">\(G.\)</span> Montrons qu’il est bijectif. Pour tout
+<span class="math inline">\(x \in G,\)</span> on a <span
+class="math display">\[\left(\sigma_{a^{-1}} \circ
+\sigma_a\right)\left(x\right) = a^{-1}\left(axa^{-1}\right)a = x \quad
+\text{ et }\quad \left(\sigma_a \circ
+\sigma_{a^{-1}}\right)\left(x\right) = a\left(a^{-1}xa\right)a^{-1} =
+x.\]</span> Autrement dit, <span class="math inline">\(\sigma_{a^{-1}}
+\circ \sigma_a = \sigma_a \circ \sigma_{a^{-1}} =
+\mathrm{id}_{G}.\)</span> L’application <span
+class="math inline">\(\sigma_a\)</span> est donc bijective,
+d’application réciproque <span class="math inline">\(\sigma_a^{-1} =
+\sigma_{a^{-1}},\)</span> ce qui prouve que <span
+class="math inline">\(\sigma_a \in
+\mathrm{Aut}\left(G\right).\)</span></p></li>
+<li><p>Notons <span class="math inline">\(\begin{array}{lllll}
+\Phi &amp; : &amp; G &amp; \to &amp; \mathrm{Aut}\left(G\right) \\
+   &amp;   &amp; a &amp; \mapsto &amp; \sigma_a
+\end{array}
+.\)</span> D’après la question précédente, <span
+class="math inline">\(\Phi\)</span> est bien à valeurs dans <span
+class="math inline">\(\mathrm{Aut}\left(G\right).\)</span> Soient <span
+class="math inline">\(a, b \in G.\)</span> Pour tout <span
+class="math inline">\(x \in G,\)</span> il vient <span
+class="math display">\[\Phi\left(ab\right)\left(x\right) =
+\sigma_{ab}\left(x\right) = \left(ab\right)x\left(ab\right)^{-1} =
+abxb^{-1}a^{-1} = a\left(bxb^{-1}\right)a^{-1} =
+\sigma_a\left(\sigma_b\left(x\right)\right) = \left(\sigma_a \circ
+\sigma_b\right)\left(x\right).\]</span> On en déduit que <span
+class="math inline">\(\Phi\left(ab\right) = \Phi\left(a\right) \circ
+\Phi\left(b\right)\)</span> pour tout <span class="math inline">\(a, b
+\in G.\)</span> L’application <span class="math inline">\(\Phi\)</span>
+est donc un morphisme de groupes de <span class="math inline">\(\left(G,
+\cdot\right)\)</span> dans <span
+class="math inline">\(\left(\mathrm{Aut}\left(G\right),
+\circ\right).\)</span></p></li>
+<li><p>Par définition, le noyau de <span
+class="math inline">\(\Phi\)</span> est l’ensemble des éléments de <span
+class="math inline">\(G\)</span> dont l’image par <span
+class="math inline">\(\Phi\)</span> est l’élément neutre <span
+class="math inline">\(\mathrm{id}_{G}\)</span> de <span
+class="math inline">\(\mathrm{Aut}\left(G\right).\)</span> Pour tout
+<span class="math inline">\(a \in G,\)</span> on a les équivalences
+<span class="math display">\[\begin{aligned}
+a \in \mathop{\mathrm{Ker}}\left(\Phi\right) &amp;\iff \sigma_a =
+\mathrm{id}_{G} \\
+&amp;\iff \forall x \in G, \quad axa^{-1} = x \\
+&amp;\iff \forall x \in G, \quad ax = xa \\
+&amp;\iff a \in Z\left(G\right).
+\end{aligned}\]</span> Ainsi, <span
+class="math inline">\(\mathop{\mathrm{Ker}}\left(\Phi\right) =
+Z\left(G\right).\)</span></p></li>
+</ol>
+</details>
+</div>
+<div class="wexoc">
+<p>Montrer</p>
+<ol>
+<li><p><span class="math inline">\(U\left(\mathbb{Z}[X]\right) =
+\left\{-1,+1\right\},\)</span></p></li>
+<li><p><span
+class="math inline">\(U\left(\mathscr{M}_{n}(\mathbb{Z})\right) =
+\left\{M \in \mathscr{M}_{n}(\mathbb{Z}), \mathop{\mathrm{det}}M = \pm
+1\right\}.\)</span></p></li>
+</ol>
+<details><summary>Corrigé</summary>
+<ol>
+<li><p>Procédons par double inclusion.</p>
+<ul>
+<li><p>Les polynômes constants <span class="math inline">\(-1\)</span>
+et <span class="math inline">\(1\)</span> appartiennent à <span
+class="math inline">\(\mathbb{Z}[X]\)</span> et vérifient <span
+class="math inline">\(\left(-1\right)^2 = 1\)</span> et <span
+class="math inline">\(1^2 = 1,\)</span> donc <span
+class="math inline">\(\left\{-1, +1\right\} \subset
+U\left(\mathbb{Z}[X]\right).\)</span></p></li>
+<li><p>Réciproquement, soit <span class="math inline">\(P \in
+U\left(\mathbb{Z}[X]\right).\)</span> Il existe alors un polynôme <span
+class="math inline">\(Q \in \mathbb{Z}[X]\)</span> tel que <span
+class="math inline">\(PQ = 1.\)</span> Comme l’anneau <span
+class="math inline">\(\mathbb{Z}\)</span> est intègre, la formule du
+degré d’un produit s’applique (voir l’exercice <a
+href="#exoc:formule_produit_Deg" data-reference-type="ref"
+data-reference="exoc:formule_produit_Deg">[exoc:formule_produit_Deg]</a>)
+et donne <span class="math display">\[\deg\left(P\right) +
+\deg\left(Q\right) = \deg\left(PQ\right) = \deg\left(1\right) =
+0.\]</span> Puisque <span class="math inline">\(P\)</span> et <span
+class="math inline">\(Q\)</span> sont non nuls, leurs degrés sont des
+entiers naturels, ce qui impose <span
+class="math inline">\(\deg\left(P\right) = \deg\left(Q\right) =
+0.\)</span> Ainsi, <span class="math inline">\(P\)</span> et <span
+class="math inline">\(Q\)</span> sont des polynômes constants non nuls,
+notés <span class="math inline">\(P = a \in \mathbb{Z}^{\star}\)</span>
+et <span class="math inline">\(Q = b \in \mathbb{Z}^{\star},\)</span>
+vérifiant <span class="math inline">\(ab = 1\)</span> dans <span
+class="math inline">\(\mathbb{Z}.\)</span> Les seuls éléments
+inversibles de <span class="math inline">\(\mathbb{Z}\)</span> étant
+<span class="math inline">\(-1\)</span> et <span
+class="math inline">\(1,\)</span> on obtient <span
+class="math inline">\(P \in \left\{-1, +1\right\}.\)</span></p></li>
+</ul>
+<p>On conclut que <span
+class="math inline">\(U\left(\mathbb{Z}[X]\right) = \left\{-1,
++1\right\}.\)</span></p></li>
+<li><p>Soit <span class="math inline">\(M \in
+\mathscr{M}_{n}(\mathbb{Z})\)</span> et raisonnons par double
+implication.</p>
+<ul>
+<li><p>Supposons que <span class="math inline">\(M \in
+U\left(\mathscr{M}_{n}(\mathbb{Z})\right).\)</span> Il existe alors une
+matrice <span class="math inline">\(N \in
+\mathscr{M}_{n}(\mathbb{Z})\)</span> telle que <span
+class="math inline">\(MN = I_n.\)</span> Par multiplicativité du
+déterminant, il vient <span
+class="math display">\[\mathop{\mathrm{det}}\left(M\right)
+\mathop{\mathrm{det}}\left(N\right) =
+\mathop{\mathrm{det}}\left(MN\right) =
+\mathop{\mathrm{det}}\left(I_n\right) = 1.\]</span> Or, les coefficients
+de <span class="math inline">\(M\)</span> et <span
+class="math inline">\(N\)</span> étant entiers, <span
+class="math inline">\(\mathop{\mathrm{det}}\left(M\right)\)</span> et
+<span class="math inline">\(\mathop{\mathrm{det}}\left(N\right)\)</span>
+appartiennent à <span class="math inline">\(\mathbb{Z}\)</span> (par la
+formule de développement du déterminant). Comme <span
+class="math inline">\(U\left(\mathbb{Z}\right) = \left\{-1,
++1\right\},\)</span> on en déduit que <span
+class="math inline">\(\mathop{\mathrm{det}}\left(M\right) = \pm
+1.\)</span></p></li>
+<li><p>Réciproquement, supposons que <span
+class="math inline">\(\mathop{\mathrm{det}}\left(M\right) = \pm
+1.\)</span> D’après la formule de la comatrice, on a <span
+class="math display">\[M \, {}^t\!\mathop{\mathrm{Com}}\left(M\right) =
+{}^t\!\mathop{\mathrm{Com}}\left(M\right) \, M =
+\left(\mathop{\mathrm{det}}M\right) I_n.\]</span> En posant <span
+class="math inline">\(N = \left(\mathop{\mathrm{det}}M\right) \,
+{}^t\!\mathop{\mathrm{Com}}\left(M\right),\)</span> on obtient <span
+class="math inline">\(MN = NM = \left(\mathop{\mathrm{det}}M\right)^2I_n
+= I_n.\)</span> De plus, les cofacteurs de <span
+class="math inline">\(M\)</span> étant des déterminants de matrices
+extraites à coefficients entiers, on a <span
+class="math inline">\(\mathop{\mathrm{Com}}\left(M\right) \in
+\mathscr{M}_{n}(\mathbb{Z}),\)</span> et comme <span
+class="math inline">\(\mathop{\mathrm{det}}\left(M\right) = \pm 1 \in
+\mathbb{Z},\)</span> la matrice <span class="math inline">\(N\)</span>
+appartient bien à <span
+class="math inline">\(\mathscr{M}_{n}(\mathbb{Z}).\)</span> Ainsi, <span
+class="math inline">\(M\)</span> est inversible dans <span
+class="math inline">\(\mathscr{M}_{n}(\mathbb{Z}).\)</span></p></li>
+</ul>
+<p>On conclut que <span
+class="math inline">\(U\left(\mathscr{M}_{n}(\mathbb{Z})\right) =
+\left\{M \in \mathscr{M}_{n}(\mathbb{Z}), \mathop{\mathrm{det}}M = \pm
+1\right\}.\)</span></p></li>
+</ol>
+</details>
+</div>
+<div class="wexoc">
+<p><span class="math inline">\(\quad\)</span></p>
+<div class="wdefi">
+<p>Un élément <span class="math inline">\(y\)</span> de <span
+class="math inline">\(A\)</span> est dit nilpotent lorsqu’il existe
+<span class="math inline">\(n \in \mathbb{N}^{\star}\)</span> tel que
+<span class="math inline">\(y^n = 0.\)</span> Le plus petit entier
+strictement positif <span class="math inline">\(p\)</span> tel que <span
+class="math inline">\(y^p = 0\)</span> est appelé l’indice de nilpotence
+de <span class="math inline">\(y.\)</span></p>
+</div>
+<p>Soit <span class="math inline">\(y \in A\)</span> nilpotent d’indice
+<span class="math inline">\(p,\)</span></p>
+<ol>
+<li><p>Montrer que <span class="math inline">\(1-y\)</span> est
+inversible.</p></li>
+<li><p>Soit <span class="math inline">\(x \in A\)</span> tel que <span
+class="math inline">\(xy=yx.\)</span></p>
+<ol>
+<li><p>Montrer que <span class="math inline">\(xy\)</span> est
+nilpotent.</p></li>
+<li><p>Si <span class="math inline">\(x\)</span> est également
+nilpotent, montrer que <span class="math inline">\(x+y\)</span>
+l’est.</p></li>
+<li><p>Montrer que les résultats des deux questions précédentes sont
+faux sans l’hypothèse <span class="math inline">\(xy =
+yx.\)</span></p></li>
+</ol></li>
+</ol>
+<details><summary>Corrigé</summary>
+<ol>
+<li><p>Par définition de l’indice de nilpotence, on a <span
+class="math inline">\(y^p = 0.\)</span> En développant le produit
+télescopique et comme <span class="math inline">\(1\)</span> et <span
+class="math inline">\(y\)</span> commutent, on obtient <span
+class="math display">\[\left(1 - y\right)\sum_{k=0}^{p-1} y^k =
+\sum_{k=0}^{p-1} y^k - \sum_{k=0}^{p-1} y^{k+1} = 1 - y^p = 1.\]</span>
+De même, <span class="math inline">\(\left(\sum_{k=0}^{p-1}
+y^k\right)\left(1 - y\right) = 1 - y^p = 1.\)</span> Ainsi, <span
+class="math inline">\(1 - y\)</span> est inversible dans <span
+class="math inline">\(A,\)</span> d’inverse <span
+class="math inline">\(\sum_{k=0}^{p-1} y^k.\)</span></p></li>
+<li><ol>
+<li><p>Comme <span class="math inline">\(x\)</span> et <span
+class="math inline">\(y\)</span> commutent dans l’anneau <span
+class="math inline">\(A,\)</span> on a <span
+class="math inline">\(\left(xy\right)^p = x^p y^p.\)</span> Or <span
+class="math inline">\(y^p = 0,\)</span> donc <span
+class="math inline">\(\left(xy\right)^p = x^p \cdot 0 =
+0.\)</span></p></li>
+<li><p>Notons <span class="math inline">\(q \in
+\mathbb{N}^{\star}\)</span> l’indice de nilpotence de <span
+class="math inline">\(x,\)</span> de sorte que <span
+class="math inline">\(x^q = 0.\)</span> Comme <span
+class="math inline">\(x\)</span> et <span
+class="math inline">\(y\)</span> commutent, la formule du binôme de
+Newton s’applique et donne, à l’ordre <span class="math inline">\(p + q
+- 1,\)</span> <span class="math display">\[\left(x + y\right)^{p+q-1} =
+\sum_{k=0}^{p+q-1} \binom{p+q-1}{k} x^k y^{p+q-1-k}.\]</span> Pour
+chaque indice <span class="math inline">\(k \in [\![ 0, p+q-1
+]\!],\)</span> deux cas se présentent.</p>
+<ul>
+<li><p>Si <span class="math inline">\(k \geq q,\)</span> alors <span
+class="math inline">\(x^k = x^{k-q} x^q = 0.\)</span></p></li>
+<li><p>Si <span class="math inline">\(k \leq q - 1,\)</span> alors <span
+class="math inline">\(p + q - 1 - k \geq p,\)</span> donc <span
+class="math inline">\(y^{p+q-1-k} = y^{q-1-k} y^p = 0.\)</span></p></li>
+</ul>
+<p>Tous les termes de la somme sont donc nuls, d’où <span
+class="math inline">\(\left(x + y\right)^{p+q-1} = 0.\)</span> On
+conclut que <span class="math inline">\(x + y\)</span> est
+nilpotent.</p></li>
+<li><p>Plaçons-nous dans l’anneau non commutatif <span
+class="math inline">\(A = \mathscr{M}_{2}(\mathbb{R})\)</span> et
+considérons les deux matrices <span class="math display">\[X =
+\begin{pmatrix} 0 &amp; 0 \\ 1 &amp; 0 \end{pmatrix} \quad \text{ et
+}\quad Y = \begin{pmatrix} 0 &amp; 1 \\ 0 &amp; 0
+\end{pmatrix}.\]</span> On vérifie immédiatement que <span
+class="math inline">\(X^2 = 0\)</span> et <span
+class="math inline">\(Y^2 = 0,\)</span> donc <span
+class="math inline">\(X\)</span> et <span
+class="math inline">\(Y\)</span> sont nilpotentes d’indice <span
+class="math inline">\(2.\)</span> Cependant, on a <span
+class="math display">\[XY = \begin{pmatrix} 0 &amp; 0 \\ 0 &amp; 1
+\end{pmatrix} \quad \text{ et }\quad X + Y = \begin{pmatrix} 0 &amp; 1
+\\ 1 &amp; 0 \end{pmatrix}.\]</span> Or, pour tout <span
+class="math inline">\(n \in \mathbb{N}^{\star},\)</span> on a <span
+class="math inline">\(\left(XY\right)^n = XY \neq 0\)</span> (matrice
+projecteur non nulle) et <span class="math inline">\(\left(X +
+Y\right)^2 = I_2,\)</span> d’où <span class="math inline">\(\left(X +
+Y\right)^{2m} = I_2 \neq 0\)</span> et <span
+class="math inline">\(\left(X + Y\right)^{2m+1} = X + Y \neq 0\)</span>
+pour tout <span class="math inline">\(m \in \mathbb{N}.\)</span> Ainsi,
+ni <span class="math inline">\(XY\)</span> ni <span
+class="math inline">\(X + Y\)</span> n’est nilpotent.</p></li>
+</ol></li>
+</ol>
+</details>
+</div>
+<div class="wexoc">
+<p><span id="exoc:formule_produit_Deg"
+label="exoc:formule_produit_Deg"></span> Soit <span
+class="math inline">\(A\)</span> un anneau commutatif.</p>
+<p>Montrer que <span class="math inline">\(A[X]\)</span> intègre <span
+class="math inline">\(\iff A\)</span> intègre.</p>
+<p><em>On pourra montrer que, si <span class="math inline">\(A\)</span>
+est intègre, alors <span class="math inline">\(\deg\left(PQ\right) =
+\deg P + \deg Q\)</span> (ce qui peut être faux si <span
+class="math inline">\(A\)</span> n’est pas intègre).</em></p>
+<details><summary>Corrigé</summary>
+<p>Raisonnons par double implication.</p>
+<ul>
+<li><p><u>(<span class="math inline">\(\Longrightarrow\)</span>).</u>
+Supposons <span class="math inline">\(A[X]\)</span> intègre. Comme <span
+class="math inline">\(A\)</span> s’identifie à un sous-anneau de <span
+class="math inline">\(A[X]\)</span> (celui des polynômes constants),
+tout sous-anneau d’un anneau intègre étant lui-même intègre (il est non
+nul car <span class="math inline">\(1_A = 1_{A[X]} \neq 0,\)</span>
+commutatif), on en déduit directement que <span
+class="math inline">\(A\)</span> est intègre.</p></li>
+<li><p><u>(<span class="math inline">\(\Longleftarrow\)</span>).</u>
+Supposons <span class="math inline">\(A\)</span> intègre. D’abord, <span
+class="math inline">\(A[X]\)</span> est un anneau commutatif non nul
+(puisque <span class="math inline">\(1_{A[X]} = 1_A \neq 0_A\)</span>).
+Il reste à montrer qu’il n’a pas de diviseurs de zéro.</p>
+<p>Soient <span class="math inline">\(P, Q \in A[X] \setminus
+\left\{0\right\}.\)</span> Notons <span class="math inline">\(n = \deg P
+\in \mathbb{N}\)</span> et <span class="math inline">\(m = \deg Q \in
+\mathbb{N}.\)</span> On peut alors écrire <span class="math display">\[P
+= \sum_{k=0}^n a_k X^k \quad \text{ et }\quad Q = \sum_{j=0}^m b_j
+X^j\]</span> avec <span class="math inline">\(a_n \neq 0_A\)</span> et
+<span class="math inline">\(b_m \neq 0_A\)</span> (leurs coefficients
+dominants). Par définition du produit de deux polynômes, on a <span
+class="math display">\[PQ = \sum_{r=0}^{n+m} c_r X^r \quad \text{ avec
+}c_r = \sum_{k+j=r} a_k b_j.\]</span> En particulier, le coefficient
+d’indice <span class="math inline">\(n + m\)</span> vaut <span
+class="math inline">\(c_{n+m} = a_n b_m.\)</span> Or, comme <span
+class="math inline">\(A\)</span> est intègre et que <span
+class="math inline">\(a_n \neq 0_A\)</span> et <span
+class="math inline">\(b_m \neq 0_A,\)</span> le produit <span
+class="math inline">\(a_n b_m\)</span> est non nul. Ainsi, <span
+class="math inline">\(c_{n+m} \neq 0_A,\)</span> ce qui prouve à la fois
+que <span class="math inline">\(\deg\left(PQ\right) = n + m = \deg P +
+\deg Q\)</span> et que <span class="math inline">\(PQ \neq
+0.\)</span></p>
+<p>L’anneau <span class="math inline">\(A[X]\)</span> est donc
+intègre.</p></li>
+</ul>
+</details>
+</div>
+<div class="wexoc">
+<p>Montrer que l’idéal <span class="math inline">\(I = 2\mathbb{Z}[X] +
+X\mathbb{Z}[X]\)</span> de <span
+class="math inline">\(\mathbb{Z}[X]\)</span> ne s’écrit pas sous la
+forme <span class="math inline">\(A\mathbb{Z}[X]\)</span> avec <span
+class="math inline">\(A \in \mathbb{Z}[X].\)</span></p>
+<div class="wrem">
+<p>Ceci n’est pas contradictoire avec ce qui précède car <span
+class="math inline">\(\mathbb{Z}\)</span> n’est pas un corps.</p>
+</div>
+<details><summary>Corrigé</summary>
+<p>Supposons par l’absurde qu’il existe un polynôme <span
+class="math inline">\(A \in \mathbb{Z}[X]\)</span> tel que <span
+class="math inline">\(I = A\mathbb{Z}[X].\)</span></p>
+<p>Comme <span class="math inline">\(2 = 2 \cdot 1 + X \cdot 0 \in
+I\)</span> et <span class="math inline">\(X = 2 \cdot 0 + X \cdot 1 \in
+I,\)</span> les polynômes <span class="math inline">\(2\)</span> et
+<span class="math inline">\(X\)</span> appartiennent tous deux à <span
+class="math inline">\(A\mathbb{Z}[X].\)</span> Il existe donc deux
+polynômes <span class="math inline">\(U, V \in \mathbb{Z}[X]\)</span>
+tels que <span class="math display">\[2 = AU \quad \text{ et }\quad X =
+AV.\]</span> L’anneau <span class="math inline">\(\mathbb{Z}\)</span>
+étant intègre, la formule du degré d’un produit s’applique (voir
+l’exercice <a href="#exoc:formule_produit_Deg" data-reference-type="ref"
+data-reference="exoc:formule_produit_Deg">[exoc:formule_produit_Deg]</a>)
+et l’égalité <span class="math inline">\(2 = AU\)</span> donne <span
+class="math display">\[0 = \deg\left(2\right) = \deg\left(A\right) +
+\deg\left(U\right).\]</span> Comme <span
+class="math inline">\(A\)</span> et <span
+class="math inline">\(U\)</span> sont non nuls, leurs degrés sont des
+entiers naturels, ce qui impose <span
+class="math inline">\(\deg\left(A\right) = 0.\)</span> Ainsi, <span
+class="math inline">\(A\)</span> est un polynôme constant non nul, noté
+<span class="math inline">\(A = a \in \mathbb{Z}^{\star}.\)</span></p>
+<p>L’égalité <span class="math inline">\(2 = aU\)</span> impose alors
+que <span class="math inline">\(a\)</span> divise <span
+class="math inline">\(2\)</span> dans <span
+class="math inline">\(\mathbb{Z},\)</span> d’où <span
+class="math inline">\(a \in \left\{-2, -1, 1, 2\right\}.\)</span></p>
+<ul>
+<li><p>Si <span class="math inline">\(a = \pm 2,\)</span> l’égalité
+<span class="math inline">\(X = aV = \pm 2V\)</span> entraîne, en
+identifiant les coefficients de degré <span
+class="math inline">\(1,\)</span> que <span class="math inline">\(1 =
+\pm 2v_1\)</span> où <span class="math inline">\(v_1 \in
+\mathbb{Z}\)</span> est le coefficient dominant de <span
+class="math inline">\(V,\)</span> ce qui est impossible dans <span
+class="math inline">\(\mathbb{Z}.\)</span></p></li>
+<li><p>Si <span class="math inline">\(a = \pm 1,\)</span> alors <span
+class="math inline">\(1 = A \left(\pm 1\right) \in A\mathbb{Z}[X] =
+I.\)</span> Il existe donc <span class="math inline">\(P, Q \in
+\mathbb{Z}[X]\)</span> tels que <span class="math inline">\(1 = 2P +
+XQ.\)</span> En évaluant cette égalité en <span
+class="math inline">\(0,\)</span> on obtient <span
+class="math inline">\(1 = 2P\left(0\right)\)</span> avec <span
+class="math inline">\(P\left(0\right) \in \mathbb{Z},\)</span> ce qui
+est également impossible dans <span
+class="math inline">\(\mathbb{Z}.\)</span></p></li>
+</ul>
+<p>Dans tous les cas, on aboutit à une contradiction. L’idéal <span
+class="math inline">\(I\)</span> n’est donc pas principal.</p>
+</details>
+</div>
+<div class="wexoc">
+<p>Soient <span class="math inline">\(\mathbb{K}\)</span> un corps et
+<span class="math inline">\(P \in \mathbb{K}[X]\)</span> tel que <span
+class="math inline">\(\deg(P) = 2 \text{ ou }3.\)</span></p>
+<p>Montrer que si <span class="math inline">\(P\)</span> n’a pas de
+racine dans <span class="math inline">\(\mathbb{K}\)</span> alors <span
+class="math inline">\(P\)</span> est irréductible.</p>
+<details><summary>Corrigé</summary>
+<p>Soient <span class="math inline">\(Q,R \in \mathbb{K}[X]\)</span>
+tels que <span class="math inline">\(P = QR.\)</span> Alors, <span
+class="math inline">\(\deg(QR) = \deg(Q)+\deg(R) = \deg(P) = 2 \text{ ou
+}3.\)</span> On a donc</p>
+<ul>
+<li><p>soit <span class="math inline">\(\deg(Q) = 0,\)</span> et donc
+<span class="math inline">\(Q\)</span> est inversible,</p></li>
+<li><p>soit <span class="math inline">\(\deg(Q)=1,\)</span> ce qui est
+impossible car alors <span class="math inline">\(Q\)</span> serait de la
+forme <span class="math inline">\(Q = X-\alpha\)</span> avec <span
+class="math inline">\(\alpha \in \mathbb{K}\)</span> et <span
+class="math inline">\(P\)</span> aurait une racine dans <span
+class="math inline">\(\mathbb{K},\)</span></p></li>
+<li><p>soit <span class="math inline">\(\deg(Q)=2\)</span> donc <span
+class="math inline">\(\deg(R) = 3-2 = 1 \text{ ou }2-2=0.\)</span> Le
+cas <span class="math inline">\(\deg(R)=1\)</span> est impossible car
+<span class="math inline">\(P\)</span> n’a pas de racine dans <span
+class="math inline">\(P.\)</span> Le cas <span
+class="math inline">\(\deg(R) = 0\)</span> donne <span
+class="math inline">\(Q\)</span> associé à <span
+class="math inline">\(P.\)</span></p></li>
+<li><p>soit <span class="math inline">\(\deg(Q)=3\)</span> et <span
+class="math inline">\(Q\)</span> est associé à <span
+class="math inline">\(P\)</span> donc <span
+class="math inline">\(R\)</span> inversible.</p></li>
+</ul>
+<p>Donc <span class="math inline">\(P\)</span> est irréductible.</p>
+</details>
+</div>
+<div class="wexoc">
+<p><span id="exoc:inv_znZ_Bezout" label="exoc:inv_znZ_Bezout"></span>
+Dans <span class="math inline">\(\mathbb{Z}/25\mathbb{Z},\)</span>
+calculer l’inverse de <span
+class="math inline">\(\overline{11}.\)</span></p>
+<details><summary>Corrigé</summary>
+<p>D’abord, <span class="math inline">\(\overline{11}\)</span> est
+effectivement inversible car <span class="math inline">\(11 \wedge 25 =
+1.\)</span></p>
+<p>Ensuite, déterminons l’inverse de en obtenant la relation de Bézout à
+l’aide de l’algorithme d’Euclide. En appliquant l’agorithme d’Euclide,
+on a</p>
+<ol>
+<li><p><span class="math inline">\(25 = 2 \times 11 +
+3,\)</span></p></li>
+<li><p><span class="math inline">\(11 = 3\times 3+2,\)</span></p></li>
+<li><p><span class="math inline">\(3 = 1\times 2+1,\)</span></p></li>
+<li><p><span class="math inline">\(2 = 2 \times 1+0.\)</span></p></li>
+</ol>
+<p>On a donc,</p>
+<ul>
+<li><p>Par l’étape 3., <span class="math inline">\(1 = 3-1\times
+2,\)</span></p></li>
+<li><p>Par l’étape 2., <span class="math inline">\(2 = 11-3\times
+3\)</span> donc <span class="math inline">\(1 = 3-\left(11-3\times
+3\right) = -11+4\times 3.\)</span></p></li>
+<li><p>Par l’étape 1, <span class="math inline">\(3 = 25-2\times
+11\)</span> donc <span class="math inline">\(1 = -11+4\times
+\left(25-2\times 11\right) = 4\times 25 - 9 \times 11.\)</span></p></li>
+</ul>
+<p>On en déduit alors <span class="math inline">\(\overline{11}^{-1} =
+\overline{-9} = \overline{16}.\)</span></p>
+</details>
+</div>
+<div class="wexoc">
+<p><strong>(Réciproque du théorème de Wilson)</strong> Soit <span
+class="math inline">\(n \geq 2\)</span> un entier naturel. On suppose
+que <span class="math inline">\((n-1)! \equiv -1
+\left[n\right]\)</span>.</p>
+<ol>
+<li><p>Soit <span class="math inline">\(d\)</span> un diviseur positif
+de <span class="math inline">\(n\)</span> tel que <span
+class="math inline">\(d &lt; n\)</span>. Montrer que <span
+class="math inline">\(d\)</span> divise <span
+class="math inline">\((n-1)!\)</span>.</p></li>
+<li><p>En déduire que <span class="math inline">\(d = 1\)</span>, puis
+conclure que <span class="math inline">\(n\)</span> est
+premier.</p></li>
+</ol>
+<details><summary>Corrigé</summary>
+<ol>
+<li><p>Comme <span class="math inline">\(d\)</span> est un diviseur
+positif de <span class="math inline">\(n\)</span> et que <span
+class="math inline">\(d &lt; n\)</span>, on a <span
+class="math inline">\(1 \leq d \leq n-1\)</span>. Par définition de la
+factorielle, <span class="math inline">\((n-1)! = 1 \times 2 \times
+\dots \times d \times \dots \times (n-1)\)</span>, donc <span
+class="math inline">\(d\)</span> divise <span
+class="math inline">\((n-1)!\)</span>.</p></li>
+<li><p>Par hypothèse, <span class="math inline">\(n\)</span> divise
+<span class="math inline">\((n-1)! + 1\)</span>. Or, <span
+class="math inline">\(d\)</span> divise <span
+class="math inline">\(n\)</span>, donc par transitivité de la
+divisibilité, <span class="math inline">\(d\)</span> divise également
+<span class="math inline">\((n-1)! + 1\)</span>.</p>
+<p>Ainsi, <span class="math inline">\(d\)</span> divise à la fois <span
+class="math inline">\((n-1)!\)</span> et <span
+class="math inline">\((n-1)! + 1\)</span>. Il divise donc toute
+combinaison linéaire de ces deux entiers, et en particulier leur
+différence <span class="math display">\[((n-1)! + 1) - (n-1)! =
+1.\]</span> Comme <span class="math inline">\(d\)</span> est un entier
+naturel divisant <span class="math inline">\(1\)</span>, on obtient
+nécessairement <span class="math inline">\(d = 1\)</span>.</p>
+<p>L’entier <span class="math inline">\(n \geq 2\)</span> n’admet donc
+aucun diviseur positif strictement inférieur à lui-même autre que <span
+class="math inline">\(1\)</span>. Par définition, <span
+class="math inline">\(n\)</span> est premier.</p></li>
+</ol>
+</details>
+</div>
+<div class="wexoc">
+<p>Soient <span class="math inline">\(f:G \to G&#39;\)</span> un
+morphisme de groupes et <span class="math inline">\(A\)</span> une
+partie de <span class="math inline">\(G.\)</span></p>
+<ol>
+<li><p>Montrer que si <span class="math inline">\(A\)</span> engendre
+<span class="math inline">\(G,\)</span> alors <span
+class="math inline">\(f\left(A\right)\)</span> engendre <span
+class="math inline">\(\mathop{\mathrm{Im}}f.\)</span></p></li>
+<li><p>Soit <span class="math inline">\(g : x \in G \mapsto
+g\left(x\right) \in G&#39;\)</span> un second morphisme. On suppose que
+<span class="math inline">\(f\)</span> et <span
+class="math inline">\(g\)</span> coïncident sur <span
+class="math inline">\(A.\)</span> Montrer que <span
+class="math inline">\(f\)</span> et <span
+class="math inline">\(g\)</span> coïncident sur <span
+class="math inline">\(\mathrm{gr}\left(A\right).\)</span></p></li>
+</ol>
+<div class="wrem">
+<p>En particulier, si <span class="math inline">\(A\)</span> engendre
+<span class="math inline">\(G,\)</span> alors <span
+class="math inline">\(f = g.\)</span></p>
+</div>
+<details><summary>Corrigé</summary>
+<ol>
+<li><p><span class="math inline">\(\mathop{\mathrm{Im}}f = f(G) =
+f(\mathrm{gr}{A}) = \mathrm{gr}(f(A)).\)</span></p></li>
+<li><p>Considérons l’ensemble <span class="math inline">\(H = \left\{x
+\in G, \ f\left(x\right) = g\left(x\right)\right\}\)</span> des éléments
+de <span class="math inline">\(G\)</span> sur lesquels <span
+class="math inline">\(f\)</span> et <span
+class="math inline">\(g\)</span> coïncident, et montrons que <span
+class="math inline">\(H\)</span> est un sous-groupe de <span
+class="math inline">\(G.\)</span></p>
+<ul>
+<li><p>D’abord, <span class="math inline">\(H \subset G\)</span> et
+<span class="math inline">\(e_G \in H\)</span> puisque <span
+class="math inline">\(f\left(e_G\right) = e_{G&#39;} =
+g\left(e_G\right).\)</span></p></li>
+<li><p>Soient <span class="math inline">\(x, y \in H.\)</span> Comme
+<span class="math inline">\(f\)</span> et <span
+class="math inline">\(g\)</span> sont des morphismes de groupes, on a
+<span class="math display">\[f\left(xy\right) =
+f\left(x\right)f\left(y\right) = g\left(x\right)g\left(y\right) =
+g\left(xy\right) \quad \text{ et }\quad f\left(x^{-1}\right) =
+f\left(x\right)^{-1} = g\left(x\right)^{-1} =
+g\left(x^{-1}\right).\]</span> Ainsi, <span class="math inline">\(xy \in
+H\)</span> et <span class="math inline">\(x^{-1} \in
+H.\)</span></p></li>
+</ul>
+<p>On en déduit que <span class="math inline">\(H\)</span> est un
+sous-groupe de <span class="math inline">\(G.\)</span> Or, par
+hypothèse, <span class="math inline">\(f\)</span> et <span
+class="math inline">\(g\)</span> coïncident sur <span
+class="math inline">\(A,\)</span> ce qui signifie que <span
+class="math inline">\(A \subset H.\)</span> Il vient ensuite <span
+class="math inline">\(\mathrm{gr}\left(A\right) \subset H\)</span> par
+la remarque <a href="#rem:contient_a_donc_gr_a"
+data-reference-type="ref"
+data-reference="rem:contient_a_donc_gr_a">[rem:contient_a_donc_gr_a]</a>,
+autrement dit <span class="math inline">\(f\)</span> et <span
+class="math inline">\(g\)</span> coïncident sur <span
+class="math inline">\(\mathrm{gr}\left(A\right).\)</span></p></li>
+</ol>
+</details>
+</div>
+<div class="wexoc">
+<p><span class="math inline">\(\quad\)</span></p>
+<div class="wrappel">
+<p><strong>(Voir cours de MPSI sur les déterminants)</strong> <span
+id="rappel:decompo_en_cycles"
+label="rappel:decompo_en_cycles"></span></p>
+<div class="wthm">
+<p><strong>(Décomposition d’une permutation en cycles
+disjoints)</strong> Soit <span class="math inline">\(\sigma \in
+\mathcal{S}_n\)</span> avec <span class="math inline">\(n \geq
+2\)</span> tel que <span class="math inline">\(\sigma \neq
+\mathop{\mathrm{Id}}_{{[\![ 1,n ]\!]}}.\)</span></p>
+<p>Alors, il existe <span class="math inline">\(c_1,\ldots,c_s\)</span>
+des cycles à supports disjoints tels que <span
+class="math inline">\(\sigma = c_1 \circ c_2 \circ \ldots \circ
+c_s,\)</span> et ces cycles sont uniques à l’ordre près (on peut
+échanger <span class="math inline">\(c_1\)</span> et <span
+class="math inline">\(c_2\)</span> par exemple).</p>
+</div>
+</div>
+<ol>
+<li><p>Soit <span class="math inline">\(c\)</span> un cycle de longueur
+(ie le cardinal de son support) <span class="math inline">\(\ell_c \geq
+2.\)</span> Montrer que <span class="math inline">\(o(c) =
+\ell_c.\)</span></p></li>
+<li><p>En reprenant les notations du rappel <a
+href="#rappel:decompo_en_cycles" data-reference-type="ref"
+data-reference="rappel:decompo_en_cycles">[rappel:decompo_en_cycles]</a>,
+montrer que <span class="math inline">\(o(\sigma) = \mathrm{ppcm}_{1
+\leq i \leq k} \ell_{c_i}\)</span> où <span
+class="math inline">\(\ell_{c_i}\)</span> est la longueur du cycle <span
+class="math inline">\(c_i.\)</span></p></li>
+<li><p><u>Application 1.</u> Déterminer l’ordre de <span
+class="math inline">\(\sigma = \begin{pmatrix}
+        1 &amp; 2 &amp; 3 &amp; 4 &amp; 5 &amp; 6 &amp; 7 &amp; 8 &amp;
+9 &amp; 10 \\
+        3 &amp; 5 &amp; 6 &amp; 4 &amp; 9 &amp; 7 &amp; 1 &amp;10 &amp;
+2 &amp; 8
+    \end{pmatrix}\)</span> dans <span
+class="math inline">\(\mathcal{S}_{10}.\)</span></p></li>
+<li><p><u>Application 2.</u> Déterminer l’ordre maximal d’un élément de
+<span class="math inline">\(\mathcal{S}_{10}.\)</span></p></li>
+</ol>
+<details><summary>Corrigé</summary>
+<ol>
+<li><p>Écrivons <span class="math inline">\(c =
+(a_1\;a_2\;\dots\;a_{\ell})\)</span> avec <span
+class="math inline">\(\ell = \ell_c\)</span> et les <span
+class="math inline">\(a_k\)</span> deux à deux distincts. Pour tout
+entier <span class="math inline">\(m \in \mathbb{N}^*,\)</span> les
+puissances successives de <span class="math inline">\(c\)</span>
+décalent cycliquement les indices modulo <span
+class="math inline">\(\ell,\)</span> c’est-à-dire que pour tout <span
+class="math inline">\(k \in [\![ 1, \ell ]\!],\)</span> on a <span
+class="math inline">\(c^m(a_k) = a_{k+m}\)</span> (les indices étant
+pris modulo <span class="math inline">\(\ell\)</span>).</p>
+<ul>
+<li><p>Pour <span class="math inline">\(m = \ell,\)</span> on obtient
+<span class="math inline">\(c^{\ell}(a_k) = a_{k+\ell} = a_k\)</span>
+pour tout <span class="math inline">\(k \in [\![ 1, \ell ]\!].\)</span>
+Comme <span class="math inline">\(c\)</span> fixe tous les autres
+éléments de <span class="math inline">\([\![ 1, n ]\!],\)</span> on a
+bien <span class="math inline">\(c^{\ell} = \mathop{\mathrm{Id}}_{{[\![
+1,n ]\!]}}.\)</span></p></li>
+<li><p>Pour tout <span class="math inline">\(m \in [\![ 1, \ell - 1
+]\!],\)</span> on a <span class="math inline">\(c^m(a_1) = a_{1+m} \neq
+a_1\)</span> puisque les <span class="math inline">\(a_k\)</span> sont
+deux à deux distincts. Ainsi, <span class="math inline">\(c^m \neq
+\mathop{\mathrm{Id}}_{{[\![ 1,n ]\!]}}.\)</span></p></li>
+</ul>
+<p>L’ordre <span class="math inline">\(o(c)\)</span> étant le plus petit
+entier strictement positif <span class="math inline">\(m\)</span> tel
+que <span class="math inline">\(c^m = \mathop{\mathrm{Id}}_{{[\![ 1,n
+]\!]}},\)</span> on conclut que <span class="math inline">\(o(c) =
+\ell_c.\)</span></p></li>
+<li><p>On sait que la décomposition <span class="math inline">\(\sigma =
+c_1 \circ c_2 \circ \dots \circ c_s\)</span> fait intervenir des cycles
+à supports disjoints, donc ils commutent deux à deux. Par récurrence
+immédiate, pour tout entier naturel <span
+class="math inline">\(m,\)</span> on a <span
+class="math display">\[\sigma^m = c_1^m \circ c_2^m \circ \dots \circ
+c_s^m.\]</span></p>
+<p>Or, deux permutations à supports disjoints ont un produit égal à
+l’identité si et seulement si chacune d’elles vaut l’identité (en effet,
+si un élément <span class="math inline">\(x\)</span> appartient au
+support de <span class="math inline">\(c_i,\)</span> alors <span
+class="math inline">\(c_j^m(x) = x\)</span> pour tout <span
+class="math inline">\(j \neq i,\)</span> d’où <span
+class="math inline">\(\sigma^m(x) = c_i^m(x)\)</span>). Ainsi, pour tout
+<span class="math inline">\(m \in \mathbb{N}^*,\)</span> <span
+class="math display">\[\sigma^m = \mathop{\mathrm{Id}}{}_{{[\![ 1,n
+]\!]}} \iff \forall i \in [\![ 1, s ]\!], \quad c_i^m =
+\mathop{\mathrm{Id}}{}_{{[\![ 1,n ]\!]}}.\]</span></p>
+<p>Par ailleurs, l’ordre d’un cycle <span
+class="math inline">\(c_i\)</span> est égal à sa longueur <span
+class="math inline">\(\ell_{c_i}\)</span> (par la question précédente).
+On en déduit que <span class="math inline">\(c_i^m =
+\mathop{\mathrm{Id}}_{{[\![ 1,n ]\!]}}\)</span> si et seulement si <span
+class="math inline">\(\ell_{c_i}\)</span> divise <span
+class="math inline">\(m.\)</span> Par conséquent, <span
+class="math inline">\(\sigma^m = \mathop{\mathrm{Id}}_{{[\![ 1,n
+]\!]}}\)</span> équivaut à dire que <span
+class="math inline">\(m\)</span> est un multiple commun de <span
+class="math inline">\(\ell_{c_1}, \dots, \ell_{c_s}.\)</span> L’ordre
+<span class="math inline">\(o(\sigma)\)</span> étant le plus petit
+entier strictement positif vérifiant cette propriété, on obtient bien
+<span class="math display">\[o(\sigma) = \mathrm{ppcm}_{1 \leq i \leq s}
+\ell_{c_i}.\]</span></p></li>
+<li><p>Déterminons la décomposition en cycles disjoints de <span
+class="math inline">\(\sigma.\)</span></p>
+<p>Partant de <span class="math inline">\(1,\)</span> on a <span
+class="math inline">\(\left\{\begin{array}{ll}
+        \sigma(1) &amp; = 3 \\
+        \sigma(3) &amp; = 6 \\
+        \sigma(6) &amp; = 7 \\
+        \sigma(7) &amp; = 1
+    \end{array}\right.,\)</span> ce qui constitue un cycle <span
+class="math inline">\(\begin{pmatrix}
+        1 &amp; 3 &amp; 6 &amp; 7
+    \end{pmatrix}.\)</span></p>
+<p>Ensuite, partons d’un éléments hors de <span
+class="math inline">\(\left\{1,3,6,7\right\},\)</span> par exemple <span
+class="math inline">\(2.\)</span> On a alors <span
+class="math inline">\(\left\{\begin{array}{ll}
+        \sigma(2) &amp; = 5 \\
+        \sigma(5) &amp; = 9 \\
+        \sigma(9) &amp; = 2
+    \end{array}\right.,\)</span> ce qui constitue un autre cycle <span
+class="math inline">\(\begin{pmatrix}
+        2 &amp; 5 &amp; 9
+    \end{pmatrix}.\)</span></p>
+<p>Partant de <span class="math inline">\(4,\)</span> on a <span
+class="math inline">\(\sigma(4) = 4\)</span> donc <span
+class="math inline">\(4\)</span> n’est dans aucun cycle.</p>
+<p>Partant de de <span class="math inline">\(6,\)</span> on a <span
+class="math inline">\(\left\{\begin{array}{ll}
+        \sigma(6) &amp; = 7 \\
+        \sigma(7) &amp; = 6
+    \end{array}\right.\)</span> et donc le cycle <span
+class="math inline">\(\begin{pmatrix}
+        6 &amp; 7
+    \end{pmatrix}.\)</span></p>
+<p>Enfin, partant de de <span class="math inline">\(8,\)</span> on a
+<span class="math inline">\(\begin{array}{ll}
+        \sigma(8) &amp; = 10 \\
+        \sigma(10) &amp; = 8
+    \end{array}\)</span> et donc le cycle <span
+class="math inline">\(\begin{pmatrix}
+        8 &amp; 10
+    \end{pmatrix}.\)</span></p>
+<p>Finalement, <span class="math inline">\(\sigma = \begin{pmatrix}
+        1 &amp; 3 &amp; 6 &amp; 7
+    \end{pmatrix} \circ \begin{pmatrix}
+        2 &amp; 5 &amp; 9
+    \end{pmatrix} \circ \begin{pmatrix}
+        6 &amp; 7
+    \end{pmatrix} \circ \begin{pmatrix}
+        8 &amp; 10
+    \end{pmatrix}.\)</span></p>
+<p>On en déduit donc <span class="math inline">\(o(\sigma) =
+\mathrm{ppcm}(4,3,2) = 12.\)</span></p></li>
+<li><p>Soit <span class="math inline">\(\tau \in
+\mathcal{S}_{10}.\)</span> Si <span class="math inline">\(\tau =
+\mathop{\mathrm{Id}}_{{[\![ 1,n ]\!]}},\)</span> son ordre vaut <span
+class="math inline">\(1.\)</span> Sinon, <span
+class="math inline">\(\tau\)</span> s’écrit comme produit de cycles à
+supports disjoints de longueurs <span class="math inline">\(\ell_1,
+\dots, \ell_s \geq 2.\)</span> Comme les supports sont disjoints dans
+<span class="math inline">\([\![ 1, 10 ]\!],\)</span> la somme des
+longueurs vérifie <span class="math inline">\(\ell_1 + \dots + \ell_s
+\leq 10.\)</span></p>
+<p>L’ordre de <span class="math inline">\(\tau\)</span> vaut <span
+class="math inline">\(\mathrm{ppcm}(\ell_1, \dots, \ell_s)\)</span>. On
+cherche donc à maximiser <span
+class="math inline">\(\mathrm{ppcm}(\ell_1, \dots, \ell_s)\)</span> sous
+la contrainte <span class="math inline">\(\ell_1 + \dots + \ell_s \leq
+10\)</span>.</p>
+<p>On peut se restreindre au cas où les <span
+class="math inline">\(\ell_i\)</span> sont premiers entre eux deux à
+deux : en effet, si deux longueurs <span
+class="math inline">\(\ell_i\)</span> et <span
+class="math inline">\(\ell_j\)</span> partagent un facteur premier <span
+class="math inline">\(p\)</span> (avec une puissance supérieure ou égale
+dans <span class="math inline">\(\ell_j\)</span>), remplacer <span
+class="math inline">\(\ell_i\)</span> par <span
+class="math inline">\(\ell_i / p\)</span> laisse le <span
+class="math inline">\(\mathrm{ppcm}\)</span> inchangé tout en diminuant
+la somme (ce qui permet d’allonger un autre cycle). Dès lors, on a
+simplement : <span class="math display">\[\mathrm{ppcm}(\ell_1, \dots,
+\ell_s) = \ell_1 \times \dots \times \ell_s.\]</span></p>
+<p>On cherche donc le produit maximal d’entiers <span
+class="math inline">\(\geq 2\)</span>, premiers entre eux deux à deux,
+de somme <span class="math inline">\(\leq 10\)</span> :</p>
+<ul>
+<li><p><strong>1 cycle :</strong> au plus <span
+class="math inline">\(10\)</span>, d’ordre <span
+class="math inline">\(10\)</span>.</p></li>
+<li><p><strong>2 cycles :</strong> <span
+class="math inline">\(7+3=10\)</span> (ordre <span
+class="math inline">\(21\)</span>), <span
+class="math inline">\(5+4=9\)</span> (ordre <span
+class="math inline">\(20\)</span>) ou <span
+class="math inline">\(7+2=9\)</span> (ordre <span
+class="math inline">\(14\)</span>).</p></li>
+<li><p><strong>3 cycles :</strong> la seule configuration possible est
+<span class="math inline">\(5+3+2=10\)</span>, d’ordre <span
+class="math inline">\(5 \times 3 \times 2 = 30\)</span>.</p></li>
+<li><p><strong>4 cycles ou plus :</strong> impossible, car la somme
+minimale vaut déjà <span class="math inline">\(2+3+5+7 = 17 &gt;
+10\)</span>.</p></li>
+</ul>
+<p>L’ordre maximal d’un élément de <span
+class="math inline">\(\mathfrak{S}_{10}\)</span> est donc <span
+class="math inline">\(30\)</span>, atteint par exemple pour <span
+class="math inline">\((1\;2\;3\;4\;5)(6\;7\;8)(9\;10)\)</span>.</p>
+<div class="wrem">
+<p>Le corollaire <a href="#cor:inegalite_ordre_ordre"
+data-reference-type="ref"
+data-reference="cor:inegalite_ordre_ordre">[cor:inegalite_ordre_ordre]</a>
+donne seulement que les ordres sont inférieures à <span
+class="math inline">\(\left|\mathcal{S}_{10}\right| = 10!\)</span> (=3
+628 800 pour information).</p>
+</div></li>
+</ol>
+</details>
+</div>
+<div class="wexoc">
+<p>Soient <span class="math inline">\(\left(G, \cdot\right)\)</span> et
+<span class="math inline">\(\left(G&#39;, \cdot\right)\)</span> deux
+groupes, <span class="math inline">\(f\)</span> un morphisme de groupes
+de <span class="math inline">\(G\)</span> dans <span
+class="math inline">\(G&#39;\)</span> et <span
+class="math inline">\(a\)</span> un élément de <span
+class="math inline">\(G.\)</span></p>
+<p>Montrer que, si <span class="math inline">\(f\)</span> est injective,
+alors <span class="math inline">\(f\left(a\right)\)</span> a le même
+ordre que <span class="math inline">\(a\)</span> (dans le cas fini comme
+dans le cas infini).</p>
+<details><summary>Corrigé</summary>
+<p>Notons <span class="math inline">\(e_G\)</span> et <span
+class="math inline">\(e_{G&#39;}\)</span> les éléments neutres
+respectifs de <span class="math inline">\(G\)</span> et <span
+class="math inline">\(G&#39;.\)</span> Comme <span
+class="math inline">\(f\)</span> est un morphisme de groupes injectif,
+on a <span class="math inline">\(f\left(e_G\right) = e_{G&#39;}\)</span>
+et <span class="math inline">\(\mathop{\mathrm{Ker}}\left(f\right) =
+\left\{e_G\right\}.\)</span> Pour tout entier <span
+class="math inline">\(k \in \mathbb{Z},\)</span> on en déduit les
+équivalences <span class="math display">\[\left(f\left(a\right)\right)^k
+= e_{G&#39;} \iff f\left(a^k\right) = e_{G&#39;} \iff a^k \in
+\mathop{\mathrm{Ker}}\left(f\right) \iff a^k = e_G.\]</span> Autrement
+dit, l’ensemble <span class="math inline">\(E_1 = \left\{k \in
+\mathbb{N}^{\star}, \ \left(f\left(a\right)\right)^k =
+e_{G&#39;}\right\}\)</span> et l’ensemble <span
+class="math inline">\(E_2 = \left\{k \in \mathbb{N}^{\star}, \ a^k =
+e_G\right\}\)</span> sont égaux.</p>
+<p>Deux cas se présentent alors.</p>
+<ul>
+<li><p>Si <span class="math inline">\(E_1 = E_2 = \emptyset,\)</span>
+alors <span class="math inline">\(a\)</span> et <span
+class="math inline">\(f\left(a\right)\)</span> sont tous deux d’ordre
+infini.</p></li>
+<li><p>Si <span class="math inline">\(E_1 = E_2 \neq \emptyset,\)</span>
+alors cette partie non vide de <span
+class="math inline">\(\mathbb{N}^{\star}\)</span> admet un plus petit
+élément, qui est par définition à la fois l’ordre de <span
+class="math inline">\(a\)</span> dans <span
+class="math inline">\(G\)</span> et l’ordre de <span
+class="math inline">\(f\left(a\right)\)</span> dans <span
+class="math inline">\(G&#39;.\)</span></p></li>
+</ul>
+<p>Dans tous les cas, <span
+class="math inline">\(f\left(a\right)\)</span> et <span
+class="math inline">\(a\)</span> ont le même ordre.</p>
+</details>
+</div>
+<div class="wexoc">
+<p>Soit <span class="math inline">\(\left(G, \cdot\right)\)</span> un
+groupe monogène.</p>
+<ol>
+<li><p>Montrer que tout sous-groupe <span
+class="math inline">\(H\)</span> de <span
+class="math inline">\(G\)</span> est encore monogène.</p></li>
+<li><p>On suppose désormais que <span class="math inline">\(G\)</span>
+est cyclique d’ordre <span class="math inline">\(n \in
+\mathbb{N}^{\star}.\)</span></p>
+<ol>
+<li><p>Montrer que tout sous-groupe <span
+class="math inline">\(H\)</span> de <span
+class="math inline">\(G\)</span> est cyclique et que son ordre divise
+<span class="math inline">\(n.\)</span></p></li>
+<li><p>Inversement, pour tout diviseur positif <span
+class="math inline">\(d\)</span> de <span
+class="math inline">\(n,\)</span> montrer que <span
+class="math inline">\(G\)</span> possède un et un seul sous-groupe
+d’ordre <span class="math inline">\(d.\)</span></p></li>
+</ol></li>
+</ol>
+<details><summary>Corrigé</summary>
+<p>Notons <span class="math inline">\(e\)</span> l’élément neutre de
+<span class="math inline">\(G.\)</span></p>
+<ol>
+<li><p>Comme <span class="math inline">\(G\)</span> est monogène, il
+existe <span class="math inline">\(a \in G\)</span> tel que <span
+class="math inline">\(G = \mathrm{gr}\left(a\right) = \left\{a^k, \ k
+\in \mathbb{Z}\right\}.\)</span> Soit <span
+class="math inline">\(H\)</span> un sous-groupe de <span
+class="math inline">\(G.\)</span> Si <span class="math inline">\(H =
+\left\{e\right\},\)</span> alors <span class="math inline">\(H =
+\mathrm{gr}\left(e\right)\)</span> est monogène. Supposons désormais
+<span class="math inline">\(H \neq \left\{e\right\}.\)</span> Il existe
+alors <span class="math inline">\(k \in \mathbb{Z}^{\star}\)</span> tel
+que <span class="math inline">\(a^k \in H,\)</span> et comme <span
+class="math inline">\(a^{-k} = \left(a^k\right)^{-1} \in H,\)</span>
+l’ensemble <span class="math inline">\(E = \left\{m \in
+\mathbb{N}^{\star}, \ a^m \in H\right\}\)</span> est une partie non vide
+de <span class="math inline">\(\mathbb{N}^{\star}.\)</span> Elle admet
+donc un plus petit élément <span class="math inline">\(m_0 \in
+\mathbb{N}^{\star}.\)</span> Montrons que <span class="math inline">\(H
+= \mathrm{gr}\left(a^{m_0}\right).\)</span></p>
+<p>Comme <span class="math inline">\(a^{m_0} \in H\)</span> et que <span
+class="math inline">\(H\)</span> est un sous-groupe, on a <span
+class="math inline">\(\mathrm{gr}\left(a^{m_0}\right) \subset
+H.\)</span> Réciproquement, soit <span class="math inline">\(x \in H
+\subset G.\)</span> Il existe <span class="math inline">\(k \in
+\mathbb{Z}\)</span> tel que <span class="math inline">\(x =
+a^k.\)</span> La division euclidienne de <span
+class="math inline">\(k\)</span> par <span
+class="math inline">\(m_0\)</span> fournit <span class="math inline">\(q
+\in \mathbb{Z}\)</span> et <span class="math inline">\(r \in [\![ 0, m_0
+- 1 ]\!]\)</span> tels que <span class="math inline">\(k = q m_0 +
+r.\)</span> On a alors <span class="math display">\[a^r = a^{k - q m_0}
+= x \left(a^{m_0}\right)^{-q} \in H\]</span> par stabilité de <span
+class="math inline">\(H.\)</span> Si <span class="math inline">\(r \neq
+0,\)</span> alors <span class="math inline">\(r \in E\)</span> avec
+<span class="math inline">\(r &lt; m_0,\)</span> ce qui contredit la
+minimalité de <span class="math inline">\(m_0.\)</span> Donc <span
+class="math inline">\(r = 0\)</span> et <span class="math inline">\(x =
+\left(a^{m_0}\right)^q \in \mathrm{gr}\left(a^{m_0}\right).\)</span>
+Ainsi, <span class="math inline">\(H =
+\mathrm{gr}\left(a^{m_0}\right)\)</span> est monogène.</p></li>
+<li><ol>
+<li><p>Tout sous-groupe <span class="math inline">\(H\)</span> de <span
+class="math inline">\(G\)</span> est fini (puisque <span
+class="math inline">\(G\)</span> est fini) et monogène d’après la
+question précédente, donc cyclique. Il existe alors <span
+class="math inline">\(h \in H\)</span> tel que <span
+class="math inline">\(H = \mathrm{gr}\left(h\right).\)</span> On en
+déduit que <span class="math inline">\(\left|H\right| = o(h).\)</span>
+Or, d’après le théorème de Lagrange (version faible) appliqué à <span
+class="math inline">\(h \in G,\)</span> l’ordre <span
+class="math inline">\(o(h)\)</span> divise <span
+class="math inline">\(\left|G\right| = n.\)</span> Ainsi, <span
+class="math inline">\(\left|H\right|\)</span> divise <span
+class="math inline">\(n.\)</span></p></li>
+<li><p>Soit <span class="math inline">\(d \in
+\mathbb{N}^{\star}\)</span> un diviseur de <span
+class="math inline">\(n,\)</span> et écrivons <span
+class="math inline">\(n = dq\)</span> avec <span class="math inline">\(q
+\in \mathbb{N}^{\star}.\)</span> Notons <span
+class="math inline">\(a\)</span> un générateur de <span
+class="math inline">\(G,\)</span> qui est donc d’ordre <span
+class="math inline">\(n.\)</span></p>
+<ul>
+<li><p><u>Existence.</u> Posons <span class="math inline">\(H_d =
+\mathrm{gr}\left(a^q\right).\)</span> L’ordre de <span
+class="math inline">\(a^q\)</span> est le plus petit entier <span
+class="math inline">\(m \in \mathbb{N}^{\star}\)</span> tel que <span
+class="math inline">\(\left(a^q\right)^m = a^{qm} = e.\)</span> Comme
+<span class="math inline">\(a\)</span> est d’ordre <span
+class="math inline">\(n,\)</span> on a les équivalences <span
+class="math display">\[a^{qm} = e \iff n \mid qm \iff dq \mid qm \iff d
+\mid m.\]</span> Le plus petit tel entier est donc <span
+class="math inline">\(m = d,\)</span> ce qui prouve que <span
+class="math inline">\(H_d\)</span> est un sous-groupe cyclique d’ordre
+<span class="math inline">\(d.\)</span></p></li>
+<li><p><u>Unicité.</u> Soit <span class="math inline">\(H\)</span> un
+sous-groupe quelconque de <span class="math inline">\(G\)</span> d’ordre
+<span class="math inline">\(d.\)</span> D’après la question <span
+class="math inline">\(1,\)</span> il existe un générateur de <span
+class="math inline">\(H\)</span> de la forme <span
+class="math inline">\(a^k\)</span> avec <span class="math inline">\(k
+\in [\![ 1, n ]\!].\)</span> Comme <span
+class="math inline">\(H\)</span> est d’ordre <span
+class="math inline">\(d,\)</span> l’élément <span
+class="math inline">\(a^k\)</span> est d’ordre <span
+class="math inline">\(d,\)</span> donc <span
+class="math inline">\(\left(a^k\right)^d = a^{kd} = e.\)</span> Puisque
+<span class="math inline">\(a\)</span> est d’ordre <span
+class="math inline">\(n,\)</span> cela entraîne que <span
+class="math inline">\(n = dq\)</span> divise <span
+class="math inline">\(kd,\)</span> et donc que <span
+class="math inline">\(q\)</span> divise <span
+class="math inline">\(k.\)</span> Ainsi, <span class="math inline">\(a^k
+\in \mathrm{gr}\left(a^q\right) = H_d,\)</span> d’où <span
+class="math inline">\(H = \mathrm{gr}\left(a^k\right) \subset
+H_d.\)</span> Comme <span class="math inline">\(\left|H\right| =
+\left|H_d\right| = o(a^k) = d,\)</span> on en déduit l’égalité <span
+class="math inline">\(H = H_d.\)</span></p></li>
+</ul></li>
+</ol></li>
+</ol>
+</details>
+</div>
+<div class="wexoc">
+<p>Trouver les éléments de <span
+class="math inline">\(U\left({\mathbb{Z}}/{15\mathbb{Z}}\right)\)</span>
+et leur ordre dans ce groupe (<span class="math inline">\(\text{ ie
+}\)</span> leur ordre multiplicatif).</p>
+<details><summary>Corrigé</summary>
+<p>Un élément <span class="math inline">\(\overline{k}\)</span> de <span
+class="math inline">\({\mathbb{Z}}/{15\mathbb{Z}}\)</span> est
+inversible pour la multiplication si et seulement si <span
+class="math inline">\(k\)</span> et <span
+class="math inline">\(15\)</span> sont premiers entre eux (par la
+proposition <a href="#prop:inversibles_De_znZ" data-reference-type="ref"
+data-reference="prop:inversibles_De_znZ">[prop:inversibles_De_znZ]</a>).
+Comme <span class="math inline">\(15 = 3 \times 5,\)</span> les entiers
+de <span class="math inline">\([\![ 0, 14 ]\!]\)</span> premiers avec
+<span class="math inline">\(15\)</span> sont ceux qui ne sont multiples
+ni de <span class="math inline">\(3\)</span> ni de <span
+class="math inline">\(5,\)</span> d’où <span
+class="math display">\[U\left({\mathbb{Z}}/{15\mathbb{Z}}\right) =
+\left\{\overline{1}, \overline{2}, \overline{4}, \overline{7},
+\overline{8}, \overline{11}, \overline{13},
+\overline{14}\right\}.\]</span> Ce groupe est de cardinal <span
+class="math inline">\(8.\)</span> D’après le théorème de Lagrange,
+l’ordre de chacun de ses éléments divise <span
+class="math inline">\(8,\)</span> et appartient donc à <span
+class="math inline">\(\left\{1, 2, 4, 8\right\}.\)</span> Déterminons
+ces ordres en regroupant les éléments inverses deux à deux (deux
+éléments inverses ayant le même ordre).</p>
+<ul>
+<li><p><span class="math inline">\(\overline{1}\)</span> est l’élément
+neutre, donc il est d’ordre <span
+class="math inline">\(1.\)</span></p></li>
+<li><p><span class="math inline">\(\overline{14} = \overline{-1} \neq
+\overline{1}\)</span> vérifie <span
+class="math inline">\(\overline{14}^2 = \left(\overline{-1}\right)^2 =
+\overline{1},\)</span> donc <span
+class="math inline">\(\overline{14}\)</span> est d’ordre <span
+class="math inline">\(2.\)</span></p></li>
+<li><p><span class="math inline">\(\overline{4} \neq
+\overline{1}\)</span> vérifie <span class="math inline">\(\overline{4}^2
+= \overline{16} = \overline{1},\)</span> donc <span
+class="math inline">\(\overline{4}\)</span> est d’ordre <span
+class="math inline">\(2.\)</span></p></li>
+<li><p><span class="math inline">\(\overline{11} = \overline{-4} \neq
+\overline{1}\)</span> vérifie <span
+class="math inline">\(\overline{11}^2 = \left(\overline{-4}\right)^2 =
+\overline{16} = \overline{1},\)</span> donc <span
+class="math inline">\(\overline{11}\)</span> est d’ordre <span
+class="math inline">\(2.\)</span></p></li>
+<li><p><span class="math inline">\(\overline{2}^2 = \overline{4} \neq
+\overline{1}\)</span> et <span class="math inline">\(\overline{2}^4 =
+\overline{4}^2 = \overline{1},\)</span> donc <span
+class="math inline">\(\overline{2}\)</span> est d’ordre <span
+class="math inline">\(4.\)</span> Comme <span
+class="math inline">\(\overline{2} \times \overline{8} = \overline{16} =
+\overline{1},\)</span> son inverse <span
+class="math inline">\(\overline{8}\)</span> est également d’ordre <span
+class="math inline">\(4.\)</span></p></li>
+<li><p><span class="math inline">\(\overline{7}^2 = \overline{49} =
+\overline{4} \neq \overline{1}\)</span> et <span
+class="math inline">\(\overline{7}^4 = \overline{4}^2 =
+\overline{1},\)</span> donc <span
+class="math inline">\(\overline{7}\)</span> est d’ordre <span
+class="math inline">\(4.\)</span> Comme <span
+class="math inline">\(\overline{7} \times \overline{13} = \overline{91}
+= \overline{1},\)</span> son inverse <span
+class="math inline">\(\overline{13}\)</span> est également d’ordre <span
+class="math inline">\(4.\)</span></p></li>
+</ul>
+<p>Ainsi, dans <span
+class="math inline">\(U\left({\mathbb{Z}}/{15\mathbb{Z}}\right),\)</span>
+l’élément neutre <span class="math inline">\(\overline{1}\)</span> est
+d’ordre <span class="math inline">\(1,\)</span> les éléments <span
+class="math inline">\(\overline{4},\)</span> <span
+class="math inline">\(\overline{11}\)</span> et <span
+class="math inline">\(\overline{14}\)</span> sont d’ordre <span
+class="math inline">\(2,\)</span> et les éléments <span
+class="math inline">\(\overline{2},\)</span> <span
+class="math inline">\(\overline{7},\)</span> <span
+class="math inline">\(\overline{8}\)</span> et <span
+class="math inline">\(\overline{13}\)</span> sont d’ordre <span
+class="math inline">\(4.\)</span></p>
+<div class="wrem">
+<p><span
+class="math inline">\(U\left({\mathbb{Z}}/{15\mathbb{Z}}\right)\)</span>
+n’est donc pas cyclique.</p>
+</div>
+</details>
+</div>
+<div class="wexoc">
+<p>Soit <span class="math inline">\(n \in \mathbb{N}^{\star},\)</span>
+montrer que <span class="math display">\[\sum_{d|n} \varphi(d) =
+n.\]</span></p>
+<details><summary>Corrigé</summary>
+<p>On se place dans le groupe <span
+class="math inline">\(\mathbb{U}_n\)</span> des racines <span
+class="math inline">\(n\)</span>-ièmes de l’unité, qui est de cardinal
+<span class="math inline">\(n.\)</span></p>
+<p>Pour tout <span class="math inline">\(z \in \mathbb{U}_n,\)</span> on
+a <span class="math inline">\(z^n = 1,\)</span> donc l’ordre <span
+class="math inline">\(o(z)\)</span> de <span
+class="math inline">\(z\)</span> divise <span
+class="math inline">\(n.\)</span> Or, l’ordre d’un élément étant unique,
+on peut partitionner <span class="math inline">\(\mathbb{U}_n\)</span>
+selon l’ordre de ses éléments : <span
+class="math display">\[\mathbb{U}_n = \bigsqcup_{d|n} \{ z \in
+\mathbb{U}_n \mid o(z) = d \}.\]</span></p>
+<p>Soit <span class="math inline">\(d\)</span> un diviseur de <span
+class="math inline">\(n.\)</span> Pour <span class="math inline">\(z \in
+\mathbb{U}_n,\)</span> on a l’équivalence : <span
+class="math display">\[o(z) = d \iff z \text{ engendre }
+\mathbb{U}_d.\]</span> Or, les générateurs de <span
+class="math inline">\(\mathbb{U}_d\)</span> sont exactement les éléments
+de la forme <span class="math inline">\(e^{\frac{2ik\pi}{d}}\)</span>
+avec <span class="math inline">\(k \in [\![ 0, d-1 ]\!]\)</span> premier
+avec <span class="math inline">\(d.\)</span> Par définition de
+l’indicatrice d’Euler, il y a donc <span
+class="math inline">\(\varphi(d)\)</span> éléments d’ordre <span
+class="math inline">\(d\)</span> dans <span
+class="math inline">\(\mathbb{U}_n.\)</span></p>
+<p>Par égalité des cardinaux dans la partition précédente, on conclut
+que : <span class="math display">\[n =
+\mathop{\mathrm{card}}(\mathbb{U}_n) = \sum_{d|n}
+\varphi(d).\]</span></p>
+</details>
+</div>
+</body>
+</html>
+
+<script>
+
+const toggle = document.getElementById('theme-toggle');
+const body = document.body;
+
+// Appliquer le thème au chargement
+const currentTheme = localStorage.getItem('theme') || 'default';
+body.setAttribute('data-md-color-scheme', currentTheme);
+
+toggle.addEventListener('click', () => {
+    let scheme = body.getAttribute('data-md-color-scheme');
+    let newScheme = (scheme === 'default') ? 'slate' : 'default';
+    
+    body.setAttribute('data-md-color-scheme', newScheme);
+    localStorage.setItem('theme', newScheme);
+});
+
+// 4. CONVERSION TIKZ POUR TIKZJAX
+    document.querySelectorAll('pre').forEach(pre => {
+        let code = pre.querySelector('code');
+        if (code && code.textContent.includes('\\begin{tikzpicture}')) {
+            let script = document.createElement('script');
+            script.type = 'text/tikz';
+            // On force le chargement des librairies nécessaires pour vos matrices
+            script.innerHTML = '\\usetikzlibrary{matrix, calc}\n' + code.textContent;
+            pre.replaceWith(script);
+        }
+    });
+
+document.addEventListener("DOMContentLoaded", function() {
+
+    let secCount = -1;
+    let thmCount = -1;
+    let labels = {};
+
+    const noms = {
+        'wthm':'Théorème', 'wprop':'Proposition', 'wdefi':'Définition',
+        'wlem':'Lemme', 'wcor':'Corollaire', 'wappli':'Application',
+        'wrem':'Remarque', 'wrappel': 'Rappel', 'wex':'Exemple',
+        'wexs':'Exemples', 'wproof':'Preuve', 'wexoc':'Exercice','wcorrc':'Corrigé'
+    };
+
+    // Numérotation des environnements
+    document.querySelectorAll("h1, .wthm, .wprop, .wdefi, .wlem, .wcor, .wappli, .wrem, .wex,.wexs,.wexoc,.wcorrc, .wrappel,.wproof").forEach(el => {
+        if (el.tagName.toLowerCase() === "h1" && !el.closest("#TOC")) {
+            secCount++;
+            thmCount = 0;
+        } else if (noms[Array.from(el.classList).find(c => noms[c])]) {
+            let type = Array.from(el.classList).find(c => noms[c]);
+            if (type !== 'wproof') {
+                thmCount++;
+                let num = (secCount > 0) ? (secCount + "." + thmCount) : String(thmCount);
+                let id = el.querySelector("span[id]") ? el.querySelector("span[id]").id : null;
+                if(id) labels[id] = { num: num, type: type.substring(1) };
+                
+                let p = el.querySelector("p");
+                if (p) {
+                    let strong = p.querySelector("strong");
+                    let title = (strong && strong.innerText.includes("(")) ? ` <span class="env-title">${strong.outerHTML}</span>` : "";
+                    if (title) strong.remove();
+                    p.innerHTML = `<strong class="env-header">${noms[type]} ${num}</strong>` + title + " — " + p.innerHTML;
+                }
+            } else {
+                let p = el.querySelector("p");
+                if (p) p.innerHTML = `<strong class="env-header">Preuve</strong> — ` + p.innerHTML;
+            }
+        }
+    });
+
+    // Fonction lancée une fois MathJax terminé
+    function executerApresMathJax() {
+        
+        // 1. Capture des équations
+        document.querySelectorAll("mjx-math[display='true']").forEach((el, index) => {
+            let num = el.querySelector(".mjx-eqn-number");
+            if (num) {
+                let val = num.innerText.replace(/[()]/g, '');
+                let id = el.id || "eq-" + index;
+                el.id = id;
+                labels[id] = { num: val, type: 'eq' };
+            }
+        });
+
+        // 2. TRACÉ DES LIGNES PARTIELLES
+        document.querySelectorAll("mjx-mtext").forEach(el => {
+            let text = el.textContent;
+            
+            // DÉCODAGE MAGIQUE : si MathJax cache le texte dans les classes CSS
+            if (!text || text.trim() === "") {
+                text = Array.from(el.children).map(c => {
+                    let cls = Array.from(c.classList).find(className => className.startsWith('mjx-c'));
+                    return cls ? String.fromCharCode(parseInt(cls.replace('mjx-c', ''), 16)) : '';
+                }).join('');
+            }
+
+            // Remplacement des \ref{type:id} à l'intérieur de \text{} en mode math
+            const refRegex = /\\ref\{(prop|thm|def|cor|lem|appli|rem|rappel|ex|exs|exoc|corrc):(.*?)\}/g;
+
+            if (refRegex.test(text)) {
+                const nouveauTexte = text.replace(refRegex, (m, t, id) => {
+                    const f = t + ":" + id;
+                    return labels[f] ? labels[f].num : m;
+                });
+
+                if (nouveauTexte !== text) {
+                    el.textContent = nouveauTexte;
+                }
+            }
+
+            if (text.includes("CLINEX")) {
+                let regex = /CLINEX(\d+)X(\d+)X/g;
+                let match;
+                let row = el.closest("mjx-mtr");
+                let prevRow = row ? row.previousElementSibling : null;
+
+                while ((match = regex.exec(text)) !== null) {
+                    let start = parseInt(match[1]);
+                    let end = parseInt(match[2]);
+
+                    if (prevRow) {
+                        let cells = prevRow.querySelectorAll("mjx-mtd");
+                        for (let i = start - 1; i < end; i++) {
+                            if (cells[i]) {
+                                cells[i].style.borderBottom = "max(1px, 0.08em) solid currentColor";
+                                cells[i].style.paddingBottom = "0.2em";
+                            }
+                        }
+                    }
+                }
+                // On fait disparaître le marqueur texte
+                el.style.display = "none";
+            }
+        });
+
+       // 3. Remplacement des références
+        document.querySelectorAll("body *").forEach(el => {
+            if (el.childNodes.length === 1 && el.childNodes[0].nodeType === Node.TEXT_NODE) {
+                el.innerHTML = el.innerHTML
+                // Remplace les \eqref{...}
+                .replace(/\\eqref\{(.*?)\}/g, (m, id) => labels[id] ? `<a href="#${id}">(${labels[id].num})</a>` : m)
+                // NOUVEAU : Remplace les \ref{...} classiques (souvent utilisés dans les \text{} de MathJax)
+                .replace(/\\ref\{(prop|thm|def|cor|lem|appli|rem|rappel|ex|exs|exoc|corrc):(.*?)\}/g, (m, t, id) => {
+                    let f = t + ":" + id;
+                    return labels[f] ? `<a href="#${f}" class="ref-${t}">${labels[f].num}</a>` : m;
+                })
+                // Remplace ta syntaxe personnalisée entre crochets [...]
+                .replace(/\[(prop|thm|def|cor|lem|appli|rem|rappel|ex|exs|exoc|corrc):(.*?)\]/g, (m, t, id) => {
+                    let f = t + ":" + id;
+                    return labels[f] ? `<a href="#${f}" class="ref-${t}">${labels[f].num}</a>` : m;
+                });
+            }
+        });
+
+        // 3. Remplacement des références 
+        document.querySelectorAll("body *").forEach(el => { 
+            if (el.childNodes.length === 1 && el.childNodes[0].nodeType === Node.TEXT_NODE) {
+                 el.innerHTML = el.innerHTML 
+                 .replace(/\\eqref\{(.*?)\}/g, (m, id) => labels[id] ? `<a href="#${id}">(${labels[id].num})</a>` : m) 
+                 .replace(/\[(prop|thm|def|cor|lem|appli|rem|rappel|ex|exs|exoc|corrc):(.*?)\]/g, (m, t, id) => { 
+                    let f = t + ":" + id; 
+                    return labels[f] ? `<a href="#${f}" class="ref-${t}">${labels[f].num}</a>` : m; }); } }); } 
+
+    // Attente robuste de MathJax
+    function waitForMathJax() {
+        if (window.MathJax && window.MathJax.startup && window.MathJax.startup.promise) {
+            window.MathJax.startup.promise.then(() => {
+                setTimeout(executerApresMathJax, 50); 
+            }).catch(err => console.log('Erreur MathJax', err));
+        } else {
+            setTimeout(waitForMathJax, 100);
+        }
+    }
+
+    waitForMathJax();
+
+});
+</script>
+

@@ -1,0 +1,896 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="fr" xml:lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>Exercices du cours « Calcul différentiel  »</title>
+  <style>
+    code{white-space: pre-wrap;}
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: min(4vw, 1.5em);}
+    div.column{flex: auto; overflow-x: auto;}
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+  </style>
+  <link rel="stylesheet" href="../style.css" />
+  <script
+  src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml-full.js"
+  type="text/javascript"></script>
+</head>
+<body>
+
+<link rel="stylesheet" type="text/css" href="https://tikzjax.com/v1/fonts.css">
+<script src="https://tikzjax.com/v1/tikzjax.js"></script>
+
+
+
+<style>
+  /* Correctif MathJax : fusion des bordures pour les divisions de polynômes (array + cline) */
+  mjx-container mjx-mtable {
+    border-collapse: collapse !important;
+  }
+  mjx-container mjx-mtd {
+    padding-top: 0.25em !important;
+    padding-bottom: 0.25em !important;
+  }
+
+  body[data-md-color-scheme="slate"] svg {
+    filter: invert(1) hue-rotate(180deg);
+  }
+  body[data-md-color-scheme="slate"] .site-logo {
+    filter: none;
+  }
+  
+</style>
+
+<header class="site-header">
+
+   <div class="site-header-left">
+      <a href="../../index.html">
+        <img src="../../assets/logo.svg"
+             class="site-logo"
+             alt="Logo">
+      </a>
+    </div>
+
+<div class="site-header-right">
+   <button id="theme-toggle"
+style="
+margin-right: 15px;
+cursor: pointer;
+background: transparent;
+border: none;
+font-size: 1.1rem;
+color: var(--md-primary-bg-color);
+">
+🌙 / ☀️
+</button>
+
+<a href="../../index.html" class="home-link">
+   Retour à l’accueil
+ </a>
+</div>
+
+</header>
+
+
+<header id="title-block-header">
+
+<h1 class="title">Exercices du cours<br />
+« Calcul différentiel  »</h1>
+<p class="pdf-link">
+<a href="calcul_differentiel.html">[Cours]</a> <a href="exercices_calcul_differentiel.pdf" target="_blank">[PDF]</a>
+</p>
+
+</header>
+<div class="wexoc">
+<p>Etudier la differentiabilité en <span
+class="math inline">\((0,0)\)</span> de <span
+class="math inline">\(\begin{array}{lllll}
+f &amp; : &amp; \mathbb{R}^2 &amp; \to &amp; \mathbb{R} \\
+   &amp;   &amp; (x,y) &amp; \mapsto &amp; \left\{
+        \begin{array}{ll}
+        0 &amp; \mbox{ si $(x,y) = (0,0),$} \\
+            \frac{\sin(x^3)}{x^2+y^2} &amp; \mbox{ sinon.}
+        \end{array}
+        \right.
+\end{array}\)</span></p>
+<details><summary>Corrigé</summary>
+<p>On va utiliser la proposition <a
+href="#prop:equiv_diff_derivee_partielle" data-reference-type="ref"
+data-reference="prop:equiv_diff_derivee_partielle">[prop:equiv_diff_derivee_partielle]</a>.</p>
+<p>Commençons par déterminer les dérivées partielles en <span
+class="math inline">\((0,0)\)</span> relativement à la base
+canonique.</p>
+<ul>
+<li><p>Soit <span class="math inline">\(t \in
+\mathbb{R}^{\star},\)</span> <span
+class="math display">\[\frac{f(t,0)-f(0,0)}{t} = \frac{\sin(t^3)}{t^3}
+\underset{t\to 0}{\sim} 1\]</span> donc <span
+class="math inline">\(\frac{\partial f}{\partial x}(0,0)\)</span> existe
+et <span class="math inline">\(\frac{\partial f}{\partial
+x}(0,0)=1.\)</span></p></li>
+<li><p>Soit <span class="math inline">\(t \in
+\mathbb{R}^{\star},\)</span> <span
+class="math display">\[\frac{f(0,t)-f(0,0)}{t} = \frac{\sin(0)}{t^3}
+=0\]</span> donc <span class="math inline">\(\frac{\partial f}{\partial
+y}(0,0)\)</span> existe et <span class="math inline">\(\frac{\partial
+f}{\partial y}(0,0)=0.\)</span></p></li>
+</ul>
+<p>Vérifions maintenant si pour <span class="math inline">\(h=(h_1,h_2)
+\in \mathbb{R}^2,\)</span> <span class="math display">\[\begin{aligned}
+            &amp; f((0,0)+(h_1,h_2)) - f(0,0) - h_1\frac{\partial
+f}{\partial x}(0,0) - h_2\frac{\partial f}{\partial y}(0,0) \\
+                &amp; = f(h_1,h_2)-f(0,0) - h_1 \\
+                &amp; = \underset{h\to 0}{o}(h)
+            \end{aligned}\]</span> ie <span
+class="math display">\[\gamma(h_1,h_2) =
+\frac{f((h_1,h_2))-h_1}{\left\|(h_1,h_2)\right\|} \xrightarrow[h \to
+0]{}0.\]</span></p>
+<p>On considère la norme <span class="math inline">\(2\)</span> telle
+que <span class="math inline">\(\left\|h\right\|^2 =
+h_1^2+h_2^2.\)</span> On a alors pour <span class="math inline">\(h \neq
+0,\)</span> <span class="math display">\[\begin{aligned}
+                \gamma(h_1,h_2)
+                &amp; =
+\frac{\frac{\sin(h_1^3)}{h_1^2+h_2^2}-h_1}{\sqrt{h_1^2+h_2^2}}
+                &amp; =
+\frac{\sin(h_1^3)-h_1^3-h_2^2h_1}{\left(h_1^2+h_2^2\right)^{\tfrac{3}{2}}}.
+            \end{aligned}\]</span> On remarque donc que pour <span
+class="math inline">\(h_1 \in \mathbb{R}^{+\star},\)</span> <span
+class="math display">\[\begin{aligned}
+                \left|\gamma((h_1,h_1))\right|
+                &amp; =
+\frac{\left|\sin(h_1^3)-2h_1^3\right|}{\left(h_1^2+h_1^2\right)^{\tfrac{3}{2}}}\\
+                &amp;
+=  \frac{\left|\sin(h_1^3)-2h_1^3\right|}{2^{\tfrac{3}{2}}h_1^3}\\
+                &amp; =
+\frac{1}{2^{\tfrac{3}{2}}}\left|\frac{\sin(h_1^3)}{h_1^3}-2\right| \\
+                &amp; \xrightarrow[h_1 \to
+0]{}\frac{1}{2^{\tfrac{3}{2}}} \neq 0.
+            \end{aligned}\]</span></p>
+<p>Donc <span class="math inline">\(f\)</span> n’est pas différentiable
+en <span class="math inline">\((0,0).\)</span></p>
+</details>
+</div>
+<div class="wexoc">
+<p>Soit <span class="math inline">\(f : U \subset E \to F\)</span> une
+application et <span class="math inline">\(a \in \mathring{U}.\)</span>
+On considère une base <span class="math inline">\(\mathscr{B}=
+(u_1,\ldots,u_n)\)</span> de <span class="math inline">\(F\)</span> et
+on note <span class="math inline">\(f_1, \ldots, f_n : U \to
+\mathbb{K}\)</span> les applications coordonnées de <span
+class="math inline">\(f\)</span> dans la base <span
+class="math inline">\(\mathscr{B},\)</span> de sorte que <span
+class="math inline">\(f = \sum_{j=1}^n f_j u_j.\)</span></p>
+<p>Montrer que <span class="math display">\[\text{$f$ est différentiable
+en $a$} \iff \forall 1 \leq j \leq n, \text{ $f_j$ est différentiable en
+$a$}.\]</span> et que dans ce cas, pour tout <span
+class="math inline">\(h \in E,\)</span> <span
+class="math display">\[df(a)(h) = \sum_{j=1}^n df_j(a)(h)
+u_j.\]</span></p>
+<details><summary>Corrigé</summary>
+<p>Supposons que pour tout <span class="math inline">\(1 \leq j \leq
+n,\)</span> <span class="math inline">\(f_j\)</span> est différentiable
+en <span class="math inline">\(a.\)</span> Il existe alors des fonctions
+<span class="math inline">\(\varphi_1, \ldots, \varphi_n\)</span> telles
+que <span class="math inline">\(\varphi_j(h) \xrightarrow[h \to 0]{}
+0\)</span> et pour <span class="math inline">\(h \in E\)</span> tel que
+<span class="math inline">\(a+h \in U,\)</span> <span
+class="math display">\[\forall 1 \leq j \leq n, \quad f_j(a+h) = f_j(a)
++ df_j(a)(h) + \left\|h\right\|\varphi_j(h).\]</span> En sommant ces
+égalités après multiplication par <span
+class="math inline">\(u_j,\)</span> on obtient <span
+class="math display">\[\begin{aligned}
+        f(a+h) = \sum_{j=1}^n f_j(a+h) u_j
+        &amp; = \sum_{j=1}^n \left(f_j(a) + df_j(a)(h) +
+\left\|h\right\|\varphi_j(h)\right) u_j \\
+        &amp; = \sum_{j=1}^n f_j(a) u_j + \underbrace{\sum_{j=1}^n
+df_j(a)(h) u_j}_{\text{$\mathbb{R}$-linéaire en $h$}} + \left\|h\right\|
+\underbrace{\sum_{j=1}^n \varphi_j(h) u_j}_{= \varphi(h)}.
+    \end{aligned}\]</span> Or <span class="math inline">\(\varphi(h) =
+\sum_{j=1}^n \varphi_j(h) u_j \xrightarrow[h \to 0]{} 0_F\)</span> comme
+combinaison linéaire finie de fonctions tendant vers <span
+class="math inline">\(0\)</span> en <span
+class="math inline">\(0.\)</span> Ainsi, <span
+class="math inline">\(f\)</span> est bien différentiable en <span
+class="math inline">\(a\)</span> et sa différentielle vérifie <span
+class="math inline">\(df(a)(h) = \sum_{j=1}^n df_j(a)(h)
+u_j.\)</span></p>
+<p>Réciproquement, supposons <span class="math inline">\(f\)</span>
+différentiable en <span class="math inline">\(a.\)</span> Pour chaque
+<span class="math inline">\(1 \leq j \leq n,\)</span> notons <span
+class="math inline">\(\pi_j : F \to \mathbb{K}\)</span> la <span
+class="math inline">\(j\)</span>-ième forme linéaire coordonnée dans la
+base <span class="math inline">\(\mathscr{B},\)</span> définie par <span
+class="math inline">\(\pi_j\left(\sum_{k=1}^n x_k u_k\right) =
+x_j.\)</span></p>
+<p>Comme <span class="math inline">\(F\)</span> est de dimension finie,
+chaque application linéaire <span class="math inline">\(\pi_j\)</span>
+est continue, donc différentiable en tout point de <span
+class="math inline">\(F\)</span> avec <span
+class="math inline">\(d\pi_j(y) = \pi_j\)</span> pour tout <span
+class="math inline">\(y \in F.\)</span> Or, on a <span
+class="math inline">\(f_j = \pi_j \circ f.\)</span> Par composition
+d’applications différentiables, <span class="math inline">\(f_j\)</span>
+est différentiable en <span class="math inline">\(a\)</span> et pour
+tout <span class="math inline">\(h \in E,\)</span> <span
+class="math display">\[df_j(a)(h) = d(\pi_j \circ f)(a)(h) =
+d\pi_j(f(a))\left(df(a)(h)\right) = \pi_j\left(df(a)(h)\right).\]</span>
+En décomposant le vecteur <span class="math inline">\(df(a)(h) \in
+F\)</span> dans la base <span
+class="math inline">\(\mathscr{B},\)</span> on retrouve immédiatement la
+formule annoncée <span class="math display">\[df(a)(h) = \sum_{j=1}^n
+\pi_j\left(df(a)(h)\right) u_j = \sum_{j=1}^n df_j(a)(h)
+u_j.\]</span></p>
+</details>
+</div>
+<div class="wexoc">
+<p><strong>(Théorème de Rolle)</strong> Soit <span
+class="math inline">\(U\)</span> un compact de <span
+class="math inline">\(E\)</span> tel que <span
+class="math inline">\(\mathring{U} \neq \emptyset\)</span> et <span
+class="math inline">\(f :U \to \mathbb{R}.\)</span></p>
+<p>On suppose</p>
+<ul>
+<li><p><span class="math inline">\(f\)</span> continue,</p></li>
+<li><p><span class="math inline">\(f\)</span> différentiable en tout
+point de <span class="math inline">\(\mathring{U},\)</span></p></li>
+<li><p><span class="math inline">\(f\)</span> constante sur <span
+class="math inline">\(\mathop{\mathrm{Fr}}U = \overline{U} \setminus
+\mathring{U} = U \setminus \mathring{U}.\)</span></p></li>
+</ul>
+<p>Montrer qu’il existe <span class="math inline">\(a \in
+\mathring{U}\)</span> tel que <span class="math inline">\(df(a) =
+0.\)</span></p>
+<details><summary>Corrigé</summary>
+<p><span class="math inline">\(f\)</span> est continue sur le compact
+<span class="math inline">\(U\)</span> et y atteint donc ses bornes
+<span class="math inline">\(m = \inf_{x \in U}f(x),M =  \sup_{x \in
+U}f(x)\)</span> tel qu’il existe <span class="math inline">\(x_0,x_1 \in
+U\)</span> tels que <span class="math inline">\(f(x_0) =m\)</span> et
+<span class="math inline">\(f(x_1) = M.\)</span></p>
+<ul>
+<li><p>Si <span class="math inline">\(x_0 \in \mathring{U},\)</span>
+<span class="math inline">\(x_0\)</span> est un minimum local de <span
+class="math inline">\(f\)</span> donc <span
+class="math inline">\(x_0\)</span> est un point critique de <span
+class="math inline">\(f\)</span> ie <span class="math inline">\(df(x_0)
+= 0.\)</span></p></li>
+<li><p>Si <span class="math inline">\(x_1 \in \mathring{U},\)</span>
+<span class="math inline">\(x_1\)</span> est un maximum local de <span
+class="math inline">\(f\)</span> donc <span
+class="math inline">\(x_1\)</span> est un point critique de <span
+class="math inline">\(f\)</span> ie <span class="math inline">\(df(x_1)
+= 0.\)</span></p></li>
+<li><p>Sinon, <span class="math inline">\(x_0, x_1 \in
+\mathop{\mathrm{Fr}}U.\)</span></p>
+<p>Or, <span class="math inline">\(f\)</span> est constante sur <span
+class="math inline">\(\mathop{\mathrm{Fr}}U\)</span> donc <span
+class="math inline">\(m=M\)</span> et <span
+class="math inline">\(f\)</span> est constante. Cela donne alors <span
+class="math inline">\(df(a) = 0\)</span> pour tout <span
+class="math inline">\(a \in \mathring{U}.\)</span></p></li>
+</ul>
+<div class="wrem">
+<ul>
+<li><p>Pour rappel, cela est faux si <span
+class="math inline">\(f\)</span> est à valeurs complexes.</p>
+<p>Par exemple, <span class="math inline">\(f : t \in
+\left[0,2\pi\right] \mapsto e^{it}\)</span> vérifie les hypothèses avec
+<span class="math inline">\(f(0) = f(2\pi) = 1\)</span> (<span
+class="math inline">\(\mathop{\mathrm{Fr}}(\left[0,2\pi\right]) =
+\left\{0,2\pi\right\}\)</span>) mais sa dérivée <span
+class="math inline">\(f : t \in \left[0,2\pi\right] \mapsto
+ie^{it}\)</span> ne s’annule pas (son module vaut <span
+class="math inline">\(1\)</span>).</p></li>
+</ul>
+</div>
+</details>
+</div>
+<div class="wexoc">
+<div class="webtextfigure">
+<div class="webtext">
+<p>On considère un parallélépipède rectangle « sans couvercle  » de
+côtés de longueur <span class="math inline">\(x,y,z \in
+\mathbb{R}^{+\star}.\)</span></p>
+<p>On impose son volume <span class="math inline">\(xyz\)</span> égal à
+<span class="math inline">\(V \in \mathbb{R}^{+\star}.\)</span></p>
+<p>Trouver la plus petite surface totale des <span
+class="math inline">\(5\)</span> faces correspondant à ce volume.</p>
+</div>
+<div class="webimg">
+<p><img src="parallelepipede_sans_couvercle.png" alt="image" /></p>
+</div>
+</div>
+<details><summary>Corrigé</summary>
+<p>La surface des faces (sans le couvercle) est donnée par <span
+class="math inline">\(S = xy+2yz+2xz =
+xy+\frac{2V}{y}+\frac{2V}{x}\)</span> (car <span class="math inline">\(V
+= xyz\)</span> et <span class="math inline">\(x,y,z &gt;
+0\)</span>).</p>
+<p>On cherche donc le minimum (sous réserve d’existence) de la fonction
+<span class="math display">\[\begin{array}{lllll}
+f &amp; : &amp; U=\left]0,+\infty\right[\times \left]0,+\infty\right[
+&amp; \to &amp; \mathbb{R} \\
+   &amp;   &amp; (x,y) &amp; \mapsto &amp; xy+\frac{2V}{y}+\frac{2V}{x}
+\end{array}
+.\]</span></p>
+<ol>
+<li><p>D’abord, on montre que ce minimum existe bien.</p>
+<p><span class="math inline">\(f\)</span> est minorée par <span
+class="math inline">\(0\)</span> donc elle admet une borne inférieure
+<span class="math inline">\(m = \inf_{(x,y) \in U} f(x,y) \in
+\mathbb{R}^{+}.\)</span></p>
+<p>De plus, il existe <span
+class="math inline">\(\left((x_n,y_n)\right)_{n \geq 0}\)</span> une
+suite de <span class="math inline">\(U\)</span> telle que <span
+class="math display">\[f(x_n,y_n) \xrightarrow[n \to +\infty]{} m \text{
+ie }x_ny_n+\frac{2V}{y_n}+\frac{2V}{x_n} \xrightarrow[n \to +\infty]{}
+m.\]</span></p>
+<p>Alors, la suite <span
+class="math inline">\(\left(f(x_n,y_n)\right)_{n \geq 0}\)</span> est
+majorée ie il existe <span class="math inline">\(M \in
+\mathbb{R}^{+}\)</span> tel que <span class="math display">\[\forall n
+\geq 0, x_ny_n+\frac{2V}{y_n}+\frac{2V}{x_n} \leq M.\]</span></p>
+<p>On a donc <span class="math display">\[\forall n \in \mathbb{N}, 0
+\leq \frac{2V}{x_n} \leq \underbrace{x_ny_n}_{\geq
+0}+\underbrace{\frac{2V}{y_n}}_{\geq 0}+\frac{2V}{x_n} \leq M\]</span>
+puis <span class="math display">\[\forall n \in \mathbb{N}, 0 \leq
+x_ny_n \leq M \Longrightarrow 0 \leq x_n \leq \frac{M}{y_n} =
+\frac{M}{2V}\frac{2V}{y_n} \leq \frac{M^2}{2V}\]</span> et <span
+class="math inline">\(\left(x_n\right)_{n \geq 0}\)</span> est
+bornée.</p>
+<p>De la même façon, <span class="math inline">\(\left(y_n\right)_{n
+\geq 0}\)</span> est bornée telle que <span
+class="math display">\[\forall n \in \mathbb{N}, 0 \leq y_n \leq
+\frac{M^2}{2V}.\]</span></p>
+<p>On en déduit que <span
+class="math inline">\(\left(x_n,y_n\right)\)</span> est une suite du
+compact <span class="math inline">\(\left[0,
+\frac{M^2}{2V}\right]^2\)</span> et il existe donc une extraction <span
+class="math inline">\(\varphi : \mathbb{N}\to \mathbb{N}\)</span> et une
+valeur d’adhérence <span
+class="math inline">\(\left(\widehat{x},\widehat{y}\right)\in
+\mathbb{R}^2\)</span> telles que <span
+class="math display">\[\left(x_{\varphi(n)},y_{\varphi(n)}\right)
+\xrightarrow[n \to +\infty]{}
+\left(\widehat{x},\widehat{y}\right).\]</span></p>
+<p>Enfin, <span class="math inline">\(\widehat{x} \neq 0\)</span> et
+<span class="math inline">\(\widehat{y} \neq 0\)</span> car sinon, par
+l’absurde, on aurait <span
+class="math display">\[f\left(x_{\varphi(n)},y_{\varphi(n)}\right)=x_{\varphi(n)}y_{\varphi(n)}+\frac{2V}{y_{\varphi(n)}}+\frac{2V}{x_{\varphi(n)}}
+\xrightarrow[n \to +\infty]{} +\infty,\]</span> ce qui contredit <span
+class="math inline">\(f\left(x_{\varphi(n)},y_{\varphi(n)}\right)
+\xrightarrow[n \to +\infty]{} m.\)</span></p>
+<p>On en déduit alors <span
+class="math display">\[f\left(x_{\varphi(n)},y_{\varphi(n)}\right) =
+x_{\varphi(n)}y_{\varphi(n)}+\frac{2V}{y_{\varphi(n)}}+\frac{2V}{x_{\varphi(n)}}
+\xrightarrow[n \to +\infty]{} \widehat{x}
+\widehat{y}+\frac{2V}{\widehat{y}}+\frac{2V}{\widehat{x}}\]</span> et
+<span class="math inline">\(f\left(x_{\varphi(n)},y_{\varphi(n)}\right)
+\xrightarrow[n \to +\infty]{} m\)</span> donc par unicité de la limite,
+<span class="math inline">\(f\left(\widehat{x},\widehat{y}\right)=
+m\)</span> qui est une borne atteinte donc un minimum.</p></li>
+<li><p>Pour s’intéresser à ce minimum, montrons que <span
+class="math inline">\(f\)</span> est différentiable. <span
+class="math inline">\((x,y) \in U \mapsto x\)</span> et <span
+class="math inline">\((x,y) \in U \mapsto y\)</span> sont
+différentiables car linéaire donc <span class="math inline">\((x,y) \in
+U \mapsto xy\)</span> aussi par produit.</p>
+<p><span class="math inline">\(t \in \mathbb{R}^{+\star}\mapsto
+\frac{1}{t}\)</span> est différentiable car dérivable donc <span
+class="math inline">\((x,y) \in U \mapsto \frac{2V}{x}\)</span> aussi
+par composition.</p>
+<p>De même, <span class="math inline">\((x,y) \in U \mapsto
+\frac{2V}{y}\)</span> est différentiable.</p>
+<p>Donc <span class="math inline">\(f\)</span> est différentiable sur
+<span class="math inline">\(U\)</span> par somme.</p></li>
+<li><p>Déterminons le point où est atteint le minimum souhaité.</p>
+<p>On sait que <span class="math inline">\(m\)</span> est atteint en un
+point critique de <span class="math inline">\(f\)</span> car <span
+class="math inline">\(U\)</span> est un ouvert. Or, <span
+class="math display">\[\begin{aligned}
+                    \forall (x,y) \in \mathbb{R}^2,
+                    \frac{\partial f}{\partial x}(x,y) &amp; =
+y-\frac{2V}{x^2} \\
+                    \frac{\partial f}{\partial y}(x,y) &amp; =
+x-\frac{2V}{y^2}.
+                \end{aligned}\]</span> Or, soit <span
+class="math inline">\((x,y) \in U,\)</span> <span
+class="math display">\[\begin{aligned}
+                    (x,y) \text{ point critique de $f$}
+                    &amp; \iff \left\{
+                    \begin{array}{ll}
+                        \frac{\partial f}{\partial x}(x,y) &amp; = 0 \\
+                    \frac{\partial f}{\partial y}(x,y) &amp; = 0
+                    \end{array}
+                    \right. \\
+                    &amp; \iff \left\{
+                    \begin{array}{ll}
+                        y-\frac{2V}{x^2} &amp; = 0 \\
+                    x-\frac{2V}{y^2} &amp; = 0
+                    \end{array}
+                    \right. \\
+                    &amp; \iff \left\{
+                    \begin{array}{ll}
+                        y&amp; = \tfrac{2V}{x^2} \\
+                    x &amp; = \tfrac{2V}{y^2}
+                    \end{array}
+                    \right. \\
+                    &amp; \iff \left\{
+                    \begin{array}{ll}
+                        y&amp; = \frac{1}{2V}y^4 \\
+                    x &amp; = \frac{1}{2V}x^4
+                    \end{array}
+                    \right. \\
+                    &amp; \iff x=y= \sqrt[3]{2V}.
+                \end{aligned}\]</span></p>
+<p>Le seul point critique est donc <span
+class="math inline">\(\left(\sqrt[3]{2V},\sqrt[3]{2V}\right)\)</span>
+est c’est forcément le seul point où est atteint le minimum.</p></li>
+<li><p>Déterminons le minimum. La surface minimale recherchée est <span
+class="math display">\[f(\left(\sqrt[3]{2V},\sqrt[3]{2V}\right)) =
+\left(2V\right)^{2/3} +
+\frac{2V}{\left(2V\right)^{1/3}}+\frac{2V}{\left(2V\right)^{1/3}} =
+3\left(2V\right)^{2/3}.\]</span> Elle est atteinte pour <span
+class="math inline">\((x,y,z) =
+(\sqrt[3]{2V},\sqrt[3]{2V},\frac{V}{\sqrt[3]{2V}^2}) =
+(\sqrt[3]{2V},\sqrt[3]{2V},\frac{\sqrt[3]{2V}}{2})\)</span></p></li>
+</ol>
+</details>
+</div>
+<div class="wexoc">
+<p>Soit <span class="math inline">\(f : U \subset E \to F\)</span> de
+classe <span class="math inline">\(\mathscr{C}^1\)</span> avec <span
+class="math inline">\(U\)</span> un ouvert de <span
+class="math inline">\(E.\)</span></p>
+<p>Alors, soit <span class="math inline">\(A\)</span> un compact tel que
+<span class="math inline">\(A \subset U,\)</span> montrer que <span
+class="math inline">\(f\)</span> est lipschitzienne sur <span
+class="math inline">\(A.\)</span></p>
+<details><summary>Corrigé</summary>
+<p>L’idée est de raisonner par l’absurde. Comme <span
+class="math inline">\(A\)</span> n’est pas forcément convexe, le segment
+reliant deux points de <span class="math inline">\(A\)</span> peut
+sortir de <span class="math inline">\(A.\)</span> En revanche, deux
+points de <span class="math inline">\(A\)</span> devenant infiniment
+proches finissent par entrer dans une même boule ouverte convexe incluse
+dans <span class="math inline">\(U,\)</span> sur laquelle l’inégalité
+des accroissements finis s’applique.</p>
+<p>Supposons par l’absurde que <span class="math inline">\(f\)</span>
+n’est pas lipschitzienne sur <span class="math inline">\(A.\)</span>
+Pour tout entier <span class="math inline">\(n \in
+\mathbb{N}^*,\)</span> il existe alors deux points <span
+class="math inline">\(x_n, y_n \in A\)</span> tels que <span
+class="math display">\[\left\|f(x_n) - f(y_n)\right\| &gt; n \left\|x_n
+- y_n\right\|,\]</span> ce qui impose en particulier <span
+class="math inline">\(x_n \neq y_n.\)</span></p>
+<p><u>Extraction d’une sous-suite convergente.</u> La suite <span
+class="math inline">\((x_n, y_n)_{n \ge 1}\)</span> est à valeurs dans
+<span class="math inline">\(A \times A,\)</span> qui est compact comme
+produit de deux compacts. On peut donc en extraire une sous-suite <span
+class="math inline">\((x_{\varphi(n)}, y_{\varphi(n)})_{n \ge
+1}\)</span> qui converge vers un couple <span class="math inline">\((a,
+b) \in A \times A,\)</span> c’est-à-dire que <span
+class="math inline">\(x_{\varphi(n)} \to a\)</span> et <span
+class="math inline">\(y_{\varphi(n)} \to b.\)</span></p>
+<p><u>Égalité des deux limites.</u> L’application <span
+class="math inline">\(f\)</span> est continue sur le compact <span
+class="math inline">\(A,\)</span> donc elle y est bornée par une
+constante <span class="math inline">\(C \ge 0.\)</span> Pour tout <span
+class="math inline">\(n \ge 1,\)</span> on en déduit l’encadrement <span
+class="math display">\[\left\|x_{\varphi(n)} - y_{\varphi(n)}\right\|
+&lt; \frac{1}{\varphi(n)} \left\|f(x_{\varphi(n)}) -
+f(y_{\varphi(n)})\right\| \le \frac{2C}{\varphi(n)}.\]</span> En passant
+à la limite lorsque <span class="math inline">\(n \to +\infty,\)</span>
+comme <span class="math inline">\(\varphi(n) \to +\infty,\)</span> il
+vient <span class="math inline">\(\left\|a - b\right\| \le 0,\)</span>
+d’où <span class="math inline">\(a = b.\)</span></p>
+<p><u>Contradiction locale autour de <span
+class="math inline">\(a.\)</span></u> Puisque <span
+class="math inline">\(a \in A \subset U\)</span> et que <span
+class="math inline">\(U\)</span> est ouvert, il existe <span
+class="math inline">\(r &gt; 0\)</span> tel que la boule ouverte <span
+class="math inline">\(B(a, r)\)</span> soit incluse dans <span
+class="math inline">\(U.\)</span> De plus, <span
+class="math inline">\(f\)</span> étant de classe <span
+class="math inline">\(\mathcal{C}^1\)</span> sur <span
+class="math inline">\(U,\)</span> l’application <span
+class="math inline">\(x \mapsto
+\left|\!\left|\!\left|df(x)\right|\!\right|\!\right|\)</span> est
+continue en <span class="math inline">\(a.\)</span> En appliquant la
+définition de la continuité avec <span class="math inline">\(\varepsilon
+= 1,\)</span> il existe <span class="math inline">\(\delta \in ]0,
+r]\)</span> tel que, pour tout <span class="math inline">\(z \in B(a,
+\delta),\)</span> on ait <span
+class="math inline">\(\left|\!\left|\!\left|df(z)\right|\!\right|\!\right|
+\le \left|\!\left|\!\left|df(a)\right|\!\right|\!\right| + 1 =:
+M.\)</span></p>
+<p>Comme <span class="math inline">\(x_{\varphi(n)} \to a\)</span> et
+<span class="math inline">\(y_{\varphi(n)} \to a,\)</span> il existe un
+rang <span class="math inline">\(N \in \mathbb{N}^*\)</span> à partir
+duquel <span class="math inline">\(x_{\varphi(n)}\)</span> et <span
+class="math inline">\(y_{\varphi(n)}\)</span> appartiennent tous deux à
+<span class="math inline">\(B(a, \delta).\)</span> La boule <span
+class="math inline">\(B(a, \delta)\)</span> étant convexe et incluse
+dans <span class="math inline">\(U,\)</span> l’inégalité des
+accroissements finis sur le segment <span
+class="math inline">\([x_{\varphi(n)}, y_{\varphi(n)}]\)</span> donne,
+pour tout <span class="math inline">\(n \ge N,\)</span> <span
+class="math display">\[\left\|f(x_{\varphi(n)}) -
+f(y_{\varphi(n)})\right\| \le M \left\|x_{\varphi(n)} -
+y_{\varphi(n)}\right\|.\]</span> Ceci contredit l’inégalité <span
+class="math inline">\(\left\|f(x_{\varphi(n)}) -
+f(y_{\varphi(n)})\right\| &gt; \varphi(n) \left\|x_{\varphi(n)} -
+y_{\varphi(n)}\right\|\)</span> dès que <span
+class="math inline">\(\varphi(n) \ge M\)</span> (puisque <span
+class="math inline">\(x_{\varphi(n)} \neq y_{\varphi(n)}\)</span>).
+Ainsi, <span class="math inline">\(f\)</span> est lipschitzienne sur
+<span class="math inline">\(A.\)</span></p>
+</details>
+</div>
+<div class="wexoc">
+<p>Montrer que ces applications sont de classe <span
+class="math inline">\(\mathscr{C}^\infty\)</span></p>
+<ol>
+<li><p><span class="math inline">\(\begin{array}{llll}
+  &amp; \mathscr{M}_{n}(\mathbb{K}) &amp; \to &amp; \mathbb{K} \\
+     &amp; A &amp; \mapsto &amp; \det A
+\end{array}
+,\)</span></p></li>
+<li><p><span class="math inline">\(\begin{array}{llll}
+  &amp; GL_n(\mathbb{K}) &amp; \to &amp; \mathbb{K} \\
+     &amp; A &amp; \mapsto &amp; A^{-1}
+\end{array}
+.\)</span></p></li>
+</ol>
+<div class="wrem">
+<p><span class="math inline">\(GL_n(\mathbb{K})\)</span> est un ouvert
+donc il y a un sens à s’intéresser à la différentiabilité de la deuxième
+fonction.</p>
+</div>
+<ol>
+<li><p>Pour <span class="math inline">\(A \in
+\mathscr{M}_{n}(\mathbb{K}),\)</span> <span class="math inline">\(\det A
+= \sum_{\sigma \in \mathcal{S}_n}\varepsilon(\sigma)
+a_{\sigma(1)1}\ldots  a_{\sigma(n)n}.\)</span></p>
+<p>Or, pour tout <span class="math inline">\(\sigma \in
+\mathcal{S}_n,\)</span> pour <span class="math inline">\(1 \leq i \leq
+n,\)</span> <span class="math inline">\(A \mapsto a_{\sigma(i)
+i}\)</span> est de classe <span
+class="math inline">\(\mathscr{C}^\infty\)</span> car linéaire et <span
+class="math inline">\(A \mapsto \varepsilon(\sigma)\)</span> aussi car
+constante.</p>
+<p>Donc pour tout <span class="math inline">\(\sigma \in
+\mathcal{S}_n,\)</span> <span class="math inline">\(A \mapsto
+\varepsilon(\sigma)a_{\sigma(1)1}\ldots  a_{\sigma(n)n}\)</span> est de
+classe <span class="math inline">\(\mathscr{C}^\infty\)</span> par
+produit.</p>
+<p>On en déduit que <span class="math inline">\(\det\)</span> est de
+classe <span class="math inline">\(\mathscr{C}^\infty\)</span> par
+somme.</p></li>
+<li><p>Pour rappel, pour <span class="math inline">\(A \in
+GL_n(\mathbb{K}),\)</span> <span class="math inline">\(A^{-1} =
+\frac{1}{\det A}{}^t\mathop{\mathrm{Com}}(A)\)</span> avec <span
+class="math inline">\(\mathop{\mathrm{Com}}(A)\)</span> la comatrice de
+<span class="math inline">\(A\)</span> telle que <span
+class="math inline">\(\mathop{\mathrm{Com}}(A) =
+\left((-1)^{i+j}\det(A_{ij})\right)\)</span> où <span
+class="math inline">\(A_{ij} \in \mathscr{M}_{n-1}(\mathbb{K})\)</span>
+est la matrice <span class="math inline">\(A\)</span> à laquelle on a
+retiré la <span class="math inline">\(i\)</span>-ième ligne et la <span
+class="math inline">\(j\)</span>-ième colonne.</p>
+<p>Or, pour <span class="math inline">\(1 \leq i,j \leq n,\)</span>
+<span class="math inline">\(\begin{array}{llll}
+  &amp; \mathscr{M}_{n}(\mathbb{K}) &amp; \to &amp;
+\mathscr{M}_{n-1}(\mathbb{K}) \\
+     &amp; A &amp; \mapsto &amp; A_{ij}
+\end{array}\)</span> est de classe <span
+class="math inline">\(\mathscr{C}^\infty\)</span> car linéaire.</p>
+<p>D’où par composition de fonctions de classe <span
+class="math inline">\(\mathscr{C}^\infty,\)</span> pour <span
+class="math inline">\(1 \leq i,j \leq n,\)</span> <span
+class="math inline">\(\begin{array}{llll}
+  &amp; \mathscr{M}_{n}(\mathbb{K}) &amp; \to &amp; \mathbb{K} \\
+     &amp; A &amp; \mapsto &amp; \det(A_{ij})
+\end{array}\)</span> est de classe <span
+class="math inline">\(\mathscr{C}^\infty\)</span> et on a <span
+class="math inline">\(\begin{array}{llll}
+  &amp; \mathscr{M}_{n}(\mathbb{K}) &amp; \to &amp; \mathbb{K} \\
+     &amp; A &amp; \mapsto &amp; (-1)^{i+j}\det(A_{ij})
+\end{array}\)</span> qui est de classe <span
+class="math inline">\(\mathscr{C}^\infty\)</span> aussi.</p>
+<p>On en déduit alors que <span
+class="math inline">\(\begin{array}{llll}
+  &amp; GL_n(\mathbb{K}) &amp; \to &amp; \mathscr{M}_{n}(\mathbb{K}) \\
+     &amp; A &amp; \mapsto &amp; \left((-1)^{i+j}\det(A_{ij)}\right) =
+\mathop{\mathrm{Com}}(A)
+\end{array}\)</span> est de classe <span
+class="math inline">\(\mathscr{C}^\infty.\)</span></p>
+<p>De plus, <span class="math inline">\(\begin{array}{llll}
+  &amp; \mathscr{M}_{n}(\mathbb{K}) &amp; \to &amp;
+\mathscr{M}_{n}(\mathbb{K}) \\
+     &amp; B &amp; \mapsto &amp; {}^tB
+\end{array}\)</span> est de classe <span
+class="math inline">\(\mathscr{C}^\infty\)</span> car linéaire donc par
+composition, <span class="math inline">\(\begin{array}{llll}
+  &amp; GL_n(\mathbb{K}) &amp; \to &amp; \mathscr{M}_{n}(\mathbb{K}) \\
+     &amp; A &amp; \mapsto &amp; {}^t\mathop{\mathrm{Com}}(A)
+\end{array}\)</span> est de classe <span
+class="math inline">\(\mathscr{C}^\infty.\)</span></p>
+<p>Enfin, <span class="math inline">\(\det\)</span> est de classe <span
+class="math inline">\(\mathscr{C}^\infty\)</span> sur <span
+class="math inline">\(GL_n(\mathbb{K})\)</span> et ne s’annule pas sur
+<span class="math inline">\(GL_n(\mathbb{K})\)</span> donc <span
+class="math inline">\(\begin{array}{llll}
+  &amp; GL_n(\mathbb{K}) &amp; \to &amp; \mathbb{K} \\
+     &amp; A &amp; \mapsto &amp; \frac{1}{\det(A)}
+\end{array}\)</span> est définie et de classe <span
+class="math inline">\(\mathscr{C}^\infty\)</span> donc finalement, par
+produit, <span class="math inline">\(\begin{array}{llll}
+  &amp; GL_n(\mathbb{K}) &amp; \to &amp; \mathscr{M}_{n}(\mathbb{K}) \\
+     &amp; A &amp; \mapsto &amp; \frac{1}{\det
+A}{}^t\mathop{\mathrm{Com}}(A)=A^{-1}
+\end{array}\)</span> est de classe <span
+class="math inline">\(\mathscr{C}^\infty.\)</span></p></li>
+</ol>
+</div>
+<div class="wexoc">
+<p><span id="exoc:card_derivees_partielles"
+label="exoc:card_derivees_partielles"></span> Montrer que <span
+class="math display">\[\mathop{\mathrm{card}}\left\{(\alpha_1,\ldots,
+\alpha_p) \in \mathbb{N}^p \mid \alpha_1+\ldots+\alpha_p = k\right\} =
+\binom{p+k-1}{k} = \frac{p(p+1)\ldots(p+k-1)}{k!}.\]</span></p>
+<details><summary>Corrigé</summary>
+<p>Notons <span class="math inline">\(E = \left\{(\alpha_1,\ldots,
+\alpha_p) \in \left(\mathbb{N}\right)^p \mid \alpha_1+\ldots+\alpha_p =
+k\right\}\)</span>. Compter les éléments de <span
+class="math inline">\(E\)</span> revient à compter le nombre de façons
+de répartir <span class="math inline">\(k\)</span> billes indiscernables
+dans <span class="math inline">\(p\)</span> boîtes alignées et
+numérotées de <span class="math inline">\(1\)</span> à <span
+class="math inline">\(p\)</span>. L’entier <span
+class="math inline">\(\alpha_i \geqslant 0\)</span> représente alors le
+nombre de billes contenues dans la boîte <span
+class="math inline">\(i\)</span>, certaines boîtes pouvant être
+vides.</p>
+<p>Plutôt que de dessiner <span class="math inline">\(p\)</span> boîtes
+séparées, il suffit d’ aligner les <span
+class="math inline">\(k\)</span> billes (notées <span
+class="math inline">\(\star\)</span>) et de placer des cloisons (notées
+<span class="math inline">\(|\)</span>) entre elles. Comme deux boîtes
+consécutives partagent une cloison commune, il faut exactement <span
+class="math inline">\(p-1\)</span> cloisons pour délimiter <span
+class="math inline">\(p\)</span> boîtes.</p>
+<p>Prenons un exemple concret avec <span
+class="math inline">\(p=4\)</span> boîtes et <span
+class="math inline">\(k=5\)</span> billes. Le quadruplet <span
+class="math inline">\((2, 0, 1, 2)\)</span> correspond à <span
+class="math inline">\(2\)</span> billes dans la première boîte, aucune
+dans la deuxième (deux cloisons se touchent), <span
+class="math inline">\(1\)</span> bille dans la troisième et <span
+class="math inline">\(2\)</span> dans la quatrième. Cette configuration
+se code comme illustré ci-dessous.</p>
+<div class="center">
+<p><img src="bijection_etoiles_batons.png" alt="image" /></p>
+</div>
+<p>Chaque répartition valide des <span class="math inline">\(k\)</span>
+billes définit une unique suite ordonnée de <span
+class="math inline">\(k\)</span> étoiles et <span
+class="math inline">\(p-1\)</span> bâtons. Réciproquement, toute suite
+formée de <span class="math inline">\(k\)</span> étoiles et <span
+class="math inline">\(p-1\)</span> bâtons délimite <span
+class="math inline">\(p\)</span> zones (éventuellement vides) et définit
+donc un unique <span class="math inline">\(p\)</span>-uplet d’entiers
+naturels de somme <span class="math inline">\(k\)</span>.</p>
+<p>Il existe ainsi une bijection entre l’ensemble <span
+class="math inline">\(E\)</span> et l’ensemble des suites constituées de
+<span class="math inline">\(k\)</span> étoiles et <span
+class="math inline">\(p-1\)</span> bâtons. Une telle suite comporte au
+total <span class="math inline">\(p + k - 1\)</span> emplacements. Pour
+la construire entièrement, il suffit de choisir les <span
+class="math inline">\(k\)</span> emplacements qui recevront une étoile
+parmi les <span class="math inline">\(p + k - 1\)</span> disponibles,
+les <span class="math inline">\(p - 1\)</span> places restantes étant
+automatiquement occupées par les bâtons. Le nombre de choix possibles
+donne directement <span class="math display">\[\mathop{\mathrm{card}}E =
+\binom{p+k-1}{k}.\]</span></p>
+<p>Par définition du coefficient binomial, en développant la factorielle
+du numérateur jusqu’au rang <span class="math inline">\(p-1\)</span>, on
+obtient après simplification par <span
+class="math inline">\((p-1)!\)</span> <span
+class="math display">\[\binom{p+k-1}{k} = \frac{(p+k-1)!}{k! \,
+(p+k-1-k)!} = \frac{(p+k-1) \ldots (p+1)p \times (p-1)!}{k! \, (p-1)!} =
+\frac{p(p+1)\ldots(p+k-1)}{k!}.\]</span> </details></p>
+</div>
+</body>
+</html>
+
+<script>
+
+const toggle = document.getElementById('theme-toggle');
+const body = document.body;
+
+// Appliquer le thème au chargement
+const currentTheme = localStorage.getItem('theme') || 'default';
+body.setAttribute('data-md-color-scheme', currentTheme);
+
+toggle.addEventListener('click', () => {
+    let scheme = body.getAttribute('data-md-color-scheme');
+    let newScheme = (scheme === 'default') ? 'slate' : 'default';
+    
+    body.setAttribute('data-md-color-scheme', newScheme);
+    localStorage.setItem('theme', newScheme);
+});
+
+// 4. CONVERSION TIKZ POUR TIKZJAX
+    document.querySelectorAll('pre').forEach(pre => {
+        let code = pre.querySelector('code');
+        if (code && code.textContent.includes('\\begin{tikzpicture}')) {
+            let script = document.createElement('script');
+            script.type = 'text/tikz';
+            // On force le chargement des librairies nécessaires pour vos matrices
+            script.innerHTML = '\\usetikzlibrary{matrix, calc}\n' + code.textContent;
+            pre.replaceWith(script);
+        }
+    });
+
+document.addEventListener("DOMContentLoaded", function() {
+
+    let secCount = -1;
+    let thmCount = -1;
+    let labels = {};
+
+    const noms = {
+        'wthm':'Théorème', 'wprop':'Proposition', 'wdefi':'Définition',
+        'wlem':'Lemme', 'wcor':'Corollaire', 'wappli':'Application',
+        'wrem':'Remarque', 'wrappel': 'Rappel', 'wex':'Exemple',
+        'wexs':'Exemples', 'wproof':'Preuve', 'wexoc':'Exercice','wcorrc':'Corrigé'
+    };
+
+    // Numérotation des environnements
+    document.querySelectorAll("h1, .wthm, .wprop, .wdefi, .wlem, .wcor, .wappli, .wrem, .wex,.wexs,.wexoc,.wcorrc, .wrappel,.wproof").forEach(el => {
+        if (el.tagName.toLowerCase() === "h1" && !el.closest("#TOC")) {
+            secCount++;
+            thmCount = 0;
+        } else if (noms[Array.from(el.classList).find(c => noms[c])]) {
+            let type = Array.from(el.classList).find(c => noms[c]);
+            if (type !== 'wproof') {
+                thmCount++;
+                let num = (secCount > 0) ? (secCount + "." + thmCount) : String(thmCount);
+                let id = el.querySelector("span[id]") ? el.querySelector("span[id]").id : null;
+                if(id) labels[id] = { num: num, type: type.substring(1) };
+                
+                let p = el.querySelector("p");
+                if (p) {
+                    let strong = p.querySelector("strong");
+                    let title = (strong && strong.innerText.includes("(")) ? ` <span class="env-title">${strong.outerHTML}</span>` : "";
+                    if (title) strong.remove();
+                    p.innerHTML = `<strong class="env-header">${noms[type]} ${num}</strong>` + title + " — " + p.innerHTML;
+                }
+            } else {
+                let p = el.querySelector("p");
+                if (p) p.innerHTML = `<strong class="env-header">Preuve</strong> — ` + p.innerHTML;
+            }
+        }
+    });
+
+    // Fonction lancée une fois MathJax terminé
+    function executerApresMathJax() {
+        
+        // 1. Capture des équations
+        document.querySelectorAll("mjx-math[display='true']").forEach((el, index) => {
+            let num = el.querySelector(".mjx-eqn-number");
+            if (num) {
+                let val = num.innerText.replace(/[()]/g, '');
+                let id = el.id || "eq-" + index;
+                el.id = id;
+                labels[id] = { num: val, type: 'eq' };
+            }
+        });
+
+        // 2. TRACÉ DES LIGNES PARTIELLES
+        document.querySelectorAll("mjx-mtext").forEach(el => {
+            let text = el.textContent;
+            
+            // DÉCODAGE MAGIQUE : si MathJax cache le texte dans les classes CSS
+            if (!text || text.trim() === "") {
+                text = Array.from(el.children).map(c => {
+                    let cls = Array.from(c.classList).find(className => className.startsWith('mjx-c'));
+                    return cls ? String.fromCharCode(parseInt(cls.replace('mjx-c', ''), 16)) : '';
+                }).join('');
+            }
+
+            // Remplacement des \ref{type:id} à l'intérieur de \text{} en mode math
+            const refRegex = /\\ref\{(prop|thm|def|cor|lem|appli|rem|rappel|ex|exs|exoc|corrc):(.*?)\}/g;
+
+            if (refRegex.test(text)) {
+                const nouveauTexte = text.replace(refRegex, (m, t, id) => {
+                    const f = t + ":" + id;
+                    return labels[f] ? labels[f].num : m;
+                });
+
+                if (nouveauTexte !== text) {
+                    el.textContent = nouveauTexte;
+                }
+            }
+
+            if (text.includes("CLINEX")) {
+                let regex = /CLINEX(\d+)X(\d+)X/g;
+                let match;
+                let row = el.closest("mjx-mtr");
+                let prevRow = row ? row.previousElementSibling : null;
+
+                while ((match = regex.exec(text)) !== null) {
+                    let start = parseInt(match[1]);
+                    let end = parseInt(match[2]);
+
+                    if (prevRow) {
+                        let cells = prevRow.querySelectorAll("mjx-mtd");
+                        for (let i = start - 1; i < end; i++) {
+                            if (cells[i]) {
+                                cells[i].style.borderBottom = "max(1px, 0.08em) solid currentColor";
+                                cells[i].style.paddingBottom = "0.2em";
+                            }
+                        }
+                    }
+                }
+                // On fait disparaître le marqueur texte
+                el.style.display = "none";
+            }
+        });
+
+       // 3. Remplacement des références
+        document.querySelectorAll("body *").forEach(el => {
+            if (el.childNodes.length === 1 && el.childNodes[0].nodeType === Node.TEXT_NODE) {
+                el.innerHTML = el.innerHTML
+                // Remplace les \eqref{...}
+                .replace(/\\eqref\{(.*?)\}/g, (m, id) => labels[id] ? `<a href="#${id}">(${labels[id].num})</a>` : m)
+                // NOUVEAU : Remplace les \ref{...} classiques (souvent utilisés dans les \text{} de MathJax)
+                .replace(/\\ref\{(prop|thm|def|cor|lem|appli|rem|rappel|ex|exs|exoc|corrc):(.*?)\}/g, (m, t, id) => {
+                    let f = t + ":" + id;
+                    return labels[f] ? `<a href="#${f}" class="ref-${t}">${labels[f].num}</a>` : m;
+                })
+                // Remplace ta syntaxe personnalisée entre crochets [...]
+                .replace(/\[(prop|thm|def|cor|lem|appli|rem|rappel|ex|exs|exoc|corrc):(.*?)\]/g, (m, t, id) => {
+                    let f = t + ":" + id;
+                    return labels[f] ? `<a href="#${f}" class="ref-${t}">${labels[f].num}</a>` : m;
+                });
+            }
+        });
+
+        // 3. Remplacement des références 
+        document.querySelectorAll("body *").forEach(el => { 
+            if (el.childNodes.length === 1 && el.childNodes[0].nodeType === Node.TEXT_NODE) {
+                 el.innerHTML = el.innerHTML 
+                 .replace(/\\eqref\{(.*?)\}/g, (m, id) => labels[id] ? `<a href="#${id}">(${labels[id].num})</a>` : m) 
+                 .replace(/\[(prop|thm|def|cor|lem|appli|rem|rappel|ex|exs|exoc|corrc):(.*?)\]/g, (m, t, id) => { 
+                    let f = t + ":" + id; 
+                    return labels[f] ? `<a href="#${f}" class="ref-${t}">${labels[f].num}</a>` : m; }); } }); } 
+
+    // Attente robuste de MathJax
+    function waitForMathJax() {
+        if (window.MathJax && window.MathJax.startup && window.MathJax.startup.promise) {
+            window.MathJax.startup.promise.then(() => {
+                setTimeout(executerApresMathJax, 50); 
+            }).catch(err => console.log('Erreur MathJax', err));
+        } else {
+            setTimeout(waitForMathJax, 100);
+        }
+    }
+
+    waitForMathJax();
+
+});
+</script>
+

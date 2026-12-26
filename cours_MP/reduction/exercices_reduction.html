@@ -1,0 +1,3313 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="fr" xml:lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>Exercices du cours « Réduction des endomorphismes et des matrices carrées  »</title>
+  <style>
+    code{white-space: pre-wrap;}
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: min(4vw, 1.5em);}
+    div.column{flex: auto; overflow-x: auto;}
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+  </style>
+  <link rel="stylesheet" href="../style.css" />
+  <script
+  src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml-full.js"
+  type="text/javascript"></script>
+</head>
+<body>
+
+<link rel="stylesheet" type="text/css" href="https://tikzjax.com/v1/fonts.css">
+<script src="https://tikzjax.com/v1/tikzjax.js"></script>
+
+
+
+<style>
+  /* Correctif MathJax : fusion des bordures pour les divisions de polynômes (array + cline) */
+  mjx-container mjx-mtable {
+    border-collapse: collapse !important;
+  }
+  mjx-container mjx-mtd {
+    padding-top: 0.25em !important;
+    padding-bottom: 0.25em !important;
+  }
+
+  body[data-md-color-scheme="slate"] svg {
+    filter: invert(1) hue-rotate(180deg);
+  }
+  body[data-md-color-scheme="slate"] .site-logo {
+    filter: none;
+  }
+  
+</style>
+
+<header class="site-header">
+
+   <div class="site-header-left">
+      <a href="../../index.html">
+        <img src="../../assets/logo.svg"
+             class="site-logo"
+             alt="Logo">
+      </a>
+    </div>
+
+<div class="site-header-right">
+   <button id="theme-toggle"
+style="
+margin-right: 15px;
+cursor: pointer;
+background: transparent;
+border: none;
+font-size: 1.1rem;
+color: var(--md-primary-bg-color);
+">
+🌙 / ☀️
+</button>
+
+<a href="../../index.html" class="home-link">
+   Retour à l’accueil
+ </a>
+</div>
+
+</header>
+
+
+<header id="title-block-header">
+
+<h1 class="title">Exercices du cours<br />
+« Réduction des endomorphismes et des matrices carrées  »</h1>
+<p class="pdf-link">
+<a href="reduction.html">[Cours]</a> <a href="exercices_reduction.pdf" target="_blank">[PDF]</a>
+</p>
+
+</header>
+<div class="wexoc">
+<p>Soit <span class="math inline">\(f \in \mathscr{L}(E).\)</span>
+Montrer que <span class="math display">\[\forall x \neq 0, x \text{ est
+valeur propre de $f$} \iff f \text{ est une homothétie.}\]</span></p>
+<details><summary>Corrigé</summary>
+<ul>
+<li><p><span class="math inline">\((\Longleftarrow).\)</span> Ce sens
+est évident (voir le premier exemple de <a
+href="#ex:premiers_exemples_vp" data-reference-type="ref"
+data-reference="ex:premiers_exemples_vp">[ex:premiers_exemples_vp]</a>).</p></li>
+<li><p><span class="math inline">\((\Longrightarrow).\)</span> Soit
+<span class="math inline">\(x \in E\)</span> tel que <span
+class="math inline">\(x \neq 0,\)</span> il existe <span
+class="math inline">\(\lambda_x \in \mathbb{K}\)</span> tel que <span
+class="math inline">\(f(x)=\lambda_x x.\)</span></p>
+<p>Supposons par l’absurde qu’il existe <span class="math inline">\(x,y
+\in E \setminus\left\{0\right\}\)</span> tels que <span
+class="math inline">\(\lambda_x \neq \lambda_y.\)</span></p>
+<p>Alors, par le corollaire <a href="#cor:liberte_vectp"
+data-reference-type="ref"
+data-reference="cor:liberte_vectp">[cor:liberte_vectp]</a>, <span
+class="math inline">\((x,y)\)</span> est libre.</p>
+<p>De plus, <span class="math inline">\(f(x+y) =
+\lambda_{x+y}\left(x+y\right)\)</span> et <span
+class="math inline">\(f(x+y) = f(x)+f(y) = \lambda_x x + \lambda_y
+y.\)</span></p>
+<p>On a donc <span class="math inline">\(\lambda_{x+y}\left(x+y\right) =
+\lambda_x x + \lambda_y y \iff \left(\lambda_x-\lambda_{x+y}\right) x +
+\left(\lambda_y-\lambda_{x+y}\right) y = 0\)</span> donc <span
+class="math inline">\(\lambda_x-\lambda_{x+y} = 0 \iff \lambda_{x+y} =
+\lambda_x\)</span> et <span
+class="math inline">\(\lambda_y-\lambda_{x+y} = 0 \iff \lambda_{x+y} =
+\lambda_y\)</span> par liberté de <span
+class="math inline">\((x,y).\)</span></p>
+<p>Ce qui contredit <span class="math inline">\(\lambda_x \neq
+\lambda_y.\)</span></p>
+<p>On en déduit alors que soit <span class="math inline">\(x_0 \in E,
+\neq 0,\)</span> pour tout <span class="math inline">\(x \in E, \neq
+0,\)</span> <span class="math inline">\(f(x) =
+\lambda_{x_0}x.\)</span></p>
+<p>Cette égalité étant aussi vraie en <span class="math inline">\(x=
+0,\)</span> on a donc <span class="math inline">\(f =
+\lambda_{x_0}\mathop{\mathrm{Id}}\)</span> qui est une
+homothétie.</p></li>
+</ul>
+</details>
+</div>
+<div class="wexoc">
+<p><span id="exoc:calcul_dune_Expo_de_mat"
+label="exoc:calcul_dune_Expo_de_mat"></span> Soient <span
+class="math inline">\(a,b \in \mathbb{C},\)</span> calculer <span
+class="math inline">\(\exp(A)\)</span> avec <span
+class="math inline">\(A=
+    \begin{pmatrix}
+        a &amp; -b \\
+        b &amp; a
+    \end{pmatrix}.\)</span></p>
+<details><summary>Corrigé</summary>
+<p>Remarquons que <span class="math inline">\(A = aI_2 +
+\underbrace{\begin{pmatrix}
+        0&amp; -b \\
+        b &amp; 0
+    \end{pmatrix}}_{=B}\)</span> et que <span
+class="math inline">\(B\)</span> et <span
+class="math inline">\(aI_2\)</span> commutent. On a donc <span
+class="math display">\[\exp(A) = \exp(aI_2)\exp(B) =
+e^a\exp(B).\]</span></p>
+<p>De plus, remarquons aussi <span class="math inline">\(B^2 =
+\begin{pmatrix}
+        -b^2&amp; 0 \\
+        0 &amp; -b^2
+    \end{pmatrix} = -b^2I_2.\)</span> On a donc pour <span
+class="math inline">\(k \in \mathbb{N},\)</span> <span
+class="math display">\[\begin{aligned}
+        B^{2k} &amp; = \left(B^2\right)^k = \left(-b^2I_2\right)^k =
+(-1)^k b^{2k}I_2 \\
+        \text{ et }B^{2k+1} &amp; = B^{2k}B = (-1)^k b^{2k}B = (-1)^k
+b^{2k+1}\begin{pmatrix}
+        0&amp; -1 \\
+        1 &amp; 0
+    \end{pmatrix}.
+    \end{aligned}\]</span></p>
+<p>On en déduit alors <span class="math display">\[\begin{aligned}
+        \exp(B)
+        &amp;= \sum_{k=0}^{+\infty} \frac{1}{k!}B^k \\
+        &amp; = \sum_{k=0}^{+\infty}
+\frac{1}{(2k)!}B^{2k}+\sum_{k=0}^{+\infty} \frac{1}{(2k+1)!}B^{2k+1} \\
+        &amp; = \sum_{k=0}^{+\infty} \frac{1}{(2k)!}(-1)^k b^{2k}I_2
++\sum_{k=0}^{+\infty} \frac{1}{(2k+1)!}(-1)^k b^{2k+1}\begin{pmatrix}
+        0&amp; -1 \\
+        1 &amp; 0
+    \end{pmatrix} \\
+    &amp; =\begin{pmatrix}
+        \sum_{k=0}^{+\infty} \frac{1}{(2k)!}(-1)^k b^{2k}&amp;
+-\sum_{k=0}^{+\infty} \frac{1}{(2k+1)!}(-1)^k b^{2k+1} \\
+        \sum_{k=0}^{+\infty} \frac{1}{(2k+1)!}(-1)^k b^{2k+1} &amp;
+\sum_{k=0}^{+\infty} \frac{1}{(2k)!}(-1)^k b^{2k}
+    \end{pmatrix} \\
+    &amp; = \begin{pmatrix}
+        \cos(b)&amp; -\sin(b) \\
+        \sin(b) &amp; \cos(b)
+    \end{pmatrix}.
+    \end{aligned}\]</span></p>
+<p>On en déduit finalement <span class="math display">\[\exp(A)
+=  e^a\begin{pmatrix}
+        \cos(b)&amp; -\sin(b) \\
+        \sin(b) &amp; \cos(b)
+    \end{pmatrix}.\]</span></p>
+<div class="wex">
+<p><span class="math inline">\(\exp\begin{pmatrix}
+            0 &amp; -2\pi \\
+            2\pi &amp; 0
+        \end{pmatrix} = I_2\)</span> et <span
+class="math inline">\(\exp\begin{pmatrix}
+            0 &amp; -\pi \\
+            \pi &amp; 0
+        \end{pmatrix} = -I_2.\)</span></p>
+</div>
+</details>
+</div>
+<div class="wexoc">
+<p>On suppose <span class="math inline">\(\mathbb{K}=
+\mathbb{R}.\)</span> Soit <span class="math inline">\(f \in
+\mathscr{L}(E)\)</span> tel que <span
+class="math inline">\(\mathop{\mathrm{Ann}}(f) \neq
+\left\{0\right\}\)</span>. Montrer que <span
+class="math inline">\(f\)</span> admet au moins une droite ou un plan
+stable.</p>
+<details><summary>Corrigé</summary>
+<p><span class="math inline">\(\mu_f\)</span> est unitaire et on le
+décompose en irréductibles sous la forme <span
+class="math display">\[\mu_f = P_1\ldots P_k\]</span> avec <span
+class="math inline">\(k \in \mathbb{N}^{\star}\)</span> et <span
+class="math inline">\(P_1,\ldots,P_k\)</span> des irréductibles
+unitaires de <span class="math inline">\(\mathbb{R}[X]\)</span> (non
+nécessairement distincts). Alors, <span class="math display">\[0=
+\mu_f(f) = P_1(f) \circ \ldots  \circ P_k(f).\]</span> On a donc
+l’existence de <span class="math inline">\(1 \leq j \leq k\)</span> tel
+que <span class="math inline">\(P_j(f)\)</span> est non injectif. En
+effet, sinon tous les <span class="math inline">\(P_j(f)\)</span>
+seraient injectifs et donc <span class="math inline">\(0 = P_1(f) \circ
+\ldots  \circ P_k(f)\)</span> aussi par composition, ce qui est
+absurde.</p>
+<p>De plus, en tant qu’irréductible de <span
+class="math inline">\(\mathbb{R}[X],\)</span> <span
+class="math inline">\(P_j\)</span> est de degré <span
+class="math inline">\(1\)</span> ou <span
+class="math inline">\(2.\)</span></p>
+<ul>
+<li><p>Si <span class="math inline">\(\deg(P_j) = 1,\)</span> il existe
+<span class="math inline">\(\lambda \in \mathbb{R}\)</span> tel que
+<span class="math inline">\(P = X-\lambda\)</span> donc <span
+class="math inline">\(P_j(f) = f-\lambda\mathop{\mathrm{Id}}\)</span>
+est non injectif et soit <span class="math inline">\(x \in
+\mathop{\mathrm{Ker}}(f-\lambda \mathop{\mathrm{Id}})
+\setminus\left\{0\right\},\)</span> <span
+class="math inline">\(x\)</span> est un vecteur propre de <span
+class="math inline">\(f\)</span> et <span
+class="math inline">\(\mathop{\mathrm{Vect}}(x)\)</span> une droite
+stable par <span class="math inline">\(f\)</span> (par la proposition <a
+href="#prop:vecteur_propre_droite_stable" data-reference-type="ref"
+data-reference="prop:vecteur_propre_droite_stable">[prop:vecteur_propre_droite_stable]</a>).</p></li>
+<li><p>Si <span class="math inline">\(\deg(P_j(f)) = 2,\)</span> soit
+<span class="math inline">\(x \in \mathop{\mathrm{Ker}}(P_j(f))
+\setminus\left\{0\right\},\)</span> montrons que <span
+class="math inline">\(F = \mathop{\mathrm{Vect}}(x,f(x))\)</span> est un
+plan stable par <span class="math inline">\(f.\)</span></p>
+<p>Il existe <span class="math inline">\(b,c \in \mathbb{R}\)</span>
+tels que <span class="math inline">\(P_j = X^2+bX+c.\)</span></p>
+<ul>
+<li><p>D’abord, <span class="math inline">\(F\)</span> est stable par
+<span class="math inline">\(f\)</span> car soit <span
+class="math inline">\(y \in F,\)</span> il existe <span
+class="math inline">\(\alpha,\beta \in \mathbb{R}\)</span> tels que
+<span class="math inline">\(y = \alpha x + \beta f(x).\)</span></p>
+<p>On a alors <span class="math inline">\(f(y) = \alpha f(x) + \beta
+f^2(x).\)</span></p>
+<p>Or, <span class="math inline">\(P_j(f)(x) = f^2(x)+bf(x)+cx =
+0\)</span> (car <span class="math inline">\(x \in
+\mathop{\mathrm{Ker}}(P_j(f))\)</span>) donc <span
+class="math inline">\(f^2(x) = -bf(x)-cx\)</span> et <span
+class="math inline">\(f(y) = -c\beta x +\left(\alpha - \beta
+\right)f(x)b \in F.\)</span></p></li>
+<li><p>Ensuite, <span class="math inline">\(F\)</span> est effectivement
+un plan. Montrons que <span class="math inline">\((x,f(x))\)</span> est
+libre en montrant que <span class="math inline">\(x\)</span> et <span
+class="math inline">\(f(x)\)</span> sont non colinéaires.</p>
+<p>Par l’absurde, si c’est le cas, comme <span class="math inline">\(x
+\neq 0,\)</span> il existe <span class="math inline">\(\lambda \in
+\mathbb{R}\)</span> tel que <span class="math inline">\(f(x) = \lambda
+x.\)</span></p>
+<p>On aurait donc <span class="math inline">\(f^2(x) = \lambda^2
+x\)</span> puis <span class="math inline">\(0 = P_j(f)(x) =
+P_j(\lambda)x\)</span> et <span class="math inline">\(P_j(\lambda)
+=0\)</span> car <span class="math inline">\(x \neq 0.\)</span></p>
+<p>Ce qui est absurde car <span class="math inline">\(P_j\)</span> est
+irréductible de degré <span class="math inline">\(2\)</span> dans <span
+class="math inline">\(\mathbb{R}\)</span> donc n’admet pas de racines
+dans <span class="math inline">\(\mathbb{R}.\)</span></p>
+<p>On a donc bien <span class="math inline">\(x\)</span> et <span
+class="math inline">\(f(x)\)</span> qui sont non colinéaires et <span
+class="math inline">\(F\)</span> qui est un plan de <span
+class="math inline">\(E.\)</span></p></li>
+</ul></li>
+</ul>
+<div class="wrem">
+<p>On peut même montrer qu’aucun <span
+class="math inline">\(P_j(f)\)</span> n’est injectif.</p>
+<p>En effet, sinon, par l’absurde, <span
+class="math inline">\(\mathop{\mathrm{Ker}}(P_j(f)) =
+\left\{0\right\}\)</span> et <span
+class="math display">\[\begin{aligned}
+            \mu_f(f) = 0
+            &amp; \Longrightarrow P_1(f) \circ \ldots\circ
+P_{j-1}(f)  \circ P_j(f)\circ P_{j+1}(f)  \circ  \ldots \circ P_k(f) = 0
+\\
+            &amp; \Longrightarrow P_j(f) \circ P_1(f) \circ \ldots \circ
+P_{j-1}(f) \circ P_{j+1}(f) \circ \ldots  \circ P_k(f) \\
+            &amp; \Longrightarrow \mathop{\mathrm{Im}}\left(P_1(f) \circ
+\ldots \circ P_{j-1}(f) \circ P_{j+1}(f) \circ \ldots  \circ
+P_k(f)\right) \subset \mathop{\mathrm{Ker}}(P_j(f)) = \left\{0\right\}
+\\
+            &amp; \Longrightarrow P_1(f) \circ \ldots \circ P_{j-1}(f)
+\circ P_{j+1}(f) \circ \ldots  \circ P_k(f) = 0
+            \end{aligned}\]</span> ce qui est absurde car <span
+class="math inline">\(\deg( P_1 \circ \ldots \circ P_{j-1}P_{j+1}\ldots
+P_k) = \deg(\mu_f) - \deg(P_j) &lt; \deg(\mu_f)\)</span></p>
+</div>
+</details>
+</div>
+<div class="wexoc">
+<p>Soit <span class="math inline">\(f \in \mathscr{L}(E)\)</span> et
+<span class="math inline">\(P_1,P_2 \in \mathbb{K}[X]\)</span> tels que
+<span class="math inline">\(P_1 \wedge P_2= 1.\)</span> Montrer que
+<span class="math display">\[\mathop{\mathrm{Im}}(P_1P_2(f)) =
+\mathop{\mathrm{Im}}(P_1(f) \circ P_2(f)) =
+\mathop{\mathrm{Im}}P_1(f)\cap \mathop{\mathrm{Im}}P_2(f).\]</span></p>
+<details><summary>Corrigé</summary>
+<p>On montre celle égalité par double inclusion.</p>
+<ul>
+<li><p><span class="math inline">\(\left(\mathop{\mathrm{Im}}(P_1(f)
+\circ P_2(f)) \subset \mathop{\mathrm{Im}}P_1(f)\cap
+\mathop{\mathrm{Im}}P_2(f))\right).\)</span></p>
+<p><span class="math inline">\(\mathop{\mathrm{Im}}(P_1(f) \circ P_2(f))
+\subset \mathop{\mathrm{Im}}P_1(f)\)</span> et <span
+class="math inline">\(\mathop{\mathrm{Im}}(P_1(f) \circ P_2(f)) =
+\mathop{\mathrm{Im}}(P_2(f) \circ P_1(f)) \subset
+\mathop{\mathrm{Im}}P_2(f)\)</span> donc <span
+class="math inline">\(\mathop{\mathrm{Im}}(P_1(f) \circ P_2(f)) \subset
+\mathop{\mathrm{Im}}P_1(f)\cap
+\mathop{\mathrm{Im}}P_2(f)).\)</span></p></li>
+<li><p><span class="math inline">\(\left(\mathop{\mathrm{Im}}(P_1(f)
+\circ P_2(f)) \supset \mathop{\mathrm{Im}}P_1(f)\cap
+\mathop{\mathrm{Im}}P_2(f)\right).\)</span></p>
+<p><span class="math inline">\(P_1 \wedge P_2= 1\)</span> donc par
+égalité de Bézout, il existe <span class="math inline">\(U,V \in
+\mathbb{K}[X]\)</span> tels que <span class="math inline">\(UP_1+VP_2 =
+1.\)</span></p>
+<p>On a donc pour <span class="math inline">\(y \in E,\)</span> <span
+class="math inline">\(y = U(f)\circ P_1(f)(y)+V(f) \circ
+P_2(f)(y).\)</span></p>
+<p>En particulier, pour <span class="math inline">\(y
+\in  \mathop{\mathrm{Im}}P_1(f)\cap \mathop{\mathrm{Im}}P_2(f)\)</span>
+tel que <span class="math inline">\(y = P_1(f)(x_1) =
+P_2(f)(x_2)\)</span> avec <span class="math inline">\(x1,x_2 \in
+E,\)</span> on a <span class="math display">\[\begin{aligned}
+        y
+        &amp; =  U(f)\circ P_1(f)(y)+V(f) \circ P_2(f)(y)\\
+        &amp; =U(f)\circ P_1(f)( P_2(f)(x_2))+V(f) \circ P_2(f)(
+P_1(f)(x_1))\\
+        &amp; = P_1P_2(f)\left(U(f)(x_2)+V(f)(x_1)\right) \in
+\mathop{\mathrm{Im}}(P_1(f) \circ P_2(f)).
+                \end{aligned}\]</span></p></li>
+</ul>
+</details>
+</div>
+<div class="wexoc">
+<p>Soit <span class="math inline">\(E\)</span> un <span
+class="math inline">\(\mathbb{R}\)</span>-espace vectoriel de dimension
+<span class="math inline">\(n \in \mathbb{N}^{\star}\)</span> et <span
+class="math inline">\(f \in \mathscr{L}(E).\)</span> Soit <span
+class="math inline">\(P \in \mathbb{R}[X]\)</span> tel que <span
+class="math inline">\(P\)</span> n’a pas de racine dans <span
+class="math inline">\(\mathbb{R}.\)</span></p>
+<p>Montrer que <span class="math inline">\(\dim
+\mathop{\mathrm{Ker}}P(f)\)</span> paire.</p>
+<details><summary>Corrigé</summary>
+<p>Par l’absurde, si <span class="math inline">\(\dim
+\mathop{\mathrm{Ker}}P(f)\)</span> est impaire alors <span
+class="math inline">\(\dim \mathop{\mathrm{Ker}}P(f) \geq
+1.\)</span></p>
+<p>En considérant <span class="math inline">\(\begin{array}{lllll}
+g &amp; : &amp; \mathop{\mathrm{Ker}}P(f) &amp; \to &amp;
+\mathop{\mathrm{Ker}}P(f) \\
+   &amp;   &amp; x &amp; \mapsto &amp; f(x)
+\end{array}\)</span> l’endomorphisme induit par <span
+class="math inline">\(f\)</span> sur <span
+class="math inline">\(\mathop{\mathrm{Ker}}P(f)\)</span> alors <span
+class="math inline">\(P (g) = 0.\)</span></p>
+<p>De plus, <span class="math inline">\(\dim
+\mathop{\mathrm{Ker}}P(f)\)</span> est impair donc <span
+class="math inline">\(g\)</span> admet une valeur propre <span
+class="math inline">\(\lambda \in \mathbb{R}\)</span> (Proposition <a
+href="#prop:existance_vp_R_dim_impair" data-reference-type="ref"
+data-reference="prop:existance_vp_R_dim_impair">[prop:existance_vp_R_dim_impair]</a>).</p>
+<p>On en déduit par la proposition <a
+href="#prop:vp_polynome_annulateur" data-reference-type="ref"
+data-reference="prop:vp_polynome_annulateur">[prop:vp_polynome_annulateur]</a>
+que <span class="math inline">\(P(\lambda) = 0,\)</span> ce qui est
+absurde car <span class="math inline">\(P\)</span> n’a pas de racine
+dans <span class="math inline">\(\mathbb{R}.\)</span></p>
+</details>
+</div>
+<div class="wexoc">
+<p>Soient <span class="math inline">\(A,B \in
+\mathscr{M}_{n}(\mathbb{K}),\)</span> montrer que <span
+class="math inline">\(\chi_{BA} = \chi_{AB}.\)</span></p>
+<details><summary>Corrigé</summary>
+<ul>
+<li><p>Si <span class="math inline">\(A\)</span> est inversible, <span
+class="math inline">\(AB = A\left(BA\right)A^{-1}\)</span> donc <span
+class="math inline">\(AB\)</span> et <span
+class="math inline">\(BA\)</span> sont semblables et par la
+proposition <a href="#prop:vers_polynome_caract_endo"
+data-reference-type="ref"
+data-reference="prop:vers_polynome_caract_endo">[prop:vers_polynome_caract_endo]</a>,
+<span class="math inline">\(\chi_{BA} = \chi_{AB}.\)</span></p></li>
+<li><p>Sinon, <span class="math inline">\(r = \mathop{\mathrm{rg}}(A)
+&lt; n\)</span> et <span class="math inline">\(A\)</span> est
+équivalente à <span class="math inline">\(J_r\)</span> ie il existe
+<span class="math inline">\(P,Q \in GL_n(\mathbb{K})\)</span> tels que
+<span class="math display">\[Q^{-1}AP = J_r = \left( \begin{array}{c|c}
+        I_r &amp; 0 \\
+        \hline
+        0 &amp; 0
+    \end{array}\right) \in \mathscr{M}_{n}(\mathbb{K}).\]</span></p>
+<p>On a alors <span class="math inline">\(P^{-1}BQ\)</span> quelconque
+que l’on peut écrire sous la forme <span class="math display">\[P^{-1}BQ
+= \left( \begin{array}{c|c}
+        B_1 &amp; B_2 \\
+        \hline
+        B_3 &amp; B_4
+    \end{array}\right) \in \mathscr{M}_{n}(\mathbb{K})\]</span> avec
+<span class="math inline">\(B_1 \in \mathscr{M}_{r}(\mathbb{K}), B_2 \in
+\mathscr{M}_{r,n-r}(\mathbb{K}),B_3 \in \mathscr{M}_{n-r,r}(\mathbb{K}),
+B_4 \in \mathscr{M}_{n-r}(\mathbb{K}).\)</span></p>
+<p>On en déduit donc <span class="math display">\[\begin{aligned}
+                Q^{-1}ABQ
+                &amp; = Q^{-1}APP^{-1}BQ \\
+                &amp; = \left( \begin{array}{c|c}
+        I_r &amp; 0 \\
+        \hline
+        0 &amp; 0
+    \end{array}\right) \left( \begin{array}{c|c}
+        B_1 &amp; B_2 \\
+        \hline
+        B_3 &amp; B_4
+    \end{array}\right) \\
+    &amp; = \left( \begin{array}{c|c}
+        B_1 &amp; B_2 \\
+        \hline
+        0 &amp; 0
+    \end{array}\right)
+            \end{aligned}\]</span> donc <span
+class="math inline">\(\chi_{AB} = \chi_{Q^{-1}ABQ} =
+\chi_{B_1}X^{n-r}.\)</span></p>
+<p>D’autre part, <span class="math display">\[\begin{aligned}
+                P^{-1}BAP
+                &amp; = P^{-1}BQQ^{-1}AP \\
+                &amp; =  \left( \begin{array}{c|c}
+        B_1 &amp; B_2 \\
+        \hline
+        B_3 &amp; B_4
+    \end{array}\right) \left( \begin{array}{c|c}
+        I_r &amp; 0 \\
+        \hline
+        0 &amp; 0
+    \end{array}\right)\\
+    &amp; = \left( \begin{array}{c|c}
+        B_1 &amp; 0 \\
+        \hline
+        B_3 &amp; 0
+    \end{array}\right)
+            \end{aligned}\]</span> donc <span
+class="math inline">\(\chi_{AB} = \chi_{P^{-1}BAP} =
+\chi_{B_1}X^{n-r}.\)</span></p>
+<p>On a donc bien <span class="math inline">\(\chi_{AB} =
+\chi_{BA}.\)</span></p></li>
+</ul>
+<div class="wex">
+<p>Avec <span class="math inline">\(A = \begin{pmatrix}
+                1 &amp; 0 \\ 0 &amp; 0
+            \end{pmatrix}\)</span> et <span class="math inline">\(B =
+\begin{pmatrix}
+                0 &amp; 1 \\ 0 &amp; 0
+            \end{pmatrix}.\)</span></p>
+<p>On a <span class="math inline">\(BA = 0\)</span> donc <span
+class="math inline">\(\chi_{BA} = \chi_{AB} = X^2.\)</span> Remarquons
+qu’en revanche, <span class="math inline">\(\mathop{\mathrm{rg}}(BA)
+\neq \mathop{\mathrm{rg}}(AB)\)</span> car <span
+class="math inline">\(AB = \begin{pmatrix}
+                0 &amp; 1 \\
+                0 &amp; 0
+            \end{pmatrix}\)</span> donc contrairement au cas inversible,
+<span class="math inline">\(AB\)</span> et <span
+class="math inline">\(BA\)</span> ne sont pas semblables.</p>
+</div>
+</details>
+</div>
+<div class="wexoc">
+<p>Soit <span class="math inline">\(A \in
+\mathscr{M}_{n}(\mathbb{R})\)</span> et <span class="math inline">\(P
+\in \mathbb{R}[X]\)</span> tel que pour tout <span
+class="math inline">\(x \leq 0,\)</span> <span
+class="math inline">\(P(x) \neq 0.\)</span> Montrer que si <span
+class="math inline">\(P(A) = 0\)</span> alors <span
+class="math inline">\(\det(A) &gt; 0.\)</span></p>
+<details><summary>Corrigé</summary>
+<p><span class="math inline">\(\chi_A\)</span> est scindé dans <span
+class="math inline">\(\mathbb{C}[X]\)</span> (comme tout polynôme de
+<span class="math inline">\(\mathbb{C}[X]\)</span>). En notant <span
+class="math inline">\(\mathop{\mathrm{Sp}}_{\mathbb{C}}(A) =
+\left\{\underbrace{\lambda_1,\ldots,\lambda_j}_{\in
+\mathbb{R}},\underbrace{\mu_1,\overline{\mu_1},\ldots,\mu_k,\overline{\mu_k}}_{\in
+\mathbb{C}\setminus \mathbb{R}} \right\},\)</span> <span
+class="math inline">\(\alpha_i\)</span> la multiplicité de <span
+class="math inline">\(\lambda_i\)</span> pour <span
+class="math inline">\(1 \leq i \leq j\)</span> et <span
+class="math inline">\(\beta_i\)</span> la multiplicité de <span
+class="math inline">\(\mu_i\)</span> et <span
+class="math inline">\(\overline{\mu}_i\)</span> pour <span
+class="math inline">\(1 \leq i \leq k,\)</span> on a par la
+proposition <a href="#prop:vp_et_tr_det" data-reference-type="ref"
+data-reference="prop:vp_et_tr_det">[prop:vp_et_tr_det]</a>, <span
+class="math display">\[\det(A)  =  \prod_{i=1}^j  \lambda_i^{\alpha_i}
+\prod_{i=1}^k \left(\mu_i\overline{\mu_i}\right)^{\beta_i } =
+\prod_{i=1}^j  \lambda_i^{\alpha_i} \prod_{i=1}^k
+\left|\mu_i\right|^{2\beta_i}.\]</span></p>
+<p>De plus, soit <span class="math inline">\(\lambda \in
+\mathop{\mathrm{Sp}}(f)\)</span> alors <span
+class="math inline">\(P(\lambda) = 0\)</span> (par la proposition <a
+href="#prop:vp_polynome_annulateur" data-reference-type="ref"
+data-reference="prop:vp_polynome_annulateur">[prop:vp_polynome_annulateur]</a>)
+donc si <span class="math inline">\(\lambda \in \mathbb{R},\)</span>
+<span class="math inline">\(\lambda &gt; 0.\)</span></p>
+<p>On a donc <span
+class="math display">\[\det(A)  =  \prod_{i=1}^j  \underbrace{\lambda_i^{\alpha_i}}_{&gt;0}
+\prod_{i=1}^k \underbrace{\left|\mu_i\right|^{2\beta_i}}_{&gt;0}
+&gt;0.\]</span></p>
+</details>
+</div>
+<div class="wexoc">
+<p>Soit <span class="math inline">\(A \in
+\mathscr{M}_{n}(\mathbb{R})\)</span> tel que <span
+class="math inline">\(A^4+A^2 = 0.\)</span> Montrer que <span
+class="math inline">\(\mathop{\mathrm{Tr}}A = 0.\)</span></p>
+<details><summary>Corrigé</summary>
+<p><span class="math inline">\(P = X^4+X^2 = X^2(X^2+1) =
+X^2(X-i)(X+i)\)</span> annule <span class="math inline">\(A\)</span>
+donc <span class="math inline">\(\mathop{\mathrm{Sp}}_\mathbb{C}(A)
+\subset \left\{0, \pm i\right\}\)</span> (par la proposition <a
+href="#prop:vp_polynome_annulateur" data-reference-type="ref"
+data-reference="prop:vp_polynome_annulateur">[prop:vp_polynome_annulateur]</a>).</p>
+<p>De plus, <span class="math inline">\(\chi_A\)</span> est scindé dans
+<span class="math inline">\(\mathbb{C}[X]\)</span> (comme tout polynôme
+de <span class="math inline">\(\mathbb{C}[X]\)</span>) donc <span
+class="math inline">\(\chi_A = X^\alpha
+(X-i)^{\beta}(X+i)^\beta\)</span> avec <span
+class="math inline">\(\alpha,\beta \in \mathbb{N}.\)</span></p>
+<p>On en déduit par la propositon <a href="#prop:vp_et_tr_det"
+data-reference-type="ref"
+data-reference="prop:vp_et_tr_det">[prop:vp_et_tr_det]</a> que <span
+class="math inline">\(\mathop{\mathrm{Tr}}(A) = 0\times
+\alpha+\beta(i-i) = 0.\)</span></p>
+</details>
+</div>
+<div class="wexoc">
+<p><span id="exoc:caract_vp_semisimple"
+label="exoc:caract_vp_semisimple"></span> Soient <span
+class="math inline">\(E\)</span> un <span
+class="math inline">\(\mathbb{K}\)</span>-espace vectoriel de dimension
+<span class="math inline">\(n \in \mathbb{N},\)</span> <span
+class="math inline">\(f \in \mathscr{L}(E)\)</span> et <span
+class="math inline">\(\lambda \in \mathop{\mathrm{Sp}}(f).\)</span>
+Montrer <span class="math display">\[\begin{aligned}
+    &amp; 1. \quad \dim
+\mathop{\mathrm{Ker}}(f-\lambda\mathop{\mathrm{Id}}) = \text{ ordre de
+multiplicité de $\lambda$} \\
+    &amp; 2. \quad E =
+\mathop{\mathrm{Ker}}(f-\lambda\mathop{\mathrm{Id}}) \oplus
+\mathop{\mathrm{Im}}(f-\lambda\mathop{\mathrm{Id}})\\
+    &amp; 3. \quad \lambda \text{ racine simple de $\mu_f.$}
+    \end{aligned}\]</span></p>
+<details><summary>Corrigé</summary>
+<p>On montre <span class="math inline">\((1. \Longrightarrow
+2.),\)</span> <span class="math inline">\((2. \Longrightarrow
+3.)\)</span> puis <span class="math inline">\((3. \Longrightarrow
+1.).\)</span></p>
+<ul>
+<li><p><span class="math inline">\((1. \Longrightarrow 2.).\)</span>
+Soit <span class="math inline">\(G\)</span> un supplémentaire de <span
+class="math inline">\(\mathop{\mathrm{Ker}}(f-\lambda
+\mathop{\mathrm{Id}})\)</span> dans <span
+class="math inline">\(E\)</span> et <span
+class="math inline">\(\mathscr{B}\)</span> une base adaptée à <span
+class="math inline">\(E = \mathop{\mathrm{Ker}}(f-\lambda
+\mathop{\mathrm{Id}}) \oplus G\)</span> (ie <span
+class="math inline">\(\mathscr{B}=
+(\mathscr{B}_\lambda,\mathscr{B}_G)\)</span> avec <span
+class="math inline">\(B_\lambda\)</span> base de <span
+class="math inline">\(\mathop{\mathrm{Ker}}(f-\lambda
+\mathop{\mathrm{Id}})\)</span> et <span
+class="math inline">\(\mathscr{B}_G\)</span> base de <span
+class="math inline">\(G\)</span>).</p>
+<p>Alors, en notant <span class="math inline">\(k\)</span> la dimension
+de <span class="math inline">\(\mathop{\mathrm{Ker}}(f-\lambda
+\mathop{\mathrm{Id}}),\)</span> <span
+class="math display">\[\mathscr{M}_{\mathscr{B}}(f) = \left(
+\begin{array}{c|c}
+        \lambda I_k &amp; D \\
+        \hline
+        0 &amp; C
+    \end{array}\right) \text{ avec }D \in
+\mathscr{M}_{k,n-k}(\mathbb{K}), C \in
+\mathscr{M}_{n-k,n-k}(\mathbb{K}).\]</span></p>
+<p>De plus, <span class="math inline">\(\chi_f = (X-\lambda)^k
+\chi_C\)</span> avec <span class="math inline">\(k\)</span> l’ordre de
+multiplicité de <span class="math inline">\(\lambda\)</span> donc <span
+class="math inline">\(\chi_C(\lambda) \neq 0\)</span> donc <span
+class="math inline">\(\lambda \notin \mathop{\mathrm{Sp}}(C)\)</span> et
+<span class="math inline">\(C-\lambda I_{n-k}\)</span> est inversible.
+On a aussi <span
+class="math display">\[\mathscr{M}_{\mathscr{B}}(f-\lambda
+\mathop{\mathrm{Id}}) = \left( \begin{array}{c|c}
+         0 &amp; D \\
+        \hline
+        0 &amp; C-\lambda I_{n-k}
+    \end{array}\right).\]</span> Montrons que <span
+class="math inline">\(\mathop{\mathrm{Ker}}(f-\lambda
+\mathop{\mathrm{Id}}) \cap \mathop{\mathrm{Im}}(f-\lambda
+\mathop{\mathrm{Id}}) = \left\{0\right\}\)</span> et on aura alors <span
+class="math inline">\(E =
+\mathop{\mathrm{Ker}}(f-\lambda\mathop{\mathrm{Id}}) \oplus
+\mathop{\mathrm{Im}}(f-\lambda\mathop{\mathrm{Id}})\)</span> car par
+théorème du rang, <span class="math inline">\(\dim
+\mathop{\mathrm{Ker}}(f-\lambda\mathop{\mathrm{Id}})+\dim\mathop{\mathrm{Im}}(f-\lambda\mathop{\mathrm{Id}})
+=n=\dim E.\)</span></p>
+<p>Soit <span class="math inline">\(y \in
+\mathop{\mathrm{Ker}}(f-\lambda \mathop{\mathrm{Id}}) \cap
+\mathop{\mathrm{Im}}(f-\lambda \mathop{\mathrm{Id}}),\)</span> il existe
+<span class="math inline">\(x \in E\)</span> tel que <span
+class="math inline">\(y = \left(f-\lambda \mathop{\mathrm{Id}}\right)(x)
+= f(x) - \lambda x.\)</span></p>
+<p>En notant <span class="math inline">\(X_\mathscr{B}=
+\left(\begin{array}{l}
+        u \\ \hline v
+    \end{array}\right)\)</span> les coordonnées de <span
+class="math inline">\(x\)</span> dans <span
+class="math inline">\(\mathscr{B}\)</span> tel que <span
+class="math inline">\(u \in \mathbb{K}^k\)</span> et <span
+class="math inline">\(v \in \mathbb{K}^{n-k}\)</span> alors les
+coordonnées <span class="math inline">\(Y_\mathscr{B}\)</span> de <span
+class="math inline">\(y\)</span> dans <span
+class="math inline">\(\mathscr{B}\)</span> s’écrivent <span
+class="math display">\[\begin{aligned}
+    Y_\mathscr{B}
+    &amp; = \mathscr{M}_{\mathscr{B}}(f-\lambda
+\mathop{\mathrm{Id}})X_\mathscr{B}= \left( \begin{array}{c|c}
+         0 &amp; D \\
+        \hline
+        0 &amp; C-\lambda I_{n-k}
+    \end{array}\right)X_\mathscr{B}\\
+    &amp; = \left( \begin{array}{c|c}
+         0 &amp; D \\
+        \hline
+        0 &amp; C-\lambda I_{n-k}
+    \end{array}\right)\left(\begin{array}{l}
+        u \\ \hline v
+    \end{array}\right) \\
+    &amp; = \left(\begin{array}{l}
+        Dv \\ \hline (C-\lambda I_{n-k})v
+    \end{array}\right).
+    \end{aligned}\]</span></p>
+<p>Or, <span class="math inline">\(y \in \mathop{\mathrm{Ker}}(f-\lambda
+\mathop{\mathrm{Id}})\)</span> donc <span
+class="math display">\[\begin{aligned}
+    \mathscr{M}_{\mathscr{B}}(f-\lambda
+\mathop{\mathrm{Id}})Y_\mathscr{B}= 0
+    &amp; \iff
+    \left( \begin{array}{c|c}
+         0 &amp; D \\
+        \hline
+        0 &amp; C-\lambda I_{n-k}
+    \end{array}\right)Y_\mathscr{B}= 0 \\
+    &amp; \iff \left( \begin{array}{c|c}
+         0 &amp; D \\
+        \hline
+        0 &amp; C-\lambda I_{n-k}
+    \end{array}\right)\left(\begin{array}{l}
+        Dv \\ \hline (C-\lambda I_{n-k})v
+    \end{array}\right) =0 \\
+    &amp;
+    \iff \left(\begin{array}{l}
+        D(C-\lambda I_{n-k})v \\ \hline (C-\lambda I_{n-k})^2v
+    \end{array}\right) = 0
+    \end{aligned}\]</span></p>
+<p>Or, <span class="math inline">\(C-\lambda I_{n-k}\)</span> est
+inversible donc <span class="math inline">\((C-\lambda I_{n-k})^2v
+\Longrightarrow v = 0 \Longrightarrow Y_\mathscr{B}=
+\left(\begin{array}{l}
+        Dv \\ \hline (C-\lambda I_{n-k})v
+    \end{array}\right) = 0 \Longrightarrow y = 0.\)</span></p>
+<p>Donc <span class="math inline">\(\mathop{\mathrm{Ker}}(f-\lambda
+\mathop{\mathrm{Id}}) \cap \mathop{\mathrm{Im}}(f-\lambda
+\mathop{\mathrm{Id}}) = \left\{0\right\}\)</span> puis <span
+class="math inline">\(E =
+\mathop{\mathrm{Ker}}(f-\lambda\mathop{\mathrm{Id}}) \oplus
+\mathop{\mathrm{Im}}(f-\lambda\mathop{\mathrm{Id}}).\)</span></p></li>
+<li><p><span class="math inline">\((2. \Longrightarrow 3.).\)</span>
+<span class="math inline">\(\mathop{\mathrm{Im}}(f-\lambda
+\mathop{\mathrm{Id}})\)</span> est stable par <span
+class="math inline">\(f\)</span> (car <span
+class="math inline">\(f\)</span> et <span
+class="math inline">\(f-\lambda\mathop{\mathrm{Id}}\)</span> commutent,
+voir le rappel <a href="#rappel:commute_donc_Ker_Stable"
+data-reference-type="ref"
+data-reference="rappel:commute_donc_Ker_Stable">[rappel:commute_donc_Ker_Stable]</a>)
+donc dans une base <span
+class="math inline">\(\mathscr{B}=(\mathscr{B}_1,\mathscr{B}_2)\)</span>
+adaptée à <span class="math inline">\(E =
+\mathop{\mathrm{Ker}}(f-\lambda\mathop{\mathrm{Id}}) \oplus
+\mathop{\mathrm{Im}}(f-\lambda\mathop{\mathrm{Id}})\)</span> avec <span
+class="math inline">\(\mathscr{B}_1\)</span> base de <span
+class="math inline">\(\mathop{\mathrm{Ker}}(f-\lambda\mathop{\mathrm{Id}})\)</span>
+et <span class="math inline">\(\mathscr{B}_2\)</span> base de <span
+class="math inline">\(\mathop{\mathrm{Im}}(f-\lambda\mathop{\mathrm{Id}})\)</span>
+alors en notant <span class="math inline">\(k = \dim
+\mathop{\mathrm{Ker}}(f-\lambda\mathop{\mathrm{Id}}),\)</span> <span
+class="math display">\[\mathscr{M}_{\mathscr{B}}(f) = \left(
+\begin{array}{c|c}
+        \lambda I_k &amp; 0 \\
+        \hline
+        0 &amp; C
+    \end{array}\right) \text{ avec }C \in
+\mathscr{M}_{n-k,n-k}(\mathbb{K}).\]</span> On a donc pour <span
+class="math inline">\(P \in \mathbb{K}[X],\)</span> <span
+class="math display">\[\begin{aligned}
+    P(f) = 0
+    &amp; \iff P(\mathscr{M}_{\mathscr{B}}(f)) = 0 \\
+    &amp; \iff \left\{\begin{array}{ll}
+        &amp; P(\lambda)I_k = 0 \\
+        \text{ et }&amp; P(C) = 0
+    \end{array} \right. \\
+    &amp; \iff \left\{\begin{array}{ll}
+        &amp; P(\lambda) = 0 \\
+        \text{ et }&amp; P(C) = 0
+    \end{array} \right. \\
+    &amp; \iff \mathrm{ppcm}\left(X-\lambda,\mu_C\right)|P \\
+        \end{aligned}\]</span> donc <span class="math inline">\(\mu_f =
+\mathrm{ppcm}\left(X-\lambda,\mu_C\right).\)</span></p>
+<p>Or, en notant <span class="math inline">\(\begin{array}{lllll}
+g &amp; : &amp; \mathop{\mathrm{Im}}(f-\lambda \mathop{\mathrm{Id}})
+&amp; \to &amp; \mathop{\mathrm{Im}}(f-\lambda \mathop{\mathrm{Id}}) \\
+   &amp;   &amp; x &amp; \mapsto &amp; f(x)
+\end{array}\)</span> l’endomorphisme induit par <span
+class="math inline">\(f\)</span> sur <span
+class="math inline">\(\mathop{\mathrm{Im}}(f-\lambda
+\mathop{\mathrm{Id}}),\)</span> <span
+class="math display">\[\mathscr{M}_{\mathscr{B}_2}(g) = C.\]</span> De
+plus, <span class="math inline">\(E =
+\mathop{\mathrm{Ker}}(f-\lambda\mathop{\mathrm{Id}}) \oplus
+\mathop{\mathrm{Im}}(f-\lambda\mathop{\mathrm{Id}})\)</span> donne <span
+class="math inline">\(\mathop{\mathrm{Ker}}(f-\lambda\mathop{\mathrm{Id}})
+\cap  \mathop{\mathrm{Im}}(f-\lambda\mathop{\mathrm{Id}}) =
+\left\{0\right\}\)</span> donc <span
+class="math inline">\(\lambda\)</span> n’est pas valeur propre de <span
+class="math inline">\(g.\)</span></p>
+<p>On en déduit <span class="math inline">\(\mu_C(\lambda) \neq
+0\)</span> puis <span class="math inline">\(\mu_f =
+\mathrm{ppcm}\left(X-\lambda,\mu_C\right) = (X-\lambda)\mu_C\)</span>
+avec <span class="math inline">\(\mu_C(\lambda) \neq 0\)</span> donc
+<span class="math inline">\(\lambda\)</span> est racine simple de <span
+class="math inline">\(\mu_f.\)</span></p></li>
+<li><p><span class="math inline">\((3. \Longrightarrow 1.).\)</span> On
+a donc <span class="math inline">\(\mu_f = (X-\lambda)Q\)</span> avec
+<span class="math inline">\(Q(\lambda) \neq 0.\)</span></p>
+<p>Cela donne <span class="math inline">\(Q \wedge X-\lambda =
+1\)</span> et par lemme des noyaux, <span class="math inline">\(E =
+\mathop{\mathrm{Ker}}(f-\lambda \mathop{\mathrm{Id}}) \oplus
+\mathop{\mathrm{Ker}}Q(f).\)</span> Considérons une base <span
+class="math inline">\(\mathscr{B}=(\mathscr{B}_\lambda,\mathscr{B}_Q)\)</span>
+adaptée à <span class="math inline">\(E =
+\mathop{\mathrm{Ker}}(f-\lambda \mathop{\mathrm{Id}}) \oplus
+\mathop{\mathrm{Ker}}Q(f)\)</span> avec <span
+class="math inline">\(\mathscr{B}_\lambda\)</span> base de <span
+class="math inline">\(\mathop{\mathrm{Ker}}(f-\lambda\mathop{\mathrm{Id}})\)</span>
+et <span class="math inline">\(\mathscr{B}_Q\)</span> base de <span
+class="math inline">\(\mathop{\mathrm{Ker}}Q(f)\)</span> alors en notant
+<span class="math inline">\(k = \dim
+\mathop{\mathrm{Ker}}(f-\lambda\mathop{\mathrm{Id}}),\)</span> <span
+class="math display">\[\mathscr{M}_{\mathscr{B}}(f) = \left(
+\begin{array}{c|c}
+        \lambda I_k &amp; 0 \\
+        \hline
+        0 &amp; C
+    \end{array}\right) \text{ avec }C \in
+\mathscr{M}_{n-k,n-k}(\mathbb{K}).\]</span> car <span
+class="math inline">\(\mathop{\mathrm{Ker}}Q(f)\)</span> est stable par
+<span class="math inline">\(f\)</span> (<span
+class="math inline">\(Q(f)\)</span> et <span
+class="math inline">\(f\)</span> commutent, voir le rappel <a
+href="#rappel:commute_donc_Ker_Stable" data-reference-type="ref"
+data-reference="rappel:commute_donc_Ker_Stable">[rappel:commute_donc_Ker_Stable]</a>).
+On a donc <span class="math inline">\(\chi_f = (X-\lambda)^k
+\chi_C\)</span> et pour conclure il resterait à montrer que <span
+class="math inline">\(\chi_C(\lambda) \neq 0.\)</span></p>
+<p>Or, en notant <span class="math inline">\(\begin{array}{lllll}
+g &amp; : &amp; \mathop{\mathrm{Ker}}Q(f) &amp; \to &amp;
+\mathop{\mathrm{Ker}}Q(f) \\
+   &amp;   &amp; x &amp; \mapsto &amp; f(x)
+\end{array}\)</span> l’endomorphisme induit par <span
+class="math inline">\(f\)</span> sur <span
+class="math inline">\(\mathop{\mathrm{Ker}}Q(f),\)</span> <span
+class="math display">\[\mathscr{M}_{\mathscr{B}_Q}(g) = C.\]</span> De
+plus, <span class="math inline">\(Q(g) = 0\)</span> et <span
+class="math inline">\(Q(\lambda) \neq 0\)</span> donc <span
+class="math inline">\(\lambda \notin
+\mathop{\mathrm{Sp}}(g).\)</span></p>
+<p>Cela donne <span class="math inline">\(\chi_g(\lambda) \neq
+0.\)</span> Or, <span class="math inline">\(\chi_g = \chi_C\)</span>
+donc <span class="math inline">\(\chi_f = (X-\lambda)^k \chi_C\)</span>
+avec <span class="math inline">\(\chi_C(\lambda) \neq 0\)</span> et
+<span class="math inline">\(k = \dim \mathop{\mathrm{Ker}}(f-\lambda
+\mathop{\mathrm{Id}}).\)</span></p></li>
+</ul>
+</details>
+</div>
+<div class="wexoc">
+<p><span id="exoc:endo_cyclique" label="exoc:endo_cyclique"></span>
+Soient <span class="math inline">\(E\)</span> un <span
+class="math inline">\(\mathbb{K}\)</span>-espace vectoriel de dimension
+<span class="math inline">\(n \in \mathbb{N}\)</span> et <span
+class="math inline">\(f \in \mathscr{L}(E).\)</span></p>
+<p>On suppose qu’il existe <span class="math inline">\(u \in E\)</span>
+tel que <span
+class="math inline">\(\mathscr{B}=(u,f(u)\ldots,f^{n-1}(u))\)</span> est
+une base de <span class="math inline">\(E\)</span> (on dit alors que
+<span class="math inline">\(f\)</span> est cyclique).</p>
+<ol>
+<li><p>Soit <span class="math inline">\(g \in \mathscr{L}(E)\)</span>
+nilpotent d’ordre <span class="math inline">\(n.\)</span> Montrer que
+<span class="math inline">\(g\)</span> est cyclique et que <span
+class="math inline">\(\mu_g = \chi_g = X^n.\)</span></p></li>
+<li><p>Montrer qu’il existe <span
+class="math inline">\(\alpha_0,\ldots,\alpha_{n-1} \in
+\mathbb{K}\)</span> tels que <span
+class="math display">\[\mathscr{M}_{\mathscr{B}}(f) = \begin{pmatrix}
+0 &amp; 0 &amp; \cdots &amp; 0 &amp; \alpha_0\\
+1 &amp; 0 &amp; \cdots &amp; 0 &amp; \alpha_1\\
+0 &amp; 1 &amp; \ddots &amp; \vdots &amp; \alpha_2\\
+\vdots &amp; \ddots &amp; \ddots &amp; 0 &amp; \vdots\\
+0 &amp; \cdots &amp; 0 &amp; 1 &amp; \alpha_{n-1}
+\end{pmatrix}\]</span></p></li>
+<li><p>Montrer que <span class="math inline">\(\chi_f = \mu_f = X^n -
+\sum_{j=0}^{n-1}\alpha_j X^j.\)</span></p></li>
+</ol>
+<details><summary>Corrigé</summary>
+<ol>
+<li><p>Montrons qu’avec <span class="math inline">\(u \in E \setminus
+\mathop{\mathrm{Ker}}g^{n-1},\)</span> <span
+class="math inline">\(\mathscr{B}=(u,g(u)\ldots,g^{n-1}(u))\)</span> est
+une base de <span class="math inline">\(E.\)</span> D’abord, <span
+class="math inline">\(u\)</span> existe car <span
+class="math inline">\(u^{n-1} \neq 0\)</span> donc <span
+class="math inline">\(E \neq \mathop{\mathrm{Ker}}g^{n-1}.\)</span>
+Ensuite, soient <span
+class="math inline">\(\lambda_0,\ldots,\lambda_{n-1} \in
+\mathbb{K}\)</span> tels que <span
+class="math display">\[\sum_{k=0}^{n-1} \lambda_{k}g^{k}(u) = 0\]</span>
+alors</p>
+<ul>
+<li><p>En composant par <span class="math inline">\(g^{n-1},\)</span>
+<span class="math display">\[\begin{aligned}
+        0 &amp; = g^{n-1}(0) \\
+        &amp; =
+g^{n-1}\left(\sum_{k=0}^{n-1} \lambda_{k}g^{k}(u)\right)\\
+        &amp;  = \sum_{k=0}^{n-1} \lambda_{k}g^{k+n-1}(u) \\
+        &amp; = \lambda_0 g^{n-1}(u) +
+\sum_{k=1}^{n-1} \lambda_{k}\underbrace{g^{\underbrace{k+n-1}_{\geq
+n}}(u)}_{=0}\\
+        &amp;  = \lambda_0\underbrace{g^{n-1}(u)}_{\neq 0}  
+        \end{aligned}\]</span> donc <span
+class="math inline">\(\lambda_0 = 0.\)</span></p></li>
+<li><p>Ce qui précède donne <span
+class="math inline">\(\sum_{k=1}^{n-1} \lambda_{k}g^{k}(u) = 0\)</span>
+et en composant par <span class="math inline">\(g^{n-2},\)</span> <span
+class="math display">\[\begin{aligned}
+        0 &amp; = g^{n-2}(0) \\
+        &amp; =
+g^{n-2}\left(\sum_{k=1}^{n-1} \lambda_{k}g^{k}(u)\right)\\
+        &amp;  = \sum_{k=1}^{n-1} \lambda_{k}g^{k+n-2}(u) \\
+        &amp; = \lambda_1 g^{n-1}(u) +
+\sum_{k=2}^{n-1} \lambda_{k}\underbrace{g^{\underbrace{k+n-2}_{\geq
+n}}(u)}_{=0}\\
+        &amp;  = \lambda_1\underbrace{g^{n-1}(u)}_{\neq 0}  
+        \end{aligned}\]</span> donc <span
+class="math inline">\(\lambda_1 = 0.\)</span></p></li>
+<li><p><span class="math inline">\(\vdots\)</span></p></li>
+</ul>
+<p>On obtient ainsi <span class="math inline">\(\lambda_0 = \ldots =
+\lambda_{n-1} = 0\)</span> donc <span
+class="math inline">\(\mathscr{B}=(u,g(u)\ldots,g^{n-1}(u))\)</span> est
+libre donc une base de <span class="math inline">\(E.\)</span></p>
+<ul>
+<li><p>Comme montré dans l’exemple <a href="#ex:nilpotent"
+data-reference-type="ref"
+data-reference="ex:nilpotent">[ex:nilpotent]</a>, <span
+class="math inline">\(\mu_g = X^n\)</span> car <span
+class="math inline">\(n\)</span> est l’indice de nilpotence de <span
+class="math inline">\(g.\)</span></p></li>
+<li><p>D’autre part, dans la base <span
+class="math inline">\(\mathscr{B}= (u,g(u)\ldots,g^{n-1}(u)),\)</span>
+on a <span class="math display">\[\mathscr{M}_{\mathscr{B}}(g) =
+\begin{array}{ccccc|c}
+{g(u)} &amp;
+    {g(g(u))} &amp;
+    \ldots &amp; {g(g^{n-2}(u))} &amp;
+    {g(g^{n-1}(u))}   \\
+    = &amp; =&amp; \ldots &amp; =&amp; = &amp;\\
+     {g(u)} &amp;
+    {g^2(u)} &amp;
+    \ldots &amp; {g^{n-1}(u)} &amp;
+    {0}&amp; \\
+    \hline
+    0 &amp; 0 &amp; \cdots &amp; 0 &amp; 0 &amp; u\\
+1 &amp; 0 &amp; \cdots &amp; 0 &amp; 0  &amp; g(u)\\
+0 &amp; 1 &amp; \ddots &amp; \vdots &amp; 0  &amp; g^2(u) \\
+\vdots &amp; \ddots &amp; \ddots &amp; 0 &amp; \vdots &amp; \vdots\\
+0 &amp; \cdots &amp; 0 &amp; 1 &amp; 0 &amp; g^{n-1(u)}
+\end{array}.\]</span> donc <span class="math display">\[\chi_g =
+\begin{vmatrix}
+    X &amp; 0 &amp; \cdots &amp; 0 &amp; 0 \\
+-1 &amp; X &amp; \cdots &amp; 0 &amp; 0 \\
+0 &amp; -1 &amp; \ddots &amp; \vdots &amp; 0 \\
+\vdots &amp; \ddots &amp; \ddots &amp; X &amp; \vdots \\
+0 &amp; \cdots &amp; 0 &amp; -1 &amp; X
+\end{vmatrix} = X^n.\]</span></p></li>
+</ul></li>
+<li><p><span
+class="math inline">\(\mathscr{B}=(u,f(u)\ldots,f^{n-1}(u))\)</span> est
+une base de <span class="math inline">\(E\)</span> donc il existe <span
+class="math inline">\(\alpha_0,\ldots,\alpha_{n-1} \in
+\mathbb{K}\)</span> tels que <span class="math inline">\(f^{n}(u) =
+\sum_{j=0}^{n-1}\alpha_j f^j(u).\)</span> On en déduit alors <span
+class="math display">\[\mathscr{M}_{\mathscr{B}}(f) =
+\begin{array}{ccccc|c}
+{f(u)} &amp;
+    {f(f(u))} &amp;
+    \ldots &amp; {f(f^{n-2}(u))} &amp;
+    {f(f^{n-1}(u))}   \\
+    = &amp; =&amp; \ldots &amp; =&amp; = &amp;\\
+     {f(u)} &amp;
+    {f^2(u)} &amp;
+    \ldots &amp; {f^{n-1}(u)} &amp;
+    {f^n(u)}&amp; \\
+    \hline
+    0 &amp; 0 &amp; \cdots &amp; 0 &amp; \alpha_0 &amp; u\\
+1 &amp; 0 &amp; \cdots &amp; 0 &amp; \alpha_1 &amp; f(u)\\
+0 &amp; 1 &amp; \ddots &amp; \vdots &amp; \alpha_2 &amp; f^2(u) \\
+\vdots &amp; \ddots &amp; \ddots &amp; 0 &amp; \vdots &amp; \vdots\\
+0 &amp; \cdots &amp; 0 &amp; 1 &amp; \alpha_{n-1} &amp; f^{n-1(u)}
+\end{array}.\]</span></p></li>
+<li><p>On note <span class="math inline">\(P =  X^n -
+\sum_{j=0}^{n-1}\alpha_j X^j.\)</span></p>
+<ul>
+<li><p>D’abord, montrons <span class="math inline">\(\mu_f =
+P.\)</span></p>
+<p>Soit <span class="math inline">\(0 \leq k \leq n-1,\)</span> <span
+class="math inline">\(P(f)(f^k(u)) =  f^{n+k}(u) -
+\sum_{j=0}^{n-1}\alpha_j f^{j+k}(u) = f^{k}\left(f^{n}(u) -
+\sum_{j=0}^{n-1}\alpha_j f^{j}(u)\right) = 0\)</span> car <span
+class="math inline">\(f^{n}(u) = \sum_{j=0}^{n-1}\alpha_j
+f^j(u).\)</span></p>
+<p>On en déduit que <span class="math inline">\(P(f) = 0\)</span> pour
+tout élément de <span class="math inline">\(\mathscr{B}\)</span> donc
+<span class="math inline">\(P(f) = 0\)</span> puis <span
+class="math inline">\(\mu_f |P\)</span> et <span
+class="math inline">\(\deg(\mu_f) \leq \deg(P) = n.\)</span></p>
+<p>D’autre part, en notant <span class="math inline">\(d = \deg
+\mu_f,\)</span> <span
+class="math inline">\((\mathop{\mathrm{Id}},\ldots,f^{d})\)</span> est
+liée car en notant <span class="math inline">\(\mu_f = \sum_{k=0}^d
+\lambda_k X^k,\)</span> on a <span
+class="math inline">\(\lambda_0,\ldots,\lambda_d\)</span> non tous nuls
+et <span class="math inline">\(\mu_f(f) =  \sum_{k=0}^d \lambda_k f^k =
+0.\)</span></p>
+<p>Or, <span
+class="math inline">\((\mathop{\mathrm{Id}},\ldots,f^{n-1})\)</span> est
+libre car soient <span class="math inline">\(\mu_0,\ldots,\mu_{n-1} \in
+\mathbb{K}\)</span> tels que <span
+class="math inline">\(\sum_{k=0}^{n-1} \mu_k f^k = 0\)</span> alors en
+évaluant en <span class="math inline">\(u,\)</span> <span
+class="math inline">\(\sum_{k=0}^{n-1} \mu_k f^k(u) = 0\)</span> donc
+<span class="math inline">\(\mu_0 =\ldots=\mu_{n-1}=0\)</span> car <span
+class="math inline">\(\mathscr{B}=(u,f(u)\ldots,f^{n-1}(u))\)</span> est
+une base de <span class="math inline">\(E.\)</span></p>
+<p>On a donc <span class="math inline">\(n \leq \deg(\mu_f) \leq
+n\)</span> donc <span class="math inline">\(\deg(\mu_f) = n\)</span>
+avec <span class="math inline">\(\mu_f |P\)</span> où <span
+class="math inline">\(P\)</span> de degré <span
+class="math inline">\(n.\)</span></p>
+<p>En ajoutant que <span class="math inline">\(\mu_f\)</span> et <span
+class="math inline">\(P\)</span> sont unitaires, on en déduit <span
+class="math inline">\(\mu_f = P.\)</span></p></li>
+<li><p>Montrons maintenant <span class="math inline">\(\chi_f =
+P.\)</span> <span class="math display">\[\begin{aligned}
+    \chi_f
+    = &amp; \begin{vmatrix}
+X &amp;0  &amp; 0&amp; \cdots &amp; 0 &amp; - \alpha_0\\
+-1 &amp; X&amp; 0  &amp; \cdots &amp; 0 &amp; -\alpha_1\\
+0 &amp; -1&amp; X  &amp; \ddots &amp; \vdots &amp; -\alpha_2\\
+\vdots &amp; \ddots &amp; \ddots  &amp; \ddots &amp; 0 &amp; \vdots\\
+\vdots &amp; \ddots &amp; \ddots  &amp; \ddots &amp; X &amp;
+-\alpha_{n-2}\\
+0 &amp; \cdots &amp; \cdots  &amp; 0 &amp; -1 &amp; X-\alpha_{n-1}
+\end{vmatrix} \\
+\overset{L_1+XL_2}{=}  
+&amp; \begin{vmatrix}
+0 &amp; X^2 &amp; 0&amp; \cdots &amp; 0 &amp; -\sum_{j=0}^1 \alpha_j
+X^j\\
+-1 &amp; X&amp; 0  &amp; \cdots &amp; 0 &amp; -\alpha_1\\
+0 &amp; -1&amp; X  &amp; \ddots &amp; \vdots &amp; -\alpha_2\\
+\vdots &amp; \ddots &amp; \ddots  &amp; \ddots &amp; 0 &amp; \vdots\\
+\vdots &amp; \ddots &amp; \ddots  &amp; \ddots &amp; X &amp;
+-\alpha_{n-2}\\
+0 &amp; \cdots &amp; \cdots  &amp; 0 &amp; -1 &amp; X-\alpha_{n-1}
+\end{vmatrix} \\
+\overset{L_1+X^2L_3}{=} &amp; \begin{vmatrix}
+0 &amp; 0 &amp; X^3&amp; \cdots &amp; 0 &amp; -\sum_{j=0}^2 \alpha_j
+X^j\\
+-1 &amp; X&amp; 0  &amp; \cdots &amp; 0 &amp; -\alpha_1\\
+0 &amp; -1&amp; X  &amp; \ddots &amp; \vdots &amp; -\alpha_2\\
+\vdots &amp; \ddots &amp; \ddots  &amp; \ddots &amp; 0 &amp; \vdots\\
+\vdots &amp; \ddots &amp; \ddots  &amp; \ddots &amp; X &amp;
+-\alpha_{n-2}\\
+0 &amp; \cdots &amp; \cdots  &amp; 0 &amp; -1 &amp; X-\alpha_{n-1}
+\end{vmatrix} \\
+\vdots &amp;\vdots  \\
+\overset{L_1+X^{n-2}L_{n-1}}{=} &amp; \begin{vmatrix}
+0 &amp; 0 &amp; 0&amp; \cdots &amp;  X^{n-1} &amp; -\sum_{j=0}^{n-2}
+\alpha_j X^j\\
+-1 &amp; X&amp; 0  &amp; \cdots &amp; 0 &amp; -\alpha_1\\
+0 &amp; -1&amp; X  &amp; \ddots &amp; \vdots &amp; -\alpha_2\\
+\vdots &amp; \ddots &amp; \ddots  &amp; \ddots &amp; 0 &amp; \vdots\\
+\vdots &amp; \ddots &amp; \ddots  &amp; \ddots &amp; X &amp;
+-\alpha_{n-2}\\
+0 &amp; \cdots &amp; \cdots  &amp; 0 &amp; -1 &amp; X-\alpha_{n-1}
+\end{vmatrix} \\
+\overset{L_1+X^{n-1}L_{n}}{=}
+&amp; \begin{vmatrix}
+0 &amp; 0 &amp; 0&amp; \cdots &amp;  0 &amp; X^n-\sum_{j=0}^{n-1}
+\alpha_j X^j\\
+-1 &amp; X&amp; 0  &amp; \cdots &amp; 0 &amp; -\alpha_1\\
+0 &amp; -1&amp; X  &amp; \ddots &amp; \vdots &amp; -\alpha_2\\
+\vdots &amp; \ddots &amp; \ddots  &amp; \ddots &amp; 0 &amp; \vdots\\
+\vdots &amp; \ddots &amp; \ddots  &amp; \ddots &amp; X &amp;
+-\alpha_{n-2}\\
+0 &amp; \cdots &amp; \cdots  &amp; 0 &amp; -1 &amp; X-\alpha_{n-1}
+\end{vmatrix} \\
+= &amp; \begin{vmatrix}
+0 &amp; 0 &amp; 0&amp; \cdots &amp;  0 &amp; P\\
+-1 &amp; X&amp; 0  &amp; \cdots &amp; 0 &amp; -\alpha_1\\
+0 &amp; -1&amp; X  &amp; \ddots &amp; \vdots &amp; -\alpha_2\\
+\vdots &amp; \ddots &amp; \ddots  &amp; \ddots &amp; 0 &amp; \vdots\\
+\vdots &amp; \ddots &amp; \ddots  &amp; \ddots &amp; X &amp;
+-\alpha_{n-2}\\
+0 &amp; \cdots &amp; \cdots  &amp; 0 &amp; -1 &amp; X-\alpha_{n-1}
+\end{vmatrix} \\\\
+\end{aligned}\]</span> et en développant par rapport à la première
+ligne, on a donc <span class="math display">\[\chi_f =
+(-1)^{n+1}P\begin{vmatrix}
+-1 &amp; X &amp; \cdots &amp; 0 \\
+0 &amp; -1 &amp; \ddots &amp; \vdots &amp; \\
+\vdots &amp; \ddots &amp; \ddots &amp; X \\
+0 &amp; \cdots &amp; 0 &amp; -1 &amp;
+\end{vmatrix} = (-1)^{n+1}P(-1)^{n-1} = (-1)^{2n}P = P. \\
+\]</span></p></li>
+</ul></li>
+</ol>
+</details>
+<div class="wrem">
+<p>Cela donne que pour tout <span class="math inline">\(P \in
+\mathbb{K}[X]\)</span> unitaire tel que <span class="math inline">\(P =
+X^n+\sum_{k=0}^{n-1} a_k X^k\)</span> avec <span
+class="math inline">\(a_1,\ldots,a_{n-1} \in \mathbb{K},\)</span> il
+existe <span class="math inline">\(A \in
+\mathscr{M}_{n}(\mathbb{K})\)</span> telle que <span
+class="math inline">\(\chi_A = \mu_A = P,\)</span> en considérant <span
+class="math display">\[A = \begin{pmatrix}
+0 &amp; 0 &amp; \cdots &amp; 0 &amp; -a_0\\
+1 &amp; 0 &amp; \cdots &amp; 0 &amp; -a_1\\
+0 &amp; 1 &amp; \ddots &amp; \vdots &amp; -a_2\\
+\vdots &amp; \ddots &amp; \ddots &amp; 0 &amp; \vdots\\
+0 &amp; \cdots &amp; 0 &amp; 1 &amp; -a_{n-1}
+\end{pmatrix}
+        .\]</span></p>
+</div>
+</div>
+<div class="wexoc">
+<p>Soient <span class="math inline">\(E\)</span> un <span
+class="math inline">\(\mathbb{R}\)</span>-espace vectoriel de dimension
+<span class="math inline">\(4\)</span> et <span
+class="math inline">\(\mathscr{B}= (e_1,e_2,e_3,e_4)\)</span> une base
+de <span class="math inline">\(E.\)</span> Soit <span
+class="math inline">\(f \in \mathscr{L}(E)\)</span> tel que <span
+class="math inline">\(\mathscr{M}_{\mathscr{B}}(f) = \begin{pmatrix}
+        1 &amp; \alpha &amp; \beta &amp; \delta \\
+        0 &amp; 1 &amp; \gamma &amp; \lambda \\
+        0 &amp; 0 &amp; 2 &amp; \mu \\
+        0 &amp; 0 &amp; 0 &amp; 2
+    \end{pmatrix}\)</span> avec <span
+class="math inline">\(\alpha,\beta,\delta,\gamma, \lambda,\mu \in
+\mathbb{K}.\)</span></p>
+<p>Déterminer si <span class="math inline">\(f\)</span> est
+diagonalisable en fonction des valeurs de <span
+class="math inline">\(\alpha,\beta,\delta,\gamma,
+\lambda,\mu.\)</span></p>
+<details><summary>Corrigé</summary>
+<p>On va utiliser la proposition <a
+href="#prop:critere_diago_somme_directe_noyaux"
+data-reference-type="ref"
+data-reference="prop:critere_diago_somme_directe_noyaux">[prop:critere_diago_somme_directe_noyaux]</a>.</p>
+<p>D’abord, <span class="math inline">\(\chi_f = (X-1)^2(X-2)^2\)</span>
+donc <span class="math inline">\(\mathop{\mathrm{Sp}}(f) =
+\left\{1,2\right\}.\)</span> Déterminons alors pour quels <span
+class="math inline">\(\alpha,\beta,\delta,\gamma, \lambda,\mu\)</span>
+on a <span class="math inline">\(\dim
+\mathop{\mathrm{Ker}}(f-\mathop{\mathrm{Id}}) + \dim
+\mathop{\mathrm{Ker}}(f-2\mathop{\mathrm{Id}}) = \dim E =
+4.\)</span></p>
+<p>On sait que <span class="math inline">\(\dim
+\mathop{\mathrm{Ker}}(f-\mathop{\mathrm{Id}}) \leq \text{ multiplicité
+de $1$} = 2\)</span> et <span class="math inline">\(\dim
+\mathop{\mathrm{Ker}}(f-2\mathop{\mathrm{Id}}) \leq \text{ multiplicité
+de $2$} = 2\)</span> donc <span class="math inline">\(\dim
+\mathop{\mathrm{Ker}}(f-\mathop{\mathrm{Id}}) + \dim
+\mathop{\mathrm{Ker}}(f-2\mathop{\mathrm{Id}}) = 4 \iff
+\left\{\begin{array}{ll}
+            \dim \mathop{\mathrm{Ker}}(f-\mathop{\mathrm{Id}})&amp;=2 \\
+            \dim \mathop{\mathrm{Ker}}(f-2\mathop{\mathrm{Id}}) &amp;=2
+        \end{array}\right..\)</span></p>
+<ul>
+<li><p><u>Détermination de <span class="math inline">\(\dim
+\mathop{\mathrm{Ker}}(f-\mathop{\mathrm{Id}}).\)</span></u> <span
+class="math display">\[\mathscr{M}_{\mathscr{B}}(f-\mathop{\mathrm{Id}})
+=\mathscr{M}_{\mathscr{B}}(f)-I_2  = \begin{pmatrix}
+        0 &amp; \alpha &amp; \beta &amp; \delta \\
+        0 &amp; 0 &amp; \gamma &amp; \lambda \\
+        0 &amp; 0 &amp; 1 &amp; \mu \\
+        0 &amp; 0 &amp; 0 &amp; 1
+    \end{pmatrix}.\]</span></p>
+<p>On a clairement les deux dernières colonnes de la matrice qui sont
+linéairement indépendantes et donc <span
+class="math inline">\(\mathop{\mathrm{rg}}\left(f-\mathop{\mathrm{Id}}\right)
+= \left\{\begin{array}{ll}
+            2&amp; \mbox{ si $\alpha = 0$} \\
+            3 &amp; \mbox{ si $\alpha \neq 0$}
+        \end{array}\right.\)</span> donc par théorème du rang, <span
+class="math inline">\(\dim
+\mathop{\mathrm{Ker}}(f-\mathop{\mathrm{Id}})= \left\{\begin{array}{ll}
+            2&amp; \mbox{ si $\alpha = 0$} \\
+            1 &amp; \mbox{ si $\alpha \neq 0$}
+        \end{array}\right..\)</span></p></li>
+<li><p><u>Détermination de <span class="math inline">\(\dim
+\mathop{\mathrm{Ker}}(f-2\mathop{\mathrm{Id}}).\)</span></u> <span
+class="math display">\[\mathscr{M}_{\mathscr{B}}(f-\mathop{\mathrm{Id}})
+=\mathscr{M}_{\mathscr{B}}(f)-I_2  = \begin{pmatrix}
+        -1 &amp; \alpha &amp; \beta &amp; \delta \\
+        0 &amp; -1 &amp; \gamma &amp; \lambda \\
+        0 &amp; 0 &amp; 0 &amp; \mu \\
+        0 &amp; 0 &amp; 0 &amp; 0
+    \end{pmatrix}.\]</span></p>
+<p>On a clairement les deux premières colonnes de la matrice qui sont
+linéairement indépendantes. et donc <span
+class="math inline">\(\mathop{\mathrm{rg}}\left(f-2\mathop{\mathrm{Id}}\right)
+= \left\{\begin{array}{ll}
+            2&amp; \mbox{ si $\mu = 0$} \\
+            3 &amp; \mbox{ si $\mu \neq 0$}
+        \end{array}\right.\)</span> donc par théorème du rang, <span
+class="math inline">\(\dim
+\mathop{\mathrm{Ker}}(f-2\mathop{\mathrm{Id}})= \left\{\begin{array}{ll}
+            2&amp; \mbox{ si $\mu= 0$} \\
+            1 &amp; \mbox{ si $\mu \neq 0$}
+        \end{array}\right..\)</span></p></li>
+</ul>
+<p>On en déduit donc <span class="math display">\[f \text{ est
+diagonalisable } \iff \alpha = 0 \text{ et }\mu = 0.\]</span></p>
+</details>
+</div>
+<div class="wexoc">
+<p>Soit <span class="math inline">\(G\)</span> un sous-groupe fini de
+<span class="math inline">\(GL_n(\mathbb{C})\)</span> de cardinal <span
+class="math inline">\(k\)</span>, montrer que tout élément de <span
+class="math inline">\(G\)</span> est diagonalisable de spectre inclus
+dans <span class="math inline">\(\mathbb{U}_k = \left\{\text{ racines
+$k$-ièmes de l&#39;unité}\right\}.\)</span></p>
+<details><summary>Corrigé</summary>
+<p>Par théorème de Lagrange, soit <span class="math inline">\(g \in G,
+g^k = \mathop{\mathrm{Id}}\)</span> donc <span
+class="math inline">\(X^k-1\)</span> annule <span
+class="math inline">\(g\)</span>.</p>
+<p>Or, <span class="math inline">\(X^k-1\)</span> est scindé dans <span
+class="math inline">\(\mathbb{C}[X]\)</span> donc <span
+class="math inline">\(g\)</span> est diagonalisable (par la
+proposition <a href="#prop:critere_diago_trigo_polynome_minimal"
+data-reference-type="ref"
+data-reference="prop:critere_diago_trigo_polynome_minimal">[prop:critere_diago_trigo_polynome_minimal]</a>)
+et <span class="math inline">\(\mathop{\mathrm{Sp}}(g) \subset
+\left\{\text{ racines de $X^k-1$}\right\} =  \left\{\text{ racines
+$k$-ièmes de l&#39;unité}\right\}\)</span> (par la proposition <a
+href="#prop:vp_polynome_annulateur" data-reference-type="ref"
+data-reference="prop:vp_polynome_annulateur">[prop:vp_polynome_annulateur]</a>).</p>
+</details>
+</div>
+<div class="wexoc">
+<p>Soit <span class="math inline">\(A = \begin{pmatrix}
+a &amp; b &amp; b &amp; \cdots &amp; b \\
+b &amp; a &amp; b &amp; \cdots &amp; b \\
+b &amp; b &amp; a &amp; \cdots &amp; b \\
+\vdots &amp; \vdots &amp; \vdots &amp; \ddots &amp; \vdots \\
+b &amp; b &amp; b &amp; \cdots &amp; a
+\end{pmatrix} \in \mathscr{M}_{n}(\mathbb{K})\)</span> avec <span
+class="math inline">\(b \neq 0.\)</span> Etudier la diagonalisabilité de
+<span class="math inline">\(A.\)</span></p>
+<details><summary>Corrigé</summary>
+<p><span class="math inline">\(A-(a-b)I_n = \begin{pmatrix}
+b &amp; b &amp; b &amp; \cdots &amp; b \\
+b &amp; b &amp; b &amp; \cdots &amp; b \\
+b &amp; b &amp; b &amp; \cdots &amp; b \\
+\vdots &amp; \vdots &amp; \vdots &amp; \ddots &amp; \vdots \\
+b &amp; b &amp; b &amp; \cdots &amp; b
+\end{pmatrix}\)</span> donc <span
+class="math inline">\(\mathop{\mathrm{rg}}\left(A-(a-b)I_n\right) =
+1\)</span> (car <span class="math inline">\(b \neq 0\)</span>), ce qui
+donne <span class="math inline">\(\dim \mathop{\mathrm{Ker}}(A-(a-b)I_n)
+= n-1\)</span> par théorème du rang.</p>
+<p>On sait donc que <span class="math inline">\(a-b \in
+\mathop{\mathrm{Sp}}(A)\)</span> et que l’ordre de multiplicité de <span
+class="math inline">\(a-b\)</span> est <span class="math inline">\(\geq
+n-1\)</span> (par la proposition <a href="#prop:dim_sep_vs_multiplicite"
+data-reference-type="ref"
+data-reference="prop:dim_sep_vs_multiplicite">[prop:dim_sep_vs_multiplicite]</a>).</p>
+<p>On sait alors que <span class="math inline">\(\chi_A\)</span> s’écrit
+sous la forme <span class="math inline">\(\chi_A =
+(X-(a-b))^{n-1}(X-\lambda)\)</span> avec <span
+class="math inline">\(\lambda \in \mathbb{K}\)</span> donc qu’il est
+scindé. <span class="math inline">\(A\)</span> est donc trigonalisable
+et dans une base où elle est triangulaire, il y aura son spectre sur la
+diagonale tel qu’elle sera semblable à <span
+class="math inline">\(\begin{pmatrix}
+    a-b &amp;  &amp; &amp;  &amp;  \\
+     &amp; \ddots &amp;  &amp; ?? &amp;  \\
+     &amp;  &amp; \ddots &amp;  &amp;  \\
+     &amp; (0) &amp;  &amp; a-b &amp;  \\
+     &amp; &amp;  &amp;  &amp; \lambda \\
+\end{pmatrix}\)</span> donc <span
+class="math inline">\(\mathop{\mathrm{Tr}}(A) =
+(n-1)(a-b)+\lambda.\)</span> D’autre part, on lit directement <span
+class="math inline">\(\mathop{\mathrm{Tr}}(A) = na\)</span> donc <span
+class="math inline">\((n-1)(a-b)+\lambda  = na\)</span> et <span
+class="math inline">\(\lambda = a+(n-1)b.\)</span></p>
+<ul>
+<li><p>Si <span class="math inline">\(nb \neq 0_{\mathbb{K}}\)</span>
+(cela pourrait être dans le cas dans <span
+class="math inline">\(\mathbb{Z}/n\mathbb{Z}\)</span> avec <span
+class="math inline">\(n\)</span> premier) alors <span
+class="math inline">\(\lambda \neq a-b\)</span> donc <span
+class="math inline">\(\mathop{\mathrm{Sp}}(A) =
+\left\{a-b,\lambda\right\}\)</span> avec d’une part, <span
+class="math inline">\(a-b\)</span> de multiplicité <span
+class="math inline">\(n-1\)</span> qui est aussi la dimension de <span
+class="math inline">\(\mathop{\mathrm{Ker}}(A-(a-b)I_n)\)</span> et
+d’autre part, <span class="math inline">\(\lambda\)</span> qui est de
+multiplicité <span class="math inline">\(1\)</span> donc tel que <span
+class="math inline">\(\dim \mathop{\mathrm{Ker}}(A-\lambda I_n) =
+1\)</span> (par le corollaire <a href="#cor:multiplicite_1_dim_sep"
+data-reference-type="ref"
+data-reference="cor:multiplicite_1_dim_sep">[cor:multiplicite_1_dim_sep]</a>).</p>
+<p>Donc par la proposition <a
+href="#prop:critere_diago_trigo_polynome_carateristique"
+data-reference-type="ref"
+data-reference="prop:critere_diago_trigo_polynome_carateristique">[prop:critere_diago_trigo_polynome_carateristique]</a>,
+<span class="math inline">\(A\)</span> est diagonalisable.</p></li>
+<li><p>Sinon, <span class="math inline">\(\mathop{\mathrm{Sp}}(A) =
+\left\{a-b\right\}\)</span> et <span class="math inline">\(A \neq
+(a-b)I_n\)</span> donc <span class="math inline">\(A\)</span> n’est pas
+diagonalisable (par la proposition <a
+href="#prop:unique_vp_diago_est_homo" data-reference-type="ref"
+data-reference="prop:unique_vp_diago_est_homo">[prop:unique_vp_diago_est_homo]</a>).</p></li>
+</ul>
+</details>
+</div>
+<div class="wexoc">
+<p><strong>(Diagonalisation simultanée)</strong> <span
+id="exoc:diago_simul_deux_endos"
+label="exoc:diago_simul_deux_endos"></span> Soient <span
+class="math inline">\(E\)</span> un <span
+class="math inline">\(\mathbb{K}\)</span>-espace vectoriel de dimension
+<span class="math inline">\(n \in \mathbb{N}^{\star}\)</span> et <span
+class="math inline">\(f,g \in \mathscr{L}(E)\)</span> tels que <span
+class="math inline">\(f\)</span> et <span
+class="math inline">\(g\)</span> sont diagonalisables et <span
+class="math inline">\(gf=fg.\)</span></p>
+<p>Montrer qu’il existe une base <span
+class="math inline">\(\mathscr{B}\)</span> de <span
+class="math inline">\(E\)</span> telle que <span
+class="math inline">\(\mathscr{M}_{\mathscr{B}}(f)\)</span> et <span
+class="math inline">\(\mathscr{M}_{\mathscr{B}}(g)\)</span> sont
+diagonales.</p>
+<p>On dit alors que <span class="math inline">\(f\)</span> et <span
+class="math inline">\(g\)</span> sont simultanément diagonalisables.</p>
+<div class="wrem">
+<ul>
+<li><p>On sait déjà qu’il existe <span
+class="math inline">\(\mathscr{B}, \mathscr{B}&#39;\)</span> bases de
+<span class="math inline">\(E\)</span> telles que <span
+class="math inline">\(\mathscr{M}_{\mathscr{B}}(f)\)</span> et <span
+class="math inline">\(\mathscr{M}_{\mathscr{B}&#39;}(g)\)</span> sont
+diagonales. On demande ici <span class="math inline">\(\mathscr{B}=
+\mathscr{B}&#39;.\)</span></p></li>
+<li><p>La version matricielle est : Soient <span
+class="math inline">\(A,B \in \mathscr{M}_{n}(\mathbb{K})\)</span>
+telles que <span class="math inline">\(A\)</span> et <span
+class="math inline">\(B\)</span> sont diagonalisables et <span
+class="math inline">\(AB=BA.\)</span></p>
+<p>Alors, il existe <span class="math inline">\(P \in
+GL_n(\mathbb{K})\)</span> telle que <span
+class="math inline">\(P^{-1}AP\)</span> et <span
+class="math inline">\(P^{-1}BP\)</span> sont diagonales.</p></li>
+</ul>
+</div>
+<details><summary>Corrigé</summary>
+<p>On note <span class="math inline">\(\mathop{\mathrm{Sp}}(f) =
+\left\{\lambda_1,\ldots,\lambda_k\right\}\)</span> tel que <span
+class="math display">\[E =
+\mathop{\mathrm{Ker}}(f-\lambda_1\mathop{\mathrm{Id}}) \oplus \ldots
+\oplus \mathop{\mathrm{Ker}}(f-\lambda_k\mathop{\mathrm{Id}}).\]</span>
+par la proposition <a href="#prop:critere_diago_somme_directe_noyaux"
+data-reference-type="ref"
+data-reference="prop:critere_diago_somme_directe_noyaux">[prop:critere_diago_somme_directe_noyaux]</a>.</p>
+<p><span class="math inline">\(g\)</span> et <span
+class="math inline">\(f\)</span> commutent donc pour <span
+class="math inline">\(1 \leq j \leq k,\)</span> <span
+class="math inline">\(g\)</span> commute avec <span
+class="math inline">\(f-\lambda_j \mathop{\mathrm{Id}}\)</span> et <span
+class="math inline">\(\mathop{\mathrm{Ker}}(f-\lambda_j\mathop{\mathrm{Id}})\)</span>
+est stable par <span class="math inline">\(g\)</span> (voir le rappel <a
+href="#rappel:commute_donc_Ker_Stable" data-reference-type="ref"
+data-reference="rappel:commute_donc_Ker_Stable">[rappel:commute_donc_Ker_Stable]</a>).</p>
+<p>On peut donc considérer l’endomorphisme <span
+class="math inline">\(\begin{array}{lllll}
+g_j &amp; : &amp; \mathop{\mathrm{Ker}}(f-\lambda_j\mathop{\mathrm{Id}})
+&amp; \to &amp; \mathop{\mathrm{Ker}}(f-\lambda_j\mathop{\mathrm{Id}})
+\\
+   &amp;   &amp; x &amp; \mapsto &amp; g(x)
+\end{array}\)</span> induit par <span class="math inline">\(g\)</span>
+sur <span
+class="math inline">\(\mathop{\mathrm{Ker}}(f-\lambda_j\mathop{\mathrm{Id}}).\)</span></p>
+<p>Pour <span class="math inline">\(1 \leq j \leq k,\)</span> <span
+class="math inline">\(g_j\)</span> est diagonalisable (proposition <a
+href="#prop:induit_diago_trigo" data-reference-type="ref"
+data-reference="prop:induit_diago_trigo">[prop:induit_diago_trigo]</a>).</p>
+<p>Donc il existe une base <span
+class="math inline">\(\mathscr{B}_j\)</span> de <span
+class="math inline">\(\mathop{\mathrm{Ker}}(f-\lambda_j\mathop{\mathrm{Id}})\)</span>
+composée de vecteurs propres de <span class="math inline">\(g_j\)</span>
+donc de <span class="math inline">\(g\)</span> (proposition <a
+href="#prop:polynome_minimal_induit_divise" data-reference-type="ref"
+data-reference="prop:polynome_minimal_induit_divise">[prop:polynome_minimal_induit_divise]</a>).</p>
+<p>Alors, <span class="math inline">\(\mathscr{B}=
+(\mathscr{B}_1,\ldots,\mathscr{B}_k)\)</span> est une base de <span
+class="math inline">\(E\)</span> composée de vecteurs propres de <span
+class="math inline">\(g\)</span> (par le choix précédent) et de vecteurs
+propres de <span class="math inline">\(f\)</span> car <span
+class="math inline">\(\mathscr{B}_j\)</span> est composée de vecteurs de
+<span
+class="math inline">\(\mathop{\mathrm{Ker}}(f-\lambda_j\mathop{\mathrm{Id}})\)</span>
+pour <span class="math inline">\(1 \leq j \leq k.\)</span></p>
+<p>On en déduit alors que <span
+class="math inline">\(\mathscr{M}_{\mathscr{B}}(f)\)</span> et <span
+class="math inline">\(\mathscr{M}_{\mathscr{B}}(g)\)</span> sont
+diagonales.</p>
+</details>
+</div>
+<div class="wexoc">
+<p><strong>(Diagonalisation simultanée pour une partie)</strong> Soient
+<span class="math inline">\(E\)</span> un <span
+class="math inline">\(\mathbb{K}\)</span>-espace vectoriel de dimension
+<span class="math inline">\(n \in \mathbb{N}^{\star}.\)</span> On
+considère une partie <span class="math inline">\(\mathscr{P}\subset
+\mathscr{L}(E)\)</span> telle que</p>
+<ul>
+<li><p>Pour tout <span class="math inline">\(f \in \mathscr{P},\)</span>
+<span class="math inline">\(f\)</span> est diagonalisable,</p></li>
+<li><p>Pour tout <span class="math inline">\(f,g \in
+\mathscr{P},\)</span> <span
+class="math inline">\(gf=fg.\)</span></p></li>
+</ul>
+<p>Montrer qu’il existe une base <span
+class="math inline">\(\mathscr{B}\)</span> de <span
+class="math inline">\(E\)</span> telle que pour tout <span
+class="math inline">\(f \in \mathscr{P},\)</span> <span
+class="math inline">\(\mathscr{M}_{\mathscr{B}}(f)\)</span> est
+diagonale.</p>
+<details><summary>Corrigé</summary>
+<p>On démontre ce résultat par récurrence sur <span
+class="math inline">\(n = \dim E.\)</span></p>
+<ul>
+<li><p><u>Initialisation.</u> Pour <span
+class="math inline">\(n=1,\)</span> toute matrice est
+diagonale.</p></li>
+<li><p><u>Hérédité.</u> Soit <span class="math inline">\(n \in
+\mathbb{N}^{\star}, \geq 2,\)</span> on suppose le résultat vrai pour
+tout espace de dimension <span class="math inline">\(\leq n-1\)</span>
+(c’est donc une récurrence forte) et on considère <span
+class="math inline">\(\mathscr{P}\)</span> vérifiant les hypothèses dans
+un espace <span class="math inline">\(E\)</span> de dimension <span
+class="math inline">\(n.\)</span></p>
+<ul>
+<li><p><u>Premier cas:</u> Tout élément de <span
+class="math inline">\(\mathscr{P}\)</span> est une homothétie. Dans ce
+cas, n’importe quelle base <span
+class="math inline">\(\mathscr{B}\)</span> convient.</p></li>
+<li><p><u>Deuxième cas:</u> Il existe <span class="math inline">\(f \in
+\mathscr{P}\)</span> qui n’est pas une homothétie. Alors, en notant
+<span class="math inline">\(\mathop{\mathrm{Sp}}(f) =
+\left\{\lambda_1,\ldots,\lambda_k\right\}\)</span> (avec <span
+class="math inline">\(k \geq 2\)</span>), comme <span
+class="math inline">\(f\)</span> est diagonalisable, on a <span
+class="math display">\[E =
+\mathop{\mathrm{Ker}}(f-\lambda_1\mathop{\mathrm{Id}}) \oplus \ldots
+\oplus \mathop{\mathrm{Ker}}(f-\lambda_k\mathop{\mathrm{Id}}).\]</span>
+(par la proposition <a href="#prop:critere_diago_somme_directe_noyaux"
+data-reference-type="ref"
+data-reference="prop:critere_diago_somme_directe_noyaux">[prop:critere_diago_somme_directe_noyaux]</a>).</p>
+<p>Soit <span class="math inline">\(g \in \mathscr{P},\)</span> <span
+class="math inline">\(g\)</span> et <span
+class="math inline">\(f\)</span> commutent donc pour <span
+class="math inline">\(1 \leq j \leq k,\)</span> <span
+class="math inline">\(g\)</span> commute avec <span
+class="math inline">\(f-\lambda_j \mathop{\mathrm{Id}}\)</span> et <span
+class="math inline">\(\mathop{\mathrm{Ker}}(f-\lambda_j\mathop{\mathrm{Id}})\)</span>
+est stable par <span class="math inline">\(g\)</span> (voir le rappel <a
+href="#rappel:commute_donc_Ker_Stable" data-reference-type="ref"
+data-reference="rappel:commute_donc_Ker_Stable">[rappel:commute_donc_Ker_Stable]</a>).</p>
+<p>On peut donc considérer l’endomorphisme <span
+class="math inline">\(\begin{array}{lllll}
+g_j &amp; : &amp; \mathop{\mathrm{Ker}}(f-\lambda_j\mathop{\mathrm{Id}})
+&amp; \to &amp; \mathop{\mathrm{Ker}}(f-\lambda_j\mathop{\mathrm{Id}})
+\\
+   &amp;   &amp; x &amp; \mapsto &amp; g(x)
+\end{array}\)</span> induit par <span class="math inline">\(g\)</span>
+sur <span
+class="math inline">\(\mathop{\mathrm{Ker}}(f-\lambda_j\mathop{\mathrm{Id}}).\)</span></p>
+<p>De plus, comme <span class="math inline">\(f\)</span> n’est pas une
+homothétie, pour <span class="math inline">\(1 \leq j \leq k,\)</span>
+<span class="math inline">\(1 \leq \dim
+\mathop{\mathrm{Ker}}(f-\lambda_j\mathop{\mathrm{Id}})\leq
+n-1.\)</span></p>
+<p>Alors, en considérant <span class="math inline">\(\mathscr{P}_j =
+\left\{g_j \in
+\mathscr{L}(\mathop{\mathrm{Ker}}(f-\lambda_j\mathop{\mathrm{Id}}))
+\text{ induit par $g \in \mathscr{P}$ sur
+$\mathop{\mathrm{Ker}}(f-\lambda_j\mathop{\mathrm{Id}})$}\right\},\)</span></p>
+<ul>
+<li><p>Pour tout <span class="math inline">\(g_j \in
+\mathscr{P}_j,\)</span> <span class="math inline">\(g_j\)</span> est
+diagonalisable (comme induit d’un diagonalisable),</p></li>
+<li><p>Pour tout <span class="math inline">\(g_j, h_j \in
+\mathscr{P},\)</span> <span
+class="math inline">\(h_jg_j=g_jh_j.\)</span></p></li>
+</ul>
+<p>En appliquant l’hypothèse de récurrence à <span
+class="math inline">\(\mathscr{P}_j,\)</span> il existe une base <span
+class="math inline">\(\mathscr{B}_j\)</span> de <span
+class="math inline">\(\mathop{\mathrm{Ker}}(f-\lambda_j\mathop{\mathrm{Id}})\)</span>
+telle que <span
+class="math inline">\(\mathscr{M}_{\mathscr{B}}(g_j)\)</span> est
+diagonale pour tout <span class="math inline">\(g \in
+\mathscr{P}.\)</span></p>
+<p>Donc avec <span class="math inline">\(\mathscr{B}=
+(\mathscr{B}_1,\ldots,\mathscr{B}_k),\)</span> pour tout <span
+class="math inline">\(g \in \mathscr{P},
+\mathscr{M}_{\mathscr{B}}(g)\)</span> est diagonale.</p></li>
+</ul></li>
+</ul>
+</details>
+</div>
+<div class="wexoc">
+<p>Soient <span class="math inline">\(E\)</span> un <span
+class="math inline">\(\mathbb{R}\)</span>-espace vectoriel de dimension
+<span class="math inline">\(4\)</span> et une base <span
+class="math inline">\(\mathscr{B}= (e_1,e_2,e_3,e_4)\)</span> de <span
+class="math inline">\(E.\)</span></p>
+<p>On considère <span class="math inline">\(f \in
+\mathscr{L}(E)\)</span> tel que <span
+class="math display">\[\mathscr{M}_{\mathscr{B}}(f)
+    =
+    \begin{pmatrix}
+        -5 &amp; -1 &amp; -6 &amp; -1 \\
+        -3 &amp; 0 &amp; -6 &amp; 2 \\
+        3 &amp; 1 &amp; 4 &amp; 1 \\
+        3 &amp; 1 &amp; 6 &amp; -1 \\
+    \end{pmatrix}\]</span></p>
+<ol>
+<li><p>Réduire <span class="math inline">\(f\)</span> au mieux.</p></li>
+<li><p>Déterminer <span class="math inline">\(\mathscr{C}(f)\)</span> et
+sa dimension.</p></li>
+<li><p>Calculer <span class="math inline">\(f^n\)</span> pour <span
+class="math inline">\(n \in \mathbb{N}\)</span></p></li>
+<li><p>Calculer <span class="math inline">\(\exp f.\)</span></p></li>
+<li><p>Déterminer tous les <span class="math inline">\(g \in
+\mathscr{L}(E)\)</span> tels que <span
+class="math inline">\(g^2=f.\)</span></p></li>
+<li><p>Déterminer un <span class="math inline">\(g \in
+\mathscr{L}(E)\)</span> tel que <span class="math inline">\(\exp g =
+f.\)</span></p></li>
+</ol>
+<details><summary>Corrigé</summary>
+<ol>
+<li><p><span class="math display">\[\begin{aligned}
+                \chi_f
+                &amp; =
+                \begin{vmatrix}
+        X+5 &amp; 1 &amp; 6 &amp; 1 \\
+        3 &amp; X &amp; 6 &amp; -2 \\
+        -3 &amp; -1 &amp; X-4 &amp; -1 \\
+        -3 &amp; -1 &amp; -6 &amp; X+1 \\
+    \end{vmatrix} \\
+    &amp; \overset{\substack{L_4 \leftarrow L_4+L_1 \\ L_3 \leftarrow
+L_3+L_1}}{=}
+                \begin{vmatrix}
+        X+5 &amp; 1 &amp; 6 &amp; 1 \\
+        3 &amp; X &amp; 6 &amp; -2 \\
+        X+2 &amp; 0 &amp; X+2 &amp; 0 \\
+        X+2 &amp; 0 &amp; 0 &amp; X+2 \\
+    \end{vmatrix}
+     = (X+2)^2\begin{vmatrix}
+        X+5 &amp; 1 &amp; 6 &amp; 1 \\
+        3 &amp; X &amp; 6 &amp; -2 \\
+        1 &amp; 0 &amp; 1 &amp; 0 \\
+        1 &amp; 0 &amp; 0 &amp; 1 \\
+    \end{vmatrix} \\
+    &amp; \overset{C_1 \leftarrow C_1-C_4}{=}
+    (X+2)^2\begin{vmatrix}
+        X+4 &amp; 1 &amp; 6 &amp; 1 \\
+        5 &amp; X &amp; 6 &amp; -2 \\
+        1 &amp; 0 &amp; 1 &amp; 0 \\
+        0 &amp; 0 &amp; 0 &amp; 1 \\
+    \end{vmatrix} = (X+2)^2\begin{vmatrix}
+        X+4 &amp; 1 &amp; 6 \\
+        5 &amp; X &amp; 6  \\
+        1 &amp; 0 &amp; 1  \\
+    \end{vmatrix} \substack{\text{en développant par rapport} \\ \text{à
+la dernière ligne}} \\
+    &amp; \overset{C_1 \leftarrow C_1-C_3}{=}
+    (X+2)^2\begin{vmatrix}
+        X-2 &amp; 1 &amp; 6 \\
+        -1 &amp; X &amp; 6  \\
+        0 &amp; 0 &amp; 1  \\
+    \end{vmatrix} = (X+2)^2\begin{vmatrix}
+        X-2 &amp; 1  \\
+        -1 &amp; X \\
+    \end{vmatrix} \substack{\text{en développant par rapport} \\ \text{à
+la dernière ligne}} \\
+    &amp; = (X+2)^2(X(X-2)+1) = (X+2)^2(X^2-2X+1) = (X+2)^2(X-1)^2.
+            \end{aligned}\]</span> On en déduit alors <span
+class="math inline">\(\mathop{\mathrm{Sp}}(f) =
+\left\{-2,1\right\}.\)</span></p>
+<ul>
+<li><p><u>Etude de <span
+class="math inline">\(\mathop{\mathrm{Ker}}(f+2\mathop{\mathrm{Id}})\)</span></u>.
+On a <span class="math inline">\(1 \leq \dim
+\mathop{\mathrm{Ker}}(f+2\mathop{\mathrm{Id}}) \leq 2\)</span> (par la
+proposition <a href="#prop:dim_sep_vs_multiplicite"
+data-reference-type="ref"
+data-reference="prop:dim_sep_vs_multiplicite">[prop:dim_sep_vs_multiplicite]</a>).
+On a aussi <span
+class="math display">\[\mathscr{M}_{\mathscr{B}}(f+2\mathop{\mathrm{Id}})
+    = \mathscr{M}_{\mathscr{B}}(f)+2I_4 =
+    \begin{pmatrix}
+        -3 &amp; -1 &amp; -6 &amp; -1 \\
+        -3 &amp; 2 &amp; -6 &amp; 2 \\
+        3 &amp; 1 &amp; 6 &amp; 1 \\
+        3 &amp; 1 &amp; 6 &amp; 1 \\
+    \end{pmatrix}.\]</span> On remarque alors <span
+class="math inline">\(u_1 = e_1-2e_3 \in
+\mathop{\mathrm{Ker}}(f+2\mathop{\mathrm{Id}})\)</span> et <span
+class="math inline">\(u_2 = e_2-e_4 \in
+\mathop{\mathrm{Ker}}(f+2\mathop{\mathrm{Id}})\)</span> (en regardant
+les colonnes de <span
+class="math inline">\(\mathscr{M}_{\mathscr{B}}(f+2\mathop{\mathrm{Id}})\)</span>
+et faisant des opérations).</p>
+<p>De plus, <span class="math inline">\((u_1,u_2)\)</span> est libre
+(car <span class="math inline">\(u_1 \in
+\mathop{\mathrm{Vect}}(e_1,e_3)\)</span> et <span
+class="math inline">\(u_2 \in \mathop{\mathrm{Vect}}(e_2,e_4)\)</span>)
+donc c’est une base de <span
+class="math inline">\(\mathop{\mathrm{Ker}}(f+2\mathop{\mathrm{Id}})\)</span>
+qui de dimension <span class="math inline">\(2.\)</span></p></li>
+<li><p><u>Etude de <span
+class="math inline">\(\mathop{\mathrm{Ker}}(f-\mathop{\mathrm{Id}})\)</span></u>.
+On a <span class="math inline">\(1 \leq \dim
+\mathop{\mathrm{Ker}}(f-\mathop{\mathrm{Id}}) \leq 2\)</span> (par la
+proposition <a href="#prop:dim_sep_vs_multiplicite"
+data-reference-type="ref"
+data-reference="prop:dim_sep_vs_multiplicite">[prop:dim_sep_vs_multiplicite]</a>).
+On a aussi <span
+class="math display">\[\mathscr{M}_{\mathscr{B}}(f-\mathop{\mathrm{Id}})
+    = \mathscr{M}_{\mathscr{B}}(f)-I_4 =
+    \begin{pmatrix}
+        -6 &amp; -1 &amp; -6 &amp; -1 \\
+        -3 &amp; -1 &amp; -6 &amp; 2 \\
+        3 &amp; 1 &amp; 3 &amp; 1 \\
+        3 &amp; 1 &amp; 6 &amp; -2 \\
+    \end{pmatrix}.\]</span> Donc soit <span class="math inline">\(v \in
+E\)</span> dont on note <span class="math inline">\(x,y,z,t \in
+\mathbb{R}\)</span> les coordonnées dans la base <span
+class="math inline">\(\mathscr{B}\)</span> (<span
+class="math inline">\(v = xe_1+ye_2+ze_3+te_4\)</span>) on a <span
+class="math display">\[\begin{aligned}
+            v \in \mathop{\mathrm{Ker}}(f-\mathop{\mathrm{Id}})
+            &amp; \iff \begin{pmatrix}
+        -6 &amp; -1 &amp; -6 &amp; -1 \\
+        -3 &amp; -1 &amp; -6 &amp; 2 \\
+        3 &amp; 1 &amp; 3 &amp; 1 \\
+        3 &amp; 1 &amp; 6 &amp; -2 \\
+    \end{pmatrix} \begin{pmatrix}
+        x \\y \\ z \\t
+    \end{pmatrix} = 0 \\
+     \iff &amp; \left\{
+    \begin{array}{lllll}
+        -6x &amp; -y &amp; -6z &amp; -t &amp;=0 \\
+        -3x &amp; -y &amp; -6z &amp; +2t &amp;=0\\
+        3x &amp;+ y &amp;+ 3z &amp; +t &amp;=0\\
+        3x &amp; +y &amp;+ 6z &amp;-2t &amp;=0\\
+    \end{array}
+    \right. \\
+     \iff &amp; \left\{
+    \begin{array}{lllll}
+        -6x &amp; -y &amp; -6z &amp; -t &amp;=0 \\
+        -3x &amp; -y &amp; -6z &amp; +2t &amp;=0\\
+        3x &amp;+ y &amp;+ 3z &amp; +t &amp;=0\\
+    \end{array}
+    \right. \text{ car $L_4=-L_2$} \\
+      \overset{\substack{L_1 \leftarrow -L_1 \\ L_2 \leftarrow
+-L_2}}{\iff} &amp; \left\{
+    \begin{array}{lllll}
+        6x &amp; +y &amp; +6z &amp; +t &amp;=0 \\
+        3x &amp; +y &amp; +6z &amp; -2t &amp;=0\\
+        3x &amp;+ y &amp;+ 3z &amp; +t &amp;=0\\
+    \end{array}
+    \right.  \\
+     \overset{\substack{L_2 \leftarrow L_2-L_1 \\ L_3 \leftarrow
+L_3-L_1}}{\iff} &amp; \left\{
+    \begin{array}{lllll}
+        6x &amp; +y &amp; +6z &amp; +t &amp;=0 \\
+        -3x &amp;  &amp;  &amp; -3t &amp;=0\\
+        -3x &amp; &amp;- 3z &amp; &amp;=0\\
+    \end{array}
+    \right. \\
+     \iff &amp; \left\{
+    \begin{array}{ll}
+        x &amp; = y \\
+        x&amp;=-t \\
+        x &amp;=-z \\
+    \end{array}
+    \right. \\
+     \iff &amp; \begin{pmatrix}
+        x \\ y \\ z \\t
+    \end{pmatrix}= \begin{pmatrix}
+        x \\ x \\ -x \\-x
+    \end{pmatrix} = x\begin{pmatrix}
+        1 \\ 1 \\ -1 \\-1
+    \end{pmatrix}.
+        \end{aligned}\]</span> Donc <span
+class="math inline">\(\mathop{\mathrm{Ker}}(f-\mathop{\mathrm{Id}}) =
+\mathop{\mathrm{Vect}}(u_3)\)</span> avec <span
+class="math inline">\(u_3 = e_1+e_2-e_3-e_4\)</span> et est de dimension
+<span class="math inline">\(1.\)</span> Cela signifie que <span
+class="math inline">\(A\)</span> n’est pas diagonalisable.</p>
+<p>On remarque aussi en regardant la matrice de <span
+class="math inline">\(f-\mathop{\mathrm{Id}}\)</span> que <span
+class="math inline">\((f-\mathop{\mathrm{Id}})(e_3) = -u_3\)</span> et
+on pose alors <span class="math inline">\(e_4 = -e_3\)</span> de sorte
+que <span class="math inline">\((u_3,u_4)\)</span> est une base de <span
+class="math inline">\(\mathop{\mathrm{Ker}}(f-\mathop{\mathrm{Id}})^2\)</span>
+(comme déjà fait similairement dans l’exercice <a
+href="#exoc:endo_cyclique" data-reference-type="ref"
+data-reference="exoc:endo_cyclique">[exoc:endo_cyclique]</a> car <span
+class="math inline">\(-e_3 \in
+\mathop{\mathrm{Ker}}(f-\mathop{\mathrm{Id}})^2 \setminus
+\mathop{\mathrm{Ker}}(f-\mathop{\mathrm{Id}})\)</span>).</p>
+<div class="wrem">
+<p>Cette astuce est très utile pour avoir une matrice finale très simple
+(avec des <span class="math inline">\(1\)</span> sur la sur-diagonale).
+On appelle cette forme la décomposition de Jordan d’une matrice, qui est
+largement hors programme.</p>
+</div></li>
+</ul>
+<p>On a donc</p>
+<ul>
+<li><p><span class="math inline">\(f(u_1) = -2u_1,\)</span></p></li>
+<li><p><span class="math inline">\(f(u_2) = -2u_2,\)</span></p></li>
+<li><p><span class="math inline">\(f(u_3) = u_3,\)</span></p></li>
+<li><p><span class="math inline">\(f(u_4) =
+(f-\mathop{\mathrm{Id}})(u_4) +u_4 = (f-\mathop{\mathrm{Id}})(-e_3) +
+u_4 = u_3+u_4\)</span></p></li>
+</ul>
+<p>et dans la base <span class="math inline">\(\mathscr{B}&#39; =
+(u_1,u_2,u_3,u_4),\)</span> <span
+class="math display">\[\mathscr{M}_{\mathscr{B}&#39;}(f) =
+    \begin{pmatrix}
+        -2 &amp; 0 &amp; 0 &amp; 0 \\
+        0 &amp; -2 &amp; 0 &amp; 0 \\
+        0 &amp; 0 &amp; 1 &amp; 1 \\
+        0 &amp; 0 &amp; 0 &amp; 1
+    \end{pmatrix}.\]</span></p></li>
+<li><p>Soit <span class="math inline">\(g \in \mathscr{C}(f)\)</span>
+alors <span
+class="math inline">\(\mathop{\mathrm{Ker}}(f-2\mathop{\mathrm{Id}})\)</span>
+et <span
+class="math inline">\(\mathop{\mathrm{Ker}}(f+\mathop{\mathrm{Id}})^2\)</span>
+sont stables par <span class="math inline">\(g\)</span> (par le
+rappel <a href="#rappel:commute_donc_Ker_Stable"
+data-reference-type="ref"
+data-reference="rappel:commute_donc_Ker_Stable">[rappel:commute_donc_Ker_Stable]</a>)
+donc dans la base <span class="math inline">\(\mathscr{B}&#39;,\)</span>
+la matrice de <span class="math inline">\(g\)</span> s’écrit <span
+class="math display">\[\mathscr{M}_{\mathscr{B}&#39;}(g)
+    = \left( \begin{array}{c|c}
+        B_1&amp; 0\\
+        \hline
+        0 &amp; B_2
+    \end{array}\right) \text{ avec }B_1,B_2 \in
+\mathscr{M}_{2}(\mathbb{R}).\]</span> De plus, <span
+class="math display">\[\begin{aligned}
+        &amp; g \in \mathscr{C}(f) \\
+        &amp; \iff \mathscr{M}_{\mathscr{B}&#39;}(fg) =
+\mathscr{M}_{\mathscr{B}&#39;}(gf) \\
+        &amp; \iff \mathscr{M}_{\mathscr{B}&#39;}(f)
+\mathscr{M}_{\mathscr{B}&#39;}(g) = \mathscr{M}_{\mathscr{B}&#39;}(g)
+\mathscr{M}_{\mathscr{B}&#39;}(f) \\
+        &amp; \iff \left( \begin{array}{c|c}
+        \begin{array}{cc}
+            -2 &amp; 0 \\
+            0 &amp; -2
+        \end{array} &amp; \begin{array}{cc}
+            0 &amp; 0 \\
+            0 &amp; 0
+        \end{array}\\
+        \hline
+        \begin{array}{cc}
+            0 &amp; 0 \\
+            0 &amp; 0
+        \end{array} &amp; \begin{array}{cc}
+            1 &amp; 1 \\
+            0 &amp; 1
+        \end{array}
+    \end{array}\right)\left( \begin{array}{c|c}
+        B_1&amp; 0\\
+        \hline
+        0 &amp; B_2
+    \end{array}\right) = \left( \begin{array}{c|c}
+        B_1&amp; 0\\
+        \hline
+        0 &amp; B_2
+    \end{array}\right)\left( \begin{array}{c|c}
+        \begin{array}{cc}
+            -2 &amp; 0 \\
+            0 &amp; -2
+        \end{array} &amp; \begin{array}{cc}
+            0 &amp; 0 \\
+            0 &amp; 0
+        \end{array}\\
+        \hline
+        \begin{array}{cc}
+            0 &amp; 0 \\
+            0 &amp; 0
+        \end{array} &amp; \begin{array}{cc}
+            1 &amp; 1 \\
+            0 &amp; 1
+        \end{array}
+    \end{array}\right) \\
+    &amp; \iff \left( \begin{array}{c|c}
+        -2B_1&amp; 0\\
+        \hline
+        0 &amp; \begin{pmatrix}
+            1 &amp; 1 \\
+            0 &amp; 1
+        \end{pmatrix}B_2
+    \end{array}\right) = \left( \begin{array}{c|c}
+        -2B_1&amp; 0\\
+        \hline
+        0 &amp; B_2\begin{pmatrix}
+            1 &amp; 1 \\
+            0 &amp; 1
+        \end{pmatrix}
+    \end{array}\right) \\
+    &amp; \iff \begin{pmatrix}
+            1 &amp; 1 \\
+            0 &amp; 1
+        \end{pmatrix}B_2 =  B_2\begin{pmatrix}
+            1 &amp; 1 \\
+            0 &amp; 1
+        \end{pmatrix}.
+    \end{aligned}\]</span> Or, en écrivant <span
+class="math inline">\(B_2 = \begin{pmatrix}
+            a &amp; c \\
+            b &amp; d
+        \end{pmatrix},\)</span> <span
+class="math display">\[\begin{aligned}
+        \begin{pmatrix}
+            1 &amp; 1 \\
+            0 &amp; 1
+        \end{pmatrix}B_2 =  B_2\begin{pmatrix}
+            1 &amp; 1 \\
+            0 &amp; 1
+        \end{pmatrix}
+        &amp; \iff \begin{pmatrix}
+            1 &amp; 1 \\
+            0 &amp; 1
+        \end{pmatrix} \begin{pmatrix}
+            a &amp; c \\
+            b &amp; d
+        \end{pmatrix} =   \begin{pmatrix}
+            a &amp; c \\
+            b &amp; d
+        \end{pmatrix}\begin{pmatrix}
+            1 &amp; 1 \\
+            0 &amp; 1
+        \end{pmatrix} \\
+        &amp;  \iff \begin{pmatrix}
+            a+b &amp; c+d \\
+            b &amp; d
+        \end{pmatrix} =  \begin{pmatrix}
+            a &amp; a+c \\
+            b &amp; b+d
+        \end{pmatrix} \\
+        &amp; \iff \left\{
+        \begin{array}{ll}
+            a+b &amp;=a \\
+            c+d &amp; = a+d \\
+            d&amp; =b+d
+        \end{array}
+        \right. \\
+        &amp; \iff \left\{
+        \begin{array}{ll}
+            b &amp;=0 \\
+            a&amp; = d \\
+        \end{array}
+        \right. \\
+        &amp; \iff B_2 = \begin{pmatrix}
+            a &amp; c \\
+            0 &amp; a
+        \end{pmatrix}.
+    \end{aligned}\]</span> On a donc <span
+class="math display">\[\mathscr{C}(f) = \left\{g \in \mathscr{L}(E) /
+\mathscr{M}_{\mathscr{B}&#39;}(g)
+    = \left( \begin{array}{c|c}
+        B_1&amp; 0\\
+        \hline
+        0 &amp; \begin{array}{cc}
+            a &amp; c \\
+            0 &amp; a
+        \end{array}
+    \end{array}\right) \text{ avec }B_1 \in
+\mathscr{M}_{2}(\mathbb{R}),a,c \in \mathbb{R}.\right\}.\]</span> Donc
+<span class="math inline">\(\dim \mathscr{C}(f) = 2^2+2 =
+6.\)</span></p></li>
+<li><p>On note <span class="math inline">\(A_1 = \begin{pmatrix}
+        -2 &amp; 0 \\
+        0 &amp; -2
+    \end{pmatrix} \in \mathscr{M}_{2}(\mathbb{R})\)</span> et <span
+class="math inline">\(A_2 = \begin{pmatrix}
+        1 &amp; 1 \\
+        0 &amp; 1
+    \end{pmatrix} \in \mathscr{M}_{2}(\mathbb{R})\)</span> telles que
+<span class="math inline">\(\mathscr{M}_{\mathscr{B}&#39;}(f)
+    = \left( \begin{array}{c|c}
+        A_1&amp; 0\\
+        \hline
+        0 &amp; A_2
+    \end{array}\right).\)</span></p>
+<p>Alors, pour <span class="math inline">\(n \in \mathbb{N},\)</span>
+<span class="math display">\[\mathscr{M}_{\mathscr{B}&#39;}(f^n)
+    = \left( \begin{array}{c|c}
+        A_1^n &amp; 0\\
+        \hline
+        0 &amp; A_2^n
+    \end{array}\right)\]</span></p>
+<p>Or, <span class="math inline">\(A_1^n = \left(-2I_2\right)^n=(-2)^n
+I_2\)</span> et <span class="math inline">\(A_2 = I_2+\begin{pmatrix}
+        0 &amp; 1 \\
+        0 &amp; 0
+    \end{pmatrix}\)</span> avec <span
+class="math inline">\(\begin{pmatrix}
+        0 &amp; 1 \\
+        0 &amp; 0
+    \end{pmatrix}^2 = 0\)</span> et les deux matrices qui commutent donc
+par binôme de Newton, pour <span class="math inline">\(n \geq
+1,\)</span> <span class="math inline">\(A_2^n = \sum_{k=0}^n
+\binom{n}{k}\begin{pmatrix}
+        0 &amp; 1 \\
+        0 &amp; 0
+    \end{pmatrix}^k I_2^{n-k} = \sum_{k=0}^1 \binom{n}{k}\begin{pmatrix}
+        0 &amp; 1 \\
+        0 &amp; 0
+    \end{pmatrix}^k I_2^{n-k} =\binom{n}{0}I_2 + \binom{n}{1}
+\begin{pmatrix}
+        0 &amp; 1 \\
+        0 &amp; 0
+    \end{pmatrix} = \begin{pmatrix}
+        1 &amp; n \\
+        0 &amp; 1
+    \end{pmatrix}.\)</span></p>
+<p>Donc pour <span class="math inline">\(n \in \mathbb{N},\)</span>
+<span class="math display">\[\mathscr{M}_{\mathscr{B}&#39;}(f^n)
+    \begin{pmatrix}
+        (-2)^n &amp; 0 &amp; 0 &amp; 0 \\
+        0 &amp; (-2)^n &amp; 0 &amp; 0 \\
+        0 &amp; 0 &amp; 1 &amp; n \\
+        0 &amp; 0 &amp; 0 &amp; 1
+    \end{pmatrix}.\]</span></p></li>
+<li><p><span class="math display">\[\begin{aligned}
+        \mathscr{M}_{\mathscr{B}&#39;}(\exp f)
+        &amp; = \sum_{n=0}^{+\infty}
+\frac{1}{n!}\mathscr{M}_{\mathscr{B}&#39;}(f^n) \\
+        &amp; = \begin{pmatrix}
+        \sum_{n=0}^{+\infty} \frac{(-2)^n}{n!} &amp; 0 &amp; 0 &amp; 0
+\\
+        0 &amp; \sum_{n=0}^{+\infty} \frac{(-2)^n}{n!}&amp; 0 &amp; 0 \\
+        0 &amp; 0 &amp; \sum_{n=0}^{+\infty} \frac{1}{n!} &amp;
+\sum_{n=0}^{+\infty} \frac{n}{n!} \\
+        0 &amp; 0 &amp; 0 &amp; \sum_{n=0}^{+\infty} \frac{1}{n!}
+    \end{pmatrix} \\
+    &amp; = \begin{pmatrix}
+        e^{-2} &amp; 0 &amp; 0 &amp; 0 \\
+        0 &amp; e^{-2}&amp; 0 &amp; 0 \\
+        0 &amp; 0 &amp; e &amp; \sum_{n=1}^{+\infty} \frac{1}{(n-1)!} \\
+        0 &amp; 0 &amp; 0 &amp; e
+    \end{pmatrix} \\
+    &amp; = \begin{pmatrix}
+        e^{-2} &amp; 0 &amp; 0 &amp; 0 \\
+        0 &amp; e^{-2}&amp; 0 &amp; 0 \\
+        0 &amp; 0 &amp; e &amp; \sum_{n=0}^{+\infty} \frac{1}{n!} \\
+        0 &amp; 0 &amp; 0 &amp; e
+    \end{pmatrix} \\
+    &amp; = \begin{pmatrix}
+        e^{-2} &amp; 0 &amp; 0 &amp; 0 \\
+        0 &amp; e^{-2}&amp; 0 &amp; 0 \\
+        0 &amp; 0 &amp; e &amp; e \\
+        0 &amp; 0 &amp; 0 &amp; e
+    \end{pmatrix}.
+        \end{aligned}\]</span></p></li>
+<li><p>Si <span class="math inline">\(g^2 = f\)</span> alors <span
+class="math inline">\(gf=fg=f^3\)</span> donc <span
+class="math inline">\(g \in \mathscr{C}(f).\)</span> On en déduit par la
+question 2. que <span
+class="math display">\[\mathscr{M}_{\mathscr{B}&#39;}(g)
+    = \left( \begin{array}{c|c}
+        B_1&amp; 0\\
+        \hline
+        0 &amp; \begin{array}{cc}
+            a &amp; c \\
+            0 &amp; a
+        \end{array}
+    \end{array}\right) \text{ avec }B_1 \in
+\mathscr{M}_{2}(\mathbb{R}),a,c \in \mathbb{R}.\]</span> De plus, <span
+class="math display">\[\begin{aligned}
+        g^2 = f
+        &amp; \iff \mathscr{M}_{\mathscr{B}&#39;}(g^2) =
+\mathscr{M}_{\mathscr{B}&#39;}(f) \\
+        &amp; \iff  \mathscr{M}_{\mathscr{B}&#39;}(g)^2 =
+\mathscr{M}_{\mathscr{B}&#39;}(f) \\
+        &amp; \iff \left( \begin{array}{c|c}
+        B_1&amp; 0\\
+        \hline
+        0 &amp; \begin{array}{cc}
+            a &amp; c \\
+            0 &amp; a
+        \end{array}
+    \end{array}\right)^2 = \left( \begin{array}{c|c}
+        \begin{array}{cc}
+            -2 &amp; 0 \\
+            0 &amp; -2
+        \end{array} &amp; \begin{array}{cc}
+            0 &amp; 0 \\
+            0 &amp; 0
+        \end{array}\\
+        \hline
+        \begin{array}{cc}
+            0 &amp; 0 \\
+            0 &amp; 0
+        \end{array} &amp; \begin{array}{cc}
+            1 &amp; 1 \\
+            0 &amp; 1
+        \end{array}
+    \end{array}\right) \\
+    &amp; \iff \left\{
+    \begin{array}{ll}
+        B_1^2  = -2I_2 \\
+        \text{ et }\begin{pmatrix}
+            a &amp; c \\
+            0 &amp; a
+        \end{pmatrix}^2 = \begin{pmatrix}
+            1 &amp; 1 \\
+            0 &amp; 1
+        \end{pmatrix}
+    \end{array}
+    \right. \\
+    &amp; \iff \left\{
+    \begin{array}{l}
+        X^2+2I_2  \text{ annule $B_1$} \\
+        \text{ et }\begin{pmatrix}
+            a^2 &amp; 2ca \\
+            0 &amp; a^2
+        \end{pmatrix} = \begin{pmatrix}
+            1 &amp; 1 \\
+            0 &amp; 1
+        \end{pmatrix}
+    \end{array}
+    \right. \\
+    \end{aligned}\]</span> Or,</p>
+<ul>
+<li><p><span class="math inline">\(\begin{pmatrix}
+            a^2 &amp; 2ca \\
+            0 &amp; a^2
+        \end{pmatrix} = \begin{pmatrix}
+            1 &amp; 1 \\
+            0 &amp; 1
+        \end{pmatrix} \iff a^2=1 \text{ et }2ca=1 \iff \left\{
+        \begin{array}{ll}
+            a=1 &amp; \text{ et }c = \tfrac{1}{2} \\
+            \text{ ou }&amp; \\
+            a=-1 &amp; \text{ et }c = -\tfrac{1}{2} \\
+        \end{array}
+        \right.\)</span></p></li>
+<li><p>Si <span class="math inline">\(X^2+2\)</span> annule <span
+class="math inline">\(B_1\)</span> alors <span
+class="math inline">\(B_1\)</span> est diagonalisable dans <span
+class="math inline">\(\mathbb{C}\)</span> car <span
+class="math inline">\(X^2+2 = (X+i\sqrt{2})(X-i\sqrt{2})\)</span> est
+scindé simple dans <span
+class="math inline">\(\mathbb{C}[X].\)</span></p>
+<p>Donc <span class="math inline">\(B_1\)</span> est semblable à <span
+class="math inline">\(\begin{pmatrix}
+            i\sqrt{2} &amp; 0 \\
+            0 &amp; -i\sqrt{2}
+        \end{pmatrix},\)</span> ce qui impose <span
+class="math inline">\(\mathop{\mathrm{Tr}}(B_1) = 0\)</span> et <span
+class="math inline">\(\det(B_1) = 2.\)</span></p>
+<p>Réciproquement, si <span
+class="math inline">\(\mathop{\mathrm{Tr}}(B_1) = 0\)</span> et <span
+class="math inline">\(\det(B_1) = 2\)</span> alors <span
+class="math inline">\(\chi_{B_1} = X^2+2\)</span> annule <span
+class="math inline">\(B_1\)</span> par Cayley-Hamilton.</p>
+<p>En écrivant <span class="math inline">\(B_1 = \begin{pmatrix}
+            \alpha &amp; \gamma \\
+            \beta &amp; \delta
+        \end{pmatrix},\)</span> on a donc <span
+class="math display">\[\begin{aligned}
+        B_1^2 = -2I_2
+        &amp; \iff \left\{
+        \begin{array}{ll}
+            \alpha+\delta &amp; = 0 \\
+            \alpha \delta-\beta\gamma &amp; =2
+        \end{array}
+        \right.\\
+        &amp;  \iff \left\{
+        \begin{array}{ll}
+            \alpha &amp; = -\delta \\
+            \beta\gamma = -\alpha^2-2
+        \end{array}
+        \right. \\
+        &amp; \iff \left\{
+        \begin{array}{ll}
+            \alpha &amp; = -\delta \\
+            \gamma &amp; = \frac{-\alpha^2-2}{\beta} (\beta \neq 0
+\text{ car $\underbrace{\alpha^2}_{\in \mathbb{R}} \neq -2$})
+        \end{array}
+        \right. \\
+        &amp; \iff B_1 = \begin{pmatrix}
+            \alpha &amp; \frac{-\alpha^2-2}{\beta} \\
+            \beta &amp; -\alpha
+        \end{pmatrix}
+        \end{aligned}\]</span></p></li>
+</ul>
+<p>On en déduit <span class="math display">\[\begin{aligned}
+    g^2 = f
+    \iff &amp; \mathscr{M}_{\mathscr{B}&#39;}(g) =
+    \left( \begin{array}{c|c}
+        \begin{array}{cc}
+            \alpha &amp; \frac{-\alpha^2-2}{\beta} \\
+            \beta &amp; -\alpha
+        \end{array} &amp; \begin{array}{cc}
+            0 &amp; 0 \\
+            0 &amp; 0
+        \end{array}\\
+        \hline
+        \begin{array}{cc}
+            0 &amp; 0 \\
+            0 &amp; 0
+        \end{array} &amp; \begin{array}{cc}
+            1 &amp; \tfrac{1}{2} \\
+            0 &amp; 1
+        \end{array}
+    \end{array}\right) \\
+    &amp; \text{ ou }\mathscr{M}_{\mathscr{B}&#39;}(g) =
+    \left( \begin{array}{c|c}
+        \begin{array}{cc}
+            \alpha &amp; \frac{-\alpha^2-2}{\beta} \\
+            \beta &amp; -\alpha
+        \end{array} &amp; \begin{array}{cc}
+            0 &amp; 0 \\
+            0 &amp; 0
+        \end{array}\\
+        \hline
+        \begin{array}{cc}
+            0 &amp; 0 \\
+            0 &amp; 0
+        \end{array} &amp; \begin{array}{cc}
+            -1 &amp; -\tfrac{1}{2} \\
+            0 &amp; -1
+        \end{array}
+    \end{array}\right) \text{ avec }\alpha \in \mathbb{R}, \beta \in
+\mathbb{R}^{\star}.
+    \end{aligned}\]</span></p></li>
+<li><p>Si <span class="math inline">\(\exp g = f\)</span> alors <span
+class="math inline">\(g (\exp g) = (\exp g)g \iff gf=fg\)</span> donc
+<span class="math inline">\(g \in \mathscr{C}(f).\)</span> On en déduit
+par la question 2. que <span
+class="math display">\[\mathscr{M}_{\mathscr{B}&#39;}(g)
+    = \left( \begin{array}{c|c}
+        B_1&amp; 0\\
+        \hline
+        0 &amp; \begin{array}{cc}
+            a &amp; c \\
+            0 &amp; a
+        \end{array}
+    \end{array}\right) \text{ avec }B_1 \in
+\mathscr{M}_{2}(\mathbb{R}),a,c \in \mathbb{R}.\]</span></p>
+<p>De plus, <span class="math display">\[\begin{aligned}
+        \exp g = f
+        &amp; \iff \mathscr{M}_{\mathscr{B}&#39;}(\exp g) =
+\mathscr{M}_{\mathscr{B}&#39;}(f) \\
+        &amp; \iff \exp\left( \mathscr{M}_{\mathscr{B}&#39;}(g)\right)=
+\mathscr{M}_{\mathscr{B}&#39;}(f) \\
+        &amp; \iff \exp\left( \begin{array}{c|c}
+        B_1&amp; 0\\
+        \hline
+        0 &amp; \begin{array}{cc}
+            a &amp; c \\
+            0 &amp; a
+        \end{array}
+    \end{array}\right) = \left( \begin{array}{c|c}
+        \begin{array}{cc}
+            -2 &amp; 0 \\
+            0 &amp; -2
+        \end{array} &amp; \begin{array}{cc}
+            0 &amp; 0 \\
+            0 &amp; 0
+        \end{array}\\
+        \hline
+        \begin{array}{cc}
+            0 &amp; 0 \\
+            0 &amp; 0
+        \end{array} &amp; \begin{array}{cc}
+            1 &amp; 1 \\
+            0 &amp; 1
+        \end{array}
+    \end{array}\right) \\
+    &amp; \iff \left\{
+    \begin{array}{ll}
+        \exp(B_1)  = -2I_2 \\
+        \text{ et }\exp \begin{pmatrix}
+            a &amp; c \\
+            0 &amp; a
+        \end{pmatrix} = \begin{pmatrix}
+            1 &amp; 1 \\
+            0 &amp; 1
+        \end{pmatrix}
+    \end{array}
+    \right.
+    \end{aligned}\]</span></p>
+<p>Or,</p>
+<ul>
+<li><p><span class="math inline">\(\exp\left(\begin{pmatrix}
+            a &amp; c \\
+            0 &amp; a
+        \end{pmatrix}\right) = \exp\left(aI_2+c\begin{pmatrix}
+            0 &amp; 1 \\
+            0 &amp; 0
+        \end{pmatrix}\right)\)</span> avec <span
+class="math inline">\(\begin{pmatrix}
+            0 &amp; 1 \\
+            0 &amp; 0
+        \end{pmatrix}^2 = 0.\)</span></p>
+<p>Donc <span class="math inline">\(\exp\left(\begin{pmatrix}
+            a &amp; c \\
+            0 &amp; a
+        \end{pmatrix}\right) =
+e^a\left(\sum_{n=0}^{+\infty}\frac{c^n}{n!}\begin{pmatrix}
+            0 &amp; 1 \\
+            0 &amp; 0
+        \end{pmatrix}^n\right) = e^a\left(I_2+c\begin{pmatrix}
+            0 &amp; 1 \\
+            0 &amp; 0
+        \end{pmatrix}\right) = \begin{pmatrix}
+            e^a &amp; c \\
+            0 &amp; e^a
+        \end{pmatrix}.\)</span></p>
+<p><span class="math inline">\(\exp \begin{pmatrix}
+            a &amp; c \\
+            0 &amp; a
+        \end{pmatrix} = \begin{pmatrix}
+            1 &amp; 1 \\
+            0 &amp; 1
+        \end{pmatrix}\)</span> a donc une unique solution qui est <span
+class="math inline">\(a=0,\)</span> <span
+class="math inline">\(c=1.\)</span></p></li>
+<li><p>Pour rappel, pour <span class="math inline">\(t \in
+\mathbb{R},\)</span> <span class="math inline">\(\exp\begin{pmatrix}
+            0 &amp; -t \\
+            t &amp;0
+        \end{pmatrix} = \begin{pmatrix}
+            \cos t &amp; -\sin t \\
+            \sin t &amp; \cos t
+        \end{pmatrix}\)</span> (voir l’exercice <a
+href="#exoc:calcul_dune_Expo_de_mat" data-reference-type="ref"
+data-reference="exoc:calcul_dune_Expo_de_mat">[exoc:calcul_dune_Expo_de_mat]</a>).</p>
+<p>Donc <span class="math inline">\(\exp\begin{pmatrix}
+            0 &amp; -\pi \\
+            \pi &amp;0
+        \end{pmatrix} = -I_2\)</span> et <span class="math inline">\(B_1
+= \ln(2)I_2+\begin{pmatrix}
+            0 &amp; -\pi \\
+            \pi &amp;0
+        \end{pmatrix} = \begin{pmatrix}
+            \ln(2) &amp; -\pi \\
+            \pi &amp; \ln(2)
+        \end{pmatrix}\)</span> convient car alors comme les matrices
+commutent, <span class="math inline">\(\exp(B_1) = \exp( \ln(2)I_2) \exp
+\begin{pmatrix}
+            0 &amp; -\pi \\
+            \pi &amp;0
+        \end{pmatrix} = (2 I_2)(-I_2) = -2I_2\)</span>.</p></li>
+</ul>
+<p>Donc <span class="math inline">\(g\)</span> telle que <span
+class="math inline">\(\mathscr{M}_{\mathscr{B}&#39;}(g) = \left(
+\begin{array}{c|c}
+        \begin{array}{cc}
+            \ln(2) &amp; -\pi \\
+            \pi &amp; \ln(2)
+        \end{array} &amp; \begin{array}{cc}
+            0 &amp; 0 \\
+            0 &amp; 0
+        \end{array} \\
+        \hline
+        \begin{array}{cc}
+            0 &amp; 0 \\
+            0 &amp; 0
+        \end{array} &amp; \begin{array}{cc}
+            0 &amp; 1 \\
+            0 &amp; 0
+        \end{array}
+    \end{array}\right)\)</span> convient.</p></li>
+</ol>
+</details>
+</div>
+<div class="wexoc">
+<p><strong>(Décomposition de Dunford)</strong> Soit <span
+class="math inline">\(E\)</span> un <span
+class="math inline">\(\mathbb{K}\)</span>-espace vectoriel de dimension
+finie. Soit <span class="math inline">\(f \in \mathscr{L}(E)\)</span>
+trigonalisable. Montrer qu’il existe un unique couple <span
+class="math inline">\((g,h) \in \mathscr{L}(E) \times
+\mathscr{L}(E)\)</span> tel que <span class="math display">\[\left\{
+    \begin{array}{ll}
+        1. \quad &amp; f=g+h \\
+        2. \quad &amp; g \text{ est diagonalisable} \\
+        3. \quad &amp; h \text{ est nilpotent} \\
+        4. \quad &amp; hg=gh.
+    \end{array}\right.\]</span></p>
+<details><summary>Corrigé</summary>
+<ul>
+<li><p><u>Existence.</u> Comme <span class="math inline">\(f\)</span>
+est trigonalisable, <span class="math inline">\(\chi_f\)</span> est
+scindé sous la forme <span class="math inline">\(\chi_f = \prod_{j=1}^k
+(X-\lambda_j)^{\alpha_j}\)</span> avec <span
+class="math inline">\(\mathop{\mathrm{Sp}}(f) =
+\left\{\lambda_1,\ldots,\lambda_k\right\}\)</span> et <span
+class="math inline">\(\alpha_1,\ldots,\alpha_k \in
+\mathbb{N}^{\star}.\)</span></p>
+<p>De plus, par la proposition <a href="#prop:trigo_diagonale_par_blocs"
+data-reference-type="ref"
+data-reference="prop:trigo_diagonale_par_blocs">[prop:trigo_diagonale_par_blocs]</a>,
+il existe une base <span class="math inline">\(\mathscr{B}\)</span> de
+<span class="math inline">\(E\)</span> telle que <span
+class="math display">\[\mathscr{M}_{\mathscr{B}}(f)
+\left(
+\begin{array}{ccc}
+\begin{array}{c|}
+\lambda_1I_{\alpha_1}+N_1 \\
+\hline
+\end{array}
+&amp; &amp; 0\\
+&amp; \ddots &amp;\\
+0 &amp; &amp;
+\begin{array}{|c}
+\hline
+\lambda_kI_{\alpha_k}+N_k\\
+\end{array}
+\end{array}
+\right)\]</span> avec pour <span class="math inline">\(1 \leq j \leq
+k,\)</span> <span class="math inline">\(N_j\)</span> triangulaire
+supérieure stricte. Alors, en considérant <span class="math inline">\(g
+\in \mathscr{L}(E)\)</span> telle que <span
+class="math display">\[\mathscr{M}_{\mathscr{B}}(f) =
+\left(
+\begin{array}{ccc}
+\begin{array}{c|}
+\lambda_1I_{\alpha_1} \\
+\hline
+\end{array}
+&amp; &amp; 0\\
+&amp; \ddots &amp;\\
+0 &amp; &amp;
+\begin{array}{|c}
+\hline
+\lambda_kI_{\alpha_k}\\
+\end{array}
+\end{array}
+\right)\]</span> et <span class="math inline">\(h \in
+\mathscr{L}(E)\)</span> telle que <span
+class="math display">\[\mathscr{M}_{\mathscr{B}}(h) =
+\left(
+\begin{array}{ccc}
+\begin{array}{c|}
+N_1 \\
+\hline
+\end{array}
+&amp; &amp; 0\\
+&amp; \ddots &amp;\\
+0 &amp; &amp;
+\begin{array}{|c}
+\hline
+N_k\\
+\end{array}
+\end{array}
+\right)\]</span> on a</p>
+<ol>
+<li><p><span class="math inline">\(\mathscr{M}_{\mathscr{B}}(f) =
+\mathscr{M}_{\mathscr{B}}(g)+\mathscr{M}_{\mathscr{B}}(h)\)</span> donc
+<span class="math inline">\(f = g+h,\)</span></p></li>
+<li><p><span class="math inline">\(g\)</span> est diagonalisable car
+<span class="math inline">\(\mathscr{M}_{\mathscr{B}}(g)\)</span> est
+diagonale,</p></li>
+<li><p><span class="math inline">\(h\)</span> est nilpotente car <span
+class="math inline">\(\mathscr{M}_{\mathscr{B}}(h)\)</span> est
+triangulaire stricte (car chacun es <span
+class="math inline">\(N_j\)</span> l’est),</p></li>
+<li><p>en faisant le produit par blocs, <span
+class="math inline">\(\mathscr{M}_{\mathscr{B}}(g)\mathscr{M}_{\mathscr{B}}(h)=
+\mathscr{M}_{\mathscr{B}}(h)\mathscr{M}_{\mathscr{B}}(g)\)</span> donc
+<span class="math inline">\(gh=hg.\)</span></p></li>
+</ol></li>
+<li><p><u>Unicité.</u> Soit <span class="math inline">\((g,h)\)</span>
+un couple qui convient. Alors, <span class="math inline">\(gf = g(g+h) =
+g^2+gh = g^2+hg = (g+h)g = fg\)</span> et de même, <span
+class="math inline">\(hf=fh.\)</span></p>
+<p>Donc pour <span class="math inline">\(1 \leq j \leq k,\)</span> <span
+class="math inline">\(g\)</span> et <span
+class="math inline">\(h\)</span> commutent avec <span
+class="math inline">\((f-\lambda_j\mathop{\mathrm{Id}})^{\alpha_j}\)</span>
+et <span
+class="math inline">\(\mathop{\mathrm{Ker}}(f-\lambda_j\mathop{\mathrm{Id}})^{\alpha_j}\)</span>
+est stable par <span class="math inline">\(g\)</span> et <span
+class="math inline">\(h\)</span> (voir le rappel <a
+href="#rappel:commute_donc_Ker_Stable" data-reference-type="ref"
+data-reference="rappel:commute_donc_Ker_Stable">[rappel:commute_donc_Ker_Stable]</a>).</p>
+<p>On considère alors <span class="math inline">\(\begin{array}{lllll}
+f_j &amp; : &amp;
+\mathop{\mathrm{Ker}}(f-\lambda_j\mathop{\mathrm{Id}})^{\alpha_j} &amp;
+\to &amp;
+\mathop{\mathrm{Ker}}(f-\lambda_j\mathop{\mathrm{Id}})^{\alpha_j} \\
+   &amp;   &amp; x &amp; \mapsto &amp; f(x)
+\end{array}
+,\)</span> <span class="math inline">\(\begin{array}{lllll}
+g_j &amp; : &amp;
+\mathop{\mathrm{Ker}}(f-\lambda_j\mathop{\mathrm{Id}})^{\alpha_j} &amp;
+\to &amp;
+\mathop{\mathrm{Ker}}(f-\lambda_j\mathop{\mathrm{Id}})^{\alpha_j} \\
+   &amp;   &amp; x &amp; \mapsto &amp; g(x)
+\end{array}\)</span> et</p>
+<p><span class="math inline">\(\begin{array}{lllll}
+h_j &amp; : &amp;
+\mathop{\mathrm{Ker}}(f-\lambda_j\mathop{\mathrm{Id}})^{\alpha_j} &amp;
+\to &amp;
+\mathop{\mathrm{Ker}}(f-\lambda_j\mathop{\mathrm{Id}})^{\alpha_j} \\
+   &amp;   &amp; x &amp; \mapsto &amp; h(x)
+\end{array}\)</span> qui sont les endomorphismes induits par <span
+class="math inline">\(f,g,h\)</span> sur <span
+class="math inline">\(\mathop{\mathrm{Ker}}(f-\lambda_j\mathop{\mathrm{Id}})^{\alpha_j}.\)</span>
+On a alors toujours <span class="math inline">\(\left\{\begin{array}{ll}
+        1. \quad &amp; f_j=g_j+h_j \\
+        2. \quad &amp; g_j \text{ est diagonalisable (comme induit
+d&#39;un diagonalisable)} \\
+        3. \quad &amp; h_j \text{ est nilpotent (comme induit d&#39;un
+nilpotent)} \\
+        4. \quad &amp; h_jg_j=g_jh_j.
+    \end{array}\right.\)</span></p>
+<p>On en déduit alors <span class="math display">\[f_j - \lambda_j
+\mathop{\mathrm{Id}}= g_j+h_j- \lambda_j \mathop{\mathrm{Id}}\iff
+\underbrace{\underbrace{f_j - \lambda_j
+\mathop{\mathrm{Id}}}_{\text{nilpotent}}
+-\underbrace{h_j}_{\text{nilpotent}}}_{\substack{\text{nilpotent car la
+somme de deux nilpotents} \\ \text{qui commutent est un nilpotent, par
+binôme de Newton}}} =  \underbrace{g_j- \lambda_j
+\mathop{\mathrm{Id}}}_{\text{diagonalisable}}.\]</span></p>
+<p>Donc <span class="math inline">\(g_j- \lambda_j
+\mathop{\mathrm{Id}}\)</span> est à la fois nilpotent est diagonalisable
+donc <span class="math inline">\(g_j- \lambda_j \mathop{\mathrm{Id}}=
+0\)</span> et <span class="math inline">\(g_j = \lambda_j
+\mathop{\mathrm{Id}}.\)</span></p>
+<p>Cela donne l’unicité de chaque <span
+class="math inline">\(g_j\)</span> donc celle de <span
+class="math inline">\(g\)</span> et l’unicité de <span
+class="math inline">\(h\)</span> est donnée par <span
+class="math inline">\(h=f-g.\)</span></p></li>
+</ul>
+<div class="wrem">
+<ul>
+<li><p>On peut montrer que <span class="math inline">\(g,h \in
+\mathbb{K}[f]\)</span> car <span class="math inline">\(g = \sum_{j=1}^k
+\lambda_j p_j \in \mathbb{K}[f]\)</span> et <span
+class="math inline">\(h= f-g \in \mathbb{K}[f]\)</span> où les <span
+class="math inline">\(p_j\)</span> sont les projections sur les
+sous-espaces caractéristiques étudiées dans la proposition <a
+href="#prop:projections_Sec" data-reference-type="ref"
+data-reference="prop:projections_Sec">[prop:projections_Sec]</a>.</p></li>
+<li><p>Pour l’unicité, on peut aussi directement utiliser la
+diagonalisation simultanée (exercice <a
+href="#exoc:diago_simul_deux_endos" data-reference-type="ref"
+data-reference="exoc:diago_simul_deux_endos">[exoc:diago_simul_deux_endos]</a>).</p>
+<p>En effet, si <span class="math inline">\((g,h)\)</span> et <span
+class="math inline">\((\tilde{g},\tilde{h})\)</span> alors <span
+class="math inline">\(g-\tilde{g} = \tilde{h}-h\)</span> avec <span
+class="math inline">\(g, \tilde{g}\)</span> qui commutent donc
+simultanément diagonalisables donc <span
+class="math inline">\(g-\tilde{g}\)</span> est diagonalisable et <span
+class="math inline">\(h, \tilde{h}\)</span> qui commutent donc <span
+class="math inline">\(\tilde{h}-h\)</span> est nilpotent. En déduit
+alors <span class="math inline">\(g-\tilde{g} = \tilde{h}-h\)</span> est
+nilpotent et diagonalisable donc nul et finalement, <span
+class="math inline">\((\tilde{g},\tilde{h})= (g,h).\)</span></p></li>
+</ul>
+</div>
+</details>
+</div>
+<div class="wexoc">
+<p><strong>(Trigonalisation simultanée pour une partie)</strong> Soient
+<span class="math inline">\(E\)</span> un <span
+class="math inline">\(\mathbb{K}\)</span>-espace vectoriel de dimension
+<span class="math inline">\(n \in \mathbb{N}^{\star}.\)</span> On
+considère une partie <span class="math inline">\(\mathscr{P}\subset
+\mathscr{L}(E)\)</span> telle que</p>
+<ul>
+<li><p>Pour tout <span class="math inline">\(f \in \mathscr{P},\)</span>
+<span class="math inline">\(f\)</span> est trigonalisable,</p></li>
+<li><p>Pour tout <span class="math inline">\(f,g \in
+\mathscr{P},\)</span> <span
+class="math inline">\(gf=fg.\)</span></p></li>
+</ul>
+<p>Montrer qu’il existe une base <span
+class="math inline">\(\mathscr{B}\)</span> de <span
+class="math inline">\(E\)</span> telle que pour tout <span
+class="math inline">\(f \in \mathscr{P},\)</span> <span
+class="math inline">\(\mathscr{M}_{\mathscr{B}}(f)\)</span> est
+triangulaire supérieure.</p>
+<div class="wrem">
+<p>On dit alors que les endomorphismes de <span
+class="math inline">\(\mathscr{P}\)</span> sont simultanément
+trigonalisables.</p>
+</div>
+<details><summary>Corrigé</summary>
+<p>On démontre ce résultat par récurrence sur <span
+class="math inline">\(n = \dim E.\)</span></p>
+<ul>
+<li><p><u>Initialisation.</u> Pour <span
+class="math inline">\(n=1,\)</span> toute matrice est diagonale donc
+triangulaire supérieure.</p></li>
+<li><p><u>Hérédité.</u> Soit <span class="math inline">\(n \in
+\mathbb{N}^{\star}, \geq 2,\)</span> on suppose le résultat vrai pour
+tout espace de dimension <span class="math inline">\(\leq n-1\)</span>
+(c’est donc une récurrence forte) et on considère <span
+class="math inline">\(\mathscr{P}\)</span> vérifiant les hypothèses dans
+un espace <span class="math inline">\(E\)</span> de dimension <span
+class="math inline">\(n.\)</span></p>
+<ul>
+<li><p><u>Premier cas:</u> Tout élément de <span
+class="math inline">\(\mathscr{P}\)</span> est une homothétie. Dans ce
+cas, n’importe quelle base <span
+class="math inline">\(\mathscr{B}\)</span> convient.</p></li>
+<li><p><u>Deuxième cas:</u> Il existe <span class="math inline">\(f \in
+\mathscr{P}\)</span> qui n’est pas une homothétie. Alors, <span
+class="math inline">\(f\)</span> est trigonalisable donc <span
+class="math inline">\(\mathop{\mathrm{Sp}}(f) \neq \emptyset\)</span> et
+on considère <span class="math inline">\(\lambda \in
+\mathop{\mathrm{Sp}}(f).\)</span> Comme <span
+class="math inline">\(f\)</span> n’est pas une homothétie, <span
+class="math inline">\(1 \leq \dim
+\mathop{\mathrm{Ker}}(f-\lambda\mathop{\mathrm{Id}})\leq
+n-1.\)</span></p>
+<p>Soit <span class="math inline">\(g \in \mathscr{P},\)</span> <span
+class="math inline">\(g\)</span> et <span
+class="math inline">\(f\)</span> commutent donc <span
+class="math inline">\(g\)</span> commute avec <span
+class="math inline">\(f-\lambda \mathop{\mathrm{Id}}\)</span> et <span
+class="math inline">\(\mathop{\mathrm{Ker}}(f-\lambda\mathop{\mathrm{Id}})\)</span>
+est stable par <span class="math inline">\(g\)</span> (voir le rappel <a
+href="#rappel:commute_donc_Ker_Stable" data-reference-type="ref"
+data-reference="rappel:commute_donc_Ker_Stable">[rappel:commute_donc_Ker_Stable]</a>).</p>
+<p>On peut donc considérer l’endomorphisme <span
+class="math inline">\(\begin{array}{lllll}
+{g}_\lambda &amp; : &amp;
+\mathop{\mathrm{Ker}}(f-\lambda\mathop{\mathrm{Id}}) &amp; \to &amp;
+\mathop{\mathrm{Ker}}(f-\lambda\mathop{\mathrm{Id}}) \\
+   &amp;   &amp; x &amp; \mapsto &amp; g(x)
+\end{array}\)</span> induit par <span class="math inline">\(g\)</span>
+sur <span
+class="math inline">\(\mathop{\mathrm{Ker}}(f-\lambda\mathop{\mathrm{Id}}).\)</span></p>
+<p>Alors, en considérant <span
+class="math inline">\({\mathscr{P}}_\lambda = \left\{{g}_\lambda \in
+\mathscr{L}(\mathop{\mathrm{Ker}}(f-\lambda\mathop{\mathrm{Id}})) \text{
+induit par $g \in \mathscr{P}$ sur
+$\mathop{\mathrm{Ker}}(f-\lambda\mathop{\mathrm{Id}})$}\right\},\)</span></p>
+<ul>
+<li><p>Pour tout <span class="math inline">\({g}_\lambda \in
+\mathscr{P}_\lambda,\)</span> <span
+class="math inline">\({g}_\lambda\)</span> est trigonalisable (car
+l’induit d’un trigonalisable),</p></li>
+<li><p>Pour tout <span class="math inline">\({g}_\lambda, {h}_\lambda
+\in \mathscr{P}_\lambda,\)</span> <span
+class="math inline">\({h}_\lambda{g}_\lambda={g}_\lambda{h}_\lambda.\)</span></p></li>
+</ul>
+<p>En appliquant l’hypothèse de récurrence à <span
+class="math inline">\({\mathscr{P}}_\lambda,\)</span> il existe une base
+<span class="math inline">\({B}_\lambda\)</span> de <span
+class="math inline">\(\mathop{\mathrm{Ker}}(f-\lambda\mathop{\mathrm{Id}})\)</span>
+telle que <span
+class="math inline">\(\mathscr{M}_{{\mathscr{B}}_\lambda}({g}_\lambda)\)</span>
+est triangulaire supérieure pour tout <span
+class="math inline">\(g_\lambda \in {\mathscr{P}}_\lambda.\)</span></p>
+<p>On note alors <span class="math inline">\({\mathscr{B}}_\lambda =
+(e_1,\ldots,e_p)\)</span> avec <span class="math inline">\(p = \dim
+\mathop{\mathrm{Ker}}(f-\lambda\mathop{\mathrm{Id}})\in
+\mathbb{N}^{\star}\)</span> et on la complète en une base <span
+class="math inline">\(\mathscr{B}=  (e_1,\ldots,e_p,e_{p+1},\ldots,e_n)\)</span>
+de <span class="math inline">\(E.\)</span> On note aussi <span
+class="math inline">\(q = n-p.\)</span></p>
+<p>Alors, pour tout <span class="math inline">\(g \in
+\mathscr{P},\)</span> il existe <span class="math inline">\(A_g \in
+\mathscr{M}_{p}(\mathbb{K}), B_g \in
+\mathscr{M}_{q}(\mathbb{K})\)</span> et <span class="math inline">\(C_g
+\in \mathscr{M}_{p,q}(\mathbb{K})\)</span> telle que <span
+class="math display">\[\mathscr{M}_{\mathscr{B}}(g) =  \left(
+\begin{array}{c|c}
+        A_g &amp; C_g \\
+        \hline
+        0 &amp; B_g
+    \end{array}\right)\]</span> et <span
+class="math inline">\(A_g\)</span> est triangulaire supérieure, par ce
+qui précède.</p>
+<p>On considère alors <span class="math inline">\(\mathcal{P} = \left\{
+B_g \in \mathscr{M}_{q}(\mathbb{K}) / q \in \mathscr{P}\right\}\)</span>
+et on va lui appliquer la version matricielle de l’hypothèse de
+récurrence. Notons que</p>
+<ul>
+<li><p>Pour <span class="math inline">\(g \in \mathscr{P},\)</span>
+<span class="math inline">\(\chi_{g} =\chi_{A_g}\chi_{B_g}\)</span> et
+<span class="math inline">\(g\)</span> est trigonalisable donc <span
+class="math inline">\(\chi_g\)</span> est scindé et donc <span
+class="math inline">\(\chi_{B_g}\)</span> aussi et <span
+class="math inline">\(B_g\)</span> est trigonalisable (<span
+class="math inline"><span class="icon-warning">⚠️</span></span> <span
+class="math inline">\(B_g\)</span> n’est pas la matrice d’un induit de
+<span class="math inline">\(g\)</span> car a priori <span
+class="math inline">\(C_g \neq 0\)</span>).</p>
+<p>Donc tout élément de <span class="math inline">\(\mathcal{P}\)</span>
+est diagonalisable.</p></li>
+<li><p>Pour <span class="math inline">\(g,h \in \mathscr{P},\)</span>
+<span class="math inline">\(gh=hg\)</span> donc <span
+class="math display">\[\mathscr{M}_{\mathscr{B}}(gh) =  \left(
+\begin{array}{c|c}
+        A_gA_h &amp; A_gC_h+ C_gB_h \\
+        \hline
+        0 &amp; B_gB_h
+    \end{array}\right)
+    =   \left( \begin{array}{c|c}
+        A_hA_g &amp; A_hC_g+ C_hB_g \\
+        \hline
+        0 &amp; B_hB_g
+    \end{array}\right)
+    \mathscr{M}_{\mathscr{B}}(hg)\]</span> puis <span
+class="math inline">\(B_gB_h = B_hB_g\)</span> et tous les éléments de
+<span class="math inline">\(\mathcal{P}\)</span> commutent.</p></li>
+</ul>
+<p>En appliquant la version matricielle de l’hypothèse de récurrence à
+<span class="math inline">\(\mathcal{P},\)</span> il existe <span
+class="math inline">\(Q \in GL_q(\mathbb{K})\)</span> tel que pour tout
+<span class="math inline">\(g \in \mathscr{P},\)</span> <span
+class="math inline">\(Q^{-1}B_gQ\)</span> est triangulaire
+supérieure.</p>
+<p>Alors, en notant <span class="math inline">\(\tilde{Q} = \left(
+\begin{array}{c|c}
+        I_p &amp; 0 \\
+        \hline
+        0 &amp; Q
+    \end{array}\right)
+,\)</span> on a <span class="math inline">\(\tilde{Q} \in
+GL_n(\mathbb{K})\)</span> avec <span
+class="math inline">\(\tilde{Q}^{-1} = \left( \begin{array}{c|c}
+        I_p &amp; 0 \\
+        \hline
+        0 &amp; Q^{-1}
+    \end{array}\right)\)</span> et pour tout <span
+class="math inline">\(g \in \mathscr{P},\)</span> <span
+class="math display">\[\tilde{Q}^{-1}
+\mathscr{M}_{\mathscr{B}}(g)
+\tilde{Q}
+= \left( \begin{array}{c|c}
+        A_g &amp; ???\\
+        \hline
+        0 &amp; Q^{-1}B_gQ
+    \end{array}\right)\]</span> est triangulaire supérieure (car <span
+class="math inline">\(A_g\)</span> et <span
+class="math inline">\(Q^{-1}B_gQ\)</span> le sont).</p>
+<p><span class="math inline">\(\tilde{Q}^{-1}
+\mathscr{M}_{\mathscr{B}}(g)
+\tilde{Q}\)</span> étant l’écriture de <span
+class="math inline">\(g\)</span> dans une nouvelle base <span
+class="math inline">\(\mathscr{B}&#39;\)</span> de <span
+class="math inline">\(E\)</span> (en interprétant <span
+class="math inline">\(\tilde{Q}\)</span> comme une matrice de passage),
+pour tout <span class="math inline">\(g \in E,\)</span> <span
+class="math inline">\(\mathscr{M}_{\mathscr{B}&#39;}(g)\)</span> est
+triangulaire supérieure et l’hérédité est établie.</p></li>
+</ul></li>
+</ul>
+</details>
+</div>
+<div class="wexoc">
+<p>Soit <span class="math inline">\(A \in
+\mathscr{M}_{3}(\mathbb{C}).\)</span></p>
+<p>Réduire <span class="math inline">\(A\)</span> au mieux en fonction
+de <span class="math inline">\(\chi_A\)</span> et exprimer <span
+class="math inline">\(\mu_A.\)</span></p>
+<details><summary>Corrigé</summary>
+<p><span class="math inline">\(\chi_A\)</span> est scindé comme tout
+polynôme de <span class="math inline">\(\mathbb{C}[X].\)</span></p>
+<ul>
+<li><p><u>Premier cas: <span class="math inline">\(\chi_A\)</span> admet
+trois racines <span class="math inline">\(\alpha,\beta, \gamma \in
+\mathbb{C}\)</span> distinctes</u>.</p>
+<p>Dans ce cas, <span
+class="math inline">\(\chi_A=(X-\alpha)(X-\beta)(X-\gamma)\)</span> avec
+chaque racine de multiplicité <span class="math inline">\(1.\)</span>
+Comme <span class="math inline">\(\chi_A\)</span> est scindé simple et
+annnule <span class="math inline">\(A\)</span> (par le théorème de
+Cayley-Hamilton), <span class="math inline">\(A\)</span> est
+diagonalisable par la proposition <a
+href="#prop:critere_diago_trigo_polynome_minimal"
+data-reference-type="ref"
+data-reference="prop:critere_diago_trigo_polynome_minimal">[prop:critere_diago_trigo_polynome_minimal]</a>.
+Donc il existe <span class="math inline">\(P \in
+GL_3(\mathbb{C})\)</span> telle que <span
+class="math display">\[P^{-1}AP = \begin{pmatrix}
+                    \alpha &amp; 0 &amp; 0 \\
+                    0 &amp; \beta &amp; 0 \\
+                    0 &amp; 0 &amp; \gamma
+                \end{pmatrix}.\]</span> On a alors <span
+class="math inline">\(\mu_A=(X-\alpha)(X-\beta)(X-\gamma).\)</span></p></li>
+<li><p><u>Second cas: <span class="math inline">\(\chi_A\)</span> admet
+deux racines <span class="math inline">\(\alpha,\beta \in
+\mathbb{C}\)</span> distinctes</u>.</p>
+<p>Dans ce cas, <span
+class="math inline">\(\chi_A=(X-\alpha)^2(X-\beta).\)</span> On a donc
+par lemme des noyaux <span class="math inline">\(\mathbb{C}^3 =
+\mathop{\mathrm{Ker}}(A-\alpha
+I_3)^2\oplus  \mathop{\mathrm{Ker}}(A-\beta I_3)\)</span>, <span
+class="math inline">\(\dim \mathop{\mathrm{Ker}}(A-\beta I_3)=1\)</span>
+(par le corollaire <a href="#cor:multiplicite_1_dim_sep"
+data-reference-type="ref"
+data-reference="cor:multiplicite_1_dim_sep">[cor:multiplicite_1_dim_sep]</a>)
+et <span class="math inline">\(1\leq \dim \mathop{\mathrm{Ker}}(A-\alpha
+I_3)\leq 2\)</span> (par la proposition <a
+href="#prop:dim_sep_vs_multiplicite" data-reference-type="ref"
+data-reference="prop:dim_sep_vs_multiplicite">[prop:dim_sep_vs_multiplicite]</a>).
+On considère une base <span class="math inline">\((e_3)\)</span> de
+<span class="math inline">\(\mathop{\mathrm{Ker}}(A-\beta
+I_3).\)</span></p>
+<ul>
+<li><p><u>Si <span class="math inline">\(\dim
+\mathop{\mathrm{Ker}}(A-\alpha I_3) = 2,\)</span></u></p>
+<p>on peut en considérer une base <span
+class="math inline">\((e_1,e_2).\)</span> Alors, <span
+class="math inline">\((e_1,e_2,e_3)\)</span> est une base de <span
+class="math inline">\(\mathbb{C}^3\)</span> de vecteurs propres de <span
+class="math inline">\(A.\)</span> Avec <span class="math inline">\(P \in
+GL_3(\mathbb{C})\)</span> la matrice de <span
+class="math inline">\((e_1,e_2,e_3),\)</span> <span
+class="math display">\[P^{-1}AP = \begin{pmatrix}
+                    \alpha &amp; 0 &amp; 0 \\
+                    0 &amp; \alpha &amp; 0 \\
+                    0 &amp; 0 &amp; \beta
+                \end{pmatrix}.\]</span> On a alors <span
+class="math inline">\(\mu_A = (X-\alpha)(X-\beta)\)</span></p></li>
+<li><p><u>Si <span class="math inline">\(\dim
+\mathop{\mathrm{Ker}}(A-\alpha I_3) = 1,\)</span></u></p>
+<p>Alors, <span class="math inline">\(A\)</span> n’est pas
+diagonalisable (car la somme des dimensions des sous-espaces propres est
+<span class="math inline">\(&lt; 3\)</span>). De plus, <span
+class="math inline">\(\dim \mathop{\mathrm{Ker}}(A-\alpha I_3)^2 =
+3-\dim\mathop{\mathrm{Ker}}(f-\beta \mathop{\mathrm{Id}}) = 2.\)</span>
+En considérant <span class="math inline">\(e_1 \in
+\mathop{\mathrm{Ker}}(A-\alpha I_3) \subset
+\mathop{\mathrm{Ker}}(A-\alpha I_3)^2\)</span> que l’on complète en une
+base <span class="math inline">\((e_1,e_2)\)</span> de <span
+class="math inline">\(\mathop{\mathrm{Ker}}(A-\alpha I_3)^2.\)</span>
+Avec <span class="math inline">\(P \in GL_3(\mathbb{C})\)</span> la
+matrice de <span class="math inline">\((e_1,e_2,e_3)\)</span> base de
+<span class="math inline">\(\mathbb{C}^3,\)</span> comme <span
+class="math inline">\(\mathop{\mathrm{Ker}}(A-\alpha I_3)^2\)</span> est
+stable par <span class="math inline">\(A,\)</span> <span
+class="math display">\[P^{-1}AP = \begin{pmatrix}
+                    \alpha &amp; b &amp; 0 \\
+                    0 &amp; a &amp; 0 \\
+                    0 &amp; 0 &amp; \beta
+                \end{pmatrix}\]</span> avec <span
+class="math inline">\(b \neq 0\)</span> car <span
+class="math inline">\(A\)</span> n’est pas diagonalisable. Or, <span
+class="math inline">\(\chi_A = (X-\alpha)^2(X-\beta)\)</span> impose
+<span class="math inline">\(a = \alpha\)</span> et <span
+class="math display">\[P^{-1}AP = \begin{pmatrix}
+                    \alpha &amp; b &amp; 0 \\
+                    0 &amp; \alpha &amp; 0 \\
+                    0 &amp; 0 &amp; \beta
+                \end{pmatrix}.\]</span> On a alors <span
+class="math inline">\(\mu_A = (X-\alpha)^2(X-\beta)\)</span> (car <span
+class="math inline">\(\mu_A | \chi_A\)</span> et <span
+class="math inline">\(\mu_A\)</span> ne peut être scindé simple comme
+<span class="math inline">\(A\)</span> n’est pas diagonalisable). On
+peut aller un peu plus loin en remplaçant <span
+class="math inline">\(e_2\)</span> par <span
+class="math inline">\(e&#39;_2 = \frac{1}{b}e_2.\)</span> On a alors
+<span class="math inline">\(Ae&#39;_2 = \frac{1}{b}Ae_2 =
+\frac{1}{b}\left(b e_1+ \alpha e_2\right) = e_1+ \frac{\alpha}{b} e_2=
+e_1+ \alpha e&#39;_2\)</span> donc avec <span
+class="math inline">\(\tilde{P} \in GL_3(\mathbb{C})\)</span> la matrice
+de <span class="math inline">\((e_1,e&#39;_2,e_3),\)</span> <span
+class="math display">\[\tilde{P}^{-1}A\tilde{P} = \begin{pmatrix}
+                    \alpha &amp; 1 &amp; 0 \\
+                    0 &amp; \alpha &amp; 0 \\
+                    0 &amp; 0 &amp; \beta
+                \end{pmatrix}.\]</span></p></li>
+</ul></li>
+<li><p><u>Troisième cas: <span class="math inline">\(\chi_A\)</span>
+admet une unique racine <span class="math inline">\(\alpha\in
+\mathbb{C}\)</span> </u>. Dans ce cas, <span
+class="math inline">\(\chi_A=(X-\alpha)^3\)</span> donc <span
+class="math inline">\(A-\alpha I_3\)</span> est nilpotente par
+Cayley-Hamilton.</p>
+<ul>
+<li><p><u>Si <span class="math inline">\(\dim
+\mathop{\mathrm{Ker}}(A-\alpha I_3) = 3,\)</span></u> <span
+class="math display">\[A = \begin{pmatrix}
+                    \alpha &amp; 0 &amp; 0 \\
+                    0 &amp; \alpha &amp; 0 \\
+                    0 &amp; 0 &amp; \alpha
+                \end{pmatrix}\]</span> et <span
+class="math inline">\(\mu_A = X-\alpha.\)</span></p></li>
+<li><p><u>Si <span class="math inline">\(\dim
+\mathop{\mathrm{Ker}}(A-\alpha I_3) = 2\)</span></u> alors <span
+class="math inline">\(\mathop{\mathrm{Ker}}(A-\alpha I_3)^2 = E\)</span>
+en utilisant le rappel <a href="#rappel:iteres_noyaux"
+data-reference-type="ref"
+data-reference="rappel:iteres_noyaux">[rappel:iteres_noyaux]</a> car
+sinon on aurait <span class="math inline">\(\dim
+\mathop{\mathrm{Ker}}(A-\alpha I_3)^2 \leq 2\)</span> avec <span
+class="math inline">\(\mathop{\mathrm{Ker}}(A-\alpha I_3) \subset
+\mathop{\mathrm{Ker}}(A-\alpha I_3)^2\)</span> donc <span
+class="math inline">\(\mathop{\mathrm{Ker}}(A-\alpha I_3)
+=\mathop{\mathrm{Ker}}(A-\alpha I_3)^2\)</span> et la suite stagnerait
+<span class="math inline">\(\left(\mathop{\mathrm{Ker}}(A-\alpha
+I_3)^k\right)_{k \geq 0}\)</span> dès <span
+class="math inline">\(k=1\)</span>, ce qui contredit <span
+class="math inline">\((A-\alpha I_3)^3 = 0.\)</span> Donc <span
+class="math inline">\(\mu_A = (X-\alpha)^2\)</span> car <span
+class="math inline">\(A-\alpha I_3\)</span> est nilpotent d’indice <span
+class="math inline">\(2\)</span> et <span
+class="math inline">\(A\)</span> n’est pas diagonalisable. On peut donc
+considérer <span class="math inline">\((e_1,e_2)\)</span> une base de
+<span class="math inline">\(\mathop{\mathrm{Ker}}(A-\alpha I_3)\)</span>
+et la compléter en une base <span
+class="math inline">\((e_1,e_2,e_3)\)</span> de <span
+class="math inline">\(E\)</span> telle qu’en considérant <span
+class="math inline">\(P \in GL_3(\mathbb{C})\)</span> la matrice de
+<span class="math inline">\((e_1,e_2,e_3),\)</span> on a <span
+class="math display">\[P^{-1}AP = \begin{pmatrix}
+                    \alpha &amp; 0 &amp; c \\
+                    0 &amp; \alpha &amp; b \\
+                    0 &amp; 0 &amp; a
+                \end{pmatrix}.\]</span> De même que précédemment, <span
+class="math inline">\(\chi_A=(X-\alpha)^3\)</span> impose <span
+class="math inline">\(a = \alpha\)</span> et <span
+class="math inline">\(b \neq 0\)</span> ou <span class="math inline">\(c
+\neq 0\)</span> car <span class="math inline">\(f\)</span> n’est pas
+diagonalisable. On a donc <span class="math display">\[P^{-1}AP =
+\begin{pmatrix}
+                    \alpha &amp; 0 &amp; c \\
+                    0 &amp; \alpha &amp; b \\
+                    0 &amp; 0 &amp; \alpha
+                \end{pmatrix}.\]</span></p>
+<p>On peut aller plus loin. En considérant <span
+class="math inline">\(e&#39;_1 \in \mathbb{C}^3 \setminus
+\mathop{\mathrm{Ker}}(A-\alpha I_3),\)</span> on peut montrer, en
+procédant comme dans l’exercice <a href="#exoc:endo_cyclique"
+data-reference-type="ref"
+data-reference="exoc:endo_cyclique">[exoc:endo_cyclique]</a> que <span
+class="math inline">\((e&#39;_1,\underbrace{(A-\alpha
+I_3)e&#39;_1}_{=e&#39;_2})\)</span> est libre. De plus, <span
+class="math inline">\(e&#39;_2=(A-\alpha I_3)e&#39;_1 \in
+\mathop{\mathrm{Ker}}(A-\alpha I_3)\)</span> (car <span
+class="math inline">\((A-I_3)^2 =0\)</span>) et on peut donc compléter
+<span class="math inline">\((e&#39;_2)\)</span> en une base <span
+class="math inline">\((e&#39;_2,e&#39;_3)\)</span> de <span
+class="math inline">\(\mathop{\mathrm{Ker}}(A-\alpha I_3)\)</span> de
+sorte que <span
+class="math inline">\((e&#39;_1,e&#39;_2,e&#39;_3)\)</span> est une base
+de <span class="math inline">\(\mathbb{C}^3.\)</span> En effet, soient
+<span class="math inline">\(a,b,c \in \mathbb{C},\)</span> <span
+class="math display">\[a e&#39;_1 +be&#39;_2+ce&#39;_3 \Longrightarrow
+(A-\alpha I_3)\left(a e&#39;_1 +be&#39;_2+ce&#39;_3\right) = a(A-\alpha
+I_3)e&#39;_1 = 0\]</span> donc <span class="math inline">\(a =
+0\)</span> car <span class="math inline">\(e&#39;_1 \in \mathbb{C}^3
+\setminus \mathop{\mathrm{Ker}}(A-\alpha I_3).\)</span> Puis la liberté
+de <span class="math inline">\(e&#39;_2\)</span> et <span
+class="math inline">\(e&#39;_3\)</span> donne <span
+class="math inline">\(b=c=0.\)</span> On a alors une famille libre de
+<span class="math inline">\(\mathbb{C}^3\)</span> de cardinal <span
+class="math inline">\(3\)</span> et donc une base. De plus,</p>
+<ul>
+<li><p><span class="math inline">\((A-\alpha I_3)e&#39;_1 =
+e&#39;_2,\)</span></p></li>
+<li><p><span class="math inline">\((A-\alpha I_3)e&#39;_2=(A-\alpha
+I_3)^2e&#39;_1 = 0,\)</span></p></li>
+<li><p><span class="math inline">\((A-\alpha I_3)e&#39;_3 = 0\)</span>
+car <span class="math inline">\(e&#39;_3 \in
+\mathop{\mathrm{Ker}}(A-\alpha I_3).\)</span></p></li>
+</ul>
+<p>et en considérant <span class="math inline">\(\tilde{P}\)</span> la
+matrice de la base <span
+class="math inline">\((e&#39;_1,e&#39;_2,e&#39;_3)\)</span> de <span
+class="math inline">\(\mathbb{C}^3\)</span> on a <span
+class="math display">\[\tilde{P}^{-1}\left(A-\alpha I_3\right)\tilde{P}
+= \begin{pmatrix}
+                    0 &amp; 0 &amp; 0 \\
+                    1 &amp; 0 &amp; 0 \\
+                    0 &amp; 0 &amp; 0
+                \end{pmatrix}\]</span> donc <span
+class="math display">\[\tilde{P}^{-1}A\tilde{P} = \begin{pmatrix}
+                    \alpha &amp; 0 &amp; 0 \\
+                    1 &amp; \alpha &amp; 0 \\
+                    0 &amp; 0 &amp; \alpha
+                \end{pmatrix}.\]</span></p></li>
+<li><p><u>Si <span class="math inline">\(\dim
+\mathop{\mathrm{Ker}}(A-\alpha I_3) = 1,\)</span></u></p>
+<div class="wrappel">
+<p><strong>((voir le cours de révisions d’algèbre linéaire))</strong>
+<span id="rappel:suite_ecarts_Ker"
+label="rappel:suite_ecarts_Ker"></span> En reprenant les notations du
+rappel <a href="#rappel:iteres_noyaux" data-reference-type="ref"
+data-reference="rappel:iteres_noyaux">[rappel:iteres_noyaux]</a>, la
+suite des dimensions des noyaux itérés est croissante et la suite des
+écarts de dimensions est décroissante : <span
+class="math display">\[\forall k \in \mathbb{N}, \qquad
+\dim\bigl(\mathop{\mathrm{Ker}}(f^{k+1})\bigr)-\dim\bigl(\mathop{\mathrm{Ker}}(f^k)\bigr)
+\geq
+\dim\bigl(\mathop{\mathrm{Ker}}(f^{k+2})\bigr)-\dim\bigl(\mathop{\mathrm{Ker}}(f^{k+1})\bigr).\]</span></p>
+</div>
+<p>Montrons que <span class="math inline">\(\dim
+\mathop{\mathrm{Ker}}(A-\alpha I_3)^2 = 2.\)</span></p>
+<ul>
+<li><p>On n’a pas <span class="math inline">\(\dim
+\mathop{\mathrm{Ker}}(A-\alpha I_3)^2 = 1\)</span> car sinon <span
+class="math inline">\(\mathop{\mathrm{Ker}}(A-\alpha I_3)^2 =
+\mathop{\mathrm{Ker}}(A-\alpha I_3)\)</span> (car <span
+class="math inline">\(\mathop{\mathrm{Ker}}(A-\alpha I_3) \subset
+\mathop{\mathrm{Ker}}(A-\alpha I_3)^2\)</span>) et <span
+class="math inline">\(\left(\mathop{\mathrm{Ker}}(A-\alpha
+I_3)^k\right)_{k\geq 0}\)</span> stationne dès <span
+class="math inline">\(k=1\)</span> (par le rappel <a
+href="#rappel:iteres_noyaux" data-reference-type="ref"
+data-reference="rappel:iteres_noyaux">[rappel:iteres_noyaux]</a>), ce
+qui contredit <span class="math inline">\(\mathop{\mathrm{Ker}}(A-\alpha
+I_3)^3 = \mathbb{C}^3.\)</span></p></li>
+<li><p>On n’a pas <span class="math inline">\(\dim
+\mathop{\mathrm{Ker}}(A-\alpha I_3)^2 = 3\)</span> car sinon <span
+class="math inline">\(\dim \mathop{\mathrm{Ker}}(A-\alpha I_3)^3-\dim
+\mathop{\mathrm{Ker}}(A-\alpha I_3)^2 =0 &lt; \dim
+\mathop{\mathrm{Ker}}(A-\alpha I_3)^2 -\dim
+\mathop{\mathrm{Ker}}(A-\alpha I_3) = 3-1=2\)</span> et cela contredit
+le rappel <a href="#rappel:suite_ecarts_Ker" data-reference-type="ref"
+data-reference="rappel:suite_ecarts_Ker">[rappel:suite_ecarts_Ker]</a>.</p></li>
+</ul>
+<p>On a donc <span class="math inline">\(A-\alpha I_3\)</span> qui est
+nilpotent d’indice <span class="math inline">\(3 = \dim
+\mathbb{C}^3.\)</span></p>
+<p>Alors, (voir l’exercice <a href="#exoc:endo_cyclique"
+data-reference-type="ref"
+data-reference="exoc:endo_cyclique">[exoc:endo_cyclique]</a>), <span
+class="math inline">\(A-\alpha I_3\)</span> est cyclique et en prenant
+<span class="math inline">\(u \in E\setminus
+\mathop{\mathrm{Ker}}(A-\alpha I_3)^2,\)</span> <span
+class="math inline">\(\mathscr{B}= (u,(A-\alpha I_3)(u),(A-\alpha
+I_3)^2(u))\)</span> est une base de <span
+class="math inline">\(\mathbb{C}^3\)</span> et avec <span
+class="math inline">\(P \in GL_3(\mathbb{C})\)</span> la matrice de
+cette base, <span class="math display">\[P^{-1}(A-\alpha I_3)P =
+\begin{pmatrix}
+    0 &amp; 0 &amp; 0 \\
+    1 &amp; 0 &amp; 0 \\
+    0 &amp; 1 &amp; 0
+\end{pmatrix}\]</span> et donc <span class="math display">\[P^{-1}AP =
+\begin{pmatrix}
+    \alpha &amp; 0 &amp; 0 \\
+    1 &amp; \alpha &amp; 0 \\
+    0 &amp; 1 &amp; \alpha
+\end{pmatrix}.\]</span> On a aussi <span class="math inline">\(\mu_A =
+(X-\alpha)^3\)</span> car <span class="math inline">\(A-\alpha
+I_3\)</span> est nilpotent d’indice <span
+class="math inline">\(3.\)</span></p></li>
+</ul></li>
+</ul>
+</details>
+</div>
+<div class="wexoc">
+<p><strong>(Retour sur l’exercice <a href="#exoc:caract_vp_semisimple"
+data-reference-type="ref"
+data-reference="exoc:caract_vp_semisimple">[exoc:caract_vp_semisimple]</a>)</strong>
+Soient <span class="math inline">\(E\)</span> un <span
+class="math inline">\(\mathbb{K}\)</span>-espace vectoriel de dimension
+<span class="math inline">\(n \in \mathbb{N}^{\star},\)</span> <span
+class="math inline">\(f \in \mathscr{L}(E)\)</span> et <span
+class="math inline">\(\lambda \in \mathop{\mathrm{Sp}}(f).\)</span>
+Redémontrer sans calcul matriciel l’équivalence des assertions suivantes
+: <span class="math display">\[\begin{aligned}
+    &amp; 1. \quad \dim
+\mathop{\mathrm{Ker}}(f-\lambda\mathop{\mathrm{Id}}) = \text{ ordre de
+multiplicité de $\lambda$} \\
+    &amp; 2. \quad E =
+\mathop{\mathrm{Ker}}(f-\lambda\mathop{\mathrm{Id}}) \oplus
+\mathop{\mathrm{Im}}(f-\lambda\mathop{\mathrm{Id}})\\
+    &amp; 3. \quad \lambda \text{ est racine simple de $\mu_f.$}
+    \end{aligned}\]</span></p>
+<details><summary>Corrigé</summary>
+<p>Notons <span class="math inline">\(\alpha \in
+\mathbb{N}^{\star}\)</span> l’ordre de multiplicité de <span
+class="math inline">\(\lambda\)</span> dans <span
+class="math inline">\(\chi_f.\)</span> On écrit donc <span
+class="math display">\[\chi_f = (X-\lambda)^\alpha Q \text{ avec }Q \in
+\mathbb{K}[X] \text{ et }Q(\lambda) \neq 0.\]</span> En particulier,
+<span class="math inline">\((X-\lambda)^\alpha \wedge Q = 1.\)</span>
+Par le théorème de Cayley-Hamilton (<span
+class="math inline">\(\chi_f(f) = 0\)</span>) et le lemme des noyaux
+(lemme <a href="#lem:noyaux" data-reference-type="ref"
+data-reference="lem:noyaux">[lem:noyaux]</a>), on dispose de la
+décomposition en somme directe : <span class="math display">\[E =
+\mathop{\mathrm{Ker}}(f-\lambda\mathop{\mathrm{Id}})^\alpha \oplus
+\mathop{\mathrm{Ker}}Q(f).\]</span> De plus, <span
+class="math inline">\(\mathop{\mathrm{Ker}}Q(f)\)</span> est stable par
+<span class="math inline">\(f\)</span> (car <span
+class="math inline">\(f\)</span> et <span
+class="math inline">\(Q(f)\)</span> commutent, rappel <a
+href="#rappel:commute_donc_Ker_Stable" data-reference-type="ref"
+data-reference="rappel:commute_donc_Ker_Stable">[rappel:commute_donc_Ker_Stable]</a>).
+En notant <span class="math inline">\(\begin{array}{lllll}
+g &amp; : &amp; \mathop{\mathrm{Ker}}Q(f) &amp; \to &amp;
+\mathop{\mathrm{Ker}}Q(f) \\
+   &amp;   &amp; x &amp; \mapsto &amp; f(x)
+\end{array}\)</span> l’endomorphisme induit par <span
+class="math inline">\(f\)</span> sur <span
+class="math inline">\(\mathop{\mathrm{Ker}}Q(f),\)</span> on a <span
+class="math inline">\(Q(g) = 0\)</span> et <span
+class="math inline">\(Q(\lambda) \neq 0,\)</span> donc <span
+class="math inline">\(\lambda \notin \mathop{\mathrm{Sp}}(g)\)</span>
+(proposition <a href="#prop:vp_polynome_annulateur"
+data-reference-type="ref"
+data-reference="prop:vp_polynome_annulateur">[prop:vp_polynome_annulateur]</a>).
+Ainsi, <span class="math inline">\(\chi_g(\lambda) \neq 0.\)</span> Par
+la proposition <a href="#prop:polynome_caract_induit_divise"
+data-reference-type="ref"
+data-reference="prop:polynome_caract_induit_divise">[prop:polynome_caract_induit_divise]</a>
+(ou la formule par blocs de la proposition <a
+href="#prop:vers_polynome_caract_endo" data-reference-type="ref"
+data-reference="prop:vers_polynome_caract_endo">[prop:vers_polynome_caract_endo]</a>),
+<span class="math inline">\(\chi_f =
+\chi_{f_{|\mathop{\mathrm{Ker}}(f-\lambda\mathop{\mathrm{Id}})^\alpha}}\,\chi_g.\)</span>
+Comme <span
+class="math inline">\(f_{|\mathop{\mathrm{Ker}}(f-\lambda\mathop{\mathrm{Id}})^\alpha}\)</span>
+est quasi-nilpotent associé à <span
+class="math inline">\(\lambda,\)</span> son polynôme caractéristique
+vaut <span class="math inline">\((X-\lambda)^{\dim
+\mathop{\mathrm{Ker}}(f-\lambda\mathop{\mathrm{Id}})^\alpha}\)</span>
+(corollaire <a href="#cor:quasi_nilpotent_endo"
+data-reference-type="ref"
+data-reference="cor:quasi_nilpotent_endo">[cor:quasi_nilpotent_endo]</a>),
+d’où par unicité de la factorisation dans <span
+class="math inline">\(\mathbb{K}[X]\)</span> : <span
+class="math display">\[\dim
+\mathop{\mathrm{Ker}}(f-\lambda\mathop{\mathrm{Id}})^\alpha =
+\alpha.\]</span> On démontre maintenant <span class="math inline">\((1.
+\Longrightarrow 3.),\)</span> <span class="math inline">\((3.
+\Longrightarrow 2.)\)</span> puis <span class="math inline">\((2.
+\Longrightarrow 1.).\)</span></p>
+<ul>
+<li><p><span class="math inline">\((1. \Longrightarrow 3.).\)</span> On
+suppose <span class="math inline">\(\dim
+\mathop{\mathrm{Ker}}(f-\lambda\mathop{\mathrm{Id}}) =
+\alpha.\)</span></p>
+<p>Comme <span
+class="math inline">\(\mathop{\mathrm{Ker}}(f-\lambda\mathop{\mathrm{Id}})
+\subset
+\mathop{\mathrm{Ker}}(f-\lambda\mathop{\mathrm{Id}})^\alpha\)</span> et
+que ces deux sous-espaces ont même dimension <span
+class="math inline">\(\alpha,\)</span> on a l’égalité <span
+class="math inline">\(\mathop{\mathrm{Ker}}(f-\lambda\mathop{\mathrm{Id}})
+=
+\mathop{\mathrm{Ker}}(f-\lambda\mathop{\mathrm{Id}})^\alpha.\)</span></p>
+<p>La décomposition précédente devient donc <span
+class="math display">\[E =
+\mathop{\mathrm{Ker}}(f-\lambda\mathop{\mathrm{Id}}) \oplus
+\mathop{\mathrm{Ker}}Q(f) =
+\mathop{\mathrm{Ker}}\left((f-\lambda\mathop{\mathrm{Id}})\circ
+Q(f)\right)\]</span> par le lemme des noyaux (lemme <a
+href="#lem:noyaux" data-reference-type="ref"
+data-reference="lem:noyaux">[lem:noyaux]</a>, puisque <span
+class="math inline">\(X-\lambda \wedge Q = 1\)</span>).</p>
+<p>Ainsi, le polynôme <span class="math inline">\((X-\lambda)Q\)</span>
+annule <span class="math inline">\(f,\)</span> donc <span
+class="math inline">\(\mu_f \mid (X-\lambda)Q.\)</span> Or, <span
+class="math inline">\(\lambda \in \mathop{\mathrm{Sp}}(f)\)</span> donc
+<span class="math inline">\(\mu_f(\lambda) = 0\)</span> (proposition <a
+href="#prop:vp_polynome_annulateur" data-reference-type="ref"
+data-reference="prop:vp_polynome_annulateur">[prop:vp_polynome_annulateur]</a>),
+et <span class="math inline">\(Q(\lambda) \neq 0.\)</span> On en déduit
+que <span class="math inline">\(\lambda\)</span> est racine simple de
+<span class="math inline">\(\mu_f.\)</span></p></li>
+<li><p><span class="math inline">\((3. \Longrightarrow 2.).\)</span> On
+suppose que <span class="math inline">\(\lambda\)</span> est racine
+simple de <span class="math inline">\(\mu_f.\)</span> On peut alors
+écrire <span class="math display">\[\mu_f = (X-\lambda)R \text{ avec }R
+\in \mathbb{K}[X] \text{ et }R(\lambda) \neq 0.\]</span> On a donc <span
+class="math inline">\(X-\lambda \wedge R = 1,\)</span> et comme <span
+class="math inline">\(\mu_f(f) = 0,\)</span> le lemme des noyaux donne :
+<span class="math display">\[E =
+\mathop{\mathrm{Ker}}(f-\lambda\mathop{\mathrm{Id}}) \oplus
+\mathop{\mathrm{Ker}}R(f).\]</span> Montrons que <span
+class="math inline">\(\mathop{\mathrm{Ker}}R(f) =
+\mathop{\mathrm{Im}}(f-\lambda\mathop{\mathrm{Id}})\)</span> par double
+inclusion :</p>
+<ul>
+<li><p><span class="math inline">\((\supset).\)</span> Pour tout <span
+class="math inline">\(x \in E,\)</span> <span
+class="math inline">\(R(f)\left((f-\lambda\mathop{\mathrm{Id}})(x)\right)
+= \mu_f(f)(x) = 0,\)</span> donc <span
+class="math inline">\(\mathop{\mathrm{Im}}(f-\lambda\mathop{\mathrm{Id}})
+\subset \mathop{\mathrm{Ker}}R(f).\)</span></p></li>
+<li><p><span class="math inline">\((\subset).\)</span> Par égalité de
+Bézout, il existe <span class="math inline">\(U,V \in
+\mathbb{K}[X]\)</span> tels que <span class="math inline">\(U(X-\lambda)
++ VR = 1.\)</span> Pour tout <span class="math inline">\(x \in
+\mathop{\mathrm{Ker}}R(f),\)</span> on a alors : <span
+class="math display">\[x =
+U(f)\left((f-\lambda\mathop{\mathrm{Id}})(x)\right) +
+V(f)\left(\underbrace{R(f)(x)}_{=0}\right) =
+(f-\lambda\mathop{\mathrm{Id}})\left(U(f)(x)\right) \in
+\mathop{\mathrm{Im}}(f-\lambda\mathop{\mathrm{Id}})\]</span> car <span
+class="math inline">\(U(f)\)</span> et <span
+class="math inline">\(f-\lambda\mathop{\mathrm{Id}}\)</span>
+commutent.</p></li>
+</ul>
+<p>On obtient finalement <span class="math inline">\(E =
+\mathop{\mathrm{Ker}}(f-\lambda\mathop{\mathrm{Id}}) \oplus
+\mathop{\mathrm{Im}}(f-\lambda\mathop{\mathrm{Id}}).\)</span></p></li>
+<li><p><span class="math inline">\((2. \Longrightarrow 1.).\)</span> On
+suppose <span class="math inline">\(E =
+\mathop{\mathrm{Ker}}(f-\lambda\mathop{\mathrm{Id}}) \oplus
+\mathop{\mathrm{Im}}(f-\lambda\mathop{\mathrm{Id}}).\)</span></p>
+<p>Montrons que <span
+class="math inline">\(\mathop{\mathrm{Ker}}(f-\lambda\mathop{\mathrm{Id}})^2
+= \mathop{\mathrm{Ker}}(f-\lambda\mathop{\mathrm{Id}}).\)</span>
+L’inclusion <span class="math inline">\(\supset\)</span> est claire.
+Réciproquement, soit <span class="math inline">\(x \in
+\mathop{\mathrm{Ker}}(f-\lambda\mathop{\mathrm{Id}})^2\)</span> ; alors
+<span class="math inline">\((f-\lambda\mathop{\mathrm{Id}})(x) \in
+\mathop{\mathrm{Ker}}(f-\lambda\mathop{\mathrm{Id}}) \cap
+\mathop{\mathrm{Im}}(f-\lambda\mathop{\mathrm{Id}}) =
+\left\{0\right\},\)</span> donc <span class="math inline">\(x \in
+\mathop{\mathrm{Ker}}(f-\lambda\mathop{\mathrm{Id}}).\)</span></p>
+<p>Par le rappel <a href="#rappel:iteres_noyaux"
+data-reference-type="ref"
+data-reference="rappel:iteres_noyaux">[rappel:iteres_noyaux]</a>, la
+suite des noyaux itérés <span
+class="math inline">\(\left(\mathop{\mathrm{Ker}}(f-\lambda\mathop{\mathrm{Id}})^k\right)_{k
+\in \mathbb{N}}\)</span> stationne dès le rang <span
+class="math inline">\(1.\)</span> En particulier (puisque <span
+class="math inline">\(\alpha \geq 1\)</span>), <span
+class="math display">\[\mathop{\mathrm{Ker}}(f-\lambda\mathop{\mathrm{Id}})^\alpha
+= \mathop{\mathrm{Ker}}(f-\lambda\mathop{\mathrm{Id}}).\]</span> En
+passant aux dimensions, on conclut que <span class="math inline">\(\dim
+\mathop{\mathrm{Ker}}(f-\lambda\mathop{\mathrm{Id}}) = \dim
+\mathop{\mathrm{Ker}}(f-\lambda\mathop{\mathrm{Id}})^\alpha =
+\alpha.\)</span></p></li>
+</ul>
+</details>
+</div>
+</body>
+</html>
+
+<script>
+
+const toggle = document.getElementById('theme-toggle');
+const body = document.body;
+
+// Appliquer le thème au chargement
+const currentTheme = localStorage.getItem('theme') || 'default';
+body.setAttribute('data-md-color-scheme', currentTheme);
+
+toggle.addEventListener('click', () => {
+    let scheme = body.getAttribute('data-md-color-scheme');
+    let newScheme = (scheme === 'default') ? 'slate' : 'default';
+    
+    body.setAttribute('data-md-color-scheme', newScheme);
+    localStorage.setItem('theme', newScheme);
+});
+
+// 4. CONVERSION TIKZ POUR TIKZJAX
+    document.querySelectorAll('pre').forEach(pre => {
+        let code = pre.querySelector('code');
+        if (code && code.textContent.includes('\\begin{tikzpicture}')) {
+            let script = document.createElement('script');
+            script.type = 'text/tikz';
+            // On force le chargement des librairies nécessaires pour vos matrices
+            script.innerHTML = '\\usetikzlibrary{matrix, calc}\n' + code.textContent;
+            pre.replaceWith(script);
+        }
+    });
+
+document.addEventListener("DOMContentLoaded", function() {
+
+    let secCount = -1;
+    let thmCount = -1;
+    let labels = {};
+
+    const noms = {
+        'wthm':'Théorème', 'wprop':'Proposition', 'wdefi':'Définition',
+        'wlem':'Lemme', 'wcor':'Corollaire', 'wappli':'Application',
+        'wrem':'Remarque', 'wrappel': 'Rappel', 'wex':'Exemple',
+        'wexs':'Exemples', 'wproof':'Preuve', 'wexoc':'Exercice','wcorrc':'Corrigé'
+    };
+
+    // Numérotation des environnements
+    document.querySelectorAll("h1, .wthm, .wprop, .wdefi, .wlem, .wcor, .wappli, .wrem, .wex,.wexs,.wexoc,.wcorrc, .wrappel,.wproof").forEach(el => {
+        if (el.tagName.toLowerCase() === "h1" && !el.closest("#TOC")) {
+            secCount++;
+            thmCount = 0;
+        } else if (noms[Array.from(el.classList).find(c => noms[c])]) {
+            let type = Array.from(el.classList).find(c => noms[c]);
+            if (type !== 'wproof') {
+                thmCount++;
+                let num = (secCount > 0) ? (secCount + "." + thmCount) : String(thmCount);
+                let id = el.querySelector("span[id]") ? el.querySelector("span[id]").id : null;
+                if(id) labels[id] = { num: num, type: type.substring(1) };
+                
+                let p = el.querySelector("p");
+                if (p) {
+                    let strong = p.querySelector("strong");
+                    let title = (strong && strong.innerText.includes("(")) ? ` <span class="env-title">${strong.outerHTML}</span>` : "";
+                    if (title) strong.remove();
+                    p.innerHTML = `<strong class="env-header">${noms[type]} ${num}</strong>` + title + " — " + p.innerHTML;
+                }
+            } else {
+                let p = el.querySelector("p");
+                if (p) p.innerHTML = `<strong class="env-header">Preuve</strong> — ` + p.innerHTML;
+            }
+        }
+    });
+
+    // Fonction lancée une fois MathJax terminé
+    function executerApresMathJax() {
+        
+        // 1. Capture des équations
+        document.querySelectorAll("mjx-math[display='true']").forEach((el, index) => {
+            let num = el.querySelector(".mjx-eqn-number");
+            if (num) {
+                let val = num.innerText.replace(/[()]/g, '');
+                let id = el.id || "eq-" + index;
+                el.id = id;
+                labels[id] = { num: val, type: 'eq' };
+            }
+        });
+
+        // 2. TRACÉ DES LIGNES PARTIELLES
+        document.querySelectorAll("mjx-mtext").forEach(el => {
+            let text = el.textContent;
+            
+            // DÉCODAGE MAGIQUE : si MathJax cache le texte dans les classes CSS
+            if (!text || text.trim() === "") {
+                text = Array.from(el.children).map(c => {
+                    let cls = Array.from(c.classList).find(className => className.startsWith('mjx-c'));
+                    return cls ? String.fromCharCode(parseInt(cls.replace('mjx-c', ''), 16)) : '';
+                }).join('');
+            }
+
+            // Remplacement des \ref{type:id} à l'intérieur de \text{} en mode math
+            const refRegex = /\\ref\{(prop|thm|def|cor|lem|appli|rem|rappel|ex|exs|exoc|corrc):(.*?)\}/g;
+
+            if (refRegex.test(text)) {
+                const nouveauTexte = text.replace(refRegex, (m, t, id) => {
+                    const f = t + ":" + id;
+                    return labels[f] ? labels[f].num : m;
+                });
+
+                if (nouveauTexte !== text) {
+                    el.textContent = nouveauTexte;
+                }
+            }
+
+            if (text.includes("CLINEX")) {
+                let regex = /CLINEX(\d+)X(\d+)X/g;
+                let match;
+                let row = el.closest("mjx-mtr");
+                let prevRow = row ? row.previousElementSibling : null;
+
+                while ((match = regex.exec(text)) !== null) {
+                    let start = parseInt(match[1]);
+                    let end = parseInt(match[2]);
+
+                    if (prevRow) {
+                        let cells = prevRow.querySelectorAll("mjx-mtd");
+                        for (let i = start - 1; i < end; i++) {
+                            if (cells[i]) {
+                                cells[i].style.borderBottom = "max(1px, 0.08em) solid currentColor";
+                                cells[i].style.paddingBottom = "0.2em";
+                            }
+                        }
+                    }
+                }
+                // On fait disparaître le marqueur texte
+                el.style.display = "none";
+            }
+        });
+
+       // 3. Remplacement des références
+        document.querySelectorAll("body *").forEach(el => {
+            if (el.childNodes.length === 1 && el.childNodes[0].nodeType === Node.TEXT_NODE) {
+                el.innerHTML = el.innerHTML
+                // Remplace les \eqref{...}
+                .replace(/\\eqref\{(.*?)\}/g, (m, id) => labels[id] ? `<a href="#${id}">(${labels[id].num})</a>` : m)
+                // NOUVEAU : Remplace les \ref{...} classiques (souvent utilisés dans les \text{} de MathJax)
+                .replace(/\\ref\{(prop|thm|def|cor|lem|appli|rem|rappel|ex|exs|exoc|corrc):(.*?)\}/g, (m, t, id) => {
+                    let f = t + ":" + id;
+                    return labels[f] ? `<a href="#${f}" class="ref-${t}">${labels[f].num}</a>` : m;
+                })
+                // Remplace ta syntaxe personnalisée entre crochets [...]
+                .replace(/\[(prop|thm|def|cor|lem|appli|rem|rappel|ex|exs|exoc|corrc):(.*?)\]/g, (m, t, id) => {
+                    let f = t + ":" + id;
+                    return labels[f] ? `<a href="#${f}" class="ref-${t}">${labels[f].num}</a>` : m;
+                });
+            }
+        });
+
+        // 3. Remplacement des références 
+        document.querySelectorAll("body *").forEach(el => { 
+            if (el.childNodes.length === 1 && el.childNodes[0].nodeType === Node.TEXT_NODE) {
+                 el.innerHTML = el.innerHTML 
+                 .replace(/\\eqref\{(.*?)\}/g, (m, id) => labels[id] ? `<a href="#${id}">(${labels[id].num})</a>` : m) 
+                 .replace(/\[(prop|thm|def|cor|lem|appli|rem|rappel|ex|exs|exoc|corrc):(.*?)\]/g, (m, t, id) => { 
+                    let f = t + ":" + id; 
+                    return labels[f] ? `<a href="#${f}" class="ref-${t}">${labels[f].num}</a>` : m; }); } }); } 
+
+    // Attente robuste de MathJax
+    function waitForMathJax() {
+        if (window.MathJax && window.MathJax.startup && window.MathJax.startup.promise) {
+            window.MathJax.startup.promise.then(() => {
+                setTimeout(executerApresMathJax, 50); 
+            }).catch(err => console.log('Erreur MathJax', err));
+        } else {
+            setTimeout(waitForMathJax, 100);
+        }
+    }
+
+    waitForMathJax();
+
+});
+</script>
+

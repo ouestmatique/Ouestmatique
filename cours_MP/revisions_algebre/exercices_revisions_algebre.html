@@ -1,0 +1,1603 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="fr" xml:lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>Exercices du cours « Révisions d’algèbre linéaire  »</title>
+  <style>
+    code{white-space: pre-wrap;}
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: min(4vw, 1.5em);}
+    div.column{flex: auto; overflow-x: auto;}
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+  </style>
+  <link rel="stylesheet" href="../style.css" />
+  <script
+  src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml-full.js"
+  type="text/javascript"></script>
+</head>
+<body>
+
+<link rel="stylesheet" type="text/css" href="https://tikzjax.com/v1/fonts.css">
+<script src="https://tikzjax.com/v1/tikzjax.js"></script>
+
+
+
+<style>
+  /* Correctif MathJax : fusion des bordures pour les divisions de polynômes (array + cline) */
+  mjx-container mjx-mtable {
+    border-collapse: collapse !important;
+  }
+  mjx-container mjx-mtd {
+    padding-top: 0.25em !important;
+    padding-bottom: 0.25em !important;
+  }
+
+  body[data-md-color-scheme="slate"] svg {
+    filter: invert(1) hue-rotate(180deg);
+  }
+  body[data-md-color-scheme="slate"] .site-logo {
+    filter: none;
+  }
+  
+</style>
+
+<header class="site-header">
+
+   <div class="site-header-left">
+      <a href="../../index.html">
+        <img src="../../assets/logo.svg"
+             class="site-logo"
+             alt="Logo">
+      </a>
+    </div>
+
+<div class="site-header-right">
+   <button id="theme-toggle"
+style="
+margin-right: 15px;
+cursor: pointer;
+background: transparent;
+border: none;
+font-size: 1.1rem;
+color: var(--md-primary-bg-color);
+">
+🌙 / ☀️
+</button>
+
+<a href="../../index.html" class="home-link">
+   Retour à l’accueil
+ </a>
+</div>
+
+</header>
+
+
+<header id="title-block-header">
+
+<h1 class="title">Exercices du cours<br />
+« Révisions d’algèbre linéaire  »</h1>
+<p class="pdf-link">
+<a href="revisions_algebre.html">[Cours]</a> <a href="exercices_revisions_algebre.pdf" target="_blank">[PDF]</a>
+</p>
+
+</header>
+<div class="wexoc">
+<p><span id="exoc:union_sev" label="exoc:union_sev"></span> Soient <span
+class="math inline">\(F,G\)</span> deux sous-espaces vectoriels de <span
+class="math inline">\(E.\)</span> Montrer que <span
+class="math display">\[F \cup G \text{ est un sous-espace vectoriel de
+$E$} \iff F \subset G \text{ ou }G \subset F.\]</span></p>
+<details><summary>Corrigé</summary>
+<ul>
+<li><p><span class="math inline">\((\Longleftarrow).\)</span> Si <span
+class="math inline">\(F \subset G,\)</span> alors <span
+class="math inline">\(F \cup G = G,\)</span> qui est un sous-espace
+vectoriel de <span class="math inline">\(E\)</span> par hypothèse.</p>
+<p>De même, si <span class="math inline">\(G \subset F,\)</span> alors
+<span class="math inline">\(F \cup G = F,\)</span> qui est un
+sous-espace vectoriel de <span
+class="math inline">\(E.\)</span></p></li>
+<li><p><span class="math inline">\((\Longrightarrow).\)</span> Supposons
+que <span class="math inline">\(F \cup G\)</span> est un sous-espace
+vectoriel de <span class="math inline">\(E.\)</span> Raisonnons par
+l’absurde en supposant que <span class="math inline">\(F \not\subset
+G\)</span> et <span class="math inline">\(G \not\subset F.\)</span></p>
+<p>Il existe donc <span class="math inline">\(x \in F \setminus
+G\)</span> et <span class="math inline">\(y \in G \setminus
+F.\)</span></p>
+<p>Comme <span class="math inline">\(x \in F \subset F \cup G,\)</span>
+<span class="math inline">\(y \in G \subset F \cup G\)</span> et que
+<span class="math inline">\(F \cup G\)</span> est un sous-espace
+vectoriel de <span class="math inline">\(E\)</span> (donc stable par
+<span class="math inline">\(+\)</span>), on a : <span
+class="math display">\[x + y \in F \cup G.\]</span> Deux cas se
+présentent alors :</p>
+<ul>
+<li><p>Si <span class="math inline">\(x + y \in F,\)</span> comme <span
+class="math inline">\(x \in F\)</span> et que <span
+class="math inline">\(F\)</span> est un sous-espace vectoriel de <span
+class="math inline">\(E,\)</span> on a <span class="math inline">\(y =
+(x + y) - x \in F,\)</span> ce qui contredit <span
+class="math inline">\(y \notin F.\)</span></p></li>
+<li><p>Si <span class="math inline">\(x + y \in G,\)</span> comme <span
+class="math inline">\(y \in G\)</span> et que <span
+class="math inline">\(G\)</span> est un sous-espace vectoriel de <span
+class="math inline">\(E,\)</span> on a <span class="math inline">\(x =
+(x + y) - y \in G,\)</span> ce qui contredit <span
+class="math inline">\(x \notin G.\)</span></p></li>
+</ul>
+<p>Dans les deux cas, on aboutit à une contradiction. Ainsi, <span
+class="math inline">\(F \subset G\)</span> ou <span
+class="math inline">\(G \subset F.\)</span></p></li>
+</ul>
+</details>
+</div>
+<div class="wexoc">
+<p>Soit <span class="math inline">\(\left(e_i\right)_{i \in I}\)</span>
+une famille de <span class="math inline">\(E\)</span> (avec <span
+class="math inline">\(I\)</span> quelconque). Soit <span
+class="math inline">\(J \subset I,\)</span> montrer que <span
+class="math display">\[\mathop{\mathrm{Vect}}(e_i)_{i \in J} =
+\mathop{\mathrm{Vect}}(e_i)_{i \in I} \iff \forall i \in I \setminus J,
+e_i \in \mathop{\mathrm{Vect}}(e_i)_{i \in J}.\]</span></p>
+<details><summary>Corrigé</summary>
+<ul>
+<li><p><span class="math inline">\((\Longrightarrow).\)</span> Dans ce
+cas, pour <span class="math inline">\(i \in I \setminus J, e_i \in
+\mathop{\mathrm{Vect}}(e_i)_{i \in I}=\mathop{\mathrm{Vect}}(e_i)_{i \in
+J}.\)</span></p></li>
+<li><p><span class="math inline">\((\Longleftarrow).\)</span> On a déjà
+<span class="math inline">\(\mathop{\mathrm{Vect}}(e_i)_{i \in J}
+\subset \mathop{\mathrm{Vect}}(e_i)_{i \in I}.\)</span></p>
+<p>De plus, <span class="math inline">\(\mathop{\mathrm{Vect}}(e_i)_{i
+\in J}\)</span> est un sous-espace vectoriel de <span
+class="math inline">\(E\)</span> contenant <span
+class="math inline">\((e_i)_{i \in J}\)</span> et par hypothèse il
+contient aussi <span class="math inline">\((e_i)_{i \in I \setminus
+J}\)</span> donc il contient <span class="math inline">\((e_i)_{i \in
+I}.\)</span></p>
+<p><span class="math inline">\(\mathop{\mathrm{Vect}}(e_i)_{i \in
+I}\)</span> étant le plus petit sous-espace vectoriel de <span
+class="math inline">\(E\)</span> contenant la famille <span
+class="math inline">\(\left(e_i\right)_{i \in I},\)</span> on en déduit
+aussi <span class="math inline">\(\mathop{\mathrm{Vect}}(e_i)_{i \in I}
+\subset \mathop{\mathrm{Vect}}(e_i)_{i \in J}\)</span> donc <span
+class="math inline">\(\mathop{\mathrm{Vect}}(e_i)_{i \in J} =
+\mathop{\mathrm{Vect}}(e_i)_{i \in I}.\)</span></p></li>
+</ul>
+</details>
+</div>
+<div class="wexoc">
+<ol>
+<li><p>Soit <span class="math inline">\(I\)</span> un intervalle de
+<span class="math inline">\(\mathbb{R}^{+\star}\)</span> non réduit à un
+point, on considère la famille <span
+class="math inline">\(\left(f_{\alpha}\right)_{\alpha \in
+\mathbb{C}}\)</span> avec <span
+class="math inline">\(\begin{array}{lllll}
+f_\alpha &amp; : &amp; I &amp; \to &amp; \mathbb{C} \\
+   &amp;   &amp; t &amp; \mapsto &amp; t^\alpha = e^{\alpha \ln(t)}
+\end{array}
+.\)</span></p>
+<p>Montrer que <span
+class="math inline">\(\left(f_{\alpha}\right)_{\alpha \in
+\mathbb{C}}\)</span> est libre.</p></li>
+<li><p>On considère la famille <span
+class="math inline">\(\left(g_{\alpha}\right)_{\alpha \in
+\mathbb{C}}\)</span> avec <span
+class="math inline">\(\begin{array}{lllll}
+g_\alpha &amp; : &amp; \mathbb{R} &amp; \to &amp; \mathbb{C} \\
+   &amp;   &amp; t &amp; \mapsto &amp; \cos(\alpha t)
+\end{array}
+.\)</span></p>
+<ol>
+<li><p>Montrer que <span
+class="math inline">\(\left(g_{\alpha}\right)_{\alpha \in
+\mathbb{C}}\)</span> est liée.</p></li>
+<li><div class="webtextfigure">
+<div class="webtext">
+<p>On pose <span class="math inline">\(A = \left\{\alpha \in \mathbb{C}/
+\mathop{\mathrm{Re}}(\alpha) &gt; 0\right\} \cup
+i\mathbb{R}^{+}.\)</span></p>
+<p>Montrer que <span
+class="math inline">\(\left(g_{\alpha}\right)_{\alpha \in
+\mathbb{C}}\)</span> est libre.</p>
+</div>
+<div class="webimg">
+<p><img src="demi_plan_droit_union_iRplus.png" alt="image" /></p>
+</div>
+</div></li>
+</ol></li>
+</ol>
+<details><summary>Corrigé</summary>
+<ol>
+<li><p>Montrons par récurrence sur <span class="math inline">\(n \in
+\mathbb{N}^*\)</span> la propriété <span
+class="math inline">\(\mathcal{P}(n)\)</span> : « pour tous <span
+class="math inline">\(\alpha_1, \ldots, \alpha_n \in \mathbb{C}\)</span>
+deux à deux distincts, la famille <span
+class="math inline">\((f_{\alpha_1}, \ldots, f_{\alpha_n})\)</span> est
+libre  ».</p>
+<ul>
+<li><p><strong>Initialisation (<span class="math inline">\(n=1\)</span>)
+:</strong> Soient <span class="math inline">\(\alpha_1 \in
+\mathbb{C}\)</span> et <span class="math inline">\(\lambda_1 \in
+\mathbb{C}\)</span> tels que <span class="math inline">\(\forall t \in
+I, \lambda_1 t^{\alpha_1} = 0.\)</span> En évaluant en un point <span
+class="math inline">\(t_0 \in I,\)</span> comme <span
+class="math inline">\(t_0^{\alpha_1} = e^{\alpha_1 \ln(t_0)} \neq
+0,\)</span> on obtient <span class="math inline">\(\lambda_1 =
+0.\)</span> Ainsi <span class="math inline">\(\mathcal{P}(1)\)</span>
+est vraie.</p></li>
+<li><p><strong>Hérédité :</strong> Soit <span class="math inline">\(n
+\in \mathbb{N}^*\)</span> tel que <span
+class="math inline">\(\mathcal{P}(n)\)</span> soit vraie. Montrons <span
+class="math inline">\(\mathcal{P}(n+1).\)</span> Soient <span
+class="math inline">\(\alpha_1, \ldots, \alpha_{n+1} \in
+\mathbb{C}\)</span> deux à deux distincts et <span
+class="math inline">\(\lambda_1, \ldots, \lambda_{n+1} \in
+\mathbb{C}\)</span> tels que : <span class="math display">\[\forall t
+\in I, \quad \sum_{k=1}^{n+1} \lambda_k t^{\alpha_k} = 0.\]</span>
+Divisons cette égalité par <span class="math inline">\(t^{\alpha_{n+1}}
+\neq 0\)</span> : <span class="math display">\[\forall t \in I, \quad
+\sum_{k=1}^{n} \lambda_k t^{\alpha_k - \alpha_{n+1}} + \lambda_{n+1} =
+0.\]</span> Dérivons cette égalité par rapport à <span
+class="math inline">\(t\)</span> (la constante <span
+class="math inline">\(\lambda_{n+1}\)</span> disparaît) : <span
+class="math display">\[\forall t \in I, \quad \sum_{k=1}^{n} \lambda_k
+(\alpha_k - \alpha_{n+1}) t^{\alpha_k - \alpha_{n+1} - 1} = 0.\]</span>
+Les exposants <span class="math inline">\(\beta_k = \alpha_k -
+\alpha_{n+1} - 1\)</span> (pour <span class="math inline">\(1 \leq k
+\leq n\)</span>) sont deux à deux distincts car les <span
+class="math inline">\(\alpha_k\)</span> le sont. Par hypothèse de
+récurrence <span class="math inline">\(\mathcal{P}(n),\)</span> la
+famille <span class="math inline">\((f_{\beta_1}, \ldots,
+f_{\beta_n})\)</span> est libre, donc : <span
+class="math display">\[\forall k \in [\![ 1, n ]\!], \quad \lambda_k
+(\alpha_k - \alpha_{n+1}) = 0.\]</span> Or les <span
+class="math inline">\(\alpha_k\)</span> sont deux à deux distincts, donc
+<span class="math inline">\(\alpha_k - \alpha_{n+1} \neq 0\)</span> pour
+tout <span class="math inline">\(k \in [\![ 1, n ]\!].\)</span> On en
+déduit <span class="math inline">\(\lambda_1 = \cdots = \lambda_n =
+0.\)</span></p>
+<p>En reportant dans l’égalité de départ, il reste <span
+class="math inline">\(\lambda_{n+1} t^{\alpha_{n+1}} = 0,\)</span> d’où
+<span class="math inline">\(\lambda_{n+1} = 0.\)</span> Ainsi <span
+class="math inline">\(\mathcal{P}(n+1)\)</span> est vraie.</p></li>
+</ul>
+<p>Par principe de récurrence, toute sous-famille finie de <span
+class="math inline">\(\left(f_\alpha\right)_{\alpha \in
+\mathbb{C}}\)</span> est libre, donc <span
+class="math inline">\(\left(f_\alpha\right)_{\alpha \in
+\mathbb{C}}\)</span> est libre.</p></li>
+<li><ol>
+<li><p>Par parité du cosinus, <span class="math inline">\(g_{-1}(t) =
+\cos(-t) = \cos(t) = g_1(t)\)</span> pour tout <span
+class="math inline">\(t \in \mathbb{R},\)</span> donc <span
+class="math inline">\(g_1 - g_{-1} = 0.\)</span> La famille <span
+class="math inline">\(\left(g_\alpha\right)_{\alpha \in
+\mathbb{C}}\)</span> est donc liée.</p></li>
+<li><p>Montrons par récurrence sur <span class="math inline">\(n \in
+\mathbb{N}^*\)</span> la propriété <span
+class="math inline">\(\mathcal{Q}(n)\)</span> : « pour tous <span
+class="math inline">\(\alpha_1, \ldots, \alpha_n \in A\)</span> deux à
+deux distincts, la famille <span class="math inline">\((g_{\alpha_1},
+\ldots, g_{\alpha_n})\)</span> est libre  ».</p>
+<ul>
+<li><p><strong>Initialisation (<span class="math inline">\(n=1\)</span>)
+:</strong> Soient <span class="math inline">\(\alpha_1 \in A\)</span> et
+<span class="math inline">\(\lambda_1 \in \mathbb{C}\)</span> tels que
+<span class="math inline">\(\forall t \in \mathbb{R}, \lambda_1
+\cos(\alpha_1 t) = 0.\)</span> En évaluant en <span
+class="math inline">\(t = 0,\)</span> on obtient <span
+class="math inline">\(\lambda_1 \cdot 1 = 0,\)</span> donc <span
+class="math inline">\(\lambda_1 = 0.\)</span> Ainsi <span
+class="math inline">\(\mathcal{Q}(1)\)</span> est vraie.</p></li>
+<li><p><strong>Hérédité :</strong> Soit <span class="math inline">\(n
+\in \mathbb{N}^*\)</span> tel que <span
+class="math inline">\(\mathcal{Q}(n)\)</span> soit vraie. Soient <span
+class="math inline">\(\alpha_1, \ldots, \alpha_{n+1} \in A\)</span> deux
+à deux distincts et <span class="math inline">\(\lambda_1, \ldots,
+\lambda_{n+1} \in \mathbb{C}\)</span> tels que : <span
+class="math display">\[\forall t \in \mathbb{R}, \quad \sum_{k=1}^{n+1}
+\lambda_k \cos(\alpha_k t) = 0. \qquad (1)\]</span> Dérivons <span
+class="math inline">\((1)\)</span> deux fois par rapport à <span
+class="math inline">\(t\)</span> : <span class="math display">\[\forall
+t \in \mathbb{R}, \quad -\sum_{k=1}^{n+1} \lambda_k \alpha_k^2
+\cos(\alpha_k t) = 0. \qquad (2)\]</span> En effectuant la combinaison
+<span class="math inline">\(\alpha_{n+1}^2 \times (1) + (2),\)</span> le
+terme en <span class="math inline">\(k = n+1\)</span> s’annule et on
+obtient : <span class="math display">\[\forall t \in \mathbb{R}, \quad
+\sum_{k=1}^{n} \lambda_k (\alpha_{n+1}^2 - \alpha_k^2) \cos(\alpha_k t)
+= 0.\]</span> Par hypothèse de récurrence <span
+class="math inline">\(\mathcal{Q}(n),\)</span> la famille <span
+class="math inline">\((g_{\alpha_1}, \ldots, g_{\alpha_n})\)</span> est
+libre, donc : <span class="math display">\[\forall k \in [\![ 1, n ]\!],
+\quad \lambda_k (\alpha_{n+1}^2 - \alpha_k^2) = 0.\]</span> Or, pour
+tout <span class="math inline">\(k \in [\![ 1, n ]\!],\)</span> on a
+<span class="math inline">\(\alpha_{n+1}^2 \neq \alpha_k^2\)</span> (en
+effet, <span class="math inline">\(\alpha_{n+1} \neq \alpha_k\)</span>
+par hypothèse, et <span class="math inline">\(\alpha_{n+1} \neq
+-\alpha_k\)</span> car si <span class="math inline">\(\alpha \in A
+\setminus \left\{0\right\}\)</span> alors <span
+class="math inline">\(-\alpha \notin A\)</span>). On en déduit donc
+<span class="math inline">\(\lambda_1 = \cdots = \lambda_n =
+0.\)</span></p>
+<p>En reportant dans <span class="math inline">\((1),\)</span> il reste
+<span class="math inline">\(\lambda_{n+1} \cos(\alpha_{n+1} t) =
+0.\)</span> En évaluant en <span class="math inline">\(t = 0,\)</span>
+on trouve <span class="math inline">\(\lambda_{n+1} = 0.\)</span> Ainsi
+<span class="math inline">\(\mathcal{Q}(n+1)\)</span> est
+vraie.</p></li>
+</ul>
+<p>Par récurrence, toute sous-famille finie de <span
+class="math inline">\(\left(g_\alpha\right)_{\alpha \in A}\)</span> est
+libre, donc <span class="math inline">\(\left(g_\alpha\right)_{\alpha
+\in A}\)</span> est libre.</p></li>
+</ol></li>
+</ol>
+</details>
+</div>
+<div class="wexoc">
+<p>Soit <span class="math inline">\(E\)</span> un <span
+class="math inline">\(\mathbb{R}\)</span>-espace vectoriel de dimension
+finie <span class="math inline">\(n.\)</span></p>
+<ol>
+<li><p>Montrer que <span class="math display">\[\text{Il existe $f \in
+\mathscr{L}(E) / f^2 = -\mathop{\mathrm{Id}}$} \iff \text{$n$ est
+pair.}\]</span></p></li>
+<li><p>Montrer que cela est faux si <span
+class="math inline">\(E\)</span> est un <span
+class="math inline">\(\mathbb{C}\)</span>-espace vectoriel.</p></li>
+</ol>
+<details><summary>Corrigé</summary>
+<ol>
+<li><ul>
+<li><p><span class="math inline">\((\Longrightarrow).\)</span> Si <span
+class="math inline">\(f\)</span> existe, <span
+class="math inline">\((\det f)^2 = \det f^2 = \det
+(-\mathop{\mathrm{Id}}) = (-1)^n\)</span> donc cela implique <span
+class="math inline">\((-1)^n \geq 0\)</span> donc <span
+class="math inline">\(n\)</span> est pair.</p></li>
+<li><p><span class="math inline">\((\Longleftarrow).\)</span> On
+considère <span class="math inline">\((e_1,\ldots,e_{2p})\)</span> une
+base de <span class="math inline">\(E\)</span> (avec <span
+class="math inline">\(2p=n\)</span>).</p>
+<p>On considère alors <span class="math inline">\(f \in
+\mathscr{L}(E)\)</span> tel que <span
+class="math display">\[\begin{aligned}
+                f(e_1) &amp; = e_2 \\
+                f(e_2) &amp; = -e_1 \\
+                f(e_3) &amp; = e_4 \\
+                f(e_4) &amp; = -e_3 \\
+                \vdots &amp; \\
+                f(e_{2p-1}) &amp; = e_{2p} \\
+                f(e_{2p}) &amp; = -e_{2p-1}.
+            \end{aligned}\]</span> On a alors <span
+class="math display">\[\begin{aligned}
+                f^2(e_1) &amp; = f(e_2) = -e_1 \\
+                f^2(e_2) &amp; = -f(e_1)=-e_2 \\
+                f^2(e_3) &amp; = f(e_4)=-e_3 \\
+                f^2(e_4) &amp; = -f(e_3) = -e_4 \\
+                \vdots &amp; \\
+                f^2(e_{2p-1}) &amp; = f(e_{2p}) =-e_{2p-1}  \\
+                f^2(e_{2p}) &amp; = -f(e_{2p-1})=-e_{2p}
+            \end{aligned}\]</span> donc <span class="math inline">\(f^2
+= -\mathop{\mathrm{Id}}.\)</span></p></li>
+</ul></li>
+<li><p>En toute dimension, <span class="math inline">\(f^2 =
+-\mathop{\mathrm{Id}}\)</span> avec <span class="math inline">\(f =
+i\mathop{\mathrm{Id}}.\)</span></p></li>
+</ol>
+</details>
+</div>
+<div class="wexoc">
+<p>Soient <span class="math inline">\(t_0 &lt; t_1 &lt; \ldots &lt; t_n
+\in \mathbb{R},\)</span> <span class="math inline">\(\alpha_0,\ldots,
+\alpha_n \in \mathbb{C},\)</span> <span
+class="math inline">\(\beta_0,\ldots, \beta_n \in \mathbb{C}\)</span> et
+<span class="math inline">\(\gamma_0,\ldots, \gamma_n \in
+\mathbb{C}.\)</span></p>
+<p>Montrer qu’il existe une fonction <span class="math inline">\(f :
+\mathbb{R}\to \mathbb{C}\)</span> de classe <span
+class="math inline">\(\mathscr{C}^\infty\)</span> telle que <span
+class="math display">\[\left\{
+    \begin{array}{ccc}
+        f(t_0) = \alpha_0, &amp; f&#39;(t_0) = \beta_0,  &amp;
+f&#39;&#39;(t_0) = \gamma_0, \\
+        f(t_1) = \alpha_1, &amp; f&#39;(t_1) = \beta_1,  &amp;
+f&#39;&#39;(t_1) = \gamma_1, \\
+        \vdots &amp; \vdots &amp; \vdots \\
+        f(t_n) = \alpha_n, &amp; f&#39;(t_n) = \beta_n,  &amp;
+f&#39;&#39;(t_n) = \gamma_n.
+    \end{array}
+    \right.\]</span></p>
+<details><summary>Corrigé</summary>
+<p>On va naturellement chercher une fonction polynomiale une fonction
+polynomiale, qui est de classe <span
+class="math inline">\(\mathscr{C}^\infty\)</span>.</p>
+<p>Pour rappel, <span class="math inline">\(\mathbb{R}\)</span> étant
+infini, une fonction polynomiale de <span
+class="math inline">\(\mathbb{R}\)</span> dans <span
+class="math inline">\(\mathbb{C}\)</span> s’identifie à un élément de
+<span class="math inline">\(\mathbb{C}[X]\)</span> (voir la remarque <a
+href="#rem:polynomes_vs_fcts_polynomiales" data-reference-type="ref"
+data-reference="rem:polynomes_vs_fcts_polynomiales">[rem:polynomes_vs_fcts_polynomiales]</a>).
+Il suffit donc de montrer que <span
+class="math display">\[\begin{array}{lllll}
+u &amp; : &amp; \mathbb{C}_{3n+2}[X] &amp; \to &amp; \mathbb{C}^{3n+3}
+\\
+   &amp;   &amp; P &amp; \mapsto &amp;
+\left(P(t_0),\ldots,P(t_{n}),P&#39;(t_0),\ldots,P&#39;(t_{n}),P&#39;&#39;(t_0),\ldots,P&#39;&#39;(t_{n})\right)
+\end{array}\]</span> est surjective. Or, remarquons</p>
+<ol>
+<li><p><span class="math inline">\(u\)</span> est clairement
+linéaire.</p></li>
+<li><p><span class="math inline">\(u\)</span> est injective. En effet,
+soit <span class="math inline">\(P \in \mathbb{C}_{3n+1}[X],\)</span>
+<span class="math display">\[\begin{aligned}
+                P \in \mathop{\mathrm{Ker}}u
+                &amp; \iff P(t_0)=\ldots=P(t_{n})=P&#39;(t_0)=
+\ldots=P&#39;(t_{n})=P&#39;&#39;(t_0)=\ldots=P&#39;&#39;(t_{n})=0 \\
+                &amp; \iff t_0,\ldots,t_n \text{ sont des zéros
+d&#39;ordre $\geq 3$ de $P$} \\
+                &amp; \iff \text{Pour tout $1 \leq j \leq n,$} (X-t_j)^3
+|P \\
+                &amp; \iff \prod_{j=0}^n (X-t_j)^3 |P \text{(ces
+polynômes sont deux à deux premiers entre eux)} \\
+                &amp; \iff \exists Q \in \mathbb{C}[X] / P =
+Q\prod_{j=0}^n (X-t_j)^3.
+            \end{aligned}\]</span> Or, <span
+class="math inline">\(\deg\Big(\prod_{j=0}^n (X-t_j)^3\Big) = 3n+3 &gt;
+\deg(P)\)</span> donc cela impose <span class="math inline">\(Q =
+0\)</span> donc <span class="math inline">\(P = 0.\)</span></p></li>
+</ol>
+<p>Or, <span class="math inline">\(\dim \mathbb{C}_{3n+1}[X] = \dim
+\mathbb{C}^{3n+3} = 3n+3\)</span> donc cela implique (par théorème du
+rang) que <span class="math inline">\(u\)</span> est en effet aussi
+surjective.</p>
+<p>Il existe donc <span class="math inline">\(P \in
+\mathbb{C}_{3n+1}[X]\)</span> tel que <span class="math inline">\(u(P) =
+(\alpha_0,\ldots, \alpha_n, \beta_0,\ldots, \beta_n,\gamma_0,\ldots,
+\gamma_n)\)</span> et <span class="math inline">\(\begin{array}{lllll}
+f &amp; : &amp; \mathbb{R} &amp; \to &amp; \mathbb{C} \\
+   &amp;   &amp; t &amp; \mapsto &amp; P(t)
+\end{array}\)</span> convient.</p>
+<div class="wrem">
+<p>Pour rappel, pour les mêmes raisons, dans un corps <span
+class="math inline">\(\mathbb{K}\)</span> quelconque, soient <span
+class="math inline">\(x_1,\ldots,x_n \in \mathbb{K}\)</span> distincts
+et <span class="math inline">\(y_1,\ldots,y_n \in \mathbb{K},\)</span>
+il existe <span class="math inline">\(P \in \mathbb{K}_{n-1}[X]\)</span>
+unique tel que <span class="math inline">\(P(x_1) = y_1,\ldots,P(x_n) =
+y_n.\)</span> On l’appelle le polynôme d’interpolation de Lagrange
+associé à <span class="math inline">\(x_1,\ldots,x_n\)</span> et <span
+class="math inline">\(y_1,\ldots,y_n.\)</span> Il s’écrit <span
+class="math display">\[P = \sum_{j=1}^n y_j L_j\]</span> avec pour <span
+class="math inline">\(1 \leq j \leq n,\)</span> <span
+class="math inline">\(L_j = \frac{\prod_{i \neq j}(X-x_i)}{\prod_{i \neq
+j}(x_j-x_i)}.\)</span></p>
+<p>En particulier, dans un corps fini <span
+class="math inline">\(\mathbb{K}= \mathbb{Z}/p\mathbb{Z},\)</span>
+l’unicité dans <span class="math inline">\(\mathbb{K}_{p-1}[X]\)</span>
+n’est pas contredite par l’exemple de la remarque <a
+href="#rem:polynomes_vs_fcts_polynomiales" data-reference-type="ref"
+data-reference="rem:polynomes_vs_fcts_polynomiales">[rem:polynomes_vs_fcts_polynomiales]</a>
+: les polynômes <span class="math inline">\(0\)</span> et <span
+class="math inline">\(X^p - X\)</span> définissent bien la même fonction
+sur <span class="math inline">\(\mathbb{K},\)</span> mais seul <span
+class="math inline">\(0\)</span> est de degré au plus <span
+class="math inline">\(p-1\)</span> (on en déduit au passage que <span
+class="math inline">\(\mathscr{P}(\mathbb{K},\mathbb{K}) =
+\mathscr{F}(\mathbb{K},\mathbb{K})\)</span>).</p>
+</div>
+</details>
+</div>
+<div class="wexoc">
+<p>Soit <span class="math inline">\(E\)</span> de dimension infinie et
+<span class="math inline">\(\left(e_i\right)_{i \in I}\)</span> une base
+de <span class="math inline">\(E.\)</span> On considère <span
+class="math inline">\(e_i^\star\)</span> la forme linéaire qui donne la
+coordonnée selon <span class="math inline">\(e_i\)</span> dans la base
+<span class="math inline">\(\left(e_i\right)_{i \in I}\)</span> pour
+<span class="math inline">\(i \in I.\)</span></p>
+<ol>
+<li><p>Montrer que <span class="math inline">\(\left(e_i^\star\right)_{i
+\in I}\)</span> est libre dans <span
+class="math inline">\(E^\star.\)</span></p></li>
+<li><p>Montrer que <span class="math inline">\(\left(e_i^\star\right)_{i
+\in I}\)</span> n’est pas génératrice de <span
+class="math inline">\(E^\star.\)</span></p></li>
+</ol>
+<details><summary>Corrigé</summary>
+<ol>
+<li><p>Soit <span class="math inline">\(\left(\lambda_i\right)_{i \in
+I}\)</span> une famille presque nulle de scalaires telle que <span
+class="math display">\[\sum_{i \in I} \lambda_i e_i^\star = 0.\]</span>
+Pour tout <span class="math inline">\(j \in I,\)</span> on a <span
+class="math inline">\(e_i^\star(e_j) = 1\)</span> si <span
+class="math inline">\(i = j\)</span> et <span
+class="math inline">\(0\)</span> sinon. En évaluant l’égalité précédente
+en <span class="math inline">\(e_j,\)</span> on obtient donc : <span
+class="math display">\[0 = \left(\sum_{i \in I} \lambda_i
+e_i^\star\right)(e_j) = \sum_{i \in I} \lambda_i e_i^\star(e_j) =
+\lambda_j.\]</span> Ainsi, <span class="math inline">\(\forall j \in I,
+\lambda_j = 0.\)</span> La famille <span
+class="math inline">\(\left(e_i^\star\right)_{i \in I}\)</span> est donc
+libre dans <span class="math inline">\(E^\star.\)</span></p></li>
+<li><p>Comme <span class="math inline">\(\left(e_i\right)_{i \in
+I}\)</span> est une base de <span class="math inline">\(E,\)</span>
+d’après la proposition <a href="#prop:inj_surj_bij_libre_gene_base"
+data-reference-type="ref"
+data-reference="prop:inj_surj_bij_libre_gene_base">[prop:inj_surj_bij_libre_gene_base]</a>,
+il existe une unique forme linéaire <span class="math inline">\(\varphi
+\in E^\star\)</span> telle que <span class="math display">\[\forall i
+\in I, \quad \varphi(e_i) = 1.\]</span> Montrons que <span
+class="math inline">\(\varphi \notin
+\mathop{\mathrm{Vect}}\left(e_i^\star\right)_{i \in I}.\)</span>
+Raisonnons par l’absurde en supposant qu’il existe une famille presque
+nulle <span class="math inline">\(\left(\lambda_i\right)_{i \in
+I}\)</span> de scalaires telle que <span class="math display">\[\varphi
+= \sum_{i \in I} \lambda_i e_i^\star.\]</span> Posons <span
+class="math inline">\(J = \left\{i \in I / \lambda_i \neq
+0\right\}.\)</span> Par définition d’une famille presque nulle, <span
+class="math inline">\(J\)</span> est une partie finie de <span
+class="math inline">\(I.\)</span> Or, <span
+class="math inline">\(E\)</span> étant de dimension infinie, l’ensemble
+<span class="math inline">\(I\)</span> est infini : on a donc <span
+class="math inline">\(I \setminus J \neq \emptyset.\)</span></p>
+<p>Il existe ainsi <span class="math inline">\(j_0 \in I \setminus
+J,\)</span> c’est-à-dire tel que <span
+class="math inline">\(\lambda_{j_0} = 0.\)</span> En évaluant l’égalité
+précédente en <span class="math inline">\(e_{j_0},\)</span> on obtient :
+<span class="math display">\[1 = \varphi(e_{j_0}) = \sum_{i \in I}
+\lambda_i e_i^\star(e_{j_0}) = \lambda_{j_0} = 0,\]</span> ce qui est
+absurde.</p>
+<p>Ainsi, <span class="math inline">\(\varphi \notin
+\mathop{\mathrm{Vect}}\left(e_i^\star\right)_{i \in I},\)</span> donc la
+famille <span class="math inline">\(\left(e_i^\star\right)_{i \in
+I}\)</span> n’est pas génératrice de <span
+class="math inline">\(E^\star.\)</span></p></li>
+</ol>
+</details>
+</div>
+<div class="wexoc">
+<p>Soit <span class="math inline">\(E\)</span> un <span
+class="math inline">\(\mathbb{K}\)</span>-espace vectoriel de dimension
+finie <span class="math inline">\(n\)</span> et soient <span
+class="math inline">\(\varphi_1,\ldots,\varphi_p \in E^\star\)</span>
+alors <span class="math display">\[\dim
+\left(\mathop{\mathrm{Ker}}(\varphi_1)\cap \ldots \cap
+\mathop{\mathrm{Ker}}(\varphi_p)\right) =
+n-\mathop{\mathrm{rg}}\left(\varphi_1,\ldots,\varphi_p\right).\]</span></p>
+<details><summary>Corrigé</summary>
+<p>Notons <span class="math inline">\(r =
+\mathop{\mathrm{rg}}(\varphi_1,\ldots,\varphi_p).\)</span> Si <span
+class="math inline">\(r = 0,\)</span> toutes les formes <span
+class="math inline">\(\varphi_i\)</span> sont nulles, donc <span
+class="math inline">\(\mathop{\mathrm{Ker}}(\varphi_1)\cap\ldots\cap\mathop{\mathrm{Ker}}(\varphi_p)
+= E,\)</span> qui est bien de dimension <span class="math inline">\(n =
+n - 0.\)</span> Supposons désormais <span class="math inline">\(r \geq
+1.\)</span></p>
+<p><u>Étape 1 (réduction à une famille libre).</u> Par le théorème de la
+base extraite, quitte à renuméroter les formes linéaires, on peut
+supposer que <span
+class="math inline">\((\varphi_1,\ldots,\varphi_r)\)</span> est une base
+de <span
+class="math inline">\(\mathop{\mathrm{Vect}}(\varphi_1,\ldots,\varphi_p).\)</span>
+Pour tout <span class="math inline">\(j &gt; r,\)</span> <span
+class="math inline">\(\varphi_j\)</span> est combinaison linéaire de
+<span class="math inline">\(\varphi_1,\ldots,\varphi_r,\)</span> donc
+tout vecteur annulé par <span
+class="math inline">\(\varphi_1,\ldots,\varphi_r\)</span> l’est aussi
+par <span class="math inline">\(\varphi_j.\)</span> Ainsi, <span
+class="math display">\[\mathop{\mathrm{Ker}}(\varphi_1)\cap\ldots\cap\mathop{\mathrm{Ker}}(\varphi_p)
+=
+\mathop{\mathrm{Ker}}(\varphi_1)\cap\ldots\cap\mathop{\mathrm{Ker}}(\varphi_r).\]</span></p>
+<p><u>Étape 2 (complétion en une base de <span
+class="math inline">\(E^\star\)</span>).</u> Comme <span
+class="math inline">\(\dim E^\star = n,\)</span> le théorème de la base
+incomplète permet de compléter <span
+class="math inline">\((\varphi_1,\ldots,\varphi_r)\)</span> en une base
+<span
+class="math inline">\((\varphi_1,\ldots,\varphi_r,\psi_{r+1},\ldots,\psi_n)\)</span>
+de <span class="math inline">\(E^\star.\)</span> Considérons alors
+l’application linéaire <span class="math display">\[\begin{array}{lllll}
+\Phi &amp; : &amp; E &amp; \to &amp; \mathbb{K}^n \\
+   &amp;   &amp; x &amp; \mapsto &amp;
+(\varphi_1(x),\ldots,\varphi_r(x),\psi_{r+1}(x),\ldots,\psi_n(x))
+\end{array}
+.\]</span></p>
+<p><u>Étape 3 (bijectivité de <span
+class="math inline">\(\Phi\)</span>).</u> Soit <span
+class="math inline">\(x \in \mathop{\mathrm{Ker}}\Phi,\)</span> de sorte
+que <span class="math inline">\(\varphi_1(x) = \cdots = \varphi_r(x) =
+\psi_{r+1}(x) = \cdots = \psi_n(x) = 0.\)</span> Comme <span
+class="math inline">\((\varphi_1,\ldots,\varphi_r,\psi_{r+1},\ldots,\psi_n)\)</span>
+engendre <span class="math inline">\(E^\star,\)</span> toute forme
+linéaire sur <span class="math inline">\(E\)</span> s’annule en <span
+class="math inline">\(x.\)</span> En particulier, en choisissant une
+base <span class="math inline">\((e_1,\ldots,e_n)\)</span> de <span
+class="math inline">\(E\)</span> et sa base duale <span
+class="math inline">\((e_1^\star,\ldots,e_n^\star),\)</span> on obtient
+<span class="math inline">\(e_k^\star(x) = 0\)</span> pour tout <span
+class="math inline">\(1 \leq k \leq n.\)</span> Toutes les coordonnées
+de <span class="math inline">\(x\)</span> dans <span
+class="math inline">\((e_1,\ldots,e_n)\)</span> sont nulles, donc <span
+class="math inline">\(x = 0_{E}.\)</span> L’application <span
+class="math inline">\(\Phi\)</span> est donc injective, et comme <span
+class="math inline">\(\dim E = \dim \mathbb{K}^n = n,\)</span> elle est
+bijective.</p>
+<p><u>Étape 4 (conclusion).</u> Posons <span class="math inline">\(F =
+\mathop{\mathrm{Ker}}(\varphi_1)\cap\ldots\cap\mathop{\mathrm{Ker}}(\varphi_r).\)</span>
+Par définition de <span class="math inline">\(\Phi,\)</span> un vecteur
+<span class="math inline">\(x \in E\)</span> appartient à <span
+class="math inline">\(F\)</span> si et seulement si les <span
+class="math inline">\(r\)</span> premières coordonnées de <span
+class="math inline">\(\Phi(x)\)</span> sont nulles, autrement dit <span
+class="math display">\[\Phi(F) = \left\{(0,\ldots,0,y_{r+1},\ldots,y_n)
+/ y_{r+1},\ldots,y_n \in \mathbb{K}\right\}.\]</span> Ce sous-espace de
+<span class="math inline">\(\mathbb{K}^n\)</span> est de dimension <span
+class="math inline">\(n - r.\)</span> Comme <span
+class="math inline">\(\Phi\)</span> est bijective, on a <span
+class="math inline">\(\dim F = \dim \Phi(F) = n - r,\)</span> d’où <span
+class="math inline">\(\dim
+\left(\mathop{\mathrm{Ker}}(\varphi_1)\cap\ldots\cap\mathop{\mathrm{Ker}}(\varphi_p)\right)
+= n -
+\mathop{\mathrm{rg}}\left(\varphi_1,\ldots,\varphi_p\right).\)</span></p>
+</details>
+</div>
+<div class="wexoc">
+<p><span id="exoc_nilpotent_cyclique"
+label="exoc_nilpotent_cyclique"></span> Soient <span
+class="math inline">\(E\)</span> un <span
+class="math inline">\(\mathbb{K}\)</span>-espace vectoriel de dimension
+finie <span class="math inline">\(n\)</span> et <span
+class="math inline">\(f \in \mathscr{L}(E).\)</span></p>
+<ol>
+<li><p>Montrer que <span class="math display">\[\begin{array}{ll}
+            f \text{ est nilpotent d&#39;indice $n$} \iff &amp; \text{
+Il existe une base $\mathscr{B}$ de $E$ telle que} \\
+            &amp; \mathscr{M}_{\mathscr{B}}(f) = \begin{pmatrix}
+0 &amp; \cdots &amp; \cdots &amp; 0 \\
+1 &amp; \ddots &amp;  (0)      &amp; \vdots \\
+0 &amp; \ddots &amp; \ddots &amp; \vdots \\
+\vdots &amp; \ddots &amp; 1 &amp; 0
+\end{pmatrix}.
+        \end{array}\]</span></p></li>
+<li><p>On suppose <span class="math inline">\(f \in
+\mathscr{L}(E)\)</span> nilpotent d’indice <span
+class="math inline">\(n.\)</span></p>
+<ol>
+<li><p>Montrer que le commutant <span
+class="math inline">\(\mathscr{C}(f)\)</span> de <span
+class="math inline">\(f\)</span> vérifie <span
+class="math display">\[\mathscr{C}(f) =
+\mathop{\mathrm{Vect}}(\mathop{\mathrm{Id}},f,\ldots,f^{n-1}).\]</span></p></li>
+<li><p>Montrer que <span class="math inline">\(\dim \mathscr{C}(f) =
+n.\)</span></p></li>
+</ol></li>
+</ol>
+<details><summary>Corrigé</summary>
+<ol>
+<li><ul>
+<li><p><span class="math inline">\((\Longrightarrow).\)</span> Soit
+<span class="math inline">\(x \in E \setminus
+\mathop{\mathrm{Ker}}f^{n-1},\)</span> par la proposition <a
+href="#prop:libre_indice_de_nil" data-reference-type="ref"
+data-reference="prop:libre_indice_de_nil">[prop:libre_indice_de_nil]</a>,
+<span class="math inline">\(\mathscr{B}= (x,\ldots,f^{n-1}(x))\)</span>
+est une famille libre de cardinal <span class="math inline">\(n\)</span>
+donc une base de <span class="math inline">\(E.\)</span></p>
+<p>De plus, <span class="math display">\[\mathscr{M}_{\mathscr{B}}(f) =
+\begin{array}{ccccc|c}
+{f(x)} &amp;
+    {f(f(x))} &amp;
+    \ldots &amp; {f(f^{n-2}(x))} &amp;
+    {f(f^{n-1}(x))}   \\
+    = &amp; =&amp; \ldots &amp; =&amp; = &amp;\\
+     {f(x)} &amp;
+    {f^2(x)} &amp;
+    \ldots &amp; {f^{n-1}(x)} &amp;
+    {0}&amp; \\
+    \hline
+    0 &amp; 0 &amp; \cdots &amp; 0 &amp; 0 &amp; x\\
+1 &amp; 0 &amp; \cdots &amp; 0 &amp; 0  &amp; f(x)\\
+0 &amp; 1 &amp; \ddots &amp; \vdots &amp; 0  &amp; f^2(x) \\
+\vdots &amp; \ddots &amp; \ddots &amp; 0 &amp; \vdots &amp; \vdots\\
+0 &amp; \cdots &amp; 0 &amp; 1 &amp; 0 &amp; f^{n-1}(x)
+\end{array}.\]</span></p></li>
+<li><p><span class="math inline">\((\Longleftarrow).\)</span> Supposons
+qu’il existe une base <span class="math inline">\(\mathscr{B}\)</span>
+de <span class="math inline">\(E\)</span> telle que <span
+class="math inline">\(A = \mathscr{M}_{\mathscr{B}}(f)\)</span> soit la
+matrice de décalage donnée ci-dessus (en supposant <span
+class="math inline">\(n \ge 3,\)</span> les cas <span
+class="math inline">\(n=1,2\)</span> étant immédiats). On a alors <span
+class="math inline">\(\mathscr{M}_{\mathscr{B}}(f^k) = A^k\)</span> pour
+tout <span class="math inline">\(k \in \mathbb{N}^*,\)</span> et les
+puissances successives sont :</p>
+<ul>
+<li><p>Pour <span class="math inline">\(k = 1\)</span> : <span
+class="math display">\[\mathscr{M}_{\mathscr{B}}(f) = A =
+\begin{pmatrix}
+        0 &amp; \cdots &amp; \cdots &amp; 0 \\
+        1 &amp; \ddots &amp; &amp; \vdots \\
+        \vdots &amp; \ddots &amp; \ddots &amp; \vdots \\
+        0 &amp; \cdots &amp; 1 &amp; 0
+    \end{pmatrix}.\]</span></p></li>
+<li><p>Pour <span class="math inline">\(k = 2\)</span> : <span
+class="math display">\[\mathscr{M}_{\mathscr{B}}(f^2) = A^2 =
+\begin{pmatrix}
+        0 &amp; 0 &amp; \cdots &amp; \cdots &amp; 0 \\
+        0 &amp; 0 &amp; \ddots &amp; &amp; \vdots \\
+        1 &amp; 0 &amp; \ddots &amp; \ddots &amp; \vdots \\
+        \vdots &amp; \ddots &amp; \ddots &amp; 0 &amp; 0 \\
+        0 &amp; \cdots &amp; 1 &amp; 0 &amp; 0
+    \end{pmatrix}.\]</span></p></li>
+<li><p><span class="math inline">\(\vdots\)</span></p></li>
+<li><p>Pour <span class="math inline">\(k = n-1\)</span> : <span
+class="math display">\[\mathscr{M}_{\mathscr{B}}(f^{n-1}) = A^{n-1} =
+\begin{pmatrix}
+        0 &amp; \cdots &amp; \cdots &amp; 0 \\
+        \vdots &amp; &amp; &amp; \vdots \\
+        0 &amp; &amp; &amp; \vdots \\
+        1 &amp; 0 &amp; \cdots &amp; 0
+    \end{pmatrix}.\]</span></p></li>
+<li><p>Pour <span class="math inline">\(k \ge n\)</span> : <span
+class="math inline">\(\mathscr{M}_{\mathscr{B}}(f^k) = A^k = 0\)</span>
+(tous les <span class="math inline">\(1\)</span> sont sortis de la
+matrice), donc <span class="math inline">\(f^n = 0.\)</span></p></li>
+</ul>
+<p>Comme <span class="math inline">\(A^{n-1} \neq 0\)</span> (le
+coefficient en <span class="math inline">\((n,1)\)</span> vaut <span
+class="math inline">\(1\)</span>) et <span class="math inline">\(A^n =
+0,\)</span> on a <span class="math inline">\(f^{n-1} \neq 0\)</span> et
+<span class="math inline">\(f^n = 0,\)</span> donc <span
+class="math inline">\(f\)</span> est nilpotent d’indice <span
+class="math inline">\(n.\)</span></p></li>
+</ul></li>
+<li><ol>
+<li><p>Soit <span class="math inline">\(x \in E \setminus
+\mathop{\mathrm{Ker}}f^{n-1},\)</span> par la proposition <a
+href="#prop:libre_indice_de_nil" data-reference-type="ref"
+data-reference="prop:libre_indice_de_nil">[prop:libre_indice_de_nil]</a>,
+<span class="math inline">\(\mathscr{B}= (x,\ldots,f^{n-1}(x))\)</span>
+est une famille libre de cardinal <span class="math inline">\(n\)</span>
+donc une base de <span class="math inline">\(E.\)</span></p>
+<p>Soit <span class="math inline">\(g \in \mathscr{C}(f)\)</span> alors
+<span class="math inline">\(g(x) \in E\)</span> et donc on peut le
+décomposer dans la base <span class="math inline">\(\mathscr{B}\)</span>
+sous la forme <span class="math display">\[g(x) = \sum_{k=0}^{n-1}
+\alpha_k f^k(x)\]</span> avec <span
+class="math inline">\(\alpha_0,\ldots,\alpha_{n-1} \in
+\mathbb{K}.\)</span></p>
+<p>En fait, <span class="math inline">\(g =  \sum_{k=0}^{n-1} \alpha_k
+f^k.\)</span> En effet, il suffit de vérifier que <span
+class="math inline">\(g- \sum_{k=0}^{n-1} \alpha_k f^k\)</span> sur tout
+élément de la base <span class="math inline">\(\mathscr{B}.\)</span></p>
+<p>Or, pour <span class="math inline">\(0 \leq \ell \leq n-1,\)</span>
+<span class="math display">\[\begin{aligned}
+            \left(g- \sum_{k=0}^{n-1} \alpha_k
+f^k\right)\left(f^\ell(x)\right)
+            &amp; = g\left(f^\ell(x)\right)-\sum_{k=0}^{n-1} \alpha_k
+f^k\left(f^\ell(x)\right) \\
+            &amp; = f^\ell\left(g(x)\right)
+-f^{\ell}\Big(\sum_{k=0}^{n-1} \alpha_k f^k(x)\Big)\text{ car $g \in
+\mathscr{C}(f)$} \\
+            &amp; = f^{\ell}\Big(g(x)- \sum_{k=0}^{n-1} \alpha_k
+f^k(x)\Big) = f^\ell(0) = 0.
+            \end{aligned}\]</span></p>
+<p>On a donc en effet <span class="math inline">\(g =  \sum_{k=0}^{n-1}
+\alpha_k f^k\)</span> donc <span class="math inline">\(\mathscr{C}(f)
+\subset
+\mathop{\mathrm{Vect}}(\mathop{\mathrm{Id}},\ldots,f^{n-1})\)</span> et
+l’inclusion inverse est évidente donc <span
+class="math inline">\(\mathscr{C}(f) =
+\mathop{\mathrm{Vect}}(\mathop{\mathrm{Id}},\ldots,f^{n-1}).\)</span></p></li>
+<li><p>Par la question précédente, il suffit de montrer que <span
+class="math inline">\(\mathop{\mathrm{Id}},\ldots,f^{n-1}\)</span> est
+libre.</p>
+<p>Or, soient <span class="math inline">\(\lambda_0,\ldots,\lambda_n \in
+\mathbb{K}\)</span> tels que <span
+class="math inline">\(\sum_{k=0}^{n-1}\lambda_k f^k = 0,\)</span> en
+évaluant en <span class="math inline">\(x \in E \setminus
+\mathop{\mathrm{Ker}}f^{n-1},\)</span> on a <span
+class="math inline">\(\sum_{k=0}^{n-1}\lambda_k f^k(x) = 0.\)</span></p>
+<p>Comme <span class="math inline">\((x,\ldots,f^{n-1}(x))\)</span> est
+une base de <span class="math inline">\(E,\)</span> cela implique <span
+class="math inline">\(\lambda_0=\ldots=\lambda_{n-1} = 0\)</span> et
+donc <span
+class="math inline">\((\mathop{\mathrm{Id}},\ldots,f^{n-1})\)</span> est
+une base de <span class="math inline">\(\mathscr{C}(f)\)</span> et <span
+class="math inline">\(\dim \mathscr{C}(f) = n.\)</span></p></li>
+</ol></li>
+</ol>
+</details>
+</div>
+<div class="wexoc">
+<p>On suppose <span class="math inline">\(E\)</span> de dimension
+infinie. Soit <span class="math inline">\(f \in \mathscr{L}(E)\)</span>
+et <span class="math inline">\(\mathop{\mathrm{Ker}}f\)</span> est de
+dimension finie.</p>
+<p>A-t-on pour tout <span class="math inline">\(k \in
+\mathbb{N},\)</span> <span class="math inline">\(\dim
+\mathop{\mathrm{Ker}}f^k \leq k\dim \mathop{\mathrm{Ker}}f\)</span>
+?</p>
+<details><summary>Corrigé</summary>
+<p>Montrons par récurrence sur <span class="math inline">\(k \in
+\mathbb{N}\)</span> la propriété <span
+class="math inline">\(\mathcal{P}(k)\)</span> : « <span
+class="math inline">\(\mathop{\mathrm{Ker}}f^k\)</span> est de dimension
+finie et <span class="math inline">\(\dim \mathop{\mathrm{Ker}}f^k \leq
+k \dim \mathop{\mathrm{Ker}}f\)</span>  ».</p>
+<ul>
+<li><p><strong>Initialisation (<span
+class="math inline">\(k=0\)</span>).</strong> On a <span
+class="math inline">\(\mathop{\mathrm{Ker}}f^0 =
+\mathop{\mathrm{Ker}}\mathop{\mathrm{Id}}_E =
+\left\{0_{E}\right\},\)</span> qui est de dimension finie <span
+class="math inline">\(0 \leq 0 \cdot \dim
+\mathop{\mathrm{Ker}}f.\)</span> Ainsi <span
+class="math inline">\(\mathcal{P}(0)\)</span> est vraie.</p></li>
+<li><p><strong>Hérédité.</strong> Soit <span class="math inline">\(k \in
+\mathbb{N}\)</span> tel que <span
+class="math inline">\(\mathcal{P}(k)\)</span> soit vraie. Considérons
+l’application linéaire <span class="math display">\[\begin{array}{lllll}
+g_k &amp; : &amp; \mathop{\mathrm{Ker}}f^{k+1} &amp; \to &amp;
+\mathop{\mathrm{Ker}}f^k \\
+   &amp;   &amp; x &amp; \mapsto &amp; f(x)
+\end{array}\]</span> (bien définie car, pour <span
+class="math inline">\(x \in \mathop{\mathrm{Ker}}f^{k+1},\)</span> on a
+<span class="math inline">\(f^k(f(x)) = f^{k+1}(x) =
+0_{E}\)</span>).</p>
+<p>Déterminons son noyau : <span
+class="math display">\[\mathop{\mathrm{Ker}}g_k = \left\{x \in
+\mathop{\mathrm{Ker}}f^{k+1} / f(x) = 0_{E}\right\} =
+\mathop{\mathrm{Ker}}f^{k+1} \cap \mathop{\mathrm{Ker}}f =
+\mathop{\mathrm{Ker}}f\]</span> car <span
+class="math inline">\(\mathop{\mathrm{Ker}}f \subset
+\mathop{\mathrm{Ker}}f^{k+1}\)</span> (puisque <span
+class="math inline">\(k+1 \geq 1\)</span> et <span
+class="math inline">\(\left(\mathop{\mathrm{Ker}}f^n\right)_{n \geq
+0}\)</span> est croissante).</p>
+<p>Par hypothèse, <span
+class="math inline">\(\mathop{\mathrm{Ker}}f\)</span> est de dimension
+finie ; notons <span class="math inline">\((e_1, \ldots, e_r)\)</span>
+une base de <span class="math inline">\(\mathop{\mathrm{Ker}}f\)</span>
+(avec <span class="math inline">\(r = \dim
+\mathop{\mathrm{Ker}}f\)</span>). Par ailleurs, <span
+class="math inline">\(\mathop{\mathrm{Im}}g_k\)</span> est un
+sous-espace vectoriel de <span
+class="math inline">\(\mathop{\mathrm{Ker}}f^k,\)</span> donc par <span
+class="math inline">\(\mathcal{P}(k)\)</span> il est de dimension finie
+<span class="math inline">\(s = \dim \mathop{\mathrm{Im}}g_k \leq \dim
+\mathop{\mathrm{Ker}}f^k \leq k r.\)</span> Soit <span
+class="math inline">\((y_1, \ldots, y_s)\)</span> une base de <span
+class="math inline">\(\mathop{\mathrm{Im}}g_k\)</span> et, pour chaque
+<span class="math inline">\(j \in [\![ 1, s ]\!],\)</span> choisissons
+<span class="math inline">\(x_j \in
+\mathop{\mathrm{Ker}}f^{k+1}\)</span> tel que <span
+class="math inline">\(g_k(x_j) = y_j.\)</span></p>
+<p>Montrons que la famille <span class="math inline">\(\mathscr{B}=
+(e_1, \ldots, e_r, x_1, \ldots, x_s)\)</span> est une base de <span
+class="math inline">\(\mathop{\mathrm{Ker}}f^{k+1}\)</span> :</p>
+<ul>
+<li><p><em>Famille génératrice.</em> Soit <span class="math inline">\(x
+\in \mathop{\mathrm{Ker}}f^{k+1}.\)</span> Comme <span
+class="math inline">\(g_k(x) \in \mathop{\mathrm{Im}}g_k,\)</span> il
+existe <span class="math inline">\(\mu_1, \ldots, \mu_s \in
+\mathbb{K}\)</span> tels que <span class="math inline">\(g_k(x) =
+\sum_{j=1}^s \mu_j y_j = g_k\left(\sum_{j=1}^s \mu_j
+x_j\right).\)</span> Ainsi <span class="math inline">\(x - \sum_{j=1}^s
+\mu_j x_j \in \mathop{\mathrm{Ker}}g_k =
+\mathop{\mathrm{Ker}}f,\)</span> donc il existe <span
+class="math inline">\(\lambda_1, \ldots, \lambda_r \in
+\mathbb{K}\)</span> tels que <span class="math inline">\(x =
+\sum_{i=1}^r \lambda_i e_i + \sum_{j=1}^s \mu_j x_j.\)</span></p></li>
+<li><p><em>Famille libre.</em> Soient <span
+class="math inline">\(\lambda_1, \ldots, \lambda_r, \mu_1, \ldots, \mu_s
+\in \mathbb{K}\)</span> tels que <span
+class="math inline">\(\sum_{i=1}^r \lambda_i e_i + \sum_{j=1}^s \mu_j
+x_j = 0_{E}.\)</span> En appliquant <span
+class="math inline">\(g_k\)</span> (et en utilisant <span
+class="math inline">\(g_k(e_i) = 0_{E}\)</span>), on obtient <span
+class="math inline">\(\sum_{j=1}^s \mu_j y_j = 0_{E},\)</span> d’où
+<span class="math inline">\(\mu_1 = \cdots = \mu_s = 0\)</span> par
+liberté de <span class="math inline">\((y_1, \ldots, y_s).\)</span> Il
+reste alors <span class="math inline">\(\sum_{i=1}^r \lambda_i e_i =
+0_{E},\)</span> d’où <span class="math inline">\(\lambda_1 = \cdots =
+\lambda_r = 0\)</span> par liberté de <span class="math inline">\((e_1,
+\ldots, e_r).\)</span></p></li>
+</ul>
+<p>On en déduit que <span
+class="math inline">\(\mathop{\mathrm{Ker}}f^{k+1}\)</span> est de
+dimension finie et que <span class="math display">\[\dim
+\mathop{\mathrm{Ker}}f^{k+1} = r + s \leq \dim \mathop{\mathrm{Ker}}f +
+\dim \mathop{\mathrm{Ker}}f^k \leq \dim \mathop{\mathrm{Ker}}f + k \dim
+\mathop{\mathrm{Ker}}f = (k+1)\dim \mathop{\mathrm{Ker}}f.\]</span>
+Ainsi <span class="math inline">\(\mathcal{P}(k+1)\)</span> est
+vraie.</p></li>
+</ul>
+<p>Par principe de récurrence, pour tout <span class="math inline">\(k
+\in \mathbb{N},\)</span> on a bien <span class="math inline">\(\dim
+\mathop{\mathrm{Ker}}f^k \leq k \dim
+\mathop{\mathrm{Ker}}f.\)</span></p>
+</details>
+</div>
+<div class="wexoc">
+<p>Soit <span class="math inline">\(E\)</span> un <span
+class="math inline">\(\mathbb{K}\)</span>-espace vectoriel de dimension
+<span class="math inline">\(3\)</span> et <span class="math inline">\(f
+\in \mathscr{L}(E)\)</span> nilpotent.</p>
+<p>Montrer qu’il existe <span class="math inline">\(\mathscr{B}\)</span>
+une base de <span class="math inline">\(E\)</span> telle que <span
+class="math display">\[\mathscr{M}_{\mathscr{B}}(f) = \begin{pmatrix}
+        0 &amp; 0 &amp; 0 \\
+        0 &amp; 0 &amp; 0 \\
+        0 &amp; 0 &amp; 0
+    \end{pmatrix} \text{ ou }\begin{pmatrix}
+        0 &amp; 0 &amp; 0 \\
+        1 &amp; 0 &amp; 0 \\
+        0 &amp; 0 &amp; 0
+    \end{pmatrix} \text{ ou }\begin{pmatrix}
+        0 &amp; 0 &amp; 0 \\
+        1 &amp; 0 &amp; 0 \\
+        0 &amp; 1 &amp; 0
+    \end{pmatrix}.\]</span></p>
+<details><summary>Corrigé</summary>
+<p>Comme <span class="math inline">\(f\)</span> est nilpotent et <span
+class="math inline">\(\dim E = 3,\)</span> son indice de nilpotence
+<span class="math inline">\(p\)</span> vérifie <span
+class="math inline">\(1 \leq p \leq 3\)</span> (d’après le corollaire de
+la proposition <a href="#prop:libre_indice_de_nil"
+data-reference-type="ref"
+data-reference="prop:libre_indice_de_nil">[prop:libre_indice_de_nil]</a>).
+On distingue donc les trois cas possibles.</p>
+<ul>
+<li><p><strong>Cas <span class="math inline">\(p = 1.\)</span></strong>
+Alors <span class="math inline">\(f = 0,\)</span> donc dans n’importe
+quelle base <span class="math inline">\(\mathscr{B}\)</span> de <span
+class="math inline">\(E,\)</span> <span
+class="math display">\[\mathscr{M}_{\mathscr{B}}(f) = \begin{pmatrix}
+            0 &amp; 0 &amp; 0 \\
+            0 &amp; 0 &amp; 0 \\
+            0 &amp; 0 &amp; 0
+        \end{pmatrix}.\]</span></p></li>
+<li><p><strong>Cas <span class="math inline">\(p = 3.\)</span></strong>
+D’après l’exercice <a href="#exoc_nilpotent_cyclique"
+data-reference-type="ref"
+data-reference="exoc_nilpotent_cyclique">[exoc_nilpotent_cyclique]</a>
+(avec <span class="math inline">\(n = 3\)</span>), en choisissant <span
+class="math inline">\(x \in E \setminus
+\mathop{\mathrm{Ker}}f^2,\)</span> la famille <span
+class="math inline">\(\mathscr{B}= (x, f(x), f^2(x))\)</span> est une
+base de <span class="math inline">\(E\)</span> (d’après la
+proposition <a href="#prop:libre_indice_de_nil"
+data-reference-type="ref"
+data-reference="prop:libre_indice_de_nil">[prop:libre_indice_de_nil]</a>)
+et l’on a <span class="math display">\[\mathscr{M}_{\mathscr{B}}(f) =
+\begin{pmatrix}
+            0 &amp; 0 &amp; 0 \\
+            1 &amp; 0 &amp; 0 \\
+            0 &amp; 1 &amp; 0
+        \end{pmatrix}.\]</span></p></li>
+<li><p><strong>Cas <span class="math inline">\(p = 2.\)</span></strong>
+Comme <span class="math inline">\(f\)</span> est nilpotent d’indice
+<span class="math inline">\(2,\)</span> on a <span
+class="math inline">\(f^2 = 0\)</span> et <span class="math inline">\(f
+\neq 0,\)</span> ce qui se traduit par <span
+class="math display">\[\left\{0_{E}\right\} = \mathop{\mathrm{Ker}}f^0
+\subsetneq \mathop{\mathrm{Ker}}f \subsetneq \mathop{\mathrm{Ker}}f^2 =
+E
+\quad \text{et} \quad
+\mathop{\mathrm{Im}}f \subset \mathop{\mathrm{Ker}}f.\]</span> Par
+stricte croissance de la suite <span
+class="math inline">\(\left(\mathop{\mathrm{Ker}}f^k\right)_{k \geq
+0}\)</span> entre <span
+class="math inline">\(\mathop{\mathrm{Ker}}f^0\)</span> (de dimension
+<span class="math inline">\(0\)</span>) et <span
+class="math inline">\(\mathop{\mathrm{Ker}}f^2\)</span> (de dimension
+<span class="math inline">\(3\)</span>), on a <span
+class="math inline">\(\dim \mathop{\mathrm{Ker}}f \in \left\{1,
+2\right\}.\)</span> De plus, le théorème du rang donne <span
+class="math inline">\(\dim \mathop{\mathrm{Ker}}f + \dim
+\mathop{\mathrm{Im}}f = 3,\)</span> et l’inclusion <span
+class="math inline">\(\mathop{\mathrm{Im}}f \subset
+\mathop{\mathrm{Ker}}f\)</span> entraîne <span
+class="math inline">\(\dim \mathop{\mathrm{Im}}f \leq \dim
+\mathop{\mathrm{Ker}}f.\)</span> On en déduit nécessairement que <span
+class="math display">\[\dim \mathop{\mathrm{Ker}}f = 2 \quad \text{et}
+\quad \dim \mathop{\mathrm{Im}}f = 1.\]</span></p>
+<p>Construisons alors une base <span
+class="math inline">\(\mathscr{B}\)</span> de <span
+class="math inline">\(E\)</span> adaptée :</p>
+<ul>
+<li><p>Comme <span class="math inline">\(\mathop{\mathrm{Ker}}f
+\subsetneq E,\)</span> choisissons un vecteur <span
+class="math inline">\(e_1 \in E \setminus
+\mathop{\mathrm{Ker}}f,\)</span> et posons <span
+class="math inline">\(e_2 = f(e_1).\)</span></p></li>
+<li><p>Puisque <span class="math inline">\(e_1 \notin
+\mathop{\mathrm{Ker}}f,\)</span> on a <span class="math inline">\(e_2
+\neq 0_{E}\)</span> ; de plus, <span class="math inline">\(e_2 \in
+\mathop{\mathrm{Im}}f \subset \mathop{\mathrm{Ker}}f.\)</span></p></li>
+<li><p>La famille <span class="math inline">\((e_2)\)</span> est donc
+une famille libre de <span
+class="math inline">\(\mathop{\mathrm{Ker}}f,\)</span> et comme <span
+class="math inline">\(\dim \mathop{\mathrm{Ker}}f = 2,\)</span> le
+théorème de la base incomplète permet de la compléter en une base <span
+class="math inline">\((e_2, e_3)\)</span> de <span
+class="math inline">\(\mathop{\mathrm{Ker}}f.\)</span></p></li>
+</ul>
+<p>Posons <span class="math inline">\(\mathscr{B}= (e_1, e_2,
+e_3).\)</span> C’est une famille de <span class="math inline">\(3 = \dim
+E\)</span> vecteurs ; montrons qu’elle est libre. Soient <span
+class="math inline">\(\lambda_1, \lambda_2, \lambda_3 \in
+\mathbb{K}\)</span> tels que <span class="math display">\[\lambda_1 e_1
++ \lambda_2 e_2 + \lambda_3 e_3 = 0_{E}.\]</span> En appliquant <span
+class="math inline">\(f\)</span> à cette égalité, et en utilisant le
+fait que <span class="math inline">\(e_2, e_3 \in
+\mathop{\mathrm{Ker}}f,\)</span> on obtient <span
+class="math display">\[\lambda_1 f(e_1) = \lambda_1 e_2 =
+0_{E}.\]</span> Comme <span class="math inline">\(e_2 \neq
+0_{E},\)</span> cela impose <span class="math inline">\(\lambda_1 =
+0.\)</span> Il reste alors <span class="math inline">\(\lambda_2 e_2 +
+\lambda_3 e_3 = 0_{E},\)</span> d’où <span
+class="math inline">\(\lambda_2 = \lambda_3 = 0\)</span> par liberté de
+<span class="math inline">\((e_2, e_3).\)</span></p>
+<p>Ainsi, <span class="math inline">\(\mathscr{B}= (e_1, e_2,
+e_3)\)</span> est une base de <span class="math inline">\(E.\)</span>
+Puisque <span class="math inline">\(f(e_1) = e_2,\)</span> <span
+class="math inline">\(f(e_2) = 0_{E}\)</span> et <span
+class="math inline">\(f(e_3) = 0_{E},\)</span> on obtient <span
+class="math display">\[\mathscr{M}_{\mathscr{B}}(f) = \begin{pmatrix}
+    0 &amp; 0 &amp; 0 \\
+    1 &amp; 0 &amp; 0 \\
+    0 &amp; 0 &amp; 0
+\end{pmatrix}.\]</span></p></li>
+</ul>
+</details>
+</div>
+<div class="wexoc">
+<p>Soient <span class="math inline">\(E\)</span> un <span
+class="math inline">\(\mathbb{K}\)</span>-espace vectoriel de dimension
+finie et <span class="math inline">\(u \in \mathscr{L}(E)\)</span> un
+endomorphisme nilpotent d’indice <span class="math inline">\(p \in
+\mathbb{N}^{\star}.\)</span></p>
+<ol>
+<li><p>On suppose <span class="math inline">\(\dim E = 3.\)</span>
+Montrer que de <span class="math inline">\(\dim
+\mathop{\mathrm{Ker}}u\)</span> détermine l’indice de nilpotence <span
+class="math inline">\(p\)</span> de <span
+class="math inline">\(u.\)</span></p></li>
+<li><p>Montrer que cette détermination tombe en défaut en dimension
+<span class="math inline">\(4\)</span> à l’aide de
+contre-exemples.</p></li>
+</ol>
+<details><summary>Corrigé</summary>
+<ol>
+<li><p>D’après le corollaire de la proposition <a
+href="#prop:libre_indice_de_nil" data-reference-type="ref"
+data-reference="prop:libre_indice_de_nil">[prop:libre_indice_de_nil]</a>,
+on a <span class="math inline">\(1 \leq p \leq 3.\)</span> Déterminons
+<span class="math inline">\(\dim \mathop{\mathrm{Ker}}u\)</span> selon
+la valeur de <span class="math inline">\(p\)</span> :</p>
+<ul>
+<li><p><strong>Si <span class="math inline">\(p = 1\)</span> :</strong>
+<span class="math inline">\(u = 0,\)</span> donc <span
+class="math inline">\(\mathop{\mathrm{Ker}}u = E\)</span> et <span
+class="math inline">\(\dim \mathop{\mathrm{Ker}}u = 3.\)</span></p></li>
+<li><p><strong>Si <span class="math inline">\(p = 3\)</span> :</strong>
+comme <span class="math inline">\(u\)</span> est nilpotent d’indice
+<span class="math inline">\(3,\)</span> on a <span
+class="math inline">\(u^2 \neq 0,\)</span> donc il existe <span
+class="math inline">\(x \in E \setminus
+\mathop{\mathrm{Ker}}u^2.\)</span> D’après la proposition <a
+href="#prop:libre_indice_de_nil" data-reference-type="ref"
+data-reference="prop:libre_indice_de_nil">[prop:libre_indice_de_nil]</a>,
+la famille <span class="math inline">\((x, u(x), u^2(x))\)</span> est
+libre. Comme elle est de cardinal <span class="math inline">\(3 = \dim
+E,\)</span> c’est une base de <span
+class="math inline">\(E.\)</span></p>
+<p>Alors, <span class="math inline">\(\mathop{\mathrm{Im}}u =
+\mathop{\mathrm{Vect}}(u(x), u^2(x), \underbrace{u^3(x)}_{=0}) =
+\mathop{\mathrm{Vect}}(u(x), u^2(x)).\)</span> La famille <span
+class="math inline">\((u(x), u^2(x))\)</span> étant libre (sous-famille
+d’une base), on a <span class="math inline">\(\mathop{\mathrm{rg}}u =
+2,\)</span> d’où par le théorème du rang <span
+class="math inline">\(\dim \mathop{\mathrm{Ker}}u = 3 - 2 =
+1.\)</span></p></li>
+<li><p><strong>Si <span class="math inline">\(p = 2\)</span> :</strong>
+on a <span class="math inline">\(u \neq 0\)</span> et <span
+class="math inline">\(u^2 = 0,\)</span> donc <span
+class="math inline">\(\dim \mathop{\mathrm{Ker}}u^0 = 0,\)</span> <span
+class="math inline">\(\dim \mathop{\mathrm{Ker}}u &lt; 3\)</span> et
+<span class="math inline">\(\dim \mathop{\mathrm{Ker}}u^2 = 3.\)</span>
+D’après la décroissance de la suite <span
+class="math inline">\(\left(\dim \mathop{\mathrm{Ker}}u^{k+1} - \dim
+\mathop{\mathrm{Ker}}u^k\right)_{k \geq 0},\)</span> on a : <span
+class="math display">\[\dim \mathop{\mathrm{Ker}}u^2 - \dim
+\mathop{\mathrm{Ker}}u \leq \dim \mathop{\mathrm{Ker}}u - \dim
+\mathop{\mathrm{Ker}}u^0,\]</span> soit <span class="math inline">\(3 -
+\dim \mathop{\mathrm{Ker}}u \leq \dim \mathop{\mathrm{Ker}}u,\)</span>
+d’où <span class="math inline">\(2\dim \mathop{\mathrm{Ker}}u \geq
+3\)</span> et donc <span class="math inline">\(\dim
+\mathop{\mathrm{Ker}}u \geq 2.\)</span> Comme <span
+class="math inline">\(\dim \mathop{\mathrm{Ker}}u \in \left\{1,
+2\right\},\)</span> on en déduit <span class="math inline">\(\dim
+\mathop{\mathrm{Ker}}u = 2.\)</span></p></li>
+</ul>
+<p>Les trois valeurs <span class="math inline">\(\dim
+\mathop{\mathrm{Ker}}u \in \left\{1, 2, 3\right\}\)</span> étant deux à
+deux distinctes, la réciproque est immédiate : <span
+class="math display">\[\begin{cases}
+                \dim \mathop{\mathrm{Ker}}u = 3 \iff p = 1, \\
+                \dim \mathop{\mathrm{Ker}}u = 2 \iff p = 2, \\
+                \dim \mathop{\mathrm{Ker}}u = 1 \iff p = 3.
+            \end{cases}\]</span></p></li>
+<li><p>En dimension <span class="math inline">\(4,\)</span> la seule
+donnée de <span class="math inline">\(\dim \mathop{\mathrm{Ker}}u =
+2\)</span> ne permet plus de déterminer <span
+class="math inline">\(p.\)</span> Plaçons-nous dans <span
+class="math inline">\(E = \mathbb{K}^4\)</span> muni de sa base
+canonique <span class="math inline">\(\mathscr{B}= (\varepsilon_1,
+\varepsilon_2, \varepsilon_3, \varepsilon_4)\)</span> et considérons les
+deux endomorphismes <span class="math inline">\(u_1, u_2 \in
+\mathscr{L}(E)\)</span> définis par leurs matrices : <span
+class="math display">\[A_1 = \mathscr{M}_{\mathscr{B}}(u_1) =
+\begin{pmatrix}
+                0 &amp; 0 &amp; 0 &amp; 0 \\
+                0 &amp; 0 &amp; 0 &amp; 0 \\
+                1 &amp; 0 &amp; 0 &amp; 0 \\
+                0 &amp; 1 &amp; 0 &amp; 0
+            \end{pmatrix}
+            \quad \text{ et }\quad
+            A_2 = \mathscr{M}_{\mathscr{B}}(u_2) = \begin{pmatrix}
+                0 &amp; 0 &amp; 0 &amp; 0 \\
+                1 &amp; 0 &amp; 0 &amp; 0 \\
+                0 &amp; 1 &amp; 0 &amp; 0 \\
+                0 &amp; 0 &amp; 0 &amp; 0
+            \end{pmatrix}.\]</span></p>
+<ul>
+<li><p>Pour <span class="math inline">\(u_1\)</span> : <span
+class="math inline">\(\mathop{\mathrm{Im}}u_1 =
+\mathop{\mathrm{Vect}}(\varepsilon_3, \varepsilon_4)\)</span> est de
+dimension <span class="math inline">\(2,\)</span> donc <span
+class="math inline">\(\dim \mathop{\mathrm{Ker}}u_1 = 4 - 2 =
+2.\)</span> De plus, <span class="math inline">\(u_1(\varepsilon_1) =
+\varepsilon_3 \neq 0_{E}\)</span> (donc <span class="math inline">\(u_1
+\neq 0\)</span>) et <span class="math inline">\(A_1^2 = 0\)</span> (car
+<span class="math inline">\(\mathop{\mathrm{Im}}u_1 \subset
+\mathop{\mathrm{Ker}}u_1\)</span>), d’où <span class="math inline">\(p_1
+= 2.\)</span></p></li>
+<li><p>Pour <span class="math inline">\(u_2\)</span> : <span
+class="math inline">\(\mathop{\mathrm{Im}}u_2 =
+\mathop{\mathrm{Vect}}(\varepsilon_2, \varepsilon_3)\)</span> est de
+dimension <span class="math inline">\(2,\)</span> donc <span
+class="math inline">\(\dim \mathop{\mathrm{Ker}}u_2 = 4 - 2 =
+2.\)</span> On a <span class="math inline">\(u_2^2(\varepsilon_1) =
+\varepsilon_3 \neq 0_{E}\)</span> (donc <span
+class="math inline">\(u_2^2 \neq 0\)</span>), tandis que <span
+class="math inline">\(u_2^3(\varepsilon_i) = 0_{E}\)</span> pour <span
+class="math inline">\(i \in [\![ 1, 4 ]\!]\)</span> (donc <span
+class="math inline">\(u_2^3 = 0\)</span>), d’où <span
+class="math inline">\(p_2 = 3.\)</span></p></li>
+</ul>
+<p>Ainsi, <span class="math inline">\(u_1\)</span> et <span
+class="math inline">\(u_2\)</span> sont deux endomorphismes nilpotents
+de <span class="math inline">\(\mathbb{K}^4\)</span> vérifiant <span
+class="math inline">\(\dim \mathop{\mathrm{Ker}}u_1 = \dim
+\mathop{\mathrm{Ker}}u_2 = 2,\)</span> mais d’indices de nilpotence
+distincts (<span class="math inline">\(2\)</span> et <span
+class="math inline">\(3\)</span>).</p></li>
+</ol>
+</details>
+</div>
+<div class="wexoc">
+<p>Soit <span class="math inline">\(f \in
+\mathscr{L}(\mathbb{R}^3,\mathbb{R}^2),\)</span> avec <span
+class="math inline">\(\mathscr{B}_3,\mathscr{B}_2\)</span> bases
+canoniques de <span class="math inline">\(\mathbb{R}^3\)</span> et <span
+class="math inline">\(\mathbb{R}^2.\)</span></p>
+<p>On suppose <span
+class="math inline">\(\mathscr{M}_{\mathscr{B}_3,\mathscr{B}_2}(f) =
+\begin{pmatrix}
+        2 &amp; 1 &amp; 1 \\
+        1 &amp; 0 &amp; -1
+    \end{pmatrix}.\)</span></p>
+<p>Déterminer <span
+class="math inline">\(\mathop{\mathrm{Ker}}f.\)</span></p>
+<details><summary>Corrigé</summary>
+<p>Soit <span class="math inline">\(v = (x,y,z) \in
+\mathbb{R}^3.\)</span></p>
+<p><span class="math display">\[\begin{aligned}
+        v \in \mathop{\mathrm{Ker}}f
+        &amp; \iff f(v) = 0_{\mathbb{R}^2} \\
+        &amp; \iff AX = \begin{pmatrix}
+            0 \\0
+        \end{pmatrix} \text{ avec $X = \begin{pmatrix}
+            x \\y \\z
+        \end{pmatrix},$ la matrice colonne associée à $v$ dans
+$\mathscr{B}_3$} \\
+        &amp; \iff \begin{pmatrix}
+            2x+y+z \\
+            x-z
+        \end{pmatrix} = \begin{pmatrix}
+            0 \\ 0
+        \end{pmatrix} \\
+        &amp; \iff \left\{
+        \begin{array}{ll}
+            2x+y+z &amp; = 0 \\
+            x-z &amp; = 0
+        \end{array}
+        \right. \\
+        &amp; \iff \left\{
+        \begin{array}{ll}
+            y &amp; = -3z \\
+            x &amp; = z
+        \end{array}
+        \right. \\
+        &amp; \iff v = (x,y,z) = (z,-3z,z) = z.(1,-3,1).
+    \end{aligned}\]</span></p>
+<p>Donc <span class="math inline">\(\mathop{\mathrm{Ker}}f =
+\mathop{\mathrm{Vect}}((1,-3,1)).\)</span></p>
+</details>
+</div>
+<div class="wexoc">
+<p>Soient <span class="math inline">\(\mathbb{K}\)</span> un sous-corps
+de <span class="math inline">\(\mathbb{C}\)</span> et <span
+class="math inline">\(E\)</span> un <span
+class="math inline">\(\mathbb{K}\)</span>-espace vectoriel de dimension
+<span class="math inline">\(n.\)</span></p>
+<ol>
+<li><p>Soit <span class="math inline">\(p\)</span> un projecteur de
+<span class="math inline">\(E,\)</span> montrer que <span
+class="math inline">\(\mathop{\mathrm{rg}}(p) =
+\mathop{\mathrm{Tr}}(p).\)</span></p></li>
+<li><p>Soient <span class="math inline">\(p_1,\ldots,p_k\)</span> des
+projecteurs de <span class="math inline">\(E,\)</span> montrer que <span
+class="math display">\[p_1+\ldots+p_k \text{ est un projecteur de $E$}
+\iff \forall 1 \leq i \neq j \leq k, p_i \circ p_j =
+0.\]</span></p></li>
+</ol>
+<details><summary>Corrigé</summary>
+<ol>
+<li><p><span class="math inline">\(p\)</span> est un projecteur donc il
+existe <span class="math inline">\(A,B\)</span> deux sous-espaces
+vectoriels de <span class="math inline">\(E\)</span> tels que <span
+class="math inline">\(E = A \oplus B\)</span> et <span
+class="math inline">\(p\)</span> est la projection sur <span
+class="math inline">\(A\)</span> parallèlement à <span
+class="math inline">\(B.\)</span></p>
+<p>Alors, en considérant <span
+class="math inline">\(\mathscr{B}_A\)</span> une base de <span
+class="math inline">\(A\)</span> et <span
+class="math inline">\(\mathscr{B}_B\)</span> une base de <span
+class="math inline">\(B,\)</span> <span
+class="math inline">\(\mathscr{B}=
+(\mathscr{B}_A,\mathscr{B}_B)\)</span> est une base de <span
+class="math inline">\(E\)</span> et en notant <span
+class="math inline">\(r\)</span> la dimension de <span
+class="math inline">\(A,\)</span> <span
+class="math display">\[\mathscr{M}_{\mathscr{B}}(p) = \begin{pmatrix}
+  I_r &amp; 0_{r,\, n-r} \\
+  0_{n-r,\, r} &amp; 0_{n-r,\, n-r}
+\end{pmatrix}
+=
+\begin{pmatrix}
+\underbrace{
+\begin{matrix}
+1 &amp;        &amp; 0\\
+  &amp; \ddots &amp;  \\
+0 &amp;        &amp; 1
+\end{matrix}
+}_{r}
+&amp;
+(0)
+\\
+(0)
+&amp;
+\underbrace{
+\begin{matrix}
+0 &amp;        &amp; 0\\
+  &amp; \ddots &amp;  \\
+0 &amp;        &amp; 0
+\end{matrix}
+}_{n-r}
+\end{pmatrix} \in \mathscr{M}_{n}(\mathbb{K}).\]</span></p>
+<p>Donc <span class="math inline">\(\mathop{\mathrm{Tr}}(p) = r = \dim A
+= \dim \mathop{\mathrm{Im}}p = \mathop{\mathrm{rg}}(p)\)</span> car
+<span class="math inline">\(A = \mathop{\mathrm{Im}}p.\)</span></p>
+<div class="wrem">
+<p>Si <span class="math inline">\(\mathbb{K}\)</span> n’est pas un
+sous-corps de <span class="math inline">\(\mathbb{C},\)</span> <span
+class="math inline">\(\mathop{\mathrm{Tr}}(p) = r 1_\mathbb{K}\notin
+\mathbb{R}\)</span> avec <span class="math inline">\(r\)</span> le rang
+de <span class="math inline">\(p.\)</span></p>
+</div></li>
+<li><ul>
+<li><p><span class="math inline">\((\Longleftarrow).\)</span></p>
+<p>Dans ce cas, <span class="math inline">\((p_1+\ldots+p_k)^2 =
+\sum_{i=1}^k \underbrace{p_i^2}_{=p_i} +\sum_{i \neq j} \underbrace{p_i
+p_j}_{=0} = p_1+\ldots+p_k\)</span> donc <span
+class="math inline">\(p_1+\ldots+p_k\)</span> est un
+projecteur.</p></li>
+<li><p><span class="math inline">\((\Longrightarrow).\)</span></p>
+<p>Posons <span class="math inline">\(p = p_1+\ldots+p_k.\)</span>
+Remarquons que <span class="math inline">\(\mathop{\mathrm{Im}}p \subset
+\mathop{\mathrm{Im}}p_1+\ldots+\mathop{\mathrm{Im}}p_k\)</span> donc
+<span class="math inline">\(\dim \mathop{\mathrm{Im}}p \leq \sum_{j=1}^k
+\dim \mathop{\mathrm{Im}}p_j.\)</span></p>
+<p>Si <span class="math inline">\(p\)</span> est un projecteur alors par
+la question précédente, <span class="math inline">\(\dim
+\mathop{\mathrm{Im}}p = \mathop{\mathrm{rg}}(p) =
+\mathop{\mathrm{Tr}}(p) = \sum_{j=1}^k \mathop{\mathrm{Tr}}(p_j) =
+\sum_{j=1}^k \mathop{\mathrm{rg}}(p_j) = \sum_{j=1}^k \dim
+\mathop{\mathrm{Im}}(p_j).\)</span></p>
+<p>On a donc en fait <span class="math inline">\(\mathop{\mathrm{Im}}p =
+\mathop{\mathrm{Im}}p_1+\ldots+\mathop{\mathrm{Im}}p_k\)</span> et même,
+<span
+class="math inline">\(\mathop{\mathrm{Im}}p_1+\ldots+\mathop{\mathrm{Im}}p_k\)</span>
+qui est directe car alors <span
+class="math inline">\(\dim\left(\mathop{\mathrm{Im}}p_1+\ldots+\mathop{\mathrm{Im}}p_k\right)
+= \sum_{j=1}^k \dim \mathop{\mathrm{Im}}(p_j).\)</span></p>
+<p>Finalement, soient <span class="math inline">\(j \in [\![ 1, k
+]\!]\)</span> et <span class="math inline">\(x \in
+\mathop{\mathrm{Im}}p_j.\)</span></p>
+<p>Comme <span class="math inline">\(p_j\)</span> est un projecteur, on
+a <span class="math inline">\(p_j(x) = x.\)</span> De plus, <span
+class="math inline">\(x \in \mathop{\mathrm{Im}}p_j \subset
+\mathop{\mathrm{Im}}p\)</span> et <span class="math inline">\(p\)</span>
+est un projecteur, donc <span class="math inline">\(p(x) =
+x.\)</span></p>
+<p>Ainsi, <span class="math display">\[x = p(x) = \sum_{m=1}^k p_m(x) =
+p_j(x) + \sum_{m \neq j} p_m(x) = x + \sum_{m \neq j} p_m(x),\]</span>
+ce qui donne <span class="math display">\[\sum_{m \neq j}
+\underbrace{p_m(x)}_{\in \mathop{\mathrm{Im}}p_m} = 0.\]</span> Comme la
+somme <span class="math inline">\(\mathop{\mathrm{Im}}p_1 + \ldots +
+\mathop{\mathrm{Im}}p_k\)</span> est directe, on en déduit que <span
+class="math inline">\(p_i(x) = 0\)</span> pour tout <span
+class="math inline">\(i \neq j.\)</span></p>
+<p>Ceci étant vrai pour tout <span class="math inline">\(x \in
+\mathop{\mathrm{Im}}p_j,\)</span> on obtient <span
+class="math inline">\(\mathop{\mathrm{Im}}p_j \subset
+\mathop{\mathrm{Ker}}p_i,\)</span> donc <span class="math inline">\(p_i
+\circ p_j = 0\)</span> pour tous <span class="math inline">\(1 \leq i
+\neq j \leq k.\)</span></p></li>
+</ul></li>
+</ol>
+</details>
+</div>
+<div class="wexoc">
+<p>Montrer que <span class="math display">\[A =
+    \begin{pmatrix}
+        1 &amp; 2 &amp; \ldots &amp; n \\
+        1 &amp; 2 &amp; \ldots &amp; n \\
+        \vdots &amp; \vdots &amp; \ldots &amp; \vdots \\
+        1 &amp; 2 &amp; \ldots &amp; n
+    \end{pmatrix}
+    \in \mathscr{M}_{n}(\mathbb{R})\]</span> est semblable à <span
+class="math display">\[B = \begin{pmatrix}
+    0 &amp;  &amp; &amp;  &amp;  \\
+     &amp; \ddots &amp;  &amp;  &amp; (0) \\
+     &amp;  &amp; \ddots &amp;  &amp;  \\
+     &amp; (0) &amp;  &amp; 0 &amp;  \\
+     &amp; &amp;  &amp;  &amp; \frac{n(n+1)}{2} \\
+\end{pmatrix} \in \mathscr{M}_{n}(\mathbb{R}).\]</span></p>
+<details><summary>Corrigé</summary>
+<p>Notons que <span class="math inline">\(\mathop{\mathrm{rg}}(A) =
+\mathop{\mathrm{rg}}(B) = 1\)</span> donc on sait déjà qu’elles sont
+équivalentes.</p>
+<p>D’autre part, par théorème du rang, <span class="math inline">\(\dim
+\mathop{\mathrm{Ker}}A = n-1\)</span> et <span class="math display">\[x
+\in \mathop{\mathrm{Ker}}A \iff x_1+2x_2+\ldots+nx_n = 0.\]</span> Donc
+une base de <span class="math inline">\(\mathop{\mathrm{Ker}}A\)</span>
+est <span class="math display">\[u_1 = \begin{pmatrix}
+        2 \\ -1 \\ 0 \\ \vdots \\ 0
+    \end{pmatrix}, u_2 = \begin{pmatrix}
+        3 \\ 0 \\ -1 \\ \vdots \\ 0
+    \end{pmatrix}, \ldots, u_{n-1} = \begin{pmatrix}
+        n \\ 0 \\ 0 \\ \vdots \\ -1
+    \end{pmatrix}.\]</span></p>
+<p>Enfin, avec <span class="math inline">\(u_n = \begin{pmatrix}
+        1 \\ 1\\ 1 \\ \vdots \\ 1
+    \end{pmatrix},\)</span> <span class="math inline">\(Au_n =
+\frac{n(n+1)}{2}u_n\)</span> donc <span
+class="math display">\[\mathscr{M}_{(u_1,\ldots,u_n)}(\widehat{A}) =
+B\]</span> donc <span class="math inline">\(A\)</span> et <span
+class="math inline">\(B\)</span> sont semblables.</p>
+</details>
+</div>
+</body>
+</html>
+
+<script>
+
+const toggle = document.getElementById('theme-toggle');
+const body = document.body;
+
+// Appliquer le thème au chargement
+const currentTheme = localStorage.getItem('theme') || 'default';
+body.setAttribute('data-md-color-scheme', currentTheme);
+
+toggle.addEventListener('click', () => {
+    let scheme = body.getAttribute('data-md-color-scheme');
+    let newScheme = (scheme === 'default') ? 'slate' : 'default';
+    
+    body.setAttribute('data-md-color-scheme', newScheme);
+    localStorage.setItem('theme', newScheme);
+});
+
+// 4. CONVERSION TIKZ POUR TIKZJAX
+    document.querySelectorAll('pre').forEach(pre => {
+        let code = pre.querySelector('code');
+        if (code && code.textContent.includes('\\begin{tikzpicture}')) {
+            let script = document.createElement('script');
+            script.type = 'text/tikz';
+            // On force le chargement des librairies nécessaires pour vos matrices
+            script.innerHTML = '\\usetikzlibrary{matrix, calc}\n' + code.textContent;
+            pre.replaceWith(script);
+        }
+    });
+
+document.addEventListener("DOMContentLoaded", function() {
+
+    let secCount = -1;
+    let thmCount = -1;
+    let labels = {};
+
+    const noms = {
+        'wthm':'Théorème', 'wprop':'Proposition', 'wdefi':'Définition',
+        'wlem':'Lemme', 'wcor':'Corollaire', 'wappli':'Application',
+        'wrem':'Remarque', 'wrappel': 'Rappel', 'wex':'Exemple',
+        'wexs':'Exemples', 'wproof':'Preuve', 'wexoc':'Exercice','wcorrc':'Corrigé'
+    };
+
+    // Numérotation des environnements
+    document.querySelectorAll("h1, .wthm, .wprop, .wdefi, .wlem, .wcor, .wappli, .wrem, .wex,.wexs,.wexoc,.wcorrc, .wrappel,.wproof").forEach(el => {
+        if (el.tagName.toLowerCase() === "h1" && !el.closest("#TOC")) {
+            secCount++;
+            thmCount = 0;
+        } else if (noms[Array.from(el.classList).find(c => noms[c])]) {
+            let type = Array.from(el.classList).find(c => noms[c]);
+            if (type !== 'wproof') {
+                thmCount++;
+                let num = (secCount > 0) ? (secCount + "." + thmCount) : String(thmCount);
+                let id = el.querySelector("span[id]") ? el.querySelector("span[id]").id : null;
+                if(id) labels[id] = { num: num, type: type.substring(1) };
+                
+                let p = el.querySelector("p");
+                if (p) {
+                    let strong = p.querySelector("strong");
+                    let title = (strong && strong.innerText.includes("(")) ? ` <span class="env-title">${strong.outerHTML}</span>` : "";
+                    if (title) strong.remove();
+                    p.innerHTML = `<strong class="env-header">${noms[type]} ${num}</strong>` + title + " — " + p.innerHTML;
+                }
+            } else {
+                let p = el.querySelector("p");
+                if (p) p.innerHTML = `<strong class="env-header">Preuve</strong> — ` + p.innerHTML;
+            }
+        }
+    });
+
+    // Fonction lancée une fois MathJax terminé
+    function executerApresMathJax() {
+        
+        // 1. Capture des équations
+        document.querySelectorAll("mjx-math[display='true']").forEach((el, index) => {
+            let num = el.querySelector(".mjx-eqn-number");
+            if (num) {
+                let val = num.innerText.replace(/[()]/g, '');
+                let id = el.id || "eq-" + index;
+                el.id = id;
+                labels[id] = { num: val, type: 'eq' };
+            }
+        });
+
+        // 2. TRACÉ DES LIGNES PARTIELLES
+        document.querySelectorAll("mjx-mtext").forEach(el => {
+            let text = el.textContent;
+            
+            // DÉCODAGE MAGIQUE : si MathJax cache le texte dans les classes CSS
+            if (!text || text.trim() === "") {
+                text = Array.from(el.children).map(c => {
+                    let cls = Array.from(c.classList).find(className => className.startsWith('mjx-c'));
+                    return cls ? String.fromCharCode(parseInt(cls.replace('mjx-c', ''), 16)) : '';
+                }).join('');
+            }
+
+            // Remplacement des \ref{type:id} à l'intérieur de \text{} en mode math
+            const refRegex = /\\ref\{(prop|thm|def|cor|lem|appli|rem|rappel|ex|exs|exoc|corrc):(.*?)\}/g;
+
+            if (refRegex.test(text)) {
+                const nouveauTexte = text.replace(refRegex, (m, t, id) => {
+                    const f = t + ":" + id;
+                    return labels[f] ? labels[f].num : m;
+                });
+
+                if (nouveauTexte !== text) {
+                    el.textContent = nouveauTexte;
+                }
+            }
+
+            if (text.includes("CLINEX")) {
+                let regex = /CLINEX(\d+)X(\d+)X/g;
+                let match;
+                let row = el.closest("mjx-mtr");
+                let prevRow = row ? row.previousElementSibling : null;
+
+                while ((match = regex.exec(text)) !== null) {
+                    let start = parseInt(match[1]);
+                    let end = parseInt(match[2]);
+
+                    if (prevRow) {
+                        let cells = prevRow.querySelectorAll("mjx-mtd");
+                        for (let i = start - 1; i < end; i++) {
+                            if (cells[i]) {
+                                cells[i].style.borderBottom = "max(1px, 0.08em) solid currentColor";
+                                cells[i].style.paddingBottom = "0.2em";
+                            }
+                        }
+                    }
+                }
+                // On fait disparaître le marqueur texte
+                el.style.display = "none";
+            }
+        });
+
+       // 3. Remplacement des références
+        document.querySelectorAll("body *").forEach(el => {
+            if (el.childNodes.length === 1 && el.childNodes[0].nodeType === Node.TEXT_NODE) {
+                el.innerHTML = el.innerHTML
+                // Remplace les \eqref{...}
+                .replace(/\\eqref\{(.*?)\}/g, (m, id) => labels[id] ? `<a href="#${id}">(${labels[id].num})</a>` : m)
+                // NOUVEAU : Remplace les \ref{...} classiques (souvent utilisés dans les \text{} de MathJax)
+                .replace(/\\ref\{(prop|thm|def|cor|lem|appli|rem|rappel|ex|exs|exoc|corrc):(.*?)\}/g, (m, t, id) => {
+                    let f = t + ":" + id;
+                    return labels[f] ? `<a href="#${f}" class="ref-${t}">${labels[f].num}</a>` : m;
+                })
+                // Remplace ta syntaxe personnalisée entre crochets [...]
+                .replace(/\[(prop|thm|def|cor|lem|appli|rem|rappel|ex|exs|exoc|corrc):(.*?)\]/g, (m, t, id) => {
+                    let f = t + ":" + id;
+                    return labels[f] ? `<a href="#${f}" class="ref-${t}">${labels[f].num}</a>` : m;
+                });
+            }
+        });
+
+        // 3. Remplacement des références 
+        document.querySelectorAll("body *").forEach(el => { 
+            if (el.childNodes.length === 1 && el.childNodes[0].nodeType === Node.TEXT_NODE) {
+                 el.innerHTML = el.innerHTML 
+                 .replace(/\\eqref\{(.*?)\}/g, (m, id) => labels[id] ? `<a href="#${id}">(${labels[id].num})</a>` : m) 
+                 .replace(/\[(prop|thm|def|cor|lem|appli|rem|rappel|ex|exs|exoc|corrc):(.*?)\]/g, (m, t, id) => { 
+                    let f = t + ":" + id; 
+                    return labels[f] ? `<a href="#${f}" class="ref-${t}">${labels[f].num}</a>` : m; }); } }); } 
+
+    // Attente robuste de MathJax
+    function waitForMathJax() {
+        if (window.MathJax && window.MathJax.startup && window.MathJax.startup.promise) {
+            window.MathJax.startup.promise.then(() => {
+                setTimeout(executerApresMathJax, 50); 
+            }).catch(err => console.log('Erreur MathJax', err));
+        } else {
+            setTimeout(waitForMathJax, 100);
+        }
+    }
+
+    waitForMathJax();
+
+});
+</script>
+

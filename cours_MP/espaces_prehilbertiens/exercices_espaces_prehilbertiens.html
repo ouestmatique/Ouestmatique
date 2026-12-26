@@ -1,0 +1,1056 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="fr" xml:lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>Exercices du cours « Espaces préhilbertiens (réels)  »</title>
+  <style>
+    code{white-space: pre-wrap;}
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: min(4vw, 1.5em);}
+    div.column{flex: auto; overflow-x: auto;}
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+  </style>
+  <link rel="stylesheet" href="../style.css" />
+  <script
+  src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml-full.js"
+  type="text/javascript"></script>
+</head>
+<body>
+
+<link rel="stylesheet" type="text/css" href="https://tikzjax.com/v1/fonts.css">
+<script src="https://tikzjax.com/v1/tikzjax.js"></script>
+
+
+
+<style>
+  /* Correctif MathJax : fusion des bordures pour les divisions de polynômes (array + cline) */
+  mjx-container mjx-mtable {
+    border-collapse: collapse !important;
+  }
+  mjx-container mjx-mtd {
+    padding-top: 0.25em !important;
+    padding-bottom: 0.25em !important;
+  }
+
+  body[data-md-color-scheme="slate"] svg {
+    filter: invert(1) hue-rotate(180deg);
+  }
+  body[data-md-color-scheme="slate"] .site-logo {
+    filter: none;
+  }
+  
+</style>
+
+<header class="site-header">
+
+   <div class="site-header-left">
+      <a href="../../index.html">
+        <img src="../../assets/logo.svg"
+             class="site-logo"
+             alt="Logo">
+      </a>
+    </div>
+
+<div class="site-header-right">
+   <button id="theme-toggle"
+style="
+margin-right: 15px;
+cursor: pointer;
+background: transparent;
+border: none;
+font-size: 1.1rem;
+color: var(--md-primary-bg-color);
+">
+🌙 / ☀️
+</button>
+
+<a href="../../index.html" class="home-link">
+   Retour à l’accueil
+ </a>
+</div>
+
+</header>
+
+
+<header id="title-block-header">
+
+<h1 class="title">Exercices du cours<br />
+« Espaces préhilbertiens (réels)  »</h1>
+<p class="pdf-link">
+<a href="espaces_prehilbertiens.html">[Cours]</a> <a href="exercices_espaces_prehilbertiens.pdf" target="_blank">[PDF]</a>
+</p>
+
+</header>
+<div class="wexoc">
+<p><span id="exoc:ortho_Adherence" label="exoc:ortho_Adherence"></span>
+Soit <span class="math inline">\(A \subset E.\)</span> Montrer que <span
+class="math inline">\(A^\perp = \overline{A}^\perp.\)</span></p>
+<details><summary>Corrigé</summary>
+<ul>
+<li><p>D’abord, <span class="math inline">\(A \subset
+\overline{A}\)</span> donc <span
+class="math inline">\(\overline{A}^\perp \subset
+A^\perp.\)</span></p></li>
+<li><p>Ensuite, montrons <span class="math inline">\(\overline{A}^\perp
+\supset A^\perp.\)</span></p>
+<p>Soient <span class="math inline">\(x \in A^\perp\)</span> et <span
+class="math inline">\(a \in \overline{A}\)</span> montrons <span
+class="math inline">\(a \perp x = 0.\)</span></p>
+<p>Il existe une suite <span class="math inline">\(\left(a_n\right)_{n
+\geq 0}\)</span> de <span class="math inline">\(A\)</span> telle que
+<span class="math inline">\(a_n \xrightarrow[n \to +\infty]{}
+a.\)</span></p>
+<p>De plus, comme <span class="math inline">\(x \in A^\perp,\)</span>
+pour tout <span class="math inline">\(n \geq 0,\)</span> <span
+class="math inline">\(\langle x, a_n \rangle = 0.\)</span></p>
+<p>Enfin, par continuité du produit scalaire, en passant à la limite
+quand <span class="math inline">\(n \xrightarrow{} +\infty,\)</span> on
+a <span class="math inline">\(\langle x,a \rangle =0.\)</span></p>
+<p>Donc <span class="math inline">\(x \in
+\overline{A}^\perp.\)</span></p></li>
+</ul>
+</details>
+</div>
+<div class="wexoc">
+<p>Soient <span class="math inline">\(A,B\)</span> deux sous-espaces
+vectoriels de <span class="math inline">\(E\)</span> de dimension
+quelconque tels que <span class="math inline">\(E = A\oplus
+B.\)</span></p>
+<ul>
+<li><p>Soit <span class="math inline">\(\begin{array}{lllll}
+p &amp; : &amp; E &amp; \to &amp; E \\
+   &amp;   &amp; x &amp; \mapsto &amp; x_A \text{ avec }x =
+\underbrace{x_A}_{\in A}+ \underbrace{x_B}_{\in B}
+\end{array}
+,\)</span> la projection sur <span class="math inline">\(A\)</span>
+parallèlement à <span class="math inline">\(B.\)</span></p>
+<p>Montrer <span class="math display">\[\forall x \in E,
+\left\|p(x)\right\| \leq \left\|x\right\| \iff B = A^\perp\]</span> (ie
+<span class="math inline">\(p\)</span> est la projection orthogonale sur
+<span class="math inline">\(A\)</span>).</p></li>
+<li><p>Soit <span class="math inline">\(\begin{array}{lllll}
+s &amp; : &amp; E &amp; \to &amp; E \\
+   &amp;   &amp; x &amp; \mapsto &amp; x_A-x_B \text{ avec }x =
+\underbrace{x_A}_{\in A}+ \underbrace{x_B}_{\in B}
+\end{array}
+,\)</span> la symétrie sur <span class="math inline">\(A\)</span>
+parallèlement à <span class="math inline">\(B.\)</span></p>
+<p>Montrer <span class="math display">\[\forall x \in E,
+\left\|s(x)\right\| = \left\|x\right\| \iff B = A^\perp\]</span> (ie
+<span class="math inline">\(s\)</span> est la symétrie orthogonale sur
+<span class="math inline">\(A\)</span>).</p></li>
+</ul>
+<details><summary>Corrigé</summary>
+<ol>
+<li><ul>
+<li><p><span class="math inline">\((\Longleftarrow)\)</span> est donné
+par la proposition <a href="#prop:pythagore_et_projection"
+data-reference-type="ref"
+data-reference="prop:pythagore_et_projection">[prop:pythagore_et_projection]</a>
+(on peut remarquer que la dimension de <span
+class="math inline">\(A\)</span> n’est utilisée que pour l’existence de
+<span class="math inline">\(p_A,\)</span> ie <span
+class="math inline">\(E = A \oplus A^\perp\)</span>).</p></li>
+<li><p><span class="math inline">\((\Longrightarrow).\)</span> Soient
+<span class="math inline">\(a \in A\)</span> et <span
+class="math inline">\(b \in B\)</span> alors</p>
+<p><span class="math inline">\(\left\|a+b\right\|^2 =
+\left\|a\right\|^2+\left\|b\right\|^2+2\langle a , b\rangle\)</span> et
+<span class="math inline">\(\left\|p(a+b)\right\|^2 = \left\|a\right\|^2
+\leq \left\|a+b\right\|^2.\)</span></p>
+<p>Donc <span class="math inline">\(\left\|b\right\|^2+2\langle a ,
+b\rangle  =  \left\|a+b\right\|^2 -\left\|p(a+b)\right\|^2\geq
+0.\)</span></p>
+<p>En remplaçant <span class="math inline">\(a\)</span> par <span
+class="math inline">\(\lambda a\)</span> avec <span
+class="math inline">\(\lambda \in \mathbb{R},\)</span> on a donc <span
+class="math inline">\(\left\|b\right\|^2+2\lambda\langle a ,
+b\rangle  \geq 0.\)</span></p>
+<p>On en déduit que <span class="math inline">\(\lambda \in
+\mathbb{R}\mapsto 2\lambda\langle a , b\rangle\)</span> est une fonction
+affine toujours positive, ce qui implique <span
+class="math inline">\(\langle a , b\rangle  = 0.\)</span></p>
+<p>On en déduit <span class="math inline">\(B \perp A\)</span> donc
+<span class="math inline">\(B \subset A^\perp.\)</span></p>
+<p>Montrons l’inclusion inverse. Soit <span class="math inline">\(x \in
+A^\perp\)</span> alors on le décompose en <span class="math inline">\(x
+= \underbrace{x_A}_{\in A}+ \underbrace{x_B}_{\in B}.\)</span></p>
+<p>On a alors <span class="math inline">\(0 = \langle x , x_A\rangle  =
+\underbrace{\langle x_A , x_A\rangle
+}_{=\left\|x_A\right\|^2}+\underbrace{\langle x_B , x_A\rangle
+}_{\substack{=0 \\ \text{ car $B \subset A^\perp$}}}\)</span> donc <span
+class="math inline">\(x_A = 0\)</span> et <span
+class="math inline">\(x=x_B \in B.\)</span></p>
+<p>On en déduit donc bien finalement <span class="math inline">\(B =
+A^\perp.\)</span></p></li>
+</ul></li>
+<li><ul>
+<li><p><span class="math inline">\((\Longleftarrow)\)</span> est donné
+par la proposition <a href="#prop:pythagore_et_projection"
+data-reference-type="ref"
+data-reference="prop:pythagore_et_projection">[prop:pythagore_et_projection]</a>
+(on peut remarquer que la dimension de <span
+class="math inline">\(A\)</span> n’est utilisée que pour l’existence de
+<span class="math inline">\(s_A,\)</span> ie <span
+class="math inline">\(E = A \oplus A^\perp\)</span>).</p></li>
+<li><p><span class="math inline">\((\Longrightarrow).\)</span></p>
+<p>En reprenant la projection de la question précédente, <span
+class="math inline">\(s = 2p-\mathop{\mathrm{Id}}\iff p =
+\frac{s+\mathop{\mathrm{Id}}}{2}.\)</span></p>
+<p>Donc pour tout <span class="math inline">\(x \in E,\)</span> <span
+class="math inline">\(\left\|p(x)\right\| =
+\frac{1}{2}\left\|s(x)+x\right\| \leq
+\frac{1}{2}(\left\|s(x)\right\|+\left\|x\right\|) =
+\left\|x\right\|\)</span> et par la question précédente, <span
+class="math inline">\(B = A^\perp.\)</span></p></li>
+</ul></li>
+</ol>
+</details>
+</div>
+<div class="wexoc">
+<p><span id="exoc:ortho_De_ortho" label="exoc:ortho_De_ortho"></span>
+Soient <span class="math inline">\(A,B\)</span> deux sous-espaces
+vectoriels de dimension quelconque tels que <span
+class="math inline">\(E = A {\underset{}{\oplus^\perp}} B.\)</span></p>
+<p>Montrer que <span class="math inline">\(B = A^\perp\)</span> et <span
+class="math inline">\(A = B^\perp.\)</span></p>
+<div class="wrem">
+<p>En particulier, <span class="math inline">\(A\)</span> et <span
+class="math inline">\(B\)</span> sont fermés (par la proposition <a
+href="#prop:perp_Est_ferme" data-reference-type="ref"
+data-reference="prop:perp_Est_ferme">[prop:perp_Est_ferme]</a>).</p>
+</div>
+<details><summary>Corrigé</summary>
+<p>Comme <span class="math inline">\(A\)</span> et <span
+class="math inline">\(B\)</span> jouent un rôle symétrique, il suffit de
+montrer <span class="math inline">\(A = B^\perp.\)</span> On procède par
+double-inclusion.</p>
+<ul>
+<li><p>D’abord, <span class="math inline">\(A \perp B\)</span> (comme la
+somme est orthogonale) donc <span class="math inline">\(A \subset
+B^\perp.\)</span></p></li>
+<li><p>Soit <span class="math inline">\(x \in B^\perp,\)</span> on le
+décompose en <span class="math inline">\(x = \underbrace{x_A}_{\in A}+
+\underbrace{x_B}_{\in B}.\)</span> Alors, <span class="math inline">\(0
+= \langle x , x_B\rangle  = \underbrace{\langle x_A , x_B\rangle
+}_{\substack{ = 0 \\ \text{ car $A \perp B$}}} +
+\left\|x_B\right\|^2.\)</span></p>
+<p>Donc <span class="math inline">\(\left\|x_B\right\|^2 = 0 \iff x_B =
+0 \iff x = x_A \in A\)</span> et on en déduit <span
+class="math inline">\(B^\perp \subset A.\)</span></p></li>
+</ul>
+<div class="wrem">
+<ul>
+<li><p>Dans ce cas, <span class="math inline">\(A = A^{\perp
+\perp}\)</span> (<span class="math inline">\(E = A
+{\underset{}{\oplus^\perp}}A^\perp\)</span> donc avec <span
+class="math inline">\(B = A^\perp,\)</span> <span
+class="math inline">\(A = B^\perp = A^{\perp \perp}\)</span>).</p></li>
+<li><p>Aussi, pour <span class="math inline">\(H\)</span> un hyperplan
+de <span class="math inline">\(E,\)</span> <span
+class="math inline">\(H^\perp\)</span> n’est pas forcément une droite.
+En effet, comme <span class="math inline">\(H^\perp \cap H =
+\left\{0\right\}\)</span>, si <span
+class="math inline">\(H^\perp\)</span> est une droite alors <span
+class="math inline">\(E = H {\underset{}{\oplus^\perp}} H^\perp\)</span>
+donc par l’exercice, <span class="math inline">\(H = H^{\perp
+\perp}\)</span> est un fermé (par la proposition <a
+href="#prop:perp_Est_ferme" data-reference-type="ref"
+data-reference="prop:perp_Est_ferme">[prop:perp_Est_ferme]</a>, ce qui
+n’est pas le cas de tous les hyperplans en dimension infinie
+!).</p></li>
+</ul>
+</div>
+</details>
+</div>
+<div class="wexoc">
+<p>Soient <span class="math inline">\((E,\langle \cdot,\cdot\rangle
+)\)</span> un espace euclidien et <span
+class="math inline">\(A,B\)</span> deux sous-espaces vectoriels de <span
+class="math inline">\(E.\)</span></p>
+<ol>
+<li><p>Comparer <span
+class="math inline">\(\left(A+B\right)^\perp\)</span> et <span
+class="math inline">\(A^\perp \cap B^\perp.\)</span></p></li>
+<li><p>Comparer <span class="math inline">\(\left(A \cap
+B\right)^\perp\)</span> et <span
+class="math inline">\(A^\perp+B^\perp.\)</span></p></li>
+</ol>
+<details><summary>Corrigé</summary>
+<ol>
+<li><p>On raisonne par double inclusion.</p>
+<p><u>Sens direct.</u> Comme <span class="math inline">\(A \subset
+A+B\)</span> et <span class="math inline">\(B \subset A+B,\)</span> le
+passage à l’orthogonal renverse les inclusions. On obtient ainsi <span
+class="math inline">\(\left(A+B\right)^\perp \subset A^\perp\)</span> et
+<span class="math inline">\(\left(A+B\right)^\perp \subset
+B^\perp,\)</span> d’où <span
+class="math inline">\(\left(A+B\right)^\perp \subset A^\perp \cap
+B^\perp.\)</span></p>
+<p><u>Sens réciproque.</u> Soit <span class="math inline">\(x \in
+A^\perp \cap B^\perp.\)</span> Tout élément <span
+class="math inline">\(z \in A+B\)</span> s’écrit <span
+class="math inline">\(z = a+b\)</span> avec <span
+class="math inline">\(a \in A\)</span> et <span class="math inline">\(b
+\in B.\)</span> Comme <span class="math inline">\(x \perp a\)</span> et
+<span class="math inline">\(x \perp b,\)</span> on a par linéarité <span
+class="math inline">\(x \perp \left(a+b\right),\)</span> soit <span
+class="math inline">\(x \in \left(A+B\right)^\perp.\)</span></p>
+<p><u>Conclusion.</u> On a l’égalité <span
+class="math inline">\(\left(A+B\right)^\perp = A^\perp \cap
+B^\perp.\)</span></p>
+<div class="wrem">
+<p>Cette égalité reste valable en dimension infinie dans tout espace
+préhilbertien réel, car la preuve n’utilise pas la dimension finie.</p>
+</div></li>
+<li><p>En appliquant le résultat de la première question aux
+sous-espaces <span class="math inline">\(A^\perp\)</span> et <span
+class="math inline">\(B^\perp,\)</span> il vient <span
+class="math display">\[\left(A^\perp + B^\perp\right)^\perp =
+\left(A^\perp\right)^\perp \cap \left(B^\perp\right)^\perp.\]</span>
+Comme <span class="math inline">\(E\)</span> est euclidien, il est de
+dimension finie et tout sous-espace vectoriel <span
+class="math inline">\(F\)</span> vérifie <span
+class="math inline">\(F^{\perp\perp} = F.\)</span> L’égalité précédente
+devient alors <span class="math inline">\(\left(A^\perp +
+B^\perp\right)^\perp = A \cap B.\)</span> En passant une nouvelle fois à
+l’orthogonal, on conclut que <span class="math inline">\(\left(A \cap
+B\right)^\perp = \left(A^\perp + B^\perp\right)^{\perp\perp} = A^\perp +
+B^\perp.\)</span></p>
+<div class="wrem">
+<p>En dimension infinie, seule l’inclusion <span
+class="math inline">\(A^\perp + B^\perp \subset \left(A \cap
+B\right)^\perp\)</span> subsiste en général. L’égalité devient fausse
+dès que <span class="math inline">\(A^\perp + B^\perp\)</span> n’est pas
+fermé, puisque l’orthogonal d’une partie est toujours fermé (par la
+proposition <a href="#prop:perp_Est_ferme" data-reference-type="ref"
+data-reference="prop:perp_Est_ferme">[prop:perp_Est_ferme]</a>).</p>
+</div></li>
+</ol>
+</details>
+</div>
+<div class="wexoc">
+<p>Soit <span class="math inline">\(\left(e_n\right)_{n \in
+\mathbb{N}}\)</span> une famille orthonormée de <span
+class="math inline">\(E.\)</span> Pour <span class="math inline">\(n
+\in\mathbb{N},\)</span> on pose <span class="math inline">\(F_n =
+\mathop{\mathrm{Vect}}(e_0,\ldots,e_n)\)</span> et on considère <span
+class="math inline">\(F = \bigcup_{n \geq 0} F_n =
+\mathop{\mathrm{Vect}}(e_n)_{n \in \mathbb{N}}.\)</span></p>
+<p>Alors, soit <span class="math inline">\(x \in E,\)</span> montrer que
+<span class="math display">\[d(x,F_n) \xrightarrow[n \to +\infty]{}
+d(x,F).\]</span></p>
+<div class="wrem">
+<p>On a <span class="math inline">\(d(x,F) = 0 \iff x \in
+\overline{F}\)</span> donc on retrouve <span class="math inline">\(x \in
+\overline{F} \iff d(x,F_n) = \left\|x-P_{F_n}(x)\right\| \xrightarrow[n
+\to +\infty]{} 0.\)</span></p>
+</div>
+<details><summary>Corrigé</summary>
+<p>Pour tout <span class="math inline">\(n \geq 0,\)</span> <span
+class="math inline">\(F_{n+1} \supset F_n\)</span> donc <span
+class="math inline">\(d(x,F_{n+1}) \leq d(x,F_n)\)</span> et <span
+class="math inline">\(\left(d(x,F_n)\right)_{n \geq 0}\)</span> est une
+suite décroissante, minorée par <span class="math inline">\(0\)</span>
+et on en déduit qu’elle admet une limite <span
+class="math inline">\(\ell \in \mathbb{R}.\)</span> Montrons <span
+class="math inline">\(\ell = d(x,F)\)</span> par double inégalité.</p>
+<ul>
+<li><p>(<span class="math inline">\(\ell \geq d(x,F)\)</span>).</p>
+<p>De plus, pour tout <span class="math inline">\(n \geq 0, F_n \subset
+F\)</span> donc <span class="math inline">\(d(x,F) \leq
+d(x,F_n)\)</span> et par passage à la limite, <span
+class="math inline">\(d(x,F) \leq \ell.\)</span></p></li>
+<li><p>(<span class="math inline">\(\ell \leq d(x,F)\)</span>).</p>
+<p>Enfin, soit <span class="math inline">\(y \in F,\)</span> comme <span
+class="math inline">\(F = \bigcup_{n \geq 0} F_n,\)</span> il existe
+<span class="math inline">\(N \in \mathbb{N}\)</span> tel que <span
+class="math inline">\(y \in F_N.\)</span></p>
+<p>et comme pour tout <span class="math inline">\(n \geq N,\)</span>
+<span class="math inline">\(F_{N} \subset F_n,\)</span> <span
+class="math inline">\(y \in F_n\)</span> pour tout <span
+class="math inline">\(n \geq N.\)</span></p>
+<p>On a donc pour tout <span class="math inline">\(n \geq N,\)</span>
+<span class="math inline">\(\|x-\underbrace{y}_{\in F_n}\| \geq
+d(x,F_n)\)</span> et par passage à la limite, <span
+class="math inline">\(\ell \leq \left\|x-y\right\|.\)</span></p>
+<p>En passant à la borne inférieure dans l’inégalité, on en déduit <span
+class="math inline">\(\ell \leq \inf_{y \in F} \left\|x-y\right\| =
+d(x,F).\)</span></p>
+<p>On a donc <span class="math inline">\(\ell =
+d(x,F).\)</span></p></li>
+</ul>
+</details>
+</div>
+<div class="wexoc">
+<p><span id="exoc:debut_polynomes_ortho"
+label="exoc:debut_polynomes_ortho"></span> Soient <span
+class="math inline">\(I \subset \mathbb{R}\)</span> un intervalle tel
+que <span class="math inline">\(I = \left[a,b\right],\left]a,b\right[,
+\left[a,b\right[\)</span> ou <span
+class="math inline">\(\left]a,b\right]\)</span> et <span
+class="math inline">\(\omega : I \to \mathbb{R}^{+\star}\)</span>
+continue telle que <span class="math inline">\(\int_a^b
+\omega(t)dt\)</span> converge.</p>
+<p>On considère <span class="math inline">\(E =
+\mathscr{C}([a,b],\mathbb{R}).\)</span></p>
+<ol>
+<li><p>Montrer que <span class="math inline">\(\langle \cdot , \cdot
+\rangle\)</span> tel que <span class="math inline">\(\langle f,g \rangle
+= \int_a^b f(t)g(t)\omega(t)dt\)</span> pour <span
+class="math inline">\(f,g \in E\)</span> est un produit scalaire sur
+<span class="math inline">\(E.\)</span></p></li>
+<li><p>Montrer que <span class="math inline">\(E\)</span> admet une
+suite orthonormée de polynômes <span
+class="math inline">\(\left(P_n\right)_{n \in \mathbb{N}}\)</span> telle
+que <span class="math inline">\(\deg(P_n) = n\)</span> pour <span
+class="math inline">\(n \in \mathbb{N}.\)</span></p></li>
+<li><p>Montrer que <span class="math inline">\(\left(P_n\right)_{n \in
+\mathbb{N}}\)</span> est totale.</p></li>
+<li><p>Soit <span class="math inline">\(f \in E\)</span> telle que <span
+class="math inline">\(\sum_{n \geq 0} \left|\langle f , P_n\rangle
+\right|\left\|P_n\right\|_{\infty,[a,b]}\)</span> converge.</p>
+<p>Montrer que pour tout <span class="math inline">\(t \in
+[a,b],\)</span> <span class="math display">\[f(t) = \sum_{n=0}^{+\infty}
+\langle f , P_n\rangle P_n(t).\]</span></p></li>
+</ol>
+<details><summary>Corrigé</summary>
+<ol>
+<li><p>Le fait que <span class="math inline">\(\langle
+\cdot,\cdot\rangle\)</span> est bilinéaire, symétrique, défini positif
+vient de la proposition <a href="#prop:pduitscal_poids"
+data-reference-type="ref"
+data-reference="prop:pduitscal_poids">[prop:pduitscal_poids]</a>. Il
+s’agit de montrer qu’il est bien défini sur <span
+class="math inline">\(E.\)</span></p>
+<p>Or, pour <span class="math inline">\(f,g \in E,\)</span> <span
+class="math inline">\(\left\|f\right\|_{\infty,[a,b]} &lt;
++\infty\)</span> et <span
+class="math inline">\(\left\|g\right\|_{\infty,[a,b]} &lt;
++\infty\)</span> car <span class="math inline">\(f\)</span> et <span
+class="math inline">\(g\)</span> sont continues sur le compact <span
+class="math inline">\([a,b].\)</span></p>
+<p>De plus, <span class="math display">\[\left|\langle f , g\rangle
+\right| = \left|\int_a^b f(t)g(t)\omega(t)dt\right| \leq \int_a^b
+\left|f(t)\right| \left|g(t)\right|\omega(t)dt \leq
+\left\|f\right\|_{\infty,[a,b]}\left\|g\right\|_{\infty,[a,b]}\int_a^b
+\omega(t)dt &lt; +\infty\]</span> car <span
+class="math inline">\(\int_a^b \omega(t)dt\)</span> converge.</p>
+<p>Donc <span class="math inline">\(\langle \cdot,\cdot\rangle\)</span>
+définit bien un produit scalaire sur <span
+class="math inline">\(E.\)</span></p></li>
+<li><p>Pour tout <span class="math inline">\(n \in \mathbb{N},\)</span>
+<span class="math inline">\(e_n : t \in [a,b]\mapsto t^n \in E.\)</span>
+On peut donc appliquer l’algorithme de Gram-Schmidt à <span
+class="math inline">\(\left(e_n\right)_{n \in \mathbb{N}}\)</span> pour
+obtenir une suite orthonormée de polynômes <span
+class="math inline">\(\left(P_n\right)_{n \in \mathbb{N}}.\)</span></p>
+<p>Alors, on aura <span class="math inline">\(P_0 =
+\frac{1}{\left\|1\right\|}1\)</span> de degré <span
+class="math inline">\(0\)</span> et pour tout <span
+class="math inline">\(n \in \mathbb{N}^{\star},\)</span> en supposant
+<span class="math inline">\(P_0,\ldots,P_{n-1}\)</span> de degrés
+échelonnés alors <span
+class="math inline">\(\mathop{\mathrm{Vect}}(P_0,\ldots,P_{n-1}) =
+\mathbb{R}_n[X]\)</span> et <span class="math inline">\(P_{n}
+=  \underbrace{e_n}_{\text{ de degré $n$}} -
+\underbrace{P_{\mathop{\mathrm{Vect}}(P_0,\ldots,P_{n-1})}(e_n)}_{\text{
+de degré $\leq n-1$}}\)</span> est de degré <span
+class="math inline">\(n.\)</span></p></li>
+<li><p>Comme <span class="math inline">\(\deg(P_n) = n\)</span> pour
+<span class="math inline">\(n \in \mathbb{N},\)</span> <span
+class="math inline">\(\mathop{\mathrm{Vect}}(P_n)_{n \in
+\mathbb{N}}\)</span> est l’ensemble des fonctions polynomiales sur <span
+class="math inline">\([a,b].\)</span></p>
+<p>Soit <span class="math inline">\(f \in E,\)</span> par théorème de
+Weierstrass, il existe une suite <span
+class="math inline">\(\left(p_n\right)_{n \geq 0}\)</span> de fonctions
+polynomiales sur <span class="math inline">\([a,b]\)</span> telle que
+<span class="math inline">\(\left\|p_n-f\right\|_{\infty,[a,b]}
+\xrightarrow[n \to +\infty]{} 0.\)</span></p>
+<p>On a donc <span class="math display">\[\left\|p_n-f\right\|^2 =
+\int_a^b \left(f(t)-p_n(t)\right)\omega(t)dt \leq
+\left\|p_n-f\right\|_{\infty,[a,b]}^2\int_a^b \omega(t)dt \xrightarrow[n
+\to +\infty]{} 0.\]</span></p>
+<p>On en déduit donc que <span class="math inline">\((P_n)_{n \in
+\mathbb{N}}\)</span> est totale.</p></li>
+<li><p>On pose <span class="math inline">\(g_n : t \in [a,b]\mapsto
+\langle f , P_n\rangle P_n(t)\)</span> pour <span
+class="math inline">\(n \in \mathbb{N}\)</span> et on s’intéresse donc à
+la suite de fonction <span class="math inline">\(\sum_{n \geq 0}
+g_n.\)</span></p>
+<p>Pour tout <span class="math inline">\(n \in \mathbb{N},\)</span>
+<span class="math inline">\(\left\|g_n\right\|_{\infty,[a,b]} \leq
+\left|\langle f , P_n\rangle
+\right|\left\|P_n\right\|_{\infty,[a,b]}\)</span> avec <span
+class="math inline">\(\sum_{n \geq 0} \left|\langle f , P_n\rangle
+\right|\left\|P_n\right\|_{\infty,[a,b]}\)</span> qui converge.</p>
+<p>Donc <span class="math inline">\(\sum_{n \geq 0} g_n\)</span>
+converge normalement sur <span class="math inline">\([a,b]\)</span> et
+on peut considérer <span class="math inline">\(g : t \in [a,b]\mapsto
+\sum_{n=0}^{+\infty} \langle f , P_n\rangle P_n(t)\)</span> qui est une
+fonction continue sur <span class="math inline">\([a,b]\)</span> ie
+<span class="math inline">\(g \in E.\)</span></p>
+<p>Il reste à montrer que <span class="math inline">\(g = f\)</span> et
+pour cela, utilisons la propositon <a
+href="#prop:injectivite_pdscal_famille_totale" data-reference-type="ref"
+data-reference="prop:injectivite_pdscal_famille_totale">[prop:injectivite_pdscal_famille_totale]</a>.</p>
+<p>Soit <span class="math inline">\(n \in \mathbb{N}\)</span> et <span
+class="math inline">\(N \geq n,\)</span> <span
+class="math display">\[\langle \sum_{k=1}^N g_k , P_n\rangle  =
+\sum_{k=1}^N\langle g_k , P_n\rangle  =  \sum_{k=1}^N\langle f ,
+P_k\rangle \underbrace{\langle P_k , P_n\rangle }_{=
+\left\{\begin{array}{ll}
+                    1 &amp; \mbox{ si $k=n$} \\
+                    0 &amp; \mbox{sinon.}
+                \end{array}\right.} = \langle f , P_n\rangle
+.\]</span></p>
+<p>De plus, <span class="math inline">\(\langle
+\cdot,\cdot\rangle\)</span> est continue pour <span
+class="math inline">\(\left\|\cdot\right\|,\)</span> on voudrait passer
+à la limite quand <span class="math inline">\(N \xrightarrow{}
++\infty\)</span> mais il reste à montrer que <span
+class="math inline">\(\sum_{k=1}^N g\)</span> converge vers <span
+class="math inline">\(g\)</span> pour la norme <span
+class="math inline">\(\left\|\cdot\right\|.\)</span></p>
+<p>Or, <span class="math inline">\(\sum_{n \geq 0} g_n\)</span> converge
+normalement donc uniformément sur <span
+class="math inline">\([a,b],\)</span> ce qui signifie <span
+class="math display">\[\left\|\sum_{n=0}^N g_n-g\right\|_{\infty,[a,b]}
+\xrightarrow[N \to +\infty]{} 0.\]</span> De plus, <span
+class="math inline">\(\left\|\cdot\right\|_{\infty,[a,b]}\)</span> est
+plus fine que <span class="math inline">\(\left\|\cdot\right\|\)</span>
+avec pour tout <span class="math inline">\(f \in E,\)</span> <span
+class="math display">\[\left\|f\right\| \leq \left(\int_a^b
+\omega(t)dt\right)\left\|f\right\|_{\infty,[a,b]}.\]</span> Donc on a
+aussi <span class="math inline">\(\sum_{n \geq 0} g_n\)</span> qui
+converge vers <span class="math inline">\(g\)</span> pour <span
+class="math inline">\(\left\|\cdot\right\|.\)</span></p>
+<p>On a donc bien quand <span class="math inline">\(N \xrightarrow{}
++\infty,\)</span> <span class="math display">\[\langle g , P_n\rangle  =
+\langle f , P_n\rangle .\]</span></p>
+<p>On en déduit, par la proposition <a
+href="#prop:injectivite_pdscal_famille_totale" data-reference-type="ref"
+data-reference="prop:injectivite_pdscal_famille_totale">[prop:injectivite_pdscal_famille_totale]</a>,
+<span class="math inline">\(f=g\)</span> ie <span
+class="math display">\[\forall t \in [a,b], f(t) = \sum_{n=0}^{+\infty}
+\langle f , P_n\rangle P_n(t).\]</span></p>
+<div class="wrem">
+<p>Jusqu’ici, l’égalité de Parseval portait seulement sur la norme.</p>
+</div></li>
+</ol>
+</details>
+</div>
+<div class="wexoc">
+<p><strong>(Etude des polynômes de Tchebychev)</strong> On considère un
+exemple concret de l’exercice <a href="#exoc:debut_polynomes_ortho"
+data-reference-type="ref"
+data-reference="exoc:debut_polynomes_ortho">[exoc:debut_polynomes_ortho]</a>
+avec <span class="math inline">\(\begin{array}{lllll}
+\omega &amp; : &amp; \left]-1,1\right[ &amp; \to &amp; \mathbb{R} \\
+   &amp;   &amp; t &amp; \mapsto &amp; \frac{1}{\sqrt{1-t^2}}
+\end{array}
+.\)</span></p>
+<p>On considère sur <span class="math inline">\(E =
+\mathscr{C}(\left[-1,1\right],\mathbb{R})\)</span> le produit scalaire
+<span class="math inline">\(\langle \cdot,\cdot\rangle\)</span> tel que
+<span class="math inline">\(\langle f,g \rangle = \int_{-1}^1
+\frac{f(t)g(t)}{\sqrt{1-t^2}}dt.\)</span></p>
+<ol>
+<li><p>Montrer qu’on a bien <span class="math inline">\(\int_{-1}^1
+\omega(t)dt\)</span> qui converge.</p></li>
+<li><p>Montrer que <span class="math inline">\(\left(T_n\right)_{n \in
+\mathbb{N}}\)</span> la suite des polynômes de Tchebychev telle que pour
+tout <span class="math inline">\(\theta \in \mathbb{R},\)</span> <span
+class="math inline">\(n \in \mathbb{N},\)</span> <span
+class="math display">\[T_n(\cos \theta) = \cos(n\theta)\]</span> est une
+suite de polynômes orthogonaux pour <span class="math inline">\(\langle
+\cdot,\cdot\rangle\)</span> et calculer <span
+class="math inline">\(\left\|T_n\right\|.\)</span></p></li>
+<li><p>On considère <span class="math inline">\(f : t \in [-1,1] \mapsto
+\mathop{\mathrm{Arccos}}(t).\)</span></p>
+<ol>
+<li><p>En appliquant l’égalité de Parseval à <span
+class="math inline">\(f,\)</span> calculer <span
+class="math inline">\(\zeta(4)  = \sum_{n = 1}^{+\infty}
+\frac{1}{n^4}.\)</span></p>
+<p><em>On pourra utiliser le fait que <span
+class="math inline">\(\left(\frac{T_n}{\left\|T_n\right\|}\right)_{n \in
+\mathbb{N}}\)</span> est une famille orthonormée totale (par
+l’exercice <a href="#exoc:debut_polynomes_ortho"
+data-reference-type="ref"
+data-reference="exoc:debut_polynomes_ortho">[exoc:debut_polynomes_ortho]</a>)</em>.</p></li>
+<li><p>Montrer que <span class="math inline">\(\sum_{n \geq 0}
+\left|\langle f , P_n\rangle
+\right|\left\|P_n\right\|_{\infty,\left[-1,1\right]}\)</span> converge
+avec <span class="math inline">\(P_n =
+\frac{T_n}{\left\|T_n\right\|}\)</span> pour <span
+class="math inline">\(n \in \mathbb{N}.\)</span></p></li>
+<li><p>En déduire, à l’aide de l’exercice <a
+href="#exoc:debut_polynomes_ortho" data-reference-type="ref"
+data-reference="exoc:debut_polynomes_ortho">[exoc:debut_polynomes_ortho]</a>,
+la valeur de <span class="math inline">\(\zeta(2) = \sum_{n =
+1}^{+\infty} \frac{1}{n^2}.\)</span></p></li>
+</ol></li>
+</ol>
+<details><summary>Corrigé</summary>
+<ol>
+<li><p>Pour <span class="math inline">\(t \in
+\left]-1,1\right[,\)</span> <span class="math inline">\(\omega(t) =
+\frac{1}{\sqrt{(1-t)(1+t)}}\)</span> donc <span
+class="math inline">\(\omega(t) \underset{t\to 1^-}{\sim}
+\frac{1}{\sqrt{2}(1-t)^{\frac{1}{2}}}\)</span> et son intégrale converge
+en <span class="math inline">\(1\)</span> car <span
+class="math inline">\(1/2 &lt; 1\)</span> puis <span
+class="math inline">\(\omega(t) \underset{t\to -1^+}{\sim}
+\frac{1}{\sqrt{2}(1+t)^{\frac{1}{2}}}\)</span> et son intégrale converge
+en <span class="math inline">\(-1\)</span> car <span
+class="math inline">\(1/2 &lt; 1.\)</span></p></li>
+<li><p><u>Justification du degré de <span
+class="math inline">\(T_n\)</span>.</u> On a immédiatement <span
+class="math inline">\(T_0 = 1\)</span> et <span
+class="math inline">\(T_1 = X\)</span>, d’où <span
+class="math inline">\(\deg(T_0) = 0\)</span> et <span
+class="math inline">\(\deg(T_1) = 1\)</span>. Pour tout <span
+class="math inline">\(\theta \in \mathbb{R}\)</span> et tout <span
+class="math inline">\(n \in \mathbb{N}^*\)</span>, la formule
+trigonométrique <span class="math inline">\(\cos((n+1)\theta) +
+\cos((n-1)\theta) = 2\cos(\theta)\cos(n\theta)\)</span> donne l’égalité
+<span class="math display">\[T_{n+1}(\cos\theta) =
+2\cos(\theta)T_n(\cos\theta) - T_{n-1}(\cos\theta).\]</span> Les
+polynômes <span class="math inline">\(T_{n+1}\)</span> et <span
+class="math inline">\(2XT_n - T_{n-1}\)</span> coïncident donc sur
+l’intervalle infini <span class="math inline">\([-1, 1]\)</span>, ce qui
+assure l’égalité polynomiale <span class="math inline">\(T_{n+1} = 2XT_n
+- T_{n-1}\)</span>. On peut alors montrer par récurrence que <span
+class="math inline">\(\deg(T_n) = n.\)</span></p>
+<p><u>Justification du caractère orthogonal.</u></p>
+<p>Pour <span class="math inline">\(n, m \in \mathbb{N},\)</span> <span
+class="math display">\[\begin{aligned}
+                \int_{-1}^1 T_n(t)T_m(t)\omega(t)dt
+                &amp; = \int_{-1}^1 \frac{T_n(t)T_m(t)}{\sqrt{1-t^2}}dt
+\\
+                &amp; =- \int^{0}_{\pi} \frac{T_n(\cos \theta)T_m(\cos
+\theta)}{\sqrt{1-\cos \theta^2}}\sin \theta d\theta \text{ en posant $t
+= \cos \theta$}\\
+                &amp; = \int_{0}^{\pi} \frac{T_n(\cos \theta)T_m(\cos
+\theta)}{\sqrt{\sin^2 \theta}}\sin \theta d\theta \\
+                &amp; = \int_{0}^{\pi} {T_n(\cos \theta)T_m(\cos
+\theta)}d\theta \substack{ \text{ car $\sin$ est positif sur
+$\left[0,\pi/2\right]$} \\ \text{  donc sur cet intervalle,
+$\sqrt{\sin^2} = \sin $}} \\
+                &amp; =
+\int_{0}^{\pi}  \cos(n\theta)\cos(m\theta)d\theta \text{ par définition
+des polynômes de Tchebychev.}
+            \end{aligned}\]</span></p>
+<p>Or, pour <span class="math inline">\(\theta \in \mathbb{R},\)</span>
+<span class="math display">\[\cos(n\theta)\cos(m\theta) =
+\frac{1}{2}\left[\cos\left((n+m)\theta\right)-\cos\left((n-m)\theta\right)\right]\]</span>
+donc <span class="math display">\[\begin{aligned}
+                \int_{-1}^1 T_n(t)T_m(t)\omega(t)dt
+                &amp; =
+\int_{0}^{\pi}  \cos(n\theta)\cos(m\theta)d\theta \\
+                &amp; = \frac{1}{2}\int_{0}^{\pi}
+\cos\left((n+m)\theta\right)d\theta+ \frac{1}{2}\int_{0}^{\pi}
+\cos\left((n-m)\theta\right)d\theta.
+            \end{aligned}\]</span></p>
+<p>Puis, <span class="math display">\[\begin{aligned}
+                &amp; \int_{0}^{\pi} \cos\left((n+m)\theta\right)d\theta
+                &amp; = \left\{
+                \begin{array}{lll}
+                \frac{1}{n+m}\left[\sin(n+m)\theta\right]_{0}^\pi
+                &amp;  = 0 &amp; \mbox{ si $n \neq 0$ ou $m \neq 0,$} \\
+                &amp;&amp; \\
+                \int_{0}^{\pi} 1 &amp; = \pi &amp; \mbox{ si $n=m=0$}
+                \end{array}
+                \right. \\
+                \text{ et }&amp;
+                \int_{0}^{\pi} \cos\left((n-m)\theta\right)d\theta
+                &amp; = \left\{
+                \begin{array}{lll}
+                \frac{1}{n-m}\left[\sin(n-m)\theta\right]_{0}^\pi
+                &amp;  = 0 &amp; \mbox{ si $n \neq m,$} \\
+                &amp;&amp; \\
+                \int_{0}^{\pi} 1 &amp; = \pi &amp; \mbox{ si $n=m$}
+                \end{array}
+                \right.
+            \end{aligned}\]</span> On en déduit que pour <span
+class="math inline">\(n \neq m,\)</span> <span
+class="math display">\[\langle T_n , T_m\rangle  = 0\]</span> donc <span
+class="math inline">\(\left(T_n\right)_{n \in \mathbb{N}}\)</span> est
+orthogonale. et que <span class="math display">\[\left\{
+            \begin{array}{ll}
+                \left\|T_0\right\| &amp; = \sqrt{\pi} \\
+                &amp;\\
+                \left\|T_n\right\| &amp; = \sqrt{\frac{\pi}{2}} \text{
+pour $n \geq 1$}
+            \end{array}
+            \right..\]</span></p></li>
+<li><ol>
+<li><p>Par l’égalité de Parseval, <span
+class="math display">\[\left\|f\right\|^2 = \sum_{n=0}^{+\infty} \langle
+f , P_n\rangle ^2\]</span> avec <span class="math inline">\(P_n =
+\frac{T_n}{\left\|T_n\right\|}\)</span> pour <span
+class="math inline">\(n \in \mathbb{N}.\)</span></p>
+<p>Or,</p>
+<ul>
+<li><p><span class="math display">\[\begin{aligned}
+                \left\|f\right\|^2
+                &amp; = \int_{-1}^1
+\frac{\mathop{\mathrm{Arccos}}(t)^2}{\sqrt{1-t^2}}dt \\
+                &amp; = \int_{0}^\pi \frac{\mathop{\mathrm{Arccos}}(\cos
+\theta)^2}{\sqrt{1-\cos \theta^2}} \sin \theta d\theta \text{ en posant
+$t = \cos \theta$} \\
+                &amp; =  \int_{0}^\pi\theta^2 d\theta \text{ car
+}\left\{
+                \begin{array}{ll}
+                    \mathop{\mathrm{Arccos}}(\cos) &amp; =
+\mathop{\mathrm{Id}}\text{ sur $\left[0,\pi\right],$} \\
+                    \sqrt{1-\cos^2} &amp; =\sqrt{\sin^2} = \sin  \text{
+sur $\left[0,\pi\right].$}
+                \end{array}\right. \\
+                &amp; = \frac{\pi^3}{3}.
+             \end{aligned}\]</span></p></li>
+<li><p>Pour <span class="math inline">\(n \in \mathbb{N},\)</span> <span
+class="math display">\[\begin{aligned}
+                \langle f , T_n\rangle
+                &amp; = \int_{-1}^1
+T_n(t)\frac{\mathop{\mathrm{Arccos}}(t)}{\sqrt{1-t^2}}dt \\
+                &amp; = \int_{0}^\pi
+\cos(n\theta)\frac{\mathop{\mathrm{Arccos}}(\cos \theta)}{\sqrt{1-\cos
+\theta^2}} \sin \theta d\theta \text{ en posant $t = \cos \theta$} \\
+                &amp; =  \int_{0}^\pi\theta \cos(n\theta) d\theta \text{
+car }\left\{
+                \begin{array}{ll}
+                    \mathop{\mathrm{Arccos}}(\cos) &amp; =
+\mathop{\mathrm{Id}}\text{ sur $\left[0,\pi\right],$} \\
+                    \sqrt{1-\cos^2} &amp; =\sqrt{\sin^2} = \sin  \text{
+sur $\left[0,\pi\right].$}
+                \end{array}\right. \\
+             \end{aligned}\]</span></p>
+<p>On a donc <span class="math inline">\(\langle f , T_0\rangle  =
+\int_{0}^\pi \theta d\theta = \frac{\pi^2}{2}\)</span> et pour <span
+class="math inline">\(n \geq 1,\)</span> en intégrant par parties avec
+<span class="math inline">\(\left\{
+                \begin{array}{ll}
+                    u(\theta) &amp; = \theta\\
+                    v(\theta) &amp; = \frac{1}{n}\sin(n\theta)
+                \end{array}
+                \right. \Longrightarrow \left\{
+                \begin{array}{ll}
+                    u&#39;(\theta) &amp; = 1\\
+                    v&#39;(\theta) &amp; = \cos(n\theta)
+                \end{array}
+                \right.,\)</span> <span
+class="math display">\[\begin{aligned}
+                \langle f , T_n\rangle
+                &amp; =  \int_{0}^\pi\theta \cos(n\theta) d\theta \\
+                &amp; =
+\left[\frac{\theta}{n}\sin(n\theta)\right]_{0}^\pi-\frac{1}{n}\int_0^\pi
+\sin(n\theta)d\theta \\
+                &amp; = \frac{1}{n^2}\left[\cos(n\theta)\right]_0^{\pi}
+\\
+                &amp; = \frac{(-1)^n-1}{n^2} \\
+                &amp; = \left\{
+                \begin{array}{ll}
+                0 &amp; \mbox{ si $n$ pair,} \\
+                -\frac{2}{n^2} &amp; \mbox{ si $n$ impair.}
+                \end{array}
+                \right.
+             \end{aligned}\]</span></p></li>
+</ul>
+<p>On a donc, en revenant à <span class="math inline">\(P_n =
+\frac{T_n}{\left\|T_n\right\|},\)</span> <span
+class="math display">\[\begin{aligned}
+             \left\|f\right\|^2
+             &amp; =\langle f , P_{0}\rangle ^2 +\sum_{n=0}^{+\infty}
+\langle f , P_{2n+1}\rangle ^2 \\
+             &amp; = \frac{1}{\left\|T_0\right\|^2}\langle f ,
+T_{0}\rangle ^2 +\frac{1}{\left\|T_{2n+1}\right\|^2}\sum_{n=0}^{+\infty}
+\langle f , T_{2n+1}\rangle ^2 \\           
+             \end{aligned}\]</span> donc <span
+class="math display">\[\frac{\pi^3}{3} = \frac{\pi^4}{4\pi} +
+\frac{2}{\pi}\sum_{n =0}^{+\infty} \frac{4}{(2n+1)^4},\]</span> ce qui
+donne <span class="math display">\[\begin{aligned}
+                \frac{2}{\pi}\sum_{n =0}^{+\infty} \frac{4}{(2n+1)^4}
+                =  \frac{\pi^3}{3}-\frac{\pi^3}{4} = \frac{\pi^3}{12}
+                &amp; \iff \sum_{n =0}^{+\infty} \frac{1}{(2n+1)^4} =
+\frac{\pi^4}{12 \times 8} = \frac{\pi^4}{96}.  
+             \end{aligned}\]</span></p>
+<p>Or, <span class="math display">\[\zeta(4)
+                 = \sum_{n = 1}^{+\infty} \frac{1}{n^4}
+                 = \sum_{n =1}^{+\infty} \frac{1}{(2n)^4}+\sum_{n
+=0}^{+\infty} \frac{1}{(2n+1)^4}
+                 = \frac{1}{2^4} \zeta(4) + \sum_{n =0}^{+\infty}
+\frac{1}{(2n+1)^4}\]</span> donc <span
+class="math display">\[\left(1-\frac{1}{16}\right)\zeta(4) = \sum_{n
+=0}^{+\infty} \frac{1}{(2n+1)^4} = \frac{\pi^4}{96} \iff \zeta(4) =
+\frac{16}{15}\frac{\pi^4}{96} = \frac{\pi^4}{90}.\]</span></p></li>
+<li><p>Pour tout <span class="math inline">\(t \in
+\left[-1,1\right],\)</span> <span
+class="math display">\[\left|T_n(t)\right| =
+\left|T_n(\cos(\mathop{\mathrm{Arccos}}(t)))\right| =
+\left|\cos(n\mathop{\mathrm{Arccos}}(t))\right| \leq 1.\]</span> donc
+<span class="math display">\[\left\|P_n\right\|_{\infty,[a,b]} =
+\frac{1}{\left\|T_n\right\|} \left\|T_n\right\|_{\infty,[a,b]} \leq
+\left\{
+             \begin{array}{ll}
+                \frac{1}{\sqrt{\pi}} &amp; \mbox{ si $n = 0,$} \\
+                \sqrt{\frac{2}{\pi}} &amp; \mbox{ si $n \geq 1,$}
+             \end{array}
+             \right. \leq \sqrt{\frac{2}{\pi}}.\]</span></p>
+<p>Donc pour tout <span class="math inline">\(n \in
+\mathbb{N}^{\star},\)</span> en reprenant les calculs de la question
+précédente, <span class="math display">\[\sum_{n = 1}^{+\infty}
+\left|\langle f , P_n\rangle
+\right|\left\|P_n\right\|_{\infty,\left[-1,1\right]} = \sum_{n =
+0}^{+\infty} \left|\langle f , P_{2n+1}\rangle
+\right|\left\|P_{2n+1}\right\|_{\infty,\left[-1,1\right]} \leq
+\sqrt{\frac{2}{\pi}} \frac{2}{\left(2n+1\right)^2}\]</span> qui est le
+terme d’une série de Riemann convergente (<span
+class="math inline">\(2&gt;1\)</span>) donc <span
+class="math inline">\(\sum_{n \geq 1} \left|\langle f , P_n\rangle
+\right|\left\|P_n\right\|_{\infty,\left[-1,1\right]}\)</span> converge
+et <span class="math inline">\(\sum_{n \geq 0} \left|\langle f ,
+P_n\rangle \right|\left\|P_n\right\|_{\infty,\left[-1,1\right]}\)</span>
+aussi.</p></li>
+<li><p>Par la question 4. de l’exercice <a
+href="#exoc:debut_polynomes_ortho" data-reference-type="ref"
+data-reference="exoc:debut_polynomes_ortho">[exoc:debut_polynomes_ortho]</a>,
+on en déduit que pour tout <span class="math inline">\(t \in
+\left[-1,1\right],\)</span> en reprenant les calculs prédédents, <span
+class="math display">\[\begin{aligned}
+                \mathop{\mathrm{Arccos}}(t) = f(t) &amp; =\langle f ,
+P_{0}\rangle P_0(t) +\sum_{n=0}^{+\infty} \langle f , P_{2n+1}\rangle
+P_{2n+1}(t)\\
+             &amp; = \frac{1}{\left\|T_0\right\|^2}\langle f ,
+T_{0}\rangle T_0(t)
++\frac{1}{\left\|T_{2n+1}\right\|^2}\sum_{n=0}^{+\infty} \langle f ,
+T_{2n+1}\rangle T_{2n+1}(t) \\
+             &amp; = \frac{1}{\pi} \frac{\pi^2}{2} -
+\frac{2}{\pi}\sum_{n=0}^{+\infty} \frac{2}{(2n+1)^2}T_{2n+1}(t) \text{
+car $T_0 = 1$} \\
+             &amp; = \frac{\pi}{2} - \frac{4}{\pi}\sum_{n=0}^{+\infty}
+\frac{1}{(2n+1)^2}T_{2n+1}(t).
+             \end{aligned}\]</span></p>
+<p>En particulier, comme <span
+class="math inline">\(\mathop{\mathrm{Arccos}}(\cos) =
+\mathop{\mathrm{Id}}\)</span> sur <span
+class="math inline">\(\left[0,\pi\right],\)</span> on a pour tout <span
+class="math inline">\(\theta \in \left[0,\pi\right],\)</span> <span
+class="math display">\[\theta = \mathop{\mathrm{Arccos}}(\cos \theta)
+=  \frac{\pi}{2} - \frac{4}{\pi}\sum_{n=0}^{+\infty}
+\frac{1}{(2n+1)^2}T_{2n+1}(\cos \theta) = \frac{\pi}{2} -
+\frac{4}{\pi}\sum_{n=0}^{+\infty} \frac{1}{(2n+1)^2}\cos
+(2n+1)\theta.\]</span></p>
+<p>En <span class="math inline">\(\theta = 0,\)</span> cela donne <span
+class="math display">\[0 = \frac{\pi}{2} -
+\frac{4}{\pi}\sum_{n=0}^{+\infty} \frac{1}{(2n+1)^2} \Longrightarrow
+\frac{4}{\pi}\sum_{n=0}^{+\infty} \frac{1}{(2n+1)^2} = \frac{\pi}{2}
+\Longrightarrow \sum_{n=0}^{+\infty} \frac{1}{(2n+1)^2} =
+\frac{\pi^2}{8}.\]</span></p></li>
+</ol>
+<p>Or, <span class="math display">\[\zeta(2)
+                 = \sum_{n = 1}^{+\infty} \frac{1}{n^2}
+                 = \sum_{n =1}^{+\infty} \frac{1}{(2n)^2}+\sum_{n
+=0}^{+\infty} \frac{1}{(2n+1)^2}
+                 = \frac{1}{2^2} \zeta(2) + \sum_{n =0}^{+\infty}
+\frac{1}{(2n+1)^2}\]</span> donc <span
+class="math display">\[\left(1-\frac{1}{4}\right)\zeta(2) = \sum_{n
+=0}^{+\infty} \frac{1}{(2n+1)^2} = \frac{\pi^2}{8} \iff \zeta(4) =
+\frac{4}{3}\frac{\pi^2}{8} = \frac{\pi^2}{6}.\]</span></p></li>
+</ol>
+</details>
+</div>
+</body>
+</html>
+
+<script>
+
+const toggle = document.getElementById('theme-toggle');
+const body = document.body;
+
+// Appliquer le thème au chargement
+const currentTheme = localStorage.getItem('theme') || 'default';
+body.setAttribute('data-md-color-scheme', currentTheme);
+
+toggle.addEventListener('click', () => {
+    let scheme = body.getAttribute('data-md-color-scheme');
+    let newScheme = (scheme === 'default') ? 'slate' : 'default';
+    
+    body.setAttribute('data-md-color-scheme', newScheme);
+    localStorage.setItem('theme', newScheme);
+});
+
+// 4. CONVERSION TIKZ POUR TIKZJAX
+    document.querySelectorAll('pre').forEach(pre => {
+        let code = pre.querySelector('code');
+        if (code && code.textContent.includes('\\begin{tikzpicture}')) {
+            let script = document.createElement('script');
+            script.type = 'text/tikz';
+            // On force le chargement des librairies nécessaires pour vos matrices
+            script.innerHTML = '\\usetikzlibrary{matrix, calc}\n' + code.textContent;
+            pre.replaceWith(script);
+        }
+    });
+
+document.addEventListener("DOMContentLoaded", function() {
+
+    let secCount = -1;
+    let thmCount = -1;
+    let labels = {};
+
+    const noms = {
+        'wthm':'Théorème', 'wprop':'Proposition', 'wdefi':'Définition',
+        'wlem':'Lemme', 'wcor':'Corollaire', 'wappli':'Application',
+        'wrem':'Remarque', 'wrappel': 'Rappel', 'wex':'Exemple',
+        'wexs':'Exemples', 'wproof':'Preuve', 'wexoc':'Exercice','wcorrc':'Corrigé'
+    };
+
+    // Numérotation des environnements
+    document.querySelectorAll("h1, .wthm, .wprop, .wdefi, .wlem, .wcor, .wappli, .wrem, .wex,.wexs,.wexoc,.wcorrc, .wrappel,.wproof").forEach(el => {
+        if (el.tagName.toLowerCase() === "h1" && !el.closest("#TOC")) {
+            secCount++;
+            thmCount = 0;
+        } else if (noms[Array.from(el.classList).find(c => noms[c])]) {
+            let type = Array.from(el.classList).find(c => noms[c]);
+            if (type !== 'wproof') {
+                thmCount++;
+                let num = (secCount > 0) ? (secCount + "." + thmCount) : String(thmCount);
+                let id = el.querySelector("span[id]") ? el.querySelector("span[id]").id : null;
+                if(id) labels[id] = { num: num, type: type.substring(1) };
+                
+                let p = el.querySelector("p");
+                if (p) {
+                    let strong = p.querySelector("strong");
+                    let title = (strong && strong.innerText.includes("(")) ? ` <span class="env-title">${strong.outerHTML}</span>` : "";
+                    if (title) strong.remove();
+                    p.innerHTML = `<strong class="env-header">${noms[type]} ${num}</strong>` + title + " — " + p.innerHTML;
+                }
+            } else {
+                let p = el.querySelector("p");
+                if (p) p.innerHTML = `<strong class="env-header">Preuve</strong> — ` + p.innerHTML;
+            }
+        }
+    });
+
+    // Fonction lancée une fois MathJax terminé
+    function executerApresMathJax() {
+        
+        // 1. Capture des équations
+        document.querySelectorAll("mjx-math[display='true']").forEach((el, index) => {
+            let num = el.querySelector(".mjx-eqn-number");
+            if (num) {
+                let val = num.innerText.replace(/[()]/g, '');
+                let id = el.id || "eq-" + index;
+                el.id = id;
+                labels[id] = { num: val, type: 'eq' };
+            }
+        });
+
+        // 2. TRACÉ DES LIGNES PARTIELLES
+        document.querySelectorAll("mjx-mtext").forEach(el => {
+            let text = el.textContent;
+            
+            // DÉCODAGE MAGIQUE : si MathJax cache le texte dans les classes CSS
+            if (!text || text.trim() === "") {
+                text = Array.from(el.children).map(c => {
+                    let cls = Array.from(c.classList).find(className => className.startsWith('mjx-c'));
+                    return cls ? String.fromCharCode(parseInt(cls.replace('mjx-c', ''), 16)) : '';
+                }).join('');
+            }
+
+            // Remplacement des \ref{type:id} à l'intérieur de \text{} en mode math
+            const refRegex = /\\ref\{(prop|thm|def|cor|lem|appli|rem|rappel|ex|exs|exoc|corrc):(.*?)\}/g;
+
+            if (refRegex.test(text)) {
+                const nouveauTexte = text.replace(refRegex, (m, t, id) => {
+                    const f = t + ":" + id;
+                    return labels[f] ? labels[f].num : m;
+                });
+
+                if (nouveauTexte !== text) {
+                    el.textContent = nouveauTexte;
+                }
+            }
+
+            if (text.includes("CLINEX")) {
+                let regex = /CLINEX(\d+)X(\d+)X/g;
+                let match;
+                let row = el.closest("mjx-mtr");
+                let prevRow = row ? row.previousElementSibling : null;
+
+                while ((match = regex.exec(text)) !== null) {
+                    let start = parseInt(match[1]);
+                    let end = parseInt(match[2]);
+
+                    if (prevRow) {
+                        let cells = prevRow.querySelectorAll("mjx-mtd");
+                        for (let i = start - 1; i < end; i++) {
+                            if (cells[i]) {
+                                cells[i].style.borderBottom = "max(1px, 0.08em) solid currentColor";
+                                cells[i].style.paddingBottom = "0.2em";
+                            }
+                        }
+                    }
+                }
+                // On fait disparaître le marqueur texte
+                el.style.display = "none";
+            }
+        });
+
+       // 3. Remplacement des références
+        document.querySelectorAll("body *").forEach(el => {
+            if (el.childNodes.length === 1 && el.childNodes[0].nodeType === Node.TEXT_NODE) {
+                el.innerHTML = el.innerHTML
+                // Remplace les \eqref{...}
+                .replace(/\\eqref\{(.*?)\}/g, (m, id) => labels[id] ? `<a href="#${id}">(${labels[id].num})</a>` : m)
+                // NOUVEAU : Remplace les \ref{...} classiques (souvent utilisés dans les \text{} de MathJax)
+                .replace(/\\ref\{(prop|thm|def|cor|lem|appli|rem|rappel|ex|exs|exoc|corrc):(.*?)\}/g, (m, t, id) => {
+                    let f = t + ":" + id;
+                    return labels[f] ? `<a href="#${f}" class="ref-${t}">${labels[f].num}</a>` : m;
+                })
+                // Remplace ta syntaxe personnalisée entre crochets [...]
+                .replace(/\[(prop|thm|def|cor|lem|appli|rem|rappel|ex|exs|exoc|corrc):(.*?)\]/g, (m, t, id) => {
+                    let f = t + ":" + id;
+                    return labels[f] ? `<a href="#${f}" class="ref-${t}">${labels[f].num}</a>` : m;
+                });
+            }
+        });
+
+        // 3. Remplacement des références 
+        document.querySelectorAll("body *").forEach(el => { 
+            if (el.childNodes.length === 1 && el.childNodes[0].nodeType === Node.TEXT_NODE) {
+                 el.innerHTML = el.innerHTML 
+                 .replace(/\\eqref\{(.*?)\}/g, (m, id) => labels[id] ? `<a href="#${id}">(${labels[id].num})</a>` : m) 
+                 .replace(/\[(prop|thm|def|cor|lem|appli|rem|rappel|ex|exs|exoc|corrc):(.*?)\]/g, (m, t, id) => { 
+                    let f = t + ":" + id; 
+                    return labels[f] ? `<a href="#${f}" class="ref-${t}">${labels[f].num}</a>` : m; }); } }); } 
+
+    // Attente robuste de MathJax
+    function waitForMathJax() {
+        if (window.MathJax && window.MathJax.startup && window.MathJax.startup.promise) {
+            window.MathJax.startup.promise.then(() => {
+                setTimeout(executerApresMathJax, 50); 
+            }).catch(err => console.log('Erreur MathJax', err));
+        } else {
+            setTimeout(waitForMathJax, 100);
+        }
+    }
+
+    waitForMathJax();
+
+});
+</script>
+

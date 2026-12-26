@@ -1,0 +1,2301 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="fr" xml:lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>Exercices du cours « Equations différentielles linéaires  »</title>
+  <style>
+    code{white-space: pre-wrap;}
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: min(4vw, 1.5em);}
+    div.column{flex: auto; overflow-x: auto;}
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+  </style>
+  <link rel="stylesheet" href="../style.css" />
+  <script
+  src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml-full.js"
+  type="text/javascript"></script>
+</head>
+<body>
+
+<link rel="stylesheet" type="text/css" href="https://tikzjax.com/v1/fonts.css">
+<script src="https://tikzjax.com/v1/tikzjax.js"></script>
+
+
+
+<style>
+  /* Correctif MathJax : fusion des bordures pour les divisions de polynômes (array + cline) */
+  mjx-container mjx-mtable {
+    border-collapse: collapse !important;
+  }
+  mjx-container mjx-mtd {
+    padding-top: 0.25em !important;
+    padding-bottom: 0.25em !important;
+  }
+
+  body[data-md-color-scheme="slate"] svg {
+    filter: invert(1) hue-rotate(180deg);
+  }
+  body[data-md-color-scheme="slate"] .site-logo {
+    filter: none;
+  }
+  
+</style>
+
+<header class="site-header">
+
+   <div class="site-header-left">
+      <a href="../../index.html">
+        <img src="../../assets/logo.svg"
+             class="site-logo"
+             alt="Logo">
+      </a>
+    </div>
+
+<div class="site-header-right">
+   <button id="theme-toggle"
+style="
+margin-right: 15px;
+cursor: pointer;
+background: transparent;
+border: none;
+font-size: 1.1rem;
+color: var(--md-primary-bg-color);
+">
+🌙 / ☀️
+</button>
+
+<a href="../../index.html" class="home-link">
+   Retour à l’accueil
+ </a>
+</div>
+
+</header>
+
+
+<header id="title-block-header">
+
+<h1 class="title">Exercices du cours<br />
+« Equations différentielles linéaires  »</h1>
+<p class="pdf-link">
+<a href="edo_lineraires_MP.html">[Cours]</a> <a href="exercices_edo_lineraires_MP.pdf" target="_blank">[PDF]</a>
+</p>
+
+</header>
+<div class="wexoc">
+<p>Soient <span class="math inline">\(E\)</span> un <span
+class="math inline">\(\mathbb{K}\)</span>-espace vectoriel de dimension
+<span class="math inline">\(n \geqslant 1\)</span> muni d’une base <span
+class="math inline">\(\mathscr{B}= (e_1, \dots, e_n)\)</span>, <span
+class="math inline">\(I\)</span> un intervalle de <span
+class="math inline">\(\mathbb{R}\)</span> et <span
+class="math inline">\(t \mapsto A(t)\)</span> une application continue
+de <span class="math inline">\(I\)</span> dans <span
+class="math inline">\(\mathcal{M}_n(\mathbb{K})\)</span>.</p>
+<p>On considère le système différentiel linéaire homogène <span
+class="math display">\[\label{eq:exoc_equadiff_wronskien}
+    \tag{S}
+    X&#39;(t) = A(t)X(t)\]</span> et <span class="math inline">\((X_1,
+\dots, X_n)\)</span> une famille de <span
+class="math inline">\(n\)</span> solutions de <span
+class="math inline">\(\eqref{eq:exoc_equadiff_wronskien}\)</span>sur
+<span class="math inline">\(I\)</span>. On note <span
+class="math inline">\(\omega(t) = \det(X_1(t), \dots, X_n(t))\)</span>
+le wronskien de cette famille (dans la base canonique de <span
+class="math inline">\(\mathbb{K}^n\)</span>).</p>
+<ol>
+<li><p>Prouver le lemme suivant :</p>
+<div class="wlem">
+<p><span id="lem:exoc_equadiff_wronskien_2"
+label="lem:exoc_equadiff_wronskien_2"></span> Pour tout endomorphisme
+<span class="math inline">\(u \in \mathcal{L}(E)\)</span> et toute
+famille <span class="math inline">\((x_1, \dots, x_n) \in E^n\)</span>,
+on a : <span class="math inline">\(\displaystyle \sum_{j=1}^n
+\det_{\mathscr{B}}\big(x_1, \dots, u(x_j), \dots, x_n\big) =
+\mathop{\mathrm{Tr}}(u) \det_{\mathscr{B}}(x_1, \dots,
+x_n)\)</span>.</p>
+</div></li>
+<li><p>En déduire que le wronskien <span
+class="math inline">\(\omega\)</span> est dérivable sur <span
+class="math inline">\(I\)</span> et vérifie l’équation différentielle
+<span class="math display">\[\label{eq:exoc_equadiff_wronskien_2}
+    \tag{S}
+    \omega&#39;(t) =
+\mathop{\mathrm{Tr}}(A(t))\omega(t).\]</span></p></li>
+</ol>
+<details><summary>Corrigé</summary>
+<ol>
+<li><p>Soit <span class="math inline">\(u \in \mathcal{L}(E)\)</span>,
+on considère sa matrice <span class="math inline">\(B =
+\mathscr{M}_{\mathscr{B}}(u)= (b_{ij})\)</span> telle que <span
+class="math inline">\(\mathop{\mathrm{Tr}}(u) = \mathop{\mathrm{Tr}}(B)
+= \sum_{i=1}^n b_{ii}\)</span>. Posons <span
+class="math inline">\(\Phi(x_1, \dots, x_n) = \sum_{j=1}^n
+\det_{\mathscr{B}}(x_1, \dots, u(x_j), \dots, x_n)\)</span>. On va
+montrer que <span class="math inline">\(\Phi\)</span> est <span
+class="math inline">\(n\)</span>-linéaire alternée puis l’exprimer.</p>
+<ul>
+<li><p><u>Multilinéarité.</u> Par linéarité de <span
+class="math inline">\(u\)</span> et <span
+class="math inline">\(n\)</span>-linéarité de <span
+class="math inline">\(\det_{\mathscr{B}}\)</span>, chaque terme <span
+class="math inline">\((x_1, \dots, x_n) \mapsto \det_{\mathscr{B}}(x_1,
+\dots, u(x_j), \dots, x_n)\)</span> est <span
+class="math inline">\(n\)</span>-linéaire. Par somme, <span
+class="math inline">\(\Phi\)</span> est <span
+class="math inline">\(n\)</span>-linéaire.</p></li>
+<li><p><u>Caractère alterné.</u> Supposons <span
+class="math inline">\(x_i = x_k\)</span> avec <span
+class="math inline">\(1 \leqslant i &lt; k \leqslant n\)</span>. Pour
+tout <span class="math inline">\(j \notin \{i, k\}\)</span>, le
+déterminant <span class="math inline">\(\det_{\mathscr{B}}(x_1, \dots,
+u(x_j), \dots, x_n)\)</span> possède deux colonnes égales (aux positions
+<span class="math inline">\(i\)</span> et <span
+class="math inline">\(k\)</span>), donc il est nul. Il ne reste que les
+termes d’indices <span class="math inline">\(j = i\)</span> et <span
+class="math inline">\(j = k\)</span> : <span
+class="math display">\[\begin{aligned}
+\Phi(x_1, \dots, x_n)
+&amp;  = \det_{\mathscr{B}}(\dots, \underbrace{u(x_i)}_{\text{pos. } i},
+\dots, \underbrace{x_i}_{\text{pos. } k}, \dots) +
+\det_{\mathscr{B}}(\dots, \underbrace{x_i}_{\text{pos. } i}, \dots,
+\underbrace{u(x_i)}_{\text{pos. } k}, \dots) \\
+&amp; =  \det_{\mathscr{B}}(\dots, \underbrace{u(x_i)}_{\text{pos. } i},
+\dots, \underbrace{x_i}_{\text{pos. } k}, \dots) -
+\det_{\mathscr{B}}(\dots, \underbrace{u(x_i)}_{\text{pos. } i}, \dots,
+\underbrace{x_i}_{\text{pos. } k}, \dots) \\
+&amp; = 0.
+\end{aligned}\]</span></p></li>
+<li><p><u>Identification de la constante.</u> L’espace des formes <span
+class="math inline">\(n\)</span>-linéaires alternées sur <span
+class="math inline">\(E\)</span> étant de dimension <span
+class="math inline">\(1\)</span> et engendré par <span
+class="math inline">\(\det_{\mathscr{B}}\)</span>, il existe <span
+class="math inline">\(\lambda \in \mathbb{K}\)</span> tel que <span
+class="math inline">\(\Phi = \lambda \det_{\mathscr{B}}\)</span>. En
+évaluant sur la base <span class="math inline">\(\mathscr{B}= (e_1,
+\dots, e_n)\)</span>, on obtient <span class="math inline">\(\lambda =
+\lambda \det_{\mathscr{B}}(e_1, \dots, e_n) = \Phi(e_1, \dots,
+e_n)\)</span>. Or, en décomposant <span class="math inline">\(u(e_j) =
+\sum_{i=1}^n b_{i,j} e_i\)</span> dans la base <span
+class="math inline">\(\mathscr{B}\)</span> (à l’aide de <span
+class="math inline">\(B = \mathscr{M}_{\mathscr{B}}(u)\)</span>), la
+multilinéarité et l’annulation des déterminants ayant deux colonnes
+identiques donnent <span class="math display">\[\det_{\mathscr{B}}(e_1,
+\dots, u(e_j), \dots, e_n) = b_{j,j} \det_{\mathscr{B}}(e_1, \dots, e_n)
+=  \det_\mathscr{B}(\mathscr{B})b_{j,j} = b_{j,j}.\]</span> En sommant
+pour <span class="math inline">\(j\)</span> allant de <span
+class="math inline">\(1\)</span> à <span
+class="math inline">\(n\)</span>, il vient <span
+class="math inline">\(\Phi(\mathscr{B}) = \sum_{j=1}^n b_{j,j} = \lambda
+\det_\mathscr{B}(\mathscr{B}) = \lambda\)</span> donc <span
+class="math inline">\(\lambda = \sum_{j=1}^n b_{j,j} =
+\mathop{\mathrm{Tr}}(u)\)</span>, ce qui conclut.</p></li>
+</ul></li>
+<li><p>Les fonctions <span class="math inline">\(X_1, \dots,
+X_n\)</span> sont solutions de <span
+class="math inline">\(\eqref{eq:exoc_equadiff_wronskien}\)</span>sur
+<span class="math inline">\(I\)</span>, donc elles sont dérivables (et
+même de classe <span class="math inline">\(\mathscr{C}^1\)</span>) sur
+<span class="math inline">\(I\)</span>. L’application <span
+class="math inline">\(\det : (\mathbb{K}^n)^n \to \mathbb{K}\)</span>
+étant <span class="math inline">\(n\)</span>-linéaire (en dimension
+finie, elle est donc polynomiale en les coordonnées et de classe <span
+class="math inline">\(\mathscr{C}^\infty\)</span>), la composée <span
+class="math inline">\(\omega : t \mapsto \det(X_1(t), \dots,
+X_n(t))\)</span> est dérivable sur <span
+class="math inline">\(I\)</span> et sa dérivée s’obtient en dérivant
+colonne par colonne telle que <span class="math display">\[\forall t \in
+I, \omega&#39;(t) = \sum_{j=1}^n \det\big(X_1(t), \dots, X&#39;_j(t),
+\dots, X_n(t)\big).\]</span></p>
+<p>Comme chaque <span class="math inline">\(X_j\)</span> vérifie <span
+class="math inline">\(X&#39;_j(t) = A(t)X_j(t)\)</span> pour tout <span
+class="math inline">\(t \in I\)</span>, on substitue et <span
+class="math display">\[\forall t \in I,\omega&#39;(t) = \sum_{j=1}^n
+\det\big(X_1(t), \dots, A(t)X_j(t), \dots, X_n(t)\big).\]</span></p>
+<p>Pour <span class="math inline">\(t \in I\)</span> fixé, on applique
+le lemme <a href="#lem:exoc_equadiff_wronskien_2"
+data-reference-type="ref"
+data-reference="lem:exoc_equadiff_wronskien_2">[lem:exoc_equadiff_wronskien_2]</a>
+à l’endomorphisme canoniquement associé à la matrice <span
+class="math inline">\(A(t)\)</span> dans la base canonique de <span
+class="math inline">\(\mathbb{K}^n\)</span> et à la famille <span
+class="math inline">\((X_1(t), \dots, X_n(t))\)</span> si bien que <span
+class="math display">\[\forall t \in I,\omega&#39;(t) =
+\mathop{\mathrm{Tr}}(A(t)) \det(X_1(t), \dots, X_n(t)) =
+\mathop{\mathrm{Tr}}(A(t))\,\omega(t).\]</span></p></li>
+</ol>
+</details>
+</div>
+<div class="wexoc">
+<p>Soit <span class="math inline">\(A \in
+\mathscr{M}_{2}(\mathbb{R})\)</span> telle que <span
+class="math inline">\(A\)</span> admet deux valeurs propres <span
+class="math inline">\(0 &lt; \mu &lt; \lambda.\)</span> Tracer l’allure
+des trajectoires des solutions de <span class="math display">\[X&#39; =
+AX.\]</span></p>
+<details><summary>Corrigé</summary>
+<p><span class="math inline">\(A\)</span> a exactement deux valeurs
+propres donc elle est diagonalisable et on peut considérer <span
+class="math inline">\((e_1, e_2)\)</span> une base de <span
+class="math inline">\(\mathbb{R}^2\)</span> formée de vecteurs propres
+associés respectivement aux valeurs propres réelles <span
+class="math inline">\(\lambda\)</span> et <span
+class="math inline">\(\mu.\)</span> L’espace des solutions du système
+différentiel <span class="math inline">\(X&#39; = A X\)</span> admet
+pour base les deux solutions fondamentales : <span
+class="math display">\[\psi_1 : t \mapsto e^{\lambda t} e_1 \text{ et
+}\psi_2 : t \mapsto e^{\mu t} e_2.\]</span> Toute solution <span
+class="math inline">\(X\)</span> s’écrit donc sous la forme <span
+class="math inline">\(X(t) = c_1 \psi_1(t) + c_2 \psi_2(t)\)</span> avec
+<span class="math inline">\((c_1, c_2) \in \mathbb{R}^2.\)</span></p>
+<ol>
+<li><p>Les trajectoires propres sont des demi-droites dirigées par <span
+class="math inline">\(e_1\)</span> et <span
+class="math inline">\(e_2\)</span> ne contenant pas l’origine car par
+exemple, <span class="math inline">\(\left\{\psi_1(t) / t \in
+\mathbb{R}\right\}= \left\{e^{\lambda t} e_1/t \in \mathbb{R}\right\}
+=  \left\{u e_1/u \in \mathbb{R}^{+\star}\right\}.\)</span></p>
+<p>De plus, elles sont dirigées de <span
+class="math inline">\(0\)</span> vers <span
+class="math inline">\(+\infty\)</span> car <span
+class="math inline">\(\underset{t \to -\infty}{\lim}\text{ }  e^{\lambda
+t} = 0\)</span> et <span class="math inline">\(\underset{t \to
++\infty}{\lim}\text{ } e^{\lambda t}= +\infty.\)</span></p></li>
+<li><p>De la même façon, il y a les demi-droites liées à <span
+class="math inline">\(-\psi_1\)</span> et <span
+class="math inline">\(-\psi_2\)</span> qui vont de <span
+class="math inline">\(0\)</span> vers <span
+class="math inline">\(-\infty.\)</span></p></li>
+<li><p>Pour la trajectoire d’une solution quelconque telle que pour
+<span class="math inline">\(t \in \mathbb{R},\)</span> <span
+class="math inline">\(X(t) = c_1 e^{\lambda t} e_1 + c_2 e^{\mu t}
+e_2\)</span> avec <span class="math inline">\(c_1 \neq 0\)</span> et
+<span class="math inline">\(c_2 \neq 0,\)</span> on remarque que les
+trajectoires propres précédentes (avec <span
+class="math inline">\(\{0\}\)</span>) découpent le plan en <span
+class="math inline">\(4\)</span> quadrants ouverts.</p>
+<p>De plus, en notant <span class="math inline">\(x_1(t) = c_1
+e^{\lambda t}\)</span> et <span class="math inline">\(x_2(t) = c_2
+e^{\mu t}\)</span> les coordonnées de <span
+class="math inline">\(X(t)\)</span> dans la base <span
+class="math inline">\((e_1,e_2)\)</span> pour <span
+class="math inline">\(t \in \mathbb{R},\)</span> on a :</p>
+<ul>
+<li><p>Si <span class="math inline">\(c_1 &gt; 0\)</span> et <span
+class="math inline">\(c_2 &gt; 0\)</span>, <span
+class="math display">\[x_1(t) \xrightarrow[t \to +\infty]{} +\infty,
+\quad x_2(t) \xrightarrow[t \to +\infty]{} +\infty \qquad \text{ et
+}\qquad x_1(t) \xrightarrow[t \to -\infty]{} 0, \quad x_2(t)
+\xrightarrow[t \to -\infty]{} 0\]</span></p></li>
+<li><p>Si <span class="math inline">\(c_1 &lt; 0\)</span> et <span
+class="math inline">\(c_2 &gt; 0\)</span>, <span
+class="math display">\[x_1(t) \xrightarrow[t \to +\infty]{} -\infty,
+\quad x_2(t) \xrightarrow[t \to +\infty]{} +\infty \qquad \text{ et
+}\qquad x_1(t) \xrightarrow[t \to -\infty]{} 0, \quad x_2(t)
+\xrightarrow[t \to -\infty]{} 0\]</span></p></li>
+<li><p>Si <span class="math inline">\(c_1 &gt; 0\)</span> et <span
+class="math inline">\(c_2 &lt; 0\)</span>, <span
+class="math display">\[x_1(t) \xrightarrow[t \to +\infty]{} +\infty,
+\quad x_2(t) \xrightarrow[t \to +\infty]{} -\infty \qquad \text{ et
+}\qquad x_1(t) \xrightarrow[t \to -\infty]{} 0, \quad x_2(t)
+\xrightarrow[t \to -\infty]{} 0\]</span></p></li>
+<li><p>Si <span class="math inline">\(c_1 &lt; 0\)</span> et <span
+class="math inline">\(c_2 &lt; 0\)</span>, <span
+class="math display">\[x_1(t) \xrightarrow[t \to +\infty]{} -\infty,
+\quad x_2(t) \xrightarrow[t \to +\infty]{} -\infty \qquad \text{ et
+}\qquad x_1(t) \xrightarrow[t \to -\infty]{} 0, \quad x_2(t)
+\xrightarrow[t \to -\infty]{} 0\]</span></p></li>
+</ul>
+<p>donc <span class="math inline">\(X(t)\)</span> tend vers <span
+class="math inline">\(0\)</span> lorsque <span class="math inline">\(t
+\to -\infty\)</span> et s’éloigne vers l’infini lorsque <span
+class="math inline">\(t \to +\infty.\)</span> Ces quatre cas
+correspondent aux quatre zones délimitées par les trajectoires des
+points 1. et 2..</p>
+<p>Par ailleurs, comme <span class="math inline">\(0 &lt; \mu &lt;
+\lambda,\)</span> on a <span class="math inline">\(\lambda - \mu &gt;
+0,\)</span> d’où : <span class="math display">\[\frac{x_1(t)}{x_2(t)} =
+\frac{c_1}{c_2}e^{(\lambda-\mu)t} \xrightarrow[t \to -\infty]{}
+0\]</span> ainsi <span class="math inline">\(x_1(t) = \underset{t\to
+-\infty}{o}(x_2(t))\)</span> la trajectoire quitte <span
+class="math inline">\(0\)</span> <span>avec une direction donnée par la
+demi-droite portée par <span class="math inline">\(\pm
+e_2\)</span></span> (selon le signe de <span
+class="math inline">\(c_2\)</span>).</p>
+<p>De même, en <span class="math inline">\(+\infty\)</span> : <span
+class="math display">\[\frac{x_2(t)}{x_1(t)} =
+\frac{c_2}{c_1}e^{(\mu-\lambda)t} \xrightarrow[t \to +\infty]{}
+0\]</span> ainsi <span class="math inline">\(x_2(t) = \underset{t\to
++\infty}{o}(x_1(t))\)</span> et la trajectoire part vers l’infini avec
+une <span>direction asymptotique portée par <span
+class="math inline">\(\pm e_1\)</span></span> (selon le signe de <span
+class="math inline">\(c_1\)</span>).</p></li>
+</ol>
+<p>On en déduit alors les allures suivantes.</p>
+<p><img src="trajectoires_base_propre.png" alt="image" /></p>
+</details>
+</div>
+<div class="wexoc">
+<p>Donner une base des solutions (à valeurs réelles) de l’équation
+homogène <span class="math display">\[x&#39;=Ax\]</span> avec <span
+class="math inline">\(A = \begin{pmatrix}
+        -4 &amp; -10 &amp; -8 \\
+        1 &amp; 3 &amp; 1 \\
+        3 &amp; 6 &amp; 7
+    \end{pmatrix}.\)</span></p>
+<details><summary>Corrigé</summary>
+<ol>
+<li><p>On commence par déterminer le spectre de <span
+class="math inline">\(A.\)</span> <span
+class="math display">\[\begin{aligned}
+            \chi_A
+             = &amp;
+            \begin{vmatrix}
+        X+4 &amp; 10 &amp; 8 \\
+        -1 &amp; X-3 &amp; -1 \\
+        -3 &amp; -6 &amp; X-7
+    \end{vmatrix} \\
+     \overset{C_1 \leftarrow C_1-C_3}{=} &amp;
+     \begin{vmatrix}
+        X-4 &amp; 10 &amp; 8 \\
+        0 &amp; X-3 &amp; -1 \\
+        4-X &amp; -6 &amp; X-7
+    \end{vmatrix} \\
+     \overset{L_3 \leftarrow L_3+L_1}{=} &amp;
+     \begin{vmatrix}
+        X-4 &amp; 10 &amp; 8 \\
+        0 &amp; X-3 &amp; -1 \\
+        0 &amp; 4 &amp; X+1
+    \end{vmatrix} \\
+    = &amp; (X-4)\begin{vmatrix}
+         X-3 &amp; -1 \\
+         4 &amp; X+1
+    \end{vmatrix} \\
+    = &amp; (X-4)\left((X-3)(X+1)+4\right) = (X-4)\left(X^2-2X+1\right)
+= (X-4)(X-1)^2
+        \end{aligned}\]</span> donc <span
+class="math inline">\(\mathop{\mathrm{Sp}}(A) =
+\left\{1,4\right\}.\)</span></p></li>
+<li><p>On étudie maintenant les sous-espaces propres.</p>
+<ul>
+<li><p><u>Etude de <span
+class="math inline">\(\mathop{\mathrm{Ker}}(A-4I_3).\)</span></u> On
+sait que <span class="math inline">\(\dim \mathop{\mathrm{Ker}}(A-4I_3)
+= 1\)</span> (<span class="math inline">\(4\)</span> est de multiplicité
+<span class="math inline">\(1\)</span>) et de plus, <span
+class="math display">\[A-4I_3 = \begin{pmatrix}
+        -8 &amp; -10 &amp; -8 \\
+        1 &amp; -1 &amp; 1 \\
+        3 &amp; 6 &amp; 3
+    \end{pmatrix}.\]</span> On repère <span class="math inline">\(C_1 =
+\begin{pmatrix}
+                1 \\0 \\ -1
+            \end{pmatrix} \in \mathop{\mathrm{Ker}}(A-4I_3)\)</span> et
+donc <span class="math inline">\(\mathop{\mathrm{Ker}}(A-4I_3) =
+\mathop{\mathrm{Vect}}(C_1).\)</span></p></li>
+<li><p><u>Etude de <span
+class="math inline">\(\mathop{\mathrm{Ker}}(A-I_3).\)</span></u> On a
+<span class="math display">\[A-I_3 = \begin{pmatrix}
+        -5 &amp; -10 &amp; -8 \\
+        1 &amp; 2 &amp; 1 \\
+        3 &amp; 6 &amp; 6
+    \end{pmatrix}.\]</span> On repère donc <span
+class="math inline">\(C_2 = \begin{pmatrix}
+                2 \\-1 \\ 0
+            \end{pmatrix} \in \mathop{\mathrm{Ker}}(A-I_3).\)</span> On
+voit aussi que la dernière colonne n’est pas liée aux deux premières
+donc <span class="math inline">\(\mathop{\mathrm{rg}}(A-I_3) =
+2\)</span> et par théorème du rang, <span class="math inline">\(\dim
+\mathop{\mathrm{Ker}}(A-I_3) = 1.\)</span> On sait alors que <span
+class="math inline">\(\mathop{\mathrm{Ker}}(A-I_3) =
+\mathop{\mathrm{Vect}}(C_2)\)</span> et que <span
+class="math inline">\(A\)</span> n’est pas diagonalisable.</p>
+<p>On remarque enfin que <span class="math inline">\(C_3 =
+\begin{pmatrix}
+                0 \\ -1 \\ 1
+            \end{pmatrix}\)</span> vérifie <span
+class="math inline">\((A-I_3)C_3 = C_2\)</span> et on considère alors la
+base <span class="math inline">\((C_1,C_2,C_3)\)</span> de <span
+class="math inline">\(\mathbb{R}^3\)</span> (En fait, <span
+class="math inline">\((C_2,C_3)\)</span> est une base de <span
+class="math inline">\(\mathop{\mathrm{Ker}}(A-I_3)^2,\)</span> voir le
+cours de réduction pour d’autres raisonnements simialaires).</p></li>
+</ul>
+<p>Un base des solutions de l’équation est donc <span
+class="math inline">\((\psi_1,\psi_2,\psi_3)\)</span> avec pour <span
+class="math inline">\(t \in \mathbb{R},\)</span> <span
+class="math display">\[\begin{aligned}
+                \psi_1(t)
+                &amp; = \exp(tA)C_1 = e^{4t}C_1 = \begin{pmatrix}
+                e^{4t} \\0 \\ -e^{4t}
+            \end{pmatrix} \\
+            \psi_2(t)
+                &amp; = \exp(tA)C_2 = e^{t}C_2 = \begin{pmatrix}
+                2e^{t} \\ -e^t \\ 0
+            \end{pmatrix} \\
+            \text{ et }\psi_3(t)
+            &amp; = \exp(tA)C_3 \\
+            &amp; = \exp(t(A-I_3)+I_3)C_3 \\
+            &amp; = e^{t} \exp(t(A-I_3))C_3  \\
+            &amp; =
+e^{t}\left(C_3+t\underbrace{(A+I_3)C_3}_{=C_2}\right)\text{car
+$(A+I_3)^2C_3 = 0$} \\
+            &amp; = \begin{pmatrix}
+                2te^t \\
+                -e^t-te^t \\
+                e^t
+            \end{pmatrix}.
+            \end{aligned}\]</span></p></li>
+</ol>
+</details>
+</div>
+<div class="wexoc">
+<p><span id="exoc:Cauchy_simplifiee_coeffs_constants"
+label="exoc:Cauchy_simplifiee_coeffs_constants"></span> Soit <span
+class="math inline">\(A \in \mathscr{M}_{n}(\mathbb{K})\)</span> et
+<span class="math inline">\(b:I \to \mathbb{K}^n\)</span> une fonction
+continue sur <span class="math inline">\(I,\)</span> un intervalle de
+<span class="math inline">\(\mathbb{R},\)</span> on s’intéresse dans
+cette partie au système différentiel linéaire du premier ordre <span
+class="math display">\[x&#39; = Ax+b(t)\]</span></p>
+<p>Faire une preuve directe du théorème de Cauchy (sans utiliser des
+outils aussi compliqués que dans la preuve du théorème général).</p>
+<details><summary>Corrigé</summary>
+<p>Soient <span class="math inline">\(t_0\in I\)</span> et <span
+class="math inline">\(c_0\in K^n.\)</span> Montrons que le problème de
+Cauchy <span
+class="math inline">\(P_{\text{\ref{eq:systeme_lin_ordre_un_constant}},t_0,c_0}\)</span>
+admet une unique solution. Soit <span class="math inline">\(\varphi:I\to
+K^n\)</span> dérivable, <span class="math display">\[\begin{aligned}
+\text{$\varphi$ est solution
+de$\eqref{eq:systeme_lin_ordre_un_constant}$sur $I$}
+&amp; \iff \forall t\in I,\quad \varphi&#39;(t)=A\varphi(t)+b(t)\\
+&amp;\iff \forall t\in I,\quad \varphi&#39;(t)-A\varphi(t)=b(t)\\
+&amp; \iff \forall t\in I,\quad
+\exp(-tA)\big(\varphi&#39;(t)-A\varphi(t)\big)
+=\exp(-tA)b(t).
+\end{aligned}\]</span> Or, <span
+class="math inline">\(t\mapsto\exp(-tA)(\varphi&#39;(t)-A\varphi(t))\)</span>
+est la dérivée de <span
+class="math inline">\(t\mapsto\exp(-tA)\varphi(t).\)</span> Donc,</p>
+<p><span class="math display">\[\begin{aligned}
+&amp; \text{$\varphi$ est solution
+de$\eqref{eq:systeme_lin_ordre_un_constant}$sur $I$} \\
+&amp;\iff \forall t\in I,\quad
+\exp(-tA)\varphi(t)
+=\int_{t_0}^t\exp(-uA)b(u)\,\mathrm{d}u+c
+\quad\text{avec }c\in K^n
+\\
+&amp;\iff \forall t\in I,\quad
+\varphi(t)
+=\underbrace{\exp(tA)\int_{t_0}^t
+\exp(-uA)b(u)\,\mathrm{d}u}_{\text{solution
+de~$\eqref{eq:systeme_lin_ordre_un_constant}$}}
++\underbrace{(\exp(tA)c)}_{\text{solution
+de~$\eqref{eq:systeme_lin_ordre_un_homo_constant}$}}
+\quad\text{avec }c\in K^n.
+\end{aligned}\]</span></p>
+<p>Donc, <span class="math display">\[\begin{aligned}
+    &amp;\text{$\varphi$ est solution
+de~$P_{\text{\ref{eq:systeme_lin_ordre_un_constant}},t_0,c_0}$ sur $I$}
+\\
+    &amp; \iff \left\{
+    \begin{array}{ll}
+        &amp; \text{$\varphi$ est solution
+de$\eqref{eq:systeme_lin_ordre_un_constant}$sur $I$} \\
+\text{ et }&amp; \varphi(t_0) = c_0
+    \end{array}
+    \right. \\
+    &amp; \iff \left\{
+    \begin{array}{ll}
+        &amp; \forall t\in I,\quad
+\varphi(t)
+=\exp(tA)\int_{t_0}^t\exp(-uA)b(u)\,\mathrm{d}u
++(\exp(tA)c) \\
+\text{ et }&amp; \varphi(t_0) = c_0
+    \end{array}
+    \right. \\
+    &amp; \iff \left\{
+    \begin{array}{ll}
+        &amp; \forall t\in I,\quad
+\varphi(t)
+=\exp(tA)\int_{t_0}^t\exp(-uA)b(u)\,\mathrm{d}u
++(\exp(tA)c) \\
+\text{ et }&amp; \exp(t_0A)c = c_0 \iff c = \exp(-t_0A)c_0
+    \end{array}
+    \right. \\
+    &amp; \iff \forall t\in I,\quad
+\varphi(t)
+=\exp(tA)\int_{t_0}^t\exp(-uA)b(u)\,\mathrm{d}u
++(\exp((t-t_0)A)c_0)
+\end{aligned}\]</span> Donc <span
+class="math inline">\(P_{\text{\ref{eq:systeme_lin_ordre_un_constant}},t_0,c_0}\)</span>
+admet bien une unique solution.</p>
+</details>
+</div>
+<div class="wexoc">
+<p><strong>(Exercice 75 CCINP)</strong> On considère la matrice <span
+class="math inline">\(A=\begin{pmatrix}
+-1 &amp; -4 \\
+1 &amp; 3
+\end{pmatrix}.\)</span></p>
+<ol>
+<li><p>Démontrer que <span class="math inline">\(A\)</span> n’est pas
+diagonalisable.</p></li>
+<li><p>On note <span class="math inline">\(f\)</span> l’endomorphisme de
+<span class="math inline">\(\mathbb{R}^{2}\)</span> canoniquement
+associé à <span class="math inline">\(A.\)</span><br />
+Trouver une base <span class="math inline">\(\left(
+v_{1},v_{2}\right)\)</span> de <span
+class="math inline">\(\mathbb{R}^{2}\)</span> dans laquelle la matrice
+de <span class="math inline">\(f\)</span> est de la forme <span
+class="math inline">\(\begin{pmatrix}
+a &amp; b \\
+0 &amp; c
+\end{pmatrix}.\)</span><br />
+On donnera explicitement les valeurs de <span
+class="math inline">\(a,\)</span> <span class="math inline">\(b\)</span>
+et <span class="math inline">\(c.\)</span></p></li>
+<li><p>En déduire la résolution du système différentiel <span
+class="math inline">\(\left\{
+\begin{array}{l}
+x^{\prime }=-x-4y \\
+y^{\prime }=x+3y
+\end{array}
+\right.\)</span> .</p></li>
+</ol>
+<details><summary>Corrigé</summary>
+<ol>
+<li><p>On calcule le polynôme caractéristique : <span
+class="math inline">\(\chi_A =
+    \begin{vmatrix}
+        X+1 &amp; 4\\
+        -1 &amp; X-3
+    \end{vmatrix}
+    = (X+1)(X-3)+4 = X^2-2X+1 = (X-1)^2.\)</span> Donc <span
+class="math inline">\(\mathop{\mathrm{Sp}}(A)=\{1\}.\)</span></p>
+<p>Si <span class="math inline">\(A\)</span> était diagonalisable, alors
+<span class="math inline">\(A\)</span> serait semblable à <span
+class="math inline">\(I_2,\)</span> donc égale à <span
+class="math inline">\(I_2.\)</span> Ce n’est visiblement pas le cas et
+donc <span class="math inline">\(A\)</span> n’est pas
+diagonalisable.</p></li>
+<li><p><span class="math inline">\(\chi_A\)</span> étant scindé, <span
+class="math inline">\(A\)</span> est trigonalisable. De plus, comme
+<span class="math inline">\(A\)</span> n’est pas diagonalisable, <span
+class="math inline">\(\dim\mathop{\mathrm{Ker}}(A-I_2)=1.\)</span></p>
+<p>Or, <span class="math inline">\(A-I_2 =
+    \begin{pmatrix}
+        -2 &amp; -4\\
+        1 &amp; 2
+    \end{pmatrix},\)</span> donc on a clairement <span
+class="math inline">\(v_1 =
+    \begin{pmatrix}
+        2\\-1
+    \end{pmatrix}
+    \in\mathop{\mathrm{Ker}}(A-I_2)\)</span> et <span
+class="math inline">\(\mathop{\mathrm{Ker}}(A-I_2)=\mathop{\mathrm{Vect}}(v_1).\)</span></p>
+<p>Ensuite, on complète <span class="math inline">\((v_1)\)</span> en
+une base de <span class="math inline">\(\mathbb{R}^2,\)</span> en
+considérant par exemple <span class="math inline">\(v_2 =
+    \begin{pmatrix}
+        1\\0
+    \end{pmatrix}.\)</span></p>
+<p>On a alors <span class="math inline">\(f(v_2)=Av_2 =
+    \begin{pmatrix}
+        -1\\1
+    \end{pmatrix}
+    =
+    \begin{pmatrix}
+        -2\\1
+    \end{pmatrix}
+    +
+    \begin{pmatrix}
+        1\\0
+    \end{pmatrix}
+    =-v_1+v_2.\)</span></p>
+<p>Donc, dans la base <span
+class="math inline">\(\mathscr{B}=(v_1,v_2),\)</span> on a <span
+class="math inline">\(\mathscr{M}_{\mathscr{B}}(f) =
+    \begin{pmatrix}
+        1 &amp; -1\\
+        0 &amp; 1
+    \end{pmatrix}.\)</span> Ainsi, <span
+class="math inline">\(a=c=1\)</span> et <span
+class="math inline">\(b=-1.\)</span></p></li>
+<li><p>Soit <span class="math inline">\(X:t\in\mathbb{R}\mapsto
+    \begin{pmatrix}
+        x(t)\\y(t)
+    \end{pmatrix},\)</span> alors, en posant <span
+class="math inline">\(Y:t\in\mathbb{R}\mapsto P^{-1}X(t)=
+    \begin{pmatrix}
+        a(t)\\b(t)
+    \end{pmatrix},\)</span> avec <span class="math inline">\(P =
+    \begin{pmatrix}
+        2 &amp; 1\\
+        -1 &amp; 0
+    \end{pmatrix},\)</span> on a <span
+class="math inline">\(X&#39;(t)=AX(t)\iff Y&#39;(t)=BY(t),\)</span> avec
+<span class="math inline">\(B=P^{-1}AP =
+    \begin{pmatrix}
+        1 &amp; -1\\
+        0 &amp; 1
+    \end{pmatrix}.\)</span></p>
+<p>Cela nous amène à résoudre le système <span
+class="math inline">\(\begin{cases}
+        a&#39;(t)=a(t)-b(t),\\
+        b&#39;(t)=b(t).
+    \end{cases}\)</span></p>
+<p>Donc :</p>
+<ul>
+<li><p>Il existe <span class="math inline">\(C_b\in\mathbb{R}\)</span>
+tel que <span class="math inline">\(b(t)=C_be^t\)</span> pour tout <span
+class="math inline">\(t\in\mathbb{R}.\)</span></p></li>
+<li><p>D’autre part, une solution de l’équation homogène <span
+class="math inline">\(a&#39;(t)=a(t)\)</span> est <span
+class="math inline">\(\widetilde{a}:t\in\mathbb{R}\mapsto
+\widetilde{C}_ae^t.\)</span></p>
+<p>En appliquant la variation de la constante, on cherche <span
+class="math inline">\(a\)</span> sous la forme <span
+class="math inline">\(a:t\in\mathbb{R}\mapsto C_a(t)e^t,\)</span> avec
+<span class="math inline">\(C_a\)</span> une fonction de classe <span
+class="math inline">\(\mathscr{C}^1.\)</span></p>
+<p>On a alors pour <span class="math inline">\(t \in
+\mathbb{R}\)</span>, <span
+class="math inline">\(a&#39;(t)=a(t)-C_be^t\iff
+C_a&#39;(t)e^t=-C_be^t\iff C_a&#39;(t)=-C_b.\)</span></p>
+<p>Donc les solutions s’écrivent <span
+class="math inline">\(a:t\in\mathbb{R}\mapsto (C_a-C_bt)e^t,\)</span>
+avec <span class="math inline">\(C_a\in\mathbb{R}.\)</span></p></li>
+</ul>
+<p>Finalement, pour tout <span
+class="math inline">\(t\in\mathbb{R},\)</span> <span
+class="math inline">\(Y(t)=
+    \begin{pmatrix}
+        (C_a-C_bt)e^t\\
+        C_be^t
+    \end{pmatrix},\)</span> puis <span class="math inline">\(X(t)=PY(t)=
+    \begin{pmatrix}
+        2 &amp; 1\\
+        -1 &amp; 0
+    \end{pmatrix}
+    \begin{pmatrix}
+        (C_a-C_bt)e^t\\
+        C_be^t
+    \end{pmatrix}
+    =
+    \begin{pmatrix}
+        (2C_a+C_b-2C_bt)e^t\\
+        (-C_a+C_bt)e^t
+    \end{pmatrix}.\)</span></p>
+<p>Ainsi, l’ensemble des solutions du système différentiel est donné par
+<span class="math inline">\(\left\{
+    \begin{aligned}
+        x(t)&amp;=(2C_a+C_b-2C_bt)e^t,\\
+        y(t)&amp;=(-C_a+C_bt)e^t,
+    \end{aligned}
+    \right.
+    \quad (C_a,C_b)\in\mathbb{R}^2.\)</span></p></li>
+</ol>
+</details>
+</div>
+<div class="wexoc">
+<ol>
+<li><p>Soient <span class="math inline">\(b : [0,+\infty[ \to
+\mathbb{C}\)</span> continue telle que <span class="math inline">\(b(t)
+\xrightarrow[t \to +\infty]{} 0\)</span> et <span
+class="math inline">\(\lambda \in \mathbb{C}\)</span> tel que <span
+class="math inline">\(\mathop{\mathrm{Re}}(\lambda) &lt; 0.\)</span> On
+considère <span class="math display">\[\label{eq:exoc_tend_Vers_0_scal}
+            \tag{1}
+            x&#39; = \lambda x+b(t).\]</span></p>
+<p>Montrer que <span class="math display">\[\forall \varphi \in
+\mathcal{S}_{\text{$\eqref{eq:exoc_tend_Vers_0_scal}$}}, \varphi(t)
+\xrightarrow[t \to +\infty]{} 0.\]</span></p></li>
+<li><p>Soient <span class="math inline">\(b : [0,+\infty[ \to
+\mathbb{C}^n\)</span> continue telle que <span
+class="math inline">\(b(t) \xrightarrow[t \to +\infty]{} 0\)</span> et
+<span class="math inline">\(A \in \mathscr{M}_{n}(\mathbb{C})\)</span>
+telle que pour tout <span class="math inline">\(\lambda \in
+\mathop{\mathrm{Sp}}(A), \mathop{\mathrm{Re}}(\lambda) &lt; 0.\)</span>
+On considère <span
+class="math display">\[\label{eq:exoc_tend_Vers_0_mat}
+            \tag{2}
+            x&#39; = Ax+b(t).\]</span></p>
+<p>Montrer que <span class="math display">\[\forall \varphi \in
+\mathcal{S}_{\text{$\eqref{eq:exoc_tend_Vers_0_mat}$}}, \varphi(t)
+\xrightarrow[t \to +\infty]{} 0.\]</span></p></li>
+</ol>
+<details><summary>Corrigé</summary>
+<ol>
+<li><p>Déterminons les solutions de <span
+class="math inline">\(\eqref{eq:exoc_tend_Vers_0_scal}\)</span>.</p>
+<ol>
+<li><p>Les solutions de l’équation homogène <span
+class="math inline">\(x&#39; = \lambda x\)</span> associée à <span
+class="math inline">\(\eqref{eq:exoc_tend_Vers_0_scal}\)</span>s’écrivent
+<span class="math inline">\(t \in [0,+\infty[ \mapsto Ce^{\lambda
+t}\)</span> avec <span class="math inline">\(C \in
+\mathbb{C}.\)</span></p></li>
+<li><p>On applique maintenant la variation de la constante en cherchant
+une solution particulière sous la forme <span
+class="math inline">\(\varphi_0: t \in [0,+\infty[ \mapsto \alpha(t)
+e^{\lambda t}\)</span> avec <span class="math inline">\(\alpha\)</span>
+dérivable. On a alors <span class="math display">\[\begin{aligned}
+                \text{$\varphi_0$ solution
+de~$\eqref{eq:exoc_tend_Vers_0_scal}$}
+                &amp; \iff \forall t \in  [0,+\infty[, \varphi&#39;(t) =
+\lambda \varphi(t) + b(t) \\
+                &amp; \iff \forall t \in  [0,+\infty[,
+\alpha&#39;(t)e^{\lambda t} = b(t) \\
+                &amp; \iff   \forall t \in  [0,+\infty[, \alpha&#39;(t)
+= b(t)e^{-\lambda t}.
+            \end{aligned}\]</span> On considère alors <span
+class="math inline">\(\varphi_0 : t \in [0,+\infty[ \mapsto e^{\lambda
+t}\int_{0}^t b(u)e^{-\lambda u}du.\)</span></p></li>
+<li><p>On en déduit que <span
+class="math display">\[\mathcal{S}_{$\eqref{eq:exoc_tend_Vers_0_scal}$}
+            = \left\{
+            \varphi : t \in [0,+\infty[ \mapsto e^{\lambda t}\int_{0}^t
+b(u)e^{-\lambda u}du+ Ce^{\lambda t}/ C\in \mathbb{C}.
+            \right\}\]</span></p></li>
+</ol>
+<p>Alors, soit <span class="math inline">\(\varphi \in
+\mathcal{S}_{$\eqref{eq:exoc_tend_Vers_0_scal}$}\)</span> telle que
+<span class="math inline">\(\varphi : t \in [0,+\infty[ \mapsto
+e^{\lambda t}\int_{0}^t b(u)e^{-\lambda u}du+ Ce^{\lambda t}\)</span>
+avec <span class="math inline">\(C \in \mathbb{C}.\)</span></p>
+<ul>
+<li><p>D’abord, pour tout <span class="math inline">\(t \in
+[0,+\infty[,\)</span> <span class="math inline">\(\left|Ce^{\lambda
+t}\right| = Ce^{\mathop{\mathrm{Re}}(\lambda)t} \xrightarrow[t \to
++\infty]{} 0\)</span> car <span
+class="math inline">\(\mathop{\mathrm{Re}}(\lambda) &lt;
+0.\)</span></p></li>
+<li><p>Ensuite, pour <span class="math inline">\(t \in
+[0,+\infty[,\)</span> <span class="math display">\[\begin{aligned}
+                \left|e^{\lambda t}\int_{0}^t b(u)e^{-\lambda
+u}du\right|
+                &amp; \leq
+e^{\mathop{\mathrm{Re}}(\lambda)t}    \int_{0}^t
+\left|b(u)\right|e^{-\mathop{\mathrm{Re}}(\lambda) u}du.         
+                \end{aligned}\]</span></p>
+<p>Or, par hypothèse, <span class="math inline">\(\left|b(u)\right| =
+\underset{u\to +\infty}{o}(1)\)</span> donc <span
+class="math inline">\(\left|b(u)\right|e^{-\mathop{\mathrm{Re}}(\lambda)
+u} = \underset{u\to +\infty}{o}(e^{-\mathop{\mathrm{Re}}(\lambda)
+u})\)</span> avec <span class="math inline">\(\int_0^{+\infty}
+e^{-\mathop{\mathrm{Re}}(\lambda) u}du\)</span> qui est divergente (car
+<span class="math inline">\(\mathop{\mathrm{Re}}(\lambda) &lt;
+0\)</span>).</p>
+<p>On en déduit, par intégration des relations de comparaisons que <span
+class="math display">\[\int_{0}^t
+\left|b(u)\right|e^{-\mathop{\mathrm{Re}}(\lambda) u}du = \underset{t\to
++\infty}{o}\underbrace{\left(\int_{0}^te^{-\mathop{\mathrm{Re}}(\lambda)
+u}du\right)}_{=
+\frac{1-e^{-Re(\lambda)t}}{\mathop{\mathrm{Re}}(\lambda)}}\]</span> Donc
+<span
+class="math display">\[e^{\mathop{\mathrm{Re}}(\lambda)t}\int_{0}^t
+b(u)e^{-\mathop{\mathrm{Re}}(\lambda) u}du = \underset{t\to
++\infty}{o}\left(\frac{e^{\mathop{\mathrm{Re}}(\lambda)t}-1}{\mathop{\mathrm{Re}}(\lambda)}\right)
+= \underset{t\to +\infty}{o}\left(1\right).\]</span> puis <span
+class="math inline">\(e^{\lambda t}\int_{0}^t b(u)e^{-\lambda u}du
+\xrightarrow[t \to +\infty]{} 0.\)</span></p></li>
+</ul>
+<p>Finalement, on a bien <span class="math display">\[\varphi(t)
+\xrightarrow[t \to +\infty]{} 0.\]</span></p></li>
+<li><p><span class="math inline">\(A\)</span> est trigonalisable comme
+toute matrice de <span
+class="math inline">\(\mathscr{M}_{n}(\mathbb{C})\)</span> donc il
+existe <span class="math inline">\(P \in GL_n(\mathbb{C})\)</span> telle
+que <span class="math display">\[B = P^{-1}AP =\begin{pmatrix}
+    \lambda_1 &amp; b_{12} &amp; \ldots &amp; \ldots &amp; b_{1n} \\
+     &amp; \lambda_2 &amp; \ddots &amp; \ddots &amp; b_{2n} \\
+     &amp;  &amp; \ddots &amp; \ddots &amp; \vdots \\
+     &amp; (0) &amp;  &amp; \ddots &amp; b_{n-1n} \\
+     &amp; &amp;  &amp;  &amp; \lambda_n \\
+\end{pmatrix}\]</span> avec <span
+class="math inline">\(\lambda_1,\ldots,\lambda_n \in
+\mathop{\mathrm{Sp}}(A)\)</span> telles que <span
+class="math inline">\(\mathop{\mathrm{Re}}(\lambda_j) &lt; 0\)</span>
+pour <span class="math inline">\(1 \leq j \leq n.\)</span> De plus, soit
+<span class="math inline">\(\varphi\)</span> solution de <span
+class="math inline">\(\eqref{eq:exoc_tend_Vers_0_mat}\)</span>, <span
+class="math inline">\(y : t \in [0,+\infty[ \to P^{-1}\varphi(t) \in
+\mathbb{C}^n\)</span> est solution de <span class="math inline">\(y&#39;
+= By\)</span> (par la proposition <a
+href="#prop:reduire_A_pour_solutions" data-reference-type="ref"
+data-reference="prop:reduire_A_pour_solutions">[prop:reduire_A_pour_solutions]</a>)
+donc <span class="math display">\[\begin{aligned}
+&amp; \forall t \in \mathbb{R}, y&#39;(t) = \begin{pmatrix}
+    \lambda_1 &amp; b_{12} &amp; \ldots &amp; \ldots &amp; b_{1n} \\
+     &amp; \lambda_2 &amp; \ddots &amp; \ddots &amp; b_{2n} \\
+     &amp;  &amp; \ddots &amp; \ddots &amp; \vdots \\
+     &amp; (0) &amp;  &amp; \ddots &amp; b_{n-1n} \\
+     &amp; &amp;  &amp;  &amp; \lambda_n \\
+\end{pmatrix}y(t) \\
+&amp; \iff
+    \forall t \in \mathbb{R},
+\left\{\begin{array}{lllll}
+    y_1&#39;(t) &amp; = \lambda_1 y_1(t)&amp; +\ldots+&amp; b_{n-1n-1}
+y_{n-1}(t) +&amp;  b_{1n} y_n(t)\\
+    \vdots &amp;&amp;&amp;&amp; \\
+        y_{n-1}&#39;(t) &amp; = &amp; &amp;\lambda_{n-1}y_{n-1}(t)
++&amp;  b_{n-1n} y_n(t)\\
+    y_n&#39;(t) &amp; = &amp;&amp;  &amp;  \lambda_n y_n(t)\\
+\end{array} \right.
+\end{aligned}\]</span> Alors,</p>
+<ul>
+<li><p><span class="math inline">\(y_n&#39; = \lambda_n y_n\)</span>
+donc par la question précédente, <span class="math inline">\(y_n(t)
+\xrightarrow[t \to +\infty]{} 0.\)</span></p></li>
+<li><p>Ensuite, <span
+class="math inline">\(y_{n-1}&#39;  =  \lambda_{n-1}y_{n-1}+\underbrace{y_n(t)}_{\xrightarrow[t
+\to +\infty]{} 0}\)</span> donc par la question précédente, <span
+class="math inline">\(y_{n-1}(t) \xrightarrow[t \to +\infty]{}
+0.\)</span></p></li>
+<li><p><span class="math inline">\(\vdots\)</span></p></li>
+<li><p>On a aussi <span class="math inline">\(y_1  = \lambda_{1} y_1+
+\underbrace{b_{12} y_2(t)+\ldots  + b_{1n} y_n(t)}_{\xrightarrow[t \to
++\infty]{} 0}\)</span> donc par la question précédente, <span
+class="math inline">\(y_{1}(t) \xrightarrow[t \to +\infty]{}
+0.\)</span></p></li>
+</ul>
+<p>On en déduit alors <span class="math inline">\(\varphi(t) = Py(t)
+\xrightarrow[t \to +\infty]{} 0.\)</span></p></li>
+</ol>
+</details>
+</div>
+<div class="wexoc">
+<p>Résoudre l’équation différentielle <span
+class="math inline">\(x^{(3)}-2x&#39;&#39;-x&#39;+2x=e^{2t}\)</span> sur
+<span class="math inline">\(\mathbb{R}.\)</span></p>
+<details><summary>Corrigé</summary>
+<ol>
+<li><p><u>Équation homogène.</u></p>
+<p>Le polynôme caractéristique est <span
+class="math inline">\(P=X^3-2X^2-X+2=X^2(X-2)-(X-2)=(X-2)(X^2-1)=(X-2)(X-1)(X+1).\)</span>
+Ses racines réelles simples sont <span class="math inline">\(2,\)</span>
+<span class="math inline">\(1\)</span> et <span
+class="math inline">\(-1.\)</span> On obtient la base de solutions <span
+class="math inline">\((t \mapsto e^{2t},\, t \mapsto e^t,\, t \mapsto
+e^{-t}).\)</span></p></li>
+<li><p><u>Variation des constantes.</u></p>
+<p>On associe à l’équation le système <span
+class="math inline">\(X&#39;=AX+B(t)\)</span> avec <span
+class="math inline">\(A=\begin{pmatrix}0&amp;1&amp;0\\0&amp;0&amp;1\\2&amp;1&amp;-2\end{pmatrix}\)</span>
+et <span class="math inline">\(B: t \in \mathbb{R}\mapsto
+\begin{pmatrix}0\\0\\e^{2t}\end{pmatrix}.\)</span></p>
+<p>On cherche une solution <span class="math inline">\(X_0\)</span> sous
+la forme <span
+class="math display">\[X_0(t)=\alpha_1(t)\begin{pmatrix}e^{2t}\\2e^{2t}\\4e^{2t}\end{pmatrix}+\alpha_2(t)\begin{pmatrix}e^t\\e^t\\e^t\end{pmatrix}+\alpha_3(t)\begin{pmatrix}e^{-t}\\-e^{-t}\\e^{-t}\end{pmatrix}\]</span>
+pour <span class="math inline">\(t \in \mathbb{R}\)</span> avec <span
+class="math inline">\(\alpha_1,\alpha_2,\alpha_3\)</span> dérivables.
+Après les calculs habituels, on obtient pour tout <span
+class="math inline">\(t \in \mathbb{R}\)</span> le système : <span
+class="math display">\[\begin{cases}
+e^{2t}\alpha_1&#39;(t)+e^t\alpha_2&#39;(t)+e^{-t}\alpha_3&#39;(t)=0
+&amp;(L_1)\\
+2e^{2t}\alpha_1&#39;(t)+e^t\alpha_2&#39;(t)-e^{-t}\alpha_3&#39;(t)=0
+&amp;(L_2)\\
+4e^{2t}\alpha_1&#39;(t)+e^t\alpha_2&#39;(t)+e^{-t}\alpha_3&#39;(t)=e^{2t}
+&amp;(L_3).
+\end{cases}\]</span></p>
+<ul>
+<li><p>L’opération <span class="math inline">\(L_3-L_1\)</span> donne
+<span class="math inline">\(3e^{2t}\alpha_1&#39;(t)=e^{2t},\)</span>
+d’où <span
+class="math inline">\(\alpha_1&#39;(t)=\frac{1}{3}.\)</span></p></li>
+<li><p>En effectuant <span class="math inline">\(L_2-L_1,\)</span> il
+vient <span
+class="math inline">\(e^{2t}\alpha_1&#39;(t)-2e^{-t}\alpha_3&#39;(t)=0,\)</span>
+soit <span
+class="math inline">\(\alpha_3&#39;(t)=\frac{1}{6}e^{3t}.\)</span></p></li>
+<li><p>En reportant dans <span class="math inline">\((L_1),\)</span> on
+trouve <span
+class="math inline">\(e^t\alpha_2&#39;(t)=-e^{2t}\alpha_1&#39;(t)-e^{-t}\alpha_3&#39;(t)=-\frac{1}{3}e^{2t}-\frac{1}{6}e^{2t}=-\frac{1}{2}e^{2t},\)</span>
+d’où <span
+class="math inline">\(\alpha_2&#39;(t)=-\frac{1}{2}e^t.\)</span></p></li>
+</ul>
+<p>Par intégration immédiate, on choisit : <span
+class="math inline">\(\alpha_1(t)=\frac{t}{3},\)</span> <span
+class="math inline">\(\alpha_2(t)=-\frac{1}{2}e^t\)</span> et <span
+class="math inline">\(\alpha_3(t)=\frac{1}{18}e^{3t}.\)</span></p>
+<p>La première composante de <span class="math inline">\(X_0(t)\)</span>
+donne la solution particulière : <span
+class="math display">\[x_0(t)=\alpha_1(t)e^{2t}+\alpha_2(t)e^t+\alpha_3(t)e^{-t}=\frac{t}{3}e^{2t}-\frac{1}{2}e^{2t}+\frac{1}{18}e^{2t}=\frac{t}{3}e^{2t}-\frac{4}{9}e^{2t}.\]</span></p></li>
+<li><p><u>Conclusion.</u></p>
+<p>En absorbant <span class="math inline">\(-\frac{4}{9}e^{2t}\)</span>
+dans <span class="math inline">\(C_1e^{2t},\)</span> les solutions
+s’écrivent <span class="math display">\[{x: t \in \mathbb{R}\mapsto
+C_1e^{2t}+C_2e^t+C_3e^{-t}+\frac{t}{3}e^{2t},\quad
+C_1,C_2,C_3\in\mathbb{R}.}\]</span></p></li>
+</ol>
+</details>
+</div>
+<div class="wexoc">
+<p><strong>(Théorème des zéros entrelacés de Sturm)</strong> On
+considère l’équations différentielle scalaire homogène d’ordre 2 <span
+class="math display">\[\label{eq:equation_lin_ordre_2_scalaire_homo}
+        \tag{$H_2$}
+        a_2(t)x&#39;&#39;+a_1(t)x&#39;+a_0(t)x =0.\]</span> avec <span
+class="math inline">\(a_2,a_1,a_0\)</span> continues de <span
+class="math inline">\(I\)</span> dans <span
+class="math inline">\(\mathbb{K}\)</span> et telles que pour tout <span
+class="math inline">\(t \in I, a_2(t) \neq 0\)</span> (autrement
+dit,<span
+class="math inline">\(\eqref{eq:equation_lin_ordre_2_scalaire_homo}\)</span>est
+sous forme résolue).</p>
+<ol>
+<li><p>Soit <span class="math inline">\(\psi \in
+\mathcal{S}_{\text{\ref{eq:equation_lin_ordre_2_scalaire_homo}}}
+\setminus \left\{0\right\}.\)</span> On suppose qu’il existe <span
+class="math inline">\(t_0 \in I\)</span> tel que <span
+class="math inline">\(\psi(t_0) =0.\)</span></p>
+<ol>
+<li><p>Montrer que <span class="math inline">\(\psi&#39;(t_0) \neq
+0.\)</span></p></li>
+<li><p>Montrer qu’il existe <span class="math inline">\(\eta &gt;
+0\)</span> tel que pur tout <span class="math inline">\(t \in
+\left]t_0-\eta,t_0+\eta\right[ \cap I \setminus\left\{t_0\right\},
+\psi(t) \neq 0\)</span> (on dit que les zéros de <span
+class="math inline">\(\psi\)</span> sont isolés).</p></li>
+<li><p>Montrer que sur tout segment inclus dans <span
+class="math inline">\(I,\)</span> <span
+class="math inline">\(\psi\)</span> admet un nombre fini de
+zéros.</p></li>
+</ol></li>
+<li><p>On suppose <span class="math inline">\(\mathbb{K}=
+\mathbb{R}\)</span> et on considère une base <span
+class="math inline">\((\psi_1,\psi_2)\)</span> de <span
+class="math inline">\(\mathcal{S}_{\text{\ref{eq:equation_lin_ordre_2_scalaire_homo}}}.\)</span>
+On suppose que <span class="math inline">\(\psi_1(t_0) = 0\)</span> avec
+<span class="math inline">\(t_0 \in I\)</span> et que <span
+class="math inline">\(\psi_1\)</span> s’annule aussi sur <span
+class="math inline">\(I \cap \left]t_0,+\infty\right[.\)</span></p>
+<ol>
+<li><p>Montrer qu’il existe <span class="math inline">\(t_1 \in
+I,\)</span> avec <span class="math inline">\(t_1 &gt; t_0,\)</span> tel
+que <span class="math inline">\(\psi_1(t_1) = 0\)</span> et pour tout
+<span class="math inline">\(t \in \left]t_0,t_1\right[, \psi_1(t) \neq
+0.\)</span></p></li>
+<li><p>Montrer que <span class="math inline">\(\psi_2(t_0) \neq
+0\)</span> et <span class="math inline">\(\psi_2(t_1) \neq
+0.\)</span></p></li>
+<li><p>Montrer que <span class="math inline">\(\psi_2\)</span> s’annule
+une et une seule fois sur <span
+class="math inline">\(\left]t_0,t_1\right[.\)</span></p></li>
+</ol></li>
+</ol>
+<details><summary>Corrigé</summary>
+<ol>
+<li><ol>
+<li><p>Par l’absurde, si <span class="math inline">\(\psi&#39;(t_0) =
+0,\)</span> <span class="math inline">\(\psi\)</span> est l’unique
+solution au problème de Cauchy associé à <span
+class="math inline">\(\eqref{eq:equation_lin_ordre_2_scalaire_homo}\)</span>et
+<span class="math inline">\((0,0)\)</span> donc <span
+class="math inline">\(\psi = 0,\)</span> ce qui est absurde. (c’est le
+corollaire <a href="#cor:bijection_lin_SH_ordre_n"
+data-reference-type="ref"
+data-reference="cor:bijection_lin_SH_ordre_n">[cor:bijection_lin_SH_ordre_n]</a>).</p></li>
+<li><p><span class="math inline">\(\psi_1\)</span> est dérivable sur
+<span class="math inline">\(I\)</span> et <span
+class="math display">\[\frac{\psi_1(t)-\psi_1(t_0)}{t-t_0} =
+\frac{\psi(t)}{t-t_0} \xrightarrow[\substack{t \to t_0\\ {t \in I}}]{}
+\psi&#39;(t_0) \neq 0.\]</span> Donc il existe <span
+class="math inline">\(\eta &gt; 0\)</span> tel que pour tout <span
+class="math inline">\(t \in \left]t_0-\eta,t_0+\eta\right[ \cap I
+\setminus\left\{t_0\right\}, \frac{\psi(t)}{t-t_0} \neq 0 \iff \psi(t)
+\neq 0\)</span></p></li>
+<li><p>Soit <span class="math inline">\(\left[\alpha,\beta\right]
+\subset I.\)</span> Supposons par l’absurde qu’il existe une suite <span
+class="math inline">\(\left(t_n\right)_{n \geq 0}\)</span> de zéros de
+<span class="math inline">\(\psi_1\)</span> dans <span
+class="math inline">\(\left[\alpha,\beta\right]\)</span> qui est
+injective (ie les zéros sont distincts).</p>
+<p>Alors, comme <span
+class="math inline">\(\left[\alpha,\beta\right]\)</span> est compact, il
+existe une extraction <span class="math inline">\(\varphi:\mathbb{N}\to
+\mathbb{N}\)</span> et <span class="math inline">\(t^\star \in
+\left[\alpha,\beta\right] \subset I\)</span> tels que <span
+class="math inline">\(t_{\varphi(n)} \xrightarrow[n \to +\infty]{}
+t^\star.\)</span></p>
+<p>De plus, pour tout <span class="math inline">\(n \in
+\mathbb{N},\)</span> <span class="math inline">\(\psi_1(t_{\varphi(n)})
+= 0\)</span> et <span class="math inline">\(\psi_1\)</span> est continue
+donc en passant à la limite, <span
+class="math inline">\(\psi_1(t^\star)=0.\)</span></p>
+<p>Enfin, par la question précédente, <span
+class="math inline">\(t^\star\)</span> est isolé donc il existe <span
+class="math inline">\(\eta &gt; 0\)</span> tel que pour tout <span
+class="math inline">\(t \in \left]t^\star-\eta,t^\star+\eta\right[ \cap
+I \setminus\left\{t^\star\right\},\)</span> <span
+class="math inline">\(\psi(t) \neq 0.\)</span></p>
+<p>Ce qui est absurde car il existe <span class="math inline">\(N \in
+\mathbb{N}\)</span> tel que pour tout <span class="math inline">\(n \in
+\mathbb{N},\)</span> <span
+class="math display">\[\left|t_{\varphi(n)}-t^\star\right| &lt; \eta
+\Longrightarrow t_{\varphi(n)} \in
+\left]t^\star-\eta,t^\star+\eta\right[ \cap I \text{ avec
+}\psi_1(t_{\varphi(n)}) = 0.\]</span> et les <span
+class="math inline">\(t_{\varphi(n)}\)</span> <span> sont
+distincts</span> (donc non tous égaux à <span
+class="math inline">\(t^\star\)</span>).</p>
+<p>On en déduit donc qu’une telle suite n’existe pas et que <span
+class="math inline">\(\psi_1\)</span> admet un nombre fini de zéros dans
+<span class="math inline">\(\left[\alpha,\beta\right].\)</span></p></li>
+</ol></li>
+<li><ol>
+<li><p>Puisque <span class="math inline">\(\psi_1\)</span> s’annule sur
+<span class="math inline">\(I\cap ]t_0,+\infty[,\)</span> il existe
+<span class="math inline">\(T&gt;t_0\)</span> tel que <span
+class="math inline">\(\psi_1(T)=0.\)</span></p>
+<p>D’après la question 1.(c), <span
+class="math inline">\(\psi_1\)</span> admet un nombre fini de zéros sur
+le segment <span class="math inline">\([t_0,T].\)</span> L’ensemble
+<span class="math display">\[Z=\{t\in ]t_0,T]\mid \psi_1(t)=0\}\]</span>
+est donc fini et non vide.</p>
+<p>On peut ainsi poser <span class="math inline">\(t_1=\min Z\)</span>
+et par définition, <span class="math display">\[{
+\psi_1(t_1)=0
+\quad\text{et}\quad
+\forall t\in ]t_0,t_1[,\ \psi_1(t)\neq 0.
+}\]</span></p>
+<div class="wrem">
+<p>Pour une fonction quelconque (même dérivable), l’existence de deux
+zéros ne garantit pas qu’il en existe deux consécutifs. Par exemple, la
+fonction définie sur <span class="math inline">\(\mathbb{R}\)</span> par
+<span class="math display">\[\begin{array}{lllll}
+f &amp; : &amp; \mathbb{R} &amp; \to &amp; \mathbb{R} \\
+   &amp;   &amp; t &amp; \mapsto &amp;  
+    \begin{array}{ll}
+         t^3 \sin\left(\frac{1}{t}\right) &amp; \text{si } t \neq 0 \\
+         0 &amp; \text{si } t = 0
+    \end{array}
+\end{array}\]</span> est de classe <span
+class="math inline">\(\mathscr{C}^1\)</span> sur <span
+class="math inline">\(\mathbb{R}\)</span> et s’annule en <span
+class="math inline">\(0\)</span> ainsi qu’en tous les points de la forme
+<span class="math inline">\(\frac{1}{k\pi}\)</span> (<span
+class="math inline">\(k \in \mathbb{Z}^*\)</span>). Mais il n’existe
+aucun zéro consécutif à <span class="math inline">\(0\)</span> : entre
+<span class="math inline">\(0\)</span> et n’importe quel autre zéro
+<span class="math inline">\(\frac{1}{k\pi}\)</span> (<span
+class="math inline">\(k \ge 1\)</span>), on trouve toujours une infinité
+d’autres zéros (par exemple <span
+class="math inline">\(\frac{1}{(k+1)\pi}\)</span>). On remarque
+d’ailleurs que <span class="math inline">\(f(0) = f&#39;(0) =
+0,\)</span> ce qui est impossible pour une solution non nulle de<span
+class="math inline">\(\eqref{eq:equation_lin_ordre_2_scalaire_homo}\)</span>d’après
+la première question.</p>
+</div></li>
+<li><p>La matrice wronskienne associée à <span
+class="math inline">\((\psi_1,\psi_2)\)</span> s’écrit <span
+class="math display">\[W : t \in I \mapsto \begin{pmatrix}
+                \psi_1(t) &amp; \psi_2(t) \\
+                \psi_1&#39;(t) &amp; \psi_2&#39;(t)
+            \end{pmatrix}.\]</span> Comme <span
+class="math inline">\((\psi_1,\psi_2)\)</span> est une base de <span
+class="math inline">\(\mathcal{S}_{\text{\ref{eq:equation_lin_ordre_2_scalaire_homo}}},\)</span>
+<span class="math inline">\(W(t_0)\)</span> et <span
+class="math inline">\(W(t_1)\)</span> sont inversibles (proposition <a
+href="#prop:rang_SH_Cauchy_ordre_n" data-reference-type="ref"
+data-reference="prop:rang_SH_Cauchy_ordre_n">[prop:rang_SH_Cauchy_ordre_n]</a>).
+Or, <span class="math display">\[W(t_0) = \begin{pmatrix}
+                0 &amp; \psi_2(t_0) \\
+                \psi_1&#39;(t_0) &amp; \psi_2&#39;(t_0)
+            \end{pmatrix} \text{ et }W(t_1) = \begin{pmatrix}
+                0 &amp; \psi_2(t_1) \\
+                \psi_1&#39;(t_1) &amp; \psi_2&#39;(t_1)
+            \end{pmatrix}\]</span> donc on a forcément <span
+class="math inline">\(\psi_2(t_0) \neq 0\)</span> et <span
+class="math inline">\(\psi_2(t_1) \neq 0.\)</span></p></li>
+<li><p>Le wronskien de <span
+class="math inline">\((\psi_1,\psi_2)\)</span> s’écrit <span
+class="math display">\[\omega : t \in I \mapsto \det W(t) =
+\psi_1(t)\psi_2&#39;(t)-\psi_2(t)\psi_1&#39;(t)\]</span> et il ne
+s’annule pas sur <span class="math inline">\(I\)</span> car <span
+class="math inline">\((\psi_1,\psi_2)\)</span> est une base de <span
+class="math inline">\(\mathcal{S}_{\text{\ref{eq:equation_lin_ordre_2_scalaire_homo}}}\)</span>(proposition <a
+href="#prop:rang_SH_Cauchy_ordre_n" data-reference-type="ref"
+data-reference="prop:rang_SH_Cauchy_ordre_n">[prop:rang_SH_Cauchy_ordre_n]</a>).
+On a donc <span class="math inline">\(\omega\)</span> qui est de signe
+constant strict sur <span class="math inline">\(I\)</span> (<span
+class="math inline">\(&gt;0\)</span> ou <span
+class="math inline">\(&lt;0\)</span>).</p>
+<p>Par l’absurde, supposons que <span
+class="math inline">\(\psi_2\)</span> ne s’annule pas sur <span
+class="math inline">\(\left]t_0,t_1\right[.\)</span> On peut donc
+considérer la fonction <span class="math inline">\(f:t \in
+\left[t_0,t_1\right] \mapsto \frac{\psi_1(t)}{\psi_2(t)}.\)</span> (car
+<span class="math inline">\(\psi_2(t_0) \neq 0\)</span> et <span
+class="math inline">\(\psi_2(t_1) \neq 0\)</span>).</p>
+<p>On a alors <span class="math inline">\(f\)</span> dérivable avec
+<span class="math display">\[\forall t \in \left[t_0,t_1\right],
+f&#39;(t)
+=  \frac{\psi_1&#39;(t)\psi_2(t)-\psi_1(t)\psi_2&#39;(t)}{\psi_2(t)^2} =
+-\frac{\omega(t)}{\psi_2^2(t)}.\]</span></p>
+<p>On a donc <span class="math inline">\(f\)</span> qui est strictement
+monotone sur <span class="math inline">\(\left[t_0,t_1\right],\)</span>
+ce qui est absurde car <span class="math inline">\(f(t_0) = f(t_1) =
+0.\)</span></p>
+<p>Donc <span class="math inline">\(\psi_2\)</span> s’annule sur <span
+class="math inline">\(\left]t_0,t_1\right[.\)</span></p>
+<p>Maintenant, si on considère <span class="math inline">\(g:t \in
+\left]t_0,t_1\right[ \mapsto \frac{\psi_2(t)}{\psi_1(t)}.\)</span></p>
+<p>On a alors <span class="math inline">\(g\)</span> dérivable avec
+<span class="math display">\[\forall t \in \left]t_0,t_1\right[,
+g&#39;(t)
+=  \frac{\psi_2&#39;(t)\psi_1(t)-\psi_2(t)\psi_1&#39;(t)}{\psi_1(t)^2} =
+\frac{\omega(t)}{\psi_1^2(t)}.\]</span></p>
+<p>De même, <span class="math inline">\(g&#39;\)</span> est de signe
+strict constant sur <span
+class="math inline">\(\left]t_0,t_1\right[,\)</span> donc <span
+class="math inline">\(g\)</span> est strictement monotone (et en
+particulier injective) sur <span
+class="math inline">\(\left]t_0,t_1\right[.\)</span> Elle s’annule donc
+au plus une fois sur <span
+class="math inline">\(\left]t_0,t_1\right[.\)</span> Comme pour tout
+<span class="math inline">\(t \in \left]t_0,t_1\right[,\)</span> <span
+class="math inline">\(\psi_2(t) = 0 \iff g(t) = 0,\)</span> la fonction
+<span class="math inline">\(\psi_2\)</span> s’annule exactement une fois
+sur <span class="math inline">\(\left]t_0,t_1\right[.\)</span></p></li>
+</ol>
+<div class="wex">
+<div class="webtextfigure">
+<div class="webtext">
+<p>On retrouve ce phénomène d’entrelacement des zéros sur l’équation
+différentielle <span class="math inline">\(x&#39;&#39; + x = 0\)</span>
+sur <span class="math inline">\(\mathbb{R},\)</span> dont <span
+class="math inline">\((\psi_1, \psi_2) = (\sin, \cos)\)</span> forme une
+base de solutions. Entre deux zéros consécutifs de <span
+class="math inline">\(\sin,\)</span> par exemple <span
+class="math inline">\(t_0 = 0\)</span> et <span
+class="math inline">\(t_1 = \pi,\)</span> la fonction <span
+class="math inline">\(\cos\)</span> s’annule une et une seule fois (en
+<span class="math inline">\(\frac{\pi}{2}\)</span>), et
+réciproquement.</p>
+</div>
+<div class="webimg">
+<p><img src="zeros_entrelaces.png" alt="image" /></p>
+</div>
+</div>
+</div></li>
+</ol>
+</details>
+</div>
+<div class="wexoc">
+<p><span id="exoc:serie_entieres" label="exoc:serie_entieres"></span> En
+utilisant les séries entières, déterminer les solutions sur <span
+class="math inline">\(\mathbb{R}\)</span> de <span
+class="math display">\[\label{eq:exoc_serie_entiere}
+    \tag{1}
+        t^2x&#39;&#39;-(4t+t^3)x&#39;+6x = 0.\]</span></p>
+<details><summary>Corrigé</summary>
+<p>Considérons une série entière <span class="math inline">\(\sum_{n
+\geq 0} a_n x^n\)</span> avec <span
+class="math inline">\(\left(a_n\right)_{n \geq 0}\)</span> une suite de
+réels. On suppose qu’elle est de rayon <span class="math inline">\(R
+&gt; 0\)</span> et on introduit <span class="math inline">\(f: t\in
+\left]-R,R\right[ \mapsto \sum_{n =0}^{+\infty} a_nt^n.\)</span></p>
+<p>Alors, <span class="math inline">\(f\)</span> est de classe <span
+class="math inline">\(\mathscr{C}^\infty\)</span> (voir le cours sur les
+séries entières) avec <span class="math display">\[\begin{aligned}
+            \forall t \in \left]-R,R\right[,
+            f&#39;(t) &amp; = \sum_{n=1}^{+\infty} n a_n t^{n-1} \\
+            \text{ donc } tf&#39;(t) &amp; = \sum_{n=1}^{+\infty} n a_n
+t^{n} \\
+            \text{ et }t^3f&#39;(t) &amp; = \sum_{n=1}^{+\infty} n a_n
+t^{n+2} =  \sum_{n=3}^{+\infty}(n-2) a_{n-2} t^{n}. \\
+            \text{puis} &amp; \\
+            \forall t \in \left]-R,R\right[,
+            f&#39;&#39;(t) &amp; = \sum_{n=2}^{+\infty} n(n-1) a_n
+t^{n-2} \\
+            \text{ donc } t^2f&#39;&#39;(t) &amp; = \sum_{n=2}^{+\infty}
+n(n-1) a_n t^{n} \\
+        \end{aligned}\]</span></p>
+<div class="wrem">
+<p>Il est bon de mettre chaque terme de l’équation différentielle sous
+la forme <span class="math inline">\(\sum_{n=0}^{+\infty} b_n
+t^n\)</span> (et non <span class="math inline">\(t^{n\pm k}\)</span>)
+avant de faire la suite.</p>
+</div>
+<p>On a donc <span class="math display">\[\begin{aligned}
+            &amp; \text{$f$ solution
+de~$\eqref{eq:exoc_serie_entiere}$sur $\left]-R,R\right[$} \\
+             &amp; \iff \forall t \in \left]-R,R\right[,
+t^2f&#39;&#39;(t)-(4t+t^3)f&#39;(t)+6f(t) = 0 \\
+             &amp; \iff \forall t \in \left]-R,R\right[,
+\sum_{n=2}^{+\infty} n(n-1) a_n t^{n}-4\sum_{n=1}^{+\infty} n a_n
+t^{n}-\sum_{n=3}^{+\infty}(n-2) a_{n-2} t^{n}+6\sum_{n =0}^{+\infty}
+a_nt^n = 0 \\
+             &amp; \iff \forall t \in \left]-R,R\right[, \left.
+             \begin{array}{l}
+                \sum_{n=2}^{+\infty} n(n-1) a_n t^{n} \\
+                -  4\sum_{n=1}^{+\infty} n a_n t^{n} \\
+                -  \sum_{n=3}^{+\infty}(n-2) a_{n-2} t^{n} \\
+                +  6\sum_{n =0}^{+\infty} a_nt^n
+             \end{array}
+             \right\} = 0 \\
+             &amp; \iff \forall t \in \left]-R,R\right[, \left.
+             \begin{array}{l}
+                2a_2t^2+\sum_{n=3}^{+\infty} n(n-1) a_n t^{n} \\
+                -4a_1t-8a_2t^2-  4\sum_{n=3}^{+\infty} n a_n t^{n} \\
+                -  \sum_{n=3}^{+\infty}(n-2) a_{n-2} t^{n} \\
+                6a_0+ 6a_1t+6a_2t^2 +  6\sum_{n =0}^{+\infty} a_nt^n
+             \end{array}
+             \right\} = 0 \\
+              &amp; \iff \forall t \in \left]-R,R\right[, \left.
+             \begin{array}{l}
+             6a_0  = 0 \\
+             2a_1t = 0 \\
+                \sum_{n=3}^{+\infty}\left(n(n-1) a_n-4na_n -(n-2)
+a_{n-2}+6a_n \right)t^{n}
+             \end{array}
+             \right\} = 0 \\
+        \end{aligned}\]</span></p>
+<p><span class="math inline">\(t \mapsto 6a_0  = 0 +
+             2a_1t = 0 +
+                \sum_{n=3}^{+\infty}\left(n(n-1) a_n-4na_n +(n-2)
+a_{n-2}+6a_n \right)t^{n}\)</span> constitue une série entière de somme
+nulle, ce qui ne se produit que si chacun de ses coefficients sont nuls
+(voir le cours sur les séries entières). On en déduit donc <span
+class="math display">\[\begin{aligned}
+        &amp; \left\{\begin{array}{l}
+             6a_0  = 0 \\
+             2a_1 = 0 \\
+                \forall n \geq 3, n(n-1) a_n-4na_n -(n-2) a_{n-2}+6a_n =
+0
+        \end{array}\right.\\
+         \iff &amp;
+        \left\{\begin{array}{l}
+             a_0  =a_1= 0 \\
+             \forall n \geq 3, (n^2-n-4n+6)a_n = (n-2) a_{n-2}
+        \end{array}\right. \\
+         \iff &amp;
+        \left\{\begin{array}{l}
+             a_0  =a_1= 0 \\
+             \forall n \geq 3, \underbrace{(n^2-5n+6)}_{=(n-2)(n-3)}a_n
+= (n-2) a_{n-2}
+        \end{array}\right. \\
+         \iff &amp;
+        \left\{\begin{array}{l}
+             a_0  =a_1= 0 \\
+             \forall n \geq 3, (n-3)a_n = a_{n-2}
+        \end{array}\right. \\
+         \iff &amp;
+        \left\{\begin{array}{l}
+             a_0  =a_1= 0 \\
+             \forall n \geq 4, a_{n} = \frac{1}{n-3}a_{n-2}
+        \end{array}\right. \\
+        \end{aligned}\]</span> On en déduit pour <span
+class="math inline">\(n \geq 2,\)</span> <span
+class="math display">\[\begin{aligned}
+            a_{2n+1}
+            &amp; = \frac{1}{2(n-1)}a_{2(n-1)+1} \\
+            &amp; =  \frac{1}{2(n-1)}\frac{1}{2(n-2)} a_{2(n-2)+1} \\
+            &amp; \vdots \\
+            &amp; =  \frac{1}{2(n-1)}\frac{1}{2(n-2)}\ldots \frac{1}{2}
+a_3 \\
+            &amp; = \frac{1}{\underbrace{\left(2(n-1)\right)\times
+\left(2\right)}_{\substack{\text{termes pairs }\\ \text{de $2$ à
+$2(n-1)$}}}}a_3 \\
+            &amp; = \frac{1}{2^{n-1}(n-1)!}a_3
+        \end{aligned}\]</span> et pour <span class="math inline">\(n
+\geq 2,\)</span> <span class="math display">\[\begin{aligned}
+            a_{2n}
+            &amp; = \frac{1}{2(n-1)-1}a_{2(n-1)} \\
+            &amp; =  \frac{1}{2(n-1)-1}\frac{1}{2(n-2)-1} a_{2(n-2)} \\
+            &amp; \vdots \\
+            &amp; =  \frac{1}{2(n-1)-1}\frac{1}{2(n-2)-1}\ldots
+\frac{1}{3}\frac{1}{1} a_2 \\
+            &amp; = \frac{1}{\underbrace{\left(2(n-1)-1\right)\times
+\left(1\right)}_{\substack{\text{termes impairs }\\ \text{de $1$ à
+$2(n-1)-1$}}}}a_2 \\
+            &amp; = \frac{1}{\underbrace{\left(2(n-1)-1\right)\times
+\left(1\right)}_{\substack{\text{termes impairs }\\ \text{de $1$ à
+$2(n-1)-1$}}}}
+            \frac{\overbrace{2(n-1)\times
+\left(2\right)}^{\substack{\text{termes pairs }\\ \text{de $1$ à
+$2(n-1)$}}}}{\underbrace{2(n-1)\times
+\left(2\right)}_{\substack{\text{termes pairs }\\ \text{de $1$ à
+$2(n-1)$}}}} a_2 \\
+            &amp; = \frac{2^{n}(n-1)!}{\left(2(n-1)\right)!}a_2.
+        \end{aligned}\]</span></p>
+<p>On fait alors deux choix :</p>
+<ul>
+<li><p><span class="math inline">\(a_2 = 1\)</span> et <span
+class="math inline">\(a_3 = 0\)</span> tels que <span
+class="math inline">\(\psi_1: t \mapsto \sum_{n=1}^{+\infty}
+\frac{2^{n}(n-1)!}{\left(2(n-1)\right)!}t^{2n}\)</span> est solution
+(car <span class="math inline">\(1 = a_2 =
+\frac{2^{1}(1-1)!}{\left(2(1-1)\right)!}\)</span>).</p>
+<p>Il reste à déterminer <span class="math inline">\(R.\)</span> On a
+pour <span class="math inline">\(t \in \mathbb{R},\)</span> <span
+class="math display">\[\left|\frac{\frac{2^{n+1}n!}{\left(2n\right)!}t^{2(n+1)}}{\frac{2^{n}(n-1)!}{\left(2(n-1)\right)!}t^{2n}}\right|
+= \frac{1}{2n-1}t^2 \xrightarrow[n \to +\infty]{} 0\]</span> donc <span
+class="math inline">\(R = +\infty\)</span> par la règle de d’Alembert et
+<span class="math inline">\(\psi_1\)</span> est solution sur <span
+class="math inline">\(\mathbb{R}.\)</span></p></li>
+<li><p><span class="math inline">\(a_2 = 0\)</span> et <span
+class="math inline">\(a_3 = 1\)</span> tels que <span
+class="math display">\[\psi_2: t \mapsto
+\underbrace{a_3}_{=1}t^3+\sum_{n=2}^{+\infty}  \frac{1}{2^{n-1}(n-1)!}t^{2n+1}
+= \sum_{n=1}^{+\infty}  \frac{1}{2^{n-1}(n-1)!}t^{2n+1} =
+t^3\sum_{n=1}^{+\infty}  \frac{1}{2^{n-1}(n-1)!}t^{2(n-1)} =
+t^3\sum_{n=0}^{+\infty}  \frac{1}{2^nn!}t^{2n} =
+t^3e^{\frac{t^2}{2}}\]</span></p>
+<p>est solution.</p>
+<p><span class="math inline">\(R = +\infty\)</span> et <span
+class="math inline">\(\psi_2\)</span> est solution sur <span
+class="math inline">\(\mathbb{R}.\)</span></p></li>
+</ul>
+<p>La conclusion n’est pas si simple car <span
+class="math inline">\(\eqref{eq:exoc_serie_entiere}\)</span>n’est pas
+sous forme résolue. En revanche, on a bien <span
+class="math display">\[\varphi \text{ solution
+de~$\eqref{eq:exoc_serie_entiere}$sur $\mathbb{R}$}
+     \iff
+     \left\{\begin{array}{l}
+        \varphi \text{ solution de~$\eqref{eq:exoc_serie_entiere}$sur
+$\mathbb{R}^{+\star}$} \\
+        \varphi \text{ solution de~$\eqref{eq:exoc_serie_entiere}$sur
+$\mathbb{R}^{-\star}$} \\
+        \varphi \text{ deux fois dérivable en $0.$}
+     \end{array}\right.\]</span></p>
+<ul>
+<li><p><span
+class="math inline">\(\eqref{eq:exoc_serie_entiere}\)</span>est sous
+forme résolue sur <span
+class="math inline">\(\mathbb{R}^{+\star}\)</span> et <span
+class="math inline">\(\psi_1,\psi_2\)</span> sont solutions sur <span
+class="math inline">\(\mathbb{R}^{+\star}\)</span> et linéairement
+indépendantes donc c’est une base des solutions sur <span
+class="math inline">\(\mathbb{R}^{+\star}\)</span> et il existe <span
+class="math inline">\(\alpha_1,\alpha_2 \in \mathbb{R}\)</span> tels que
+<span class="math display">\[\forall t &gt; 0, \varphi(t) = \alpha_1
+\psi_1(t) +\alpha_2\psi_2(t).\]</span></p></li>
+<li><p>De même, il existe <span class="math inline">\(\beta_1,\beta_2
+\in \mathbb{R}\)</span> tels que <span class="math display">\[\forall t
+&lt; 0, \varphi(t) = \beta_1 \psi_1(t)
++\beta_2\psi_2(t).\]</span></p></li>
+<li><p>Il ne reste plus qu’à contrôler la double-dérivabilité en <span
+class="math inline">\(0.\)</span></p>
+<p>Les fonctions <span class="math inline">\(\psi_1\)</span> et <span
+class="math inline">\(\psi_2\)</span> étant développables en série
+entière sur <span class="math inline">\(\mathbb{R},\)</span> elles sont
+de classe <span class="math inline">\(\mathscr{C}^\infty\)</span> sur
+<span class="math inline">\(\mathbb{R}\)</span> et leurs développements
+limités en <span class="math inline">\(0\)</span> à l’ordre <span
+class="math inline">\(2\)</span> s’écrivent <span
+class="math inline">\(\psi_1(t) = 2t^2 + \underset{t\to
+0}{o}(t^2)\)</span> et <span class="math inline">\(\psi_2(t) = t^3 +
+\underset{t\to 0}{o}(t^3) = \underset{t\to 0}{o}(t^2).\)</span></p>
+<p>et pour leurs dérivées <span class="math inline">\(\psi_1&#39;(t) =
+4t + \underset{t\to 0}{o}(t)\)</span> et <span
+class="math inline">\(\psi&#39;_2(t)  = \underset{t\to
+0}{o}(t).\)</span></p>
+<p>On en déduit les développements limités à droite et à gauche de <span
+class="math inline">\(\varphi\)</span> et <span
+class="math inline">\(\varphi&#39;\)</span> en <span
+class="math inline">\(0\)</span> à l’ordre <span
+class="math inline">\(2\)</span> tels que <span
+class="math inline">\(\varphi(t) = 2\alpha_1 t^2 + \underset{t\to
+0^+}{o}(t^2)\)</span> et <span class="math inline">\(\varphi(t) =
+2\beta_1 t^2 + \underset{t\to 0^-}{o}(t^2).\)</span> et <span
+class="math inline">\(\varphi&#39;(t) = 4\alpha_1 t + \underset{t\to
+0^+}{o}(t)\)</span> et <span class="math inline">\(\varphi&#39;(t) =
+4\beta_1 t + \underset{t\to 0^-}{o}(t).\)</span></p>
+<ol>
+<li><p><u>Continuité en <span class="math inline">\(0.\)</span></u>
+<span class="math inline">\(\lim_{t \to 0^+} \varphi(t) = \lim_{t \to
+0^-} \varphi(t) = 0,\)</span> donc <span
+class="math inline">\(\varphi(0) = 0\)</span> (ce qui n’ajoute aucune
+condition).</p></li>
+<li><p><u>Dérivabilité en <span class="math inline">\(0.\)</span></u>
+<span
+class="math inline">\(\frac{\varphi(t)-\varphi(0)}{t}=\frac{\varphi(t)}{t}
+=  2\alpha_1 t + \underset{t\to 0^+}{o}(t)\)</span> et <span
+class="math inline">\(\frac{\varphi(t)-\varphi(0)}{t}=\frac{\varphi(t)}{t}
+= 2\beta_1 t + \underset{t\to 0^-}{o}(t)\)</span> donc <span
+class="math inline">\(\varphi\)</span> est dérivable en <span
+class="math inline">\(0\)</span> avec <span
+class="math inline">\(\varphi&#39;(0) = 0\)</span>.</p></li>
+<li><p><u>Double-dérivabilité en <span
+class="math inline">\(0.\)</span></u> <span
+class="math inline">\(\frac{\varphi&#39;(t)-\varphi&#39;(0)}{t}=\frac{\varphi&#39;(t)}{t}
+=  4\alpha_1 + \underset{t\to 0^+}{o}(1)\)</span> et <span
+class="math inline">\(\frac{\varphi&#39;(t)-\varphi&#39;(0)}{t}=\frac{\varphi&#39;(t)}{t}
+= 4\beta_1 + \underset{t\to 0^-}{o}(1)\)</span> donc <span
+class="math inline">\(\varphi\)</span> est deux fois dérivable à gauche
+en <span class="math inline">\(0\)</span> avec <span
+class="math inline">\(\varphi_g&#39;&#39;(0) = 4\beta_1\)</span> et à
+droite avec <span class="math inline">\(\varphi_d&#39;&#39;(0) =
+4\alpha_1\)</span>. Finalement, <span
+class="math inline">\(\varphi\)</span> n’est deux fois dérivable en
+<span class="math inline">\(0\)</span> que si <span
+class="math inline">\(\alpha_1 = \beta_1.\)</span></p></li>
+</ol>
+<p>Ainsi, <span class="math inline">\(\varphi\)</span> est solution
+de <span class="math inline">\(\eqref{eq:exoc_serie_entiere}\)</span>sur
+<span class="math inline">\(\mathbb{R}\)</span> si et seulement si <span
+class="math inline">\(\varphi(0) = 0\)</span> et <span
+class="math inline">\(\alpha_1 = \beta_1.\)</span></p></li>
+</ul>
+<p>Les solutions de <span
+class="math inline">\(\eqref{eq:exoc_serie_entiere}\)</span>s’écrivent
+donc <span class="math display">\[\begin{array}{lllll}
+\varphi &amp; : &amp; \mathbb{R} &amp; \to &amp; \mathbb{R} \\
+   &amp;   &amp; t &amp; \mapsto &amp; \left\{
+     \begin{array}{ll}
+        \alpha \psi_1(t) + \beta\psi_2(t) &amp; \mbox{ si $t \geq 0$} \\
+        \alpha \psi_1(t) + \gamma\psi_2(t) &amp; \mbox{ si $t &lt; 0$}
+\\
+     \end{array}
+     \right.
+\end{array}
+\text{ avec }\alpha,\beta,\gamma \in \mathbb{R}.\]</span></p>
+<div class="wrem">
+<p>L’ensemble des solutions sur <span
+class="math inline">\(\mathbb{R}\)</span> est donc un espace vectoriel
+de dimension <span class="math inline">\(3,\)</span> de base <span
+class="math inline">\(\left(\psi_1, \psi_2^+, \psi_2^-\right)\)</span>
+avec <span class="math inline">\(\psi_2^+(t) = \begin{cases} \psi_2(t)
+&amp; \text{si } t \ge 0 \\ 0 &amp; \text{si } t &lt; 0
+\end{cases}\)</span> et <span class="math inline">\(\psi_2^-(t) =
+\begin{cases} 0 &amp; \text{si } t &gt; 0 \\ \psi_2(t) &amp; \text{si }
+t \le 0 \end{cases}.\)</span></p>
+</div>
+</details>
+</div>
+<div class="wexoc">
+<p>On considère <span class="math display">\[\label{eq:exoc_chgt_var_ln}
+    \tag{H}
+    4t^2x&#39;&#39;-12tx&#39;+15x = 0.\]</span></p>
+<ol>
+<li><p>A l’aide du changement de variable <span class="math inline">\(u
+= \ln(t),\)</span> résoudre <span
+class="math inline">\(\eqref{eq:exoc_chgt_var_ln}\)</span>sur <span
+class="math inline">\(\mathbb{R}^{+\star}.\)</span></p></li>
+<li><p>Déterminer les solutions de <span
+class="math inline">\(\eqref{eq:exoc_chgt_var_ln}\)</span>sur <span
+class="math inline">\(\mathbb{R}^{-\star}.\)</span></p></li>
+<li><p>En déduire les solutions de <span
+class="math inline">\(\eqref{eq:exoc_chgt_var_ln}\)</span>sur <span
+class="math inline">\(\mathbb{R}.\)</span></p></li>
+</ol>
+<details><summary>Corrigé</summary>
+<ol>
+<li><p>Soit <span class="math inline">\(\varphi : \mathbb{R}^{+\star}\to
+\mathbb{R}\)</span> deux fois dérivables. On pose la fonction <span
+class="math inline">\(y\)</span> telle que pour tout <span
+class="math inline">\(t \in \mathbb{R}^{+\star},\)</span> <span
+class="math inline">\(\varphi(t) = y(\ln t)\)</span> ie <span
+class="math inline">\(y : u \in \mathbb{R}\mapsto \varphi(e^u).\)</span>
+Alors, <span class="math inline">\(y\)</span> est deux fois dérivable
+par composition et de plus, <span class="math display">\[\begin{aligned}
+                \forall t \in \mathbb{R},
+                \varphi&#39;(t) &amp;= \frac{1}{t}y&#39;(\ln t) \\
+                \varphi&#39;&#39;(t) &amp;= -\frac{1}{t^2}y&#39;(\ln
+t)+\frac{1}{t^2}y&#39;&#39;(\ln t)
+            \end{aligned}\]</span></p>
+<p>On a donc <span class="math display">\[\begin{aligned}
+                \text{$\varphi$ solution
+de~$\eqref{eq:exoc_chgt_var_ln}$}
+                &amp; \iff \forall t \in \mathbb{R}^{+\star},
+4t^2\varphi&#39;&#39;(t)-12t\varphi&#39;(t)+15\varphi(t) = 0  \\
+                &amp; \iff \forall t \in \mathbb{R}^{+\star},
+-4y&#39;(\ln t)+4y&#39;&#39;(\ln t)-12y&#39;(\ln t)+15y(\ln t)= 0 \\
+                &amp; \iff \forall u \in \mathbb{R},
+4y&#39;&#39;(u)-16y&#39;(u)+15y(u) = 0 \text{ car $\ln :
+\mathbb{R}^{+\star}\to \mathbb{R}$ est une bijection.} \\
+                &amp; \iff \text{$y$ est solution de $(H&#39;):
+4y&#39;&#39;-16y&#39;+15y = 0 $ sur $\mathbb{R}.$}
+            \end{aligned}\]</span></p>
+<p>Or, <span class="math inline">\((H&#39;)\)</span> est à coefficients
+constants, on s’intéresse donc à son polynôme caractéristique <span
+class="math inline">\(P = 4X^2-16X+15.\)</span> Son discriminant est
+<span class="math inline">\(\Delta = 16^2-4\times 4 \times 15 =
+16(16-15) = 16\)</span> et il admet donc les deux racines <span
+class="math inline">\(\frac{16-4}{8} = \frac{3}{2}\)</span> et <span
+class="math inline">\(\frac{16+4}{8} = \frac{5}{2}\)</span> tel que
+<span class="math inline">\(P =
+4\left(X-\frac{3}{2}\right)\left(X-\frac{5}{2}\right).\)</span></p>
+<p>On sait donc que l’ensemble des solutions de <span
+class="math inline">\((H&#39;): 4y&#39;&#39;-16y&#39;+15y = 0\)</span>
+sur <span class="math inline">\(\mathbb{R}\)</span> est <span
+class="math inline">\(\mathop{\mathrm{Vect}}(u \in \mathbb{R}\mapsto
+e^{\tfrac{3}{2}u},u \in \mathbb{R}\mapsto
+e^{\tfrac{5}{2}u}).\)</span></p>
+<p>On en déduit que l’ensemble des solutions de <span
+class="math inline">\(\eqref{eq:exoc_chgt_var_ln}\)</span>sur <span
+class="math inline">\(\mathbb{R}^{+\star}\)</span> est <span
+class="math inline">\(\mathop{\mathrm{Vect}}(t \in
+\mathbb{R}^{+\star}\mapsto e^{\tfrac{3}{2}\ln(t)} = t^{\tfrac{3}{2}},t
+\in \mathbb{R}^{+\star}\mapsto e^{\tfrac{5}{2}\ln(t)} =
+t^{\tfrac{5}{2}}).\)</span></p></li>
+<li><p>On peut procéder au changement de variable <span
+class="math inline">\(u = \ln(-t)\)</span> pour <span
+class="math inline">\(t \in \mathbb{R}^{-\star}\)</span> et on obtient
+de même que précédemment l’ensemble des solutions de <span
+class="math inline">\(\eqref{eq:exoc_chgt_var_ln}\)</span>sur <span
+class="math inline">\(\mathbb{R}^{-\star}\)</span> qui s’écrit <span
+class="math inline">\(\mathop{\mathrm{Vect}}(t \in
+\mathbb{R}^{-\star}\mapsto \left(-t\right)^{\tfrac{3}{2}},t \in
+\mathbb{R}^{+\star}\mapsto
+\left(-t\right)^{\tfrac{5}{2}}).\)</span></p></li>
+<li><p><span
+class="math inline">\(\eqref{eq:exoc_chgt_var_ln}\)</span>n’est pas sous
+forme résolue sur <span class="math inline">\(\mathbb{R}\)</span> mais
+<span class="math display">\[\varphi \text{ solution
+de~$\eqref{eq:exoc_chgt_var_ln}$sur $\mathbb{R}$}
+     \iff
+     \left\{\begin{array}{l}
+        \varphi \text{ solution de~$\eqref{eq:exoc_chgt_var_ln}$sur
+$\mathbb{R}^{+\star}$} \\
+        \varphi \text{ solution de~$\eqref{eq:exoc_chgt_var_ln}$sur
+$\mathbb{R}^{-\star}$} \\
+        \varphi \text{ deux fois dérivable en $0.$}
+     \end{array}\right.\]</span></p>
+<ul>
+<li><p><span
+class="math inline">\(\eqref{eq:exoc_chgt_var_ln}\)</span>est sous forme
+résolue sur <span class="math inline">\(\mathbb{R}^{+\star}\)</span>
+donc il existe <span class="math inline">\(\alpha_1,\alpha_2 \in
+\mathbb{R}\)</span> tels que <span class="math display">\[\forall t &gt;
+0, \varphi(t) = \alpha_1 t^{\tfrac{3}{2}}
++\alpha_2t^{\tfrac{5}{2}}.\]</span></p></li>
+<li><p>De même, il existe <span class="math inline">\(\beta_1,\beta_2
+\in \mathbb{R}\)</span> tels que <span class="math display">\[\forall t
+&lt; 0, \varphi(t) = \beta_1 (-t)^{\tfrac{3}{2}}
++\beta_2(-t)^{\tfrac{5}{2}}.\]</span></p></li>
+<li><p>On prolonge <span class="math inline">\(\varphi\)</span> par
+continuité en posant <span class="math inline">\(\varphi(0) = 0 =
+\lim_{t \to 0^+} \varphi(t) = 0\)</span> et <span
+class="math inline">\(\lim_{t \to 0^-} \varphi(t).\)</span></p></li>
+<li><p>Il reste à vérifier que <span
+class="math inline">\(\varphi\)</span> est deux fois dérivable en <span
+class="math inline">\(0.\)</span></p>
+<ul>
+<li><p><u>Dérivabilité en <span class="math inline">\(0\)</span> :</u>
+On étudie la limite du taux d’accroissement en <span
+class="math inline">\(0\)</span> à droite et à gauche : <span
+class="math display">\[\begin{aligned}
+        \frac{\varphi(t) - \varphi(0)}{t - 0} &amp;= \alpha_1
+t^{\tfrac{1}{2}} + \alpha_2 t^{\tfrac{3}{2}} \xrightarrow[t \to 0^+]{}
+0, &amp;
+        \frac{\varphi(t) - \varphi(0)}{t - 0} &amp;= -\beta_1
+(-t)^{\tfrac{1}{2}} - \beta_2 (-t)^{\tfrac{3}{2}} \xrightarrow[t \to
+0^-]{} 0.
+    \end{aligned}\]</span> Les limites à droite et à gauche sont finies
+et égales : <span class="math inline">\(\varphi\)</span> est donc
+dérivable en <span class="math inline">\(0\)</span> avec <span
+class="math inline">\(\varphi&#39;(0) = 0.\)</span></p></li>
+<li><p><u>Dérivabilité seconde en <span class="math inline">\(0\)</span>
+:</u> Pour <span class="math inline">\(t \neq 0,\)</span> on dérive
+l’expression de <span class="math inline">\(\varphi\)</span> : <span
+class="math display">\[\begin{aligned}
+        \forall t &gt; 0,\; \varphi&#39;(t) &amp;= \tfrac{3}{2}\alpha_1
+t^{\tfrac{1}{2}} + \tfrac{5}{2}\alpha_2 t^{\tfrac{3}{2}}, &amp;
+        \forall t &lt; 0,\; \varphi&#39;(t) &amp;= -\tfrac{3}{2}\beta_1
+(-t)^{\tfrac{1}{2}} - \tfrac{5}{2}\beta_2 (-t)^{\tfrac{3}{2}}.
+    \end{aligned}\]</span> On forme alors le taux d’accroissement de
+<span class="math inline">\(\varphi&#39;\)</span> en <span
+class="math inline">\(0\)</span> : <span
+class="math display">\[\begin{aligned}
+        \frac{\varphi&#39;(t) - \varphi&#39;(0)}{t - 0} &amp;=
+\tfrac{3}{2}\alpha_1 t^{-\tfrac{1}{2}} + \tfrac{5}{2}\alpha_2
+t^{\tfrac{1}{2}}, &amp;
+        \frac{\varphi&#39;(t) - \varphi&#39;(0)}{t - 0} &amp;=
+\tfrac{3}{2}\beta_1 (-t)^{-\tfrac{1}{2}} + \tfrac{5}{2}\beta_2
+(-t)^{\tfrac{1}{2}}.
+    \end{aligned}\]</span> Or, <span
+class="math inline">\(t^{-\tfrac{1}{2}} \xrightarrow[t \to 0^+]{}
++\infty\)</span> et <span class="math inline">\((-t)^{-\tfrac{1}{2}}
+\xrightarrow[t \to 0^-]{} +\infty.\)</span> Pour que ces taux admettent
+une limite finie en <span class="math inline">\(0,\)</span> il faut et
+il suffit que les termes divergents s’annulent, soit <span
+class="math inline">\(\alpha_1 = 0\)</span> et <span
+class="math inline">\(\beta_1 = 0.\)</span> Sous cette condition, <span
+class="math inline">\(\varphi&#39;&#39;(0) = 0.\)</span></p></li>
+</ul></li>
+</ul>
+<p>Ainsi, les solutions sur <span
+class="math inline">\(\mathbb{R}\)</span> sont exactement les fonctions
+<span class="math display">\[\begin{array}{lllll}
+\varphi &amp; : &amp; \mathbb{R} &amp; \to &amp; \mathbb{R} \\
+   &amp;   &amp; t &amp; \mapsto &amp; \left\{
+        \begin{array}{ll}
+            \alpha t^{\tfrac{5}{2}} &amp; \mbox{ si $t \geq 0$} \\
+            \beta (-t)^{\tfrac{5}{2}} &amp; \mbox{ si $t &lt; 0.$}
+        \end{array}
+        \right.
+\end{array}\]</span> avec <span class="math inline">\(\alpha,\beta \in
+\mathbb{R}\)</span> (et l’ensemble des solutions et de dimension <span
+class="math inline">\(2\)</span>).</p></li>
+</ol>
+</details>
+</div>
+<div class="wexoc">
+<p>On considère sur <span class="math inline">\(I =
+\left]-\frac{\pi}{2}, \frac{\pi}{2}\right[\)</span> l’équation
+différentielle <span class="math display">\[\label{eq:exoc_chgt_var_sin}
+    \tag{H}
+    x&#39;&#39; + \tan(t)x&#39; + \cos^2(t)x = 0.\]</span></p>
+<p>À l’aide du changement de variable <span class="math inline">\(u =
+\sin(t),\)</span> résoudre <span
+class="math inline">\(\eqref{eq:exoc_chgt_var_sin}\)</span>sur <span
+class="math inline">\(I.\)</span></p>
+<details><summary>Corrigé</summary>
+<p>Soit <span class="math inline">\(\varphi : I \to \mathbb{R}\)</span>
+deux fois dérivable. On pose pour tout <span class="math inline">\(t \in
+I,\)</span> <span class="math inline">\(\varphi(t) = y(\sin t)\)</span>
+ie <span class="math inline">\(y : u \in ]-1,1[ \mapsto
+\varphi(\mathop{\mathrm{Arcsin}}u).\)</span> Alors, <span
+class="math inline">\(y\)</span> est deux fois dérivable par composition
+(<span class="math inline">\(\mathop{\mathrm{Arcsin}}\)</span> étant
+<span class="math inline">\(\mathscr{C}^\infty\)</span> sur <span
+class="math inline">\(]-1,1[\)</span>) et de plus, <span
+class="math inline">\(\begin{aligned}
+                \forall t \in I,\;
+                \varphi&#39;(t) &amp;= \cos(t)y&#39;(\sin t) \\
+                \varphi&#39;&#39;(t) &amp;= -\sin(t)y&#39;(\sin t) +
+\cos^2(t)y&#39;&#39;(\sin t)
+            \end{aligned}\)</span></p>
+<p>On a donc (puisque <span class="math inline">\(\cos(t) \neq
+0\)</span> sur <span class="math inline">\(I\)</span> et <span
+class="math inline">\(\tan(t)\cos(t) = \sin(t)\)</span>) : <span
+class="math inline">\(\begin{aligned}
+                \text{$\varphi$ solution
+de~$\eqref{eq:exoc_chgt_var_sin}$}
+                &amp; \iff \forall t \in I,\; \varphi&#39;&#39;(t) +
+\tan(t)\varphi&#39;(t) + \cos^2(t)\varphi(t) = 0 \\
+                &amp; \iff \forall t \in I,\; -\sin(t)y&#39;(\sin t) +
+\cos^2(t)y&#39;&#39;(\sin t) + \sin(t)y&#39;(\sin t) + \cos^2(t)y(\sin
+t) = 0 \\
+                &amp; \iff \forall t \in I,\;
+\cos^2(t)\left(y&#39;&#39;(\sin t) + y(\sin t)\right) = 0 \\
+                &amp; \iff \forall u \in ]-1,1[,\; y&#39;&#39;(u) + y(u)
+= 0 \substack{\text{ car $\sin : I \to ]-1,1[$ est une
+bijection}\\\text{ et $\cos^2(t) &gt; 0.$}} \\
+                &amp; \iff \text{$y$ est solution de $(H&#39;) :
+y&#39;&#39; + y = 0$ sur $]-1,1[.$}
+            \end{aligned}\)</span></p>
+<p>Or, <span class="math inline">\((H&#39;)\)</span> est à coefficients
+constants, on s’intéresse donc à son polynôme caractéristique <span
+class="math inline">\(P = X^2 + 1.\)</span> Ses racines complexes sont
+<span class="math inline">\(i\)</span> et <span
+class="math inline">\(-i.\)</span></p>
+<p>On sait donc que l’ensemble des solutions réelles de <span
+class="math inline">\((H&#39;) : y&#39;&#39; + y = 0\)</span> sur <span
+class="math inline">\(]-1,1[\)</span> est <span
+class="math inline">\(\mathop{\mathrm{Vect}}(u \in ]-1,1[ \mapsto
+\cos(u), u \in ]-1,1[ \mapsto \sin(u)).\)</span></p>
+<p>On en déduit que l’ensemble des solutions de <span
+class="math inline">\(\eqref{eq:exoc_chgt_var_sin}\)</span>sur <span
+class="math inline">\(I\)</span> est <span
+class="math inline">\(\mathop{\mathrm{Vect}}\left(t \in I \mapsto
+\cos(\sin t), t \in I \mapsto \sin(\sin t)\right).\)</span></p>
+</details>
+</div>
+<div class="wexoc">
+<p>On considère <span
+class="math display">\[\label{eq:exoc_absissement_ordre}
+    \tag{H}
+    (1+t^2)x&#39;&#39;-2x=0.\]</span></p>
+<ol>
+<li><p>Montrer qu’il existe un polynôme de degré <span
+class="math inline">\(2\)</span> solution de <span
+class="math inline">\(\eqref{eq:exoc_absissement_ordre}\)</span>sur
+<span class="math inline">\(\mathbb{R}.\)</span></p></li>
+<li><p>A l’aide de la méthode de l’abaissement de l’ordre, déterminer
+une base de solutions de <span
+class="math inline">\(\eqref{eq:exoc_absissement_ordre}\)</span>sur
+<span class="math inline">\(\mathbb{R}.\)</span></p></li>
+</ol>
+<details><summary>Corrigé</summary>
+<ol>
+<li><p>Soient <span class="math inline">\(a,b,c \in \mathbb{R}\)</span>
+et <span class="math inline">\(\psi_1: t \in \mathbb{R}\mapsto
+at^2+bt+c.\)</span></p>
+<p>Alors, <span class="math display">\[\begin{aligned}
+                \text{$\psi_1$ solution
+de~$\eqref{eq:exoc_absissement_ordre}$sur $\mathbb{R}$}
+                &amp; \iff \forall t \in \mathbb{R},
+(1+t^2)\psi_1&#39;&#39;(t)-2\psi_1(t) = 0 \\
+                &amp; \iff\forall t \in
+\mathbb{R},  2a(1+t^2)-2at^2-2bt-2c =0 \\
+                &amp; \iff -2bt +2(a-c) = 0 \\
+                &amp; \iff b=0 \text{ et }a=c.
+            \end{aligned}\]</span> Donc on peut considérer <span
+class="math inline">\(\psi_1: t \in \mathbb{R}\mapsto
+t^2+1.\)</span></p></li>
+<li><p>On cherche maintenant une seconde solution sous la forme <span
+class="math inline">\(\psi_2 : t \in \mathbb{R}\mapsto \alpha(t)
+\psi_1(t)\)</span> avec <span class="math inline">\(\alpha\)</span> deux
+fois dérivables. On a alors <span class="math display">\[\begin{aligned}
+                \forall t \in \mathbb{R}, \psi_2&#39;(t) &amp; =
+\alpha&#39;(t) \psi_1(t) + \alpha(t) \psi_1&#39;(t) \\
+                \psi_2&#39;&#39;(t) &amp; = \alpha&#39;&#39;(t)
+\psi_1(t) + 2\alpha&#39;(t) \psi_1&#39;(t) +\alpha(t)
+\psi_1&#39;&#39;(t).
+            \end{aligned}\]</span> Donc <span
+class="math display">\[\begin{aligned}
+                &amp;\text{$\psi_2$ solution
+de~$\eqref{eq:exoc_absissement_ordre}$sur $\mathbb{R}$} \\
+                &amp; \iff \forall t \in \mathbb{R},
+(1+t^2)\psi_2&#39;&#39;(t)-2\psi_2(t) = 0 \\
+                &amp; \iff \forall t \in \mathbb{R},
+\alpha(t)\underbrace{\left((1+t^2)\psi_1&#39;&#39;(t)-2\psi_1(t)\right)}_{=0}
++ (1+t^2)\alpha&#39;&#39;(t) \psi_1(t)+2(1+t^2)\alpha&#39;(t)
+\psi_1&#39;(t)= 0 \\
+            \end{aligned}\]</span> or, pour <span
+class="math inline">\(t \in \mathbb{R},\)</span> <span
+class="math inline">\((1+t^2)\psi_1(t) = (1+t^2)^2\)</span> et <span
+class="math inline">\(2(1+t^2)\psi_1&#39;(t) = 4t(1+t^2)\)</span> donc
+<span class="math display">\[\begin{aligned}
+                &amp;\text{$\psi_2$ solution
+de~$\eqref{eq:exoc_absissement_ordre}$sur $\mathbb{R}$} \\
+                &amp; \iff \forall t \in
+\mathbb{R},  (1+t^2)^2\alpha&#39;&#39;(t)+4t(1+t^2)\alpha&#39;(t) = 0 \\
+                &amp; \iff \text{$\alpha$ solution de $(H&#39;):
+(1+t^2)^2x&#39;&#39;+4t(1+t^2)x&#39; = 0$ sur $\mathbb{R}$} \\
+                &amp; \iff \text{$\alpha&#39;$ solution de
+$(H&#39;&#39;): (1+t^2)^2x&#39;+4t(1+t^2)x = 0$ sur $\mathbb{R}$} \\
+                &amp; \iff \text{$\alpha&#39;$ solution de
+$(H&#39;&#39;&#39;): x&#39;+4\frac{t}{1+t^2}x = 0$ sur $\mathbb{R}$}
+            \end{aligned}\]</span></p>
+<p>Or, <span class="math inline">\((H&#39;&#39;&#39;):
+x&#39;+4\frac{t}{1+t^2}x = 0\)</span> est homogène d’ordre <span
+class="math inline">\(1\)</span> et <span class="math inline">\(t
+\mapsto 4\frac{t}{1+t^2}\)</span> se primitive par <span
+class="math inline">\(t \mapsto 2\ln(1+t^2)\)</span> donc ses solutions
+s’écrivent <span class="math inline">\(t \mapsto Ce^{-2\ln(1+t^2)} =
+\frac{C}{(1+t^2)^2}\)</span> avec <span class="math inline">\(C \in
+\mathbb{R}.\)</span></p>
+<p>On choisit <span class="math inline">\(C = 2\)</span> pour simplifier
+les calculs ultérieurs (on cherche une solution particulière <span
+class="math inline">\(\alpha,\)</span> non nulle). On a donc <span
+class="math inline">\(\alpha&#39;(t) = \frac{2}{(1+t^2)^2}.\)</span></p>
+<p>Pour primitiver cette fonction, on réalise une intégration par
+parties sur <span class="math inline">\(\int_0^t
+\frac{1}{1+s^2}\,\mathrm{d}s\)</span> avec <span
+class="math inline">\(\left\{\begin{array}{ll}
+    u(s)&amp; = \frac{1}{1+s^2} \\
+    v(s) &amp; = s
+\end{array}\right. \Longrightarrow \left\{\begin{array}{ll}
+    u&#39;(s)&amp; = \mathop{\mathrm{Arctan}}(s) \\
+    v&#39;(s) &amp; = 1
+\end{array}\right.\)</span> telle que <span
+class="math display">\[\begin{aligned}
+\mathop{\mathrm{Arctan}}(t) = \int_0^t \frac{1}{1+s^2}\,\mathrm{d}s
+&amp;= \left[ \frac{s}{1+s^2} \right]_0^t - \int_0^t s
+\frac{-2s}{(1+s^2)^2}\,\mathrm{d}s \\
+&amp;= \frac{t}{1+t^2} + 2\int_0^t \frac{s^2}{(1+s^2)^2}\,\mathrm{d}s \\
+&amp;= \frac{t}{1+t^2} + 2\int_0^t \frac{(1+s^2) -
+1}{(1+s^2)^2}\,\mathrm{d}s \\
+&amp;= \frac{t}{1+t^2} + 2\mathop{\mathrm{Arctan}}(t) - \int_0^t
+\frac{2}{(1+s^2)^2}\,\mathrm{d}s.
+\end{aligned}\]</span> On en déduit que : <span
+class="math display">\[\int_0^t \frac{2}{(1+s^2)^2}\,\mathrm{d}s =
+\mathop{\mathrm{Arctan}}(t) + \frac{t}{1+t^2}.\]</span> Ainsi, la
+fonction <span class="math inline">\(\alpha : t \in \mathbb{R}\mapsto
+\mathop{\mathrm{Arctan}}(t) + \frac{t}{1+t^2}\)</span> convient.</p>
+<p>On obtient alors la seconde solution : <span
+class="math display">\[\psi_2 : t \in \mathbb{R}\mapsto
+\alpha(t)\psi_1(t) = (1+t^2)\mathop{\mathrm{Arctan}}(t) +
+t.\]</span></p>
+<p><strong>Conclusion :</strong> L’équation <span
+class="math inline">\(\eqref{eq:exoc_absissement_ordre}\)</span>est une
+équation différentielle linéaire homogène d’ordre <span
+class="math inline">\(2\)</span> sous forme résolue en <span
+class="math inline">\(x&#39;&#39;\)</span> (car <span
+class="math inline">\(\forall t \in \mathbb{R}, 1+t^2 \neq 0\)</span>),
+donc l’ensemble de ses solutions sur <span
+class="math inline">\(\mathbb{R}\)</span> est un <span
+class="math inline">\(\mathbb{R}\)</span>-espace vectoriel de dimension
+<span class="math inline">\(2.\)</span></p>
+<p>De plus, la famille <span class="math inline">\((\psi_1,
+\psi_2)\)</span> est libre. En effet, si <span
+class="math inline">\(\lambda_1 \psi_1 + \lambda_2 \psi_2 = 0,\)</span>
+alors :</p>
+<ul>
+<li><p>en évaluant en <span class="math inline">\(t = 0,\)</span> on
+obtient <span class="math inline">\(\lambda_1 \psi_1(0) + \lambda_2
+\psi_2(0) = \lambda_1 \cdot 1 + \lambda_2 \cdot 0 = 0,\)</span> d’où
+<span class="math inline">\(\lambda_1 = 0\)</span> ;</p></li>
+<li><p>en évaluant ensuite en <span class="math inline">\(t =
+1,\)</span> on a <span class="math inline">\(\lambda_2 \psi_2(1) =
+\lambda_2 \left(\frac{\pi}{2} + 1\right) = 0,\)</span> d’où <span
+class="math inline">\(\lambda_2 = 0.\)</span></p></li>
+</ul>
+<p>La famille <span class="math inline">\((\psi_1, \psi_2)\)</span>
+étant libre de cardinal <span class="math inline">\(2\)</span> dans un
+espace de dimension <span class="math inline">\(2,\)</span> elle forme
+une base de solutions de <span
+class="math inline">\(\eqref{eq:exoc_absissement_ordre}\)</span>sur
+<span class="math inline">\(\mathbb{R}.\)</span></p></li>
+</ol>
+</details>
+</div>
+<div class="wexoc">
+<p>On considère <span
+class="math display">\[\label{eq:exoc_absissement_ordre_2}
+    \tag{H}
+    t^2(1-t)x&#39;&#39;-t(1+t)x&#39;+x=0.\]</span></p>
+<ol>
+<li><p>Déterminer une première solution de <span
+class="math inline">\(\eqref{eq:exoc_absissement_ordre_2}\)</span>sur
+<span class="math inline">\(\left]-\infty,1\right[\)</span> et <span
+class="math inline">\(\left]1,+\infty\right[\)</span> en utilisant les
+séries entières.</p></li>
+<li><p>Déterminer une seconde solution sur <span
+class="math inline">\(\left]-\infty,1\right[, \left]0,1\right[\)</span>
+et <span class="math inline">\(\left]1,+\infty\right[\)</span> en
+utilisant la méthode de l’abaissement de l’ordre.</p></li>
+<li><p>Montrer que seule la fonction nulle est solution de <span
+class="math inline">\(\eqref{eq:exoc_absissement_ordre_2}\)</span>sur
+<span class="math inline">\(\mathbb{R}.\)</span></p></li>
+</ol>
+<details><summary>Corrigé</summary>
+<ol>
+<li><p>Considérons une série entière <span class="math inline">\(\sum_{n
+\geq 0} a_n x^n\)</span> avec <span
+class="math inline">\(\left(a_n\right)_{n \geq 0}\)</span> une suite de
+réels. On suppose qu’elle est de rayon <span class="math inline">\(R
+&gt; 0\)</span> et on introduit <span class="math inline">\(f: t\in
+\left]-R,R\right[ \mapsto \sum_{n =0}^{+\infty} a_nt^n.\)</span></p>
+<p>Alors, <span class="math inline">\(f\)</span> est de classe <span
+class="math inline">\(\mathscr{C}^\infty\)</span> (voir le cours sur les
+séries entières) avec <span class="math display">\[\begin{aligned}
+            \forall t \in \left]-R,R\right[,
+            f&#39;(t) &amp; = \sum_{n=1}^{+\infty} n a_n t^{n-1} \\
+            \text{ donc } tf&#39;(t) &amp; = \sum_{n=1}^{+\infty} n a_n
+t^{n} \\
+            \text{ et }t^2f&#39;(t) &amp; = \sum_{n=1}^{+\infty} n a_n
+t^{n+1} =  \sum_{n=2}^{+\infty}(n-1) a_{n-1} t^{n}. \\
+            \text{puis} &amp; \\
+            \forall t \in \left]-R,R\right[,
+            f&#39;&#39;(t) &amp; = \sum_{n=2}^{+\infty} n(n-1) a_n
+t^{n-2} \\
+            \text{ donc } t^2f&#39;&#39;(t) &amp; = \sum_{n=2}^{+\infty}
+n(n-1) a_n t^{n} \\
+            \text{ et }t^3f&#39;&#39;(t) &amp; = \sum_{n=2}^{+\infty}
+n(n-1) a_n t^{n+1} = \sum_{n=3}^{+\infty} (n-1)(n-2) a_{n-1} t^{n}
+        \end{aligned}\]</span> On a donc <span
+class="math display">\[\begin{aligned}
+            &amp; \text{$f$ solution
+de~$\eqref{eq:exoc_absissement_ordre_2}$sur $\left]-R,R\right[$} \\
+             &amp; \iff \forall t \in \left]-R,R\right[,
+t^2(1-t)f&#39;&#39;(t)-t(1+t)f&#39;(t)+f(t) = 0 \\
+              &amp; \iff \forall t \in \left]-R,R\right[,
+t^2f&#39;&#39;(t)-t^3f&#39;&#39;(t)-tf&#39;(t)-t^2f&#39;(t)+f(t) = 0 \\
+             &amp; \iff \forall t \in \left]-R,R\right[, \left.
+             \begin{array}{l}
+                \sum_{n=2}^{+\infty} n(n-1) a_n t^{n}  \\
+                -  \sum_{n=3}^{+\infty} (n-1)(n-2) a_{n-1} t^{n} \\
+                -  \sum_{n=1}^{+\infty} n a_n t^{n} \\
+                - \sum_{n=2}^{+\infty}(n-1) a_{n-1} t^{n} \\
+                + \sum_{n =0}^{+\infty} a_nt^n
+             \end{array}
+             \right\} = 0 \\
+             &amp; \iff \forall t \in \left]-R,R\right[, \left.
+             \begin{array}{l}
+                2a_2t^2 + \sum_{n=3}^{+\infty} n(n-1) a_n t^{n}  \\
+                -  \sum_{n=3}^{+\infty} (n-1)(n-2) a_{n-1} t^{n} \\
+                -a_1t-2a_2t^2-  \sum_{n=3}^{+\infty} n a_n t^{n} \\
+                -a_1t^2- \sum_{n=3}^{+\infty}(n-1) a_{n-1} t^{n} \\
+                a_0+a_1t+a_2t^2+ \sum_{n =3}^{+\infty} a_nt^n
+             \end{array}
+             \right\} = 0 \\
+             &amp; \iff \forall t \in \left]-R,R\right[, \left.
+             \begin{array}{l}
+                a_0+(a_2-a_1)t^2 + \\
+                \sum_{n=3}^{+\infty}\left( n(n-1) a_n-(n-1)(n-2)
+a_{n-1}-na_n-(n-1) a_{n-1}+ a_n\right) t^{n}
+             \end{array}
+             \right\} = 0 \\
+             &amp; \iff \forall t \in
+\left]-R,R\right[,                 
+             a_0+(a_2-a_1)t^2 +
+                \sum_{n=3}^{+\infty}\left(n-1\right)^2(a_n-a_{n-1})
+t^{n}= 0 \\
+                &amp; \quad \quad
+                \text{car $\substack{n(n-1)-n+1 = n(n-1)-(n-1) = (n-1)^2
+\\ \text{ et }-(n-1)(n-2)-(n-1) = -(n-1)(n-2+1) = -(n-1)^2}$}
+                 \\
+        \end{aligned}\]</span></p>
+<p>On a donc</p>
+<ul>
+<li><p><span class="math inline">\(a_0 = 0,\)</span></p></li>
+<li><p><span class="math inline">\(a_1 = a_2,\)</span></p></li>
+<li><p><span class="math inline">\(\forall n \geq 0, a_n =
+a_{n-1}\)</span></p></li>
+</ul>
+<p>donc pour tout <span class="math inline">\(t \in
+\left]-R,R\right[\)</span> <span class="math display">\[f(t) =
+a_1\sum_{n=1}^{+\infty}t^n = \frac{a_1t}{1-t}\]</span> et <span
+class="math inline">\(R=1.\)</span></p>
+<p>Bien que le développement en série entière n’y soit plus valable, on
+peut mener les calculs de dérivation et montrer que <span
+class="math inline">\(\psi_1 : t \mapsto \frac{t}{1-t}\)</span> est
+solution sur <span class="math inline">\(\left]-\infty,1\right[\)</span>
+et <span class="math inline">\(\left]1,+\infty\right[.\)</span></p>
+<div class="wrem">
+<p>Contrairement à l’exercice <a href="#exoc:serie_entieres"
+data-reference-type="ref"
+data-reference="exoc:serie_entieres">[exoc:serie_entieres]</a>, on ne
+trouve pas deux solutions indépendantes de l’équation. C’est pourquoi on
+utilise ensuite l’abaissement de l’ordre.</p>
+</div></li>
+<li><p>On cherche une seconde solution sous la forme <span
+class="math inline">\(\psi_2 : t \neq 1 \mapsto \alpha(t)\psi_1(t) =
+\frac{t\alpha(t)}{1-t}\)</span> avec <span
+class="math inline">\(\alpha\)</span> deux fois dérivables.</p>
+<p>On a alors <span class="math inline">\(\psi_2\)</span> deux fois
+dérivables et <span class="math display">\[\begin{aligned}
+            \forall t \neq 1, \psi_2&#39;(t) &amp; =
+\alpha&#39;(t)\psi_1(t)+\alpha(t)\psi_1&#39;(t) \\
+            \psi_2&#39;&#39;(t) &amp; =
+\alpha&#39;&#39;(t)\psi_1(t)+2\alpha&#39;(t)\psi_1&#39;(t)+\alpha(t)\psi_1&#39;&#39;(t).
+        \end{aligned}\]</span> On en déduit alors, en notant <span
+class="math inline">\(J = \left]-\infty,1\right[,
+\left]0,1\right[\)</span> ou <span
+class="math inline">\(\left]1,+\infty\right[\)</span> <span
+class="math display">\[\begin{aligned}
+            &amp; \text{$\psi_2$ solution
+de~$\eqref{eq:exoc_absissement_ordre_2}$sur $J$} \\
+            &amp; \iff \forall t \in J,
+t^2(1-t)\psi_2&#39;&#39;(t)-t(1+t)\psi_2&#39;(t)+\psi_2(t) = 0 \\
+            &amp; \iff \forall t \in J,
+            \left.
+             \begin{array}{l}
+             \alpha(t)\underbrace{\left(
+t^2(1-t)\psi_1&#39;&#39;(t)-t(1+t)\psi_1&#39;(t)+\psi_1(t)\right)}_{=0}
+\\
+             +\alpha&#39;(t)\left(2t^2(1-t)\psi_1&#39;(t)-t(1+t)\psi_1(t)\right)
+\\
+             +\alpha&#39;&#39;(t)t^2(1-t)\psi_1(t)
+             \end{array}
+             \right\} = 0 \\
+             &amp; \iff \alpha \text{ solution de $(H&#39;):
+t^2(1-t)\psi_1(t)x&#39;&#39;+\left(2t^2(1-t)\psi_1&#39;(t)-t(1+t)\psi_1(t)\right)x&#39;
+=0$ sur $J$} \\
+        \end{aligned}\]</span></p>
+<p>Or, pour tout <span class="math inline">\(t \in J,\)</span> <span
+class="math display">\[\begin{aligned}
+            \psi_1(t) &amp; = \frac{t}{1-t} = \frac{t-1+1}{1-t} =
+-1+\frac{1}{1-t} \\
+            \psi&#39;_1(t) &amp; = \frac{1}{(1-t)^2} \\
+            t^2(1-t)\psi_1(t) &amp; = t^3 \\
+            2t^2(1-t)\psi_1&#39;(t) &amp; = \frac{2t^2}{1-t} \\
+            t(1+t)\psi_1(t) &amp; = \frac{t^2(1+t)}{1-t} =
+\frac{t^2+t^3}{1-t} \\
+            2t^2(1-t)\psi_1&#39;(t)-(1+t)\psi_1(t)
+            &amp; = \frac{2t^2}{1-t}-\frac{t^2+t^3}{1-t} \\
+            &amp; =  \frac{t^2-t^3}{1-t} = \frac{t^2(1-t)}{1-t} = t^2
+        \end{aligned}\]</span> donc <span
+class="math display">\[\begin{aligned}
+            &amp; \text{$\psi_2$ solution
+de~$\eqref{eq:exoc_absissement_ordre_2}$sur $J$} \\
+             &amp; \iff \alpha \text{ solution de $(H&#39;):
+t^3x&#39;&#39;+t^2x&#39; =0$ sur $J$} \\
+              &amp; \iff \alpha&#39; \text{ solution de $(H&#39;):
+t^3x&#39;+t^2x =0$ sur $J$} \\
+        \end{aligned}\]</span></p>
+<p>Or, <span class="math inline">\((H&#39;): t^3x&#39;+t^2x =0\)</span>
+est sous forme résolue sur <span
+class="math inline">\(\mathbb{R}^{-\star}\)</span> et <span
+class="math inline">\(\mathbb{R}^{+\star}\)</span> et équivalente à
+<span class="math inline">\((H&#39;): x&#39;+ \frac{1}{t}x
+=0.\)</span></p>
+<p>C’est une équation homogène dont les solutions s’écrivent <span
+class="math inline">\(t \in J \mapsto Ce^{-\ln \left|t\right|} =
+\frac{C}{ \left|t\right|}\)</span> avec <span class="math inline">\(C
+\in \mathbb{R}.\)</span></p>
+<p>On a donc en intégrant et prenant <span
+class="math inline">\(C=1\)</span> et la constante d’intégration égale à
+<span class="math inline">\(0,\)</span> on sélectionne <span
+class="math inline">\(\alpha : t \in J \mapsto
+\ln\left|t\right|\)</span> et donc <span class="math inline">\(\psi_2 :
+t\in J \mapsto t \frac{\ln\left|t\right|}{1-t}.\)</span></p></li>
+<li><p>Soit <span class="math inline">\(\varphi : \mathbb{R}\to
+\mathbb{R}\)</span> une fonction deux fois dérivable sur <span
+class="math inline">\(\mathbb{R},\)</span><span
+class="math display">\[\varphi \text{ solution
+de~$\eqref{eq:exoc_absissement_ordre_2}$sur } \mathbb{R}
+    \iff
+    \left\{\begin{array}{l}
+        \varphi \text{ solution
+de~$\eqref{eq:exoc_absissement_ordre_2}$sur } \left]-\infty,0\right[, \\
+        \varphi \text{ solution
+de~$\eqref{eq:exoc_absissement_ordre_2}$sur } \left]0,1\right[, \\
+        \varphi \text{ solution
+de~$\eqref{eq:exoc_absissement_ordre_2}$sur } \left]1,+\infty\right[, \\
+        \varphi \text{ deux fois dérivable en } 0 \text{ et en } 1.
+    \end{array}\right.\]</span> D’après les calculs précédents, comme
+l’équation <span
+class="math inline">\(\eqref{eq:exoc_absissement_ordre_2}\)</span>est
+sous forme résolue sur <span
+class="math inline">\(\left]-\infty,0\right[,\)</span> <span
+class="math inline">\(\left]0,1\right[\)</span> et <span
+class="math inline">\(\left]1,+\infty\right[,\)</span> il existe des
+constantes réelles <span class="math inline">\(\alpha_1, \alpha_2,
+\beta_1, \beta_2, \gamma_1, \gamma_2\)</span> telles que :</p>
+<ul>
+<li><p><span class="math inline">\(\forall t \in \left]-\infty,0\right[,
+\quad \varphi(t) = \alpha_1\frac{t}{1-t}+\alpha_2
+\frac{t\ln(-t)}{1-t},\)</span></p></li>
+<li><p><span class="math inline">\(\forall t \in \left]0,1\right[, \quad
+\varphi(t) = \beta_1\frac{t}{1-t}+\beta_2
+\frac{t\ln(t)}{1-t},\)</span></p></li>
+<li><p><span class="math inline">\(\forall t \in \left]1,+\infty\right[,
+\quad \varphi(t) = \gamma_1\frac{t}{1-t}+\gamma_2
+\frac{t\ln(t)}{1-t}.\)</span></p></li>
+</ul>
+<p>Il reste à traduire les conditions de régularité aux points
+singuliers <span class="math inline">\(0\)</span> et <span
+class="math inline">\(1,\)</span> ce qui va imposer des relations sur
+ces constantes.</p>
+<ul>
+<li><p><u>En <span class="math inline">\(t = 1\)</span>
+(continuité).</u> <span class="math inline">\(\varphi\)</span> étant
+continue en <span class="math inline">\(1,\)</span> elle admet une
+limite finie lorsque <span class="math inline">\(t \to 1^-\)</span> et
+lorsque <span class="math inline">\(t \to 1^+.\)</span> Or, <span
+class="math inline">\(t\ln(t) \xrightarrow[t \to 1]{} 0\)</span> tandis
+que <span class="math inline">\(\frac{t}{1-t} \xrightarrow[t \to 1^+]{}
++\infty\)</span> et <span class="math inline">\(\frac{t}{1-t}
+\xrightarrow[t \to 1^-]{} -\infty\)</span>. Pour éviter l’explosion du
+dénominateur <span class="math inline">\((1-t),\)</span> il est
+nécessaire que <span class="math inline">\(\beta_1 = 0\)</span> et <span
+class="math inline">\(\gamma_1 = 0.\)</span> Par passage à la limite, on
+obtient alors <span class="math inline">\(\varphi(1) = -\beta_2 =
+-\gamma_2\)</span> donc <span class="math inline">\(\beta_2 =
+\gamma_2.\)</span></p></li>
+<li><p><u>En <span class="math inline">\(t = 0\)</span> (continuité et
+dérivabilité).</u> Par croissances comparées, <span
+class="math inline">\(\lim_{t \to 0} \varphi(t) = 0,\)</span> donc <span
+class="math inline">\(\varphi(0) = 0.\)</span> Le taux d’accroissement
+en <span class="math inline">\(0\)</span> vaut alors : <span
+class="math display">\[\forall t \in \left]0,1\right[, \quad
+\frac{\varphi(t) - \varphi(0)}{t} = \frac{\beta_2 \ln(t)}{1-t}
+        \qquad \text{et} \qquad
+        \forall t \in \left]-\infty,0\right[, \quad \frac{\varphi(t) -
+\varphi(0)}{t} = \frac{\alpha_2 \ln(-t) + \alpha_1}{1-t}.\]</span> Comme
+<span class="math inline">\(\ln|t| \to -\infty\)</span> lorsque <span
+class="math inline">\(t \to 0,\)</span> l’existence d’une dérivée finie
+en <span class="math inline">\(0\)</span> impose <span
+class="math inline">\(\beta_2 = 0\)</span> et <span
+class="math inline">\(\alpha_2 = 0.\)</span> L’égalité des dérivées à
+gauche et à droite donne ensuite <span
+class="math inline">\(\varphi&#39;(0) = \alpha_1 = 0.\)</span></p></li>
+</ul>
+<p><u>Conclusion.</u> On a obtenu <span class="math inline">\(\alpha_1 =
+\alpha_2 = 0\)</span> et <span class="math inline">\(\beta_1 = \beta_2 =
+0.\)</span> Enfin, comme <span class="math inline">\(\gamma_2 = \beta_2
+= 0\)</span> et <span class="math inline">\(\gamma_1 = 0,\)</span>
+toutes les constantes sont nulles : <span
+class="math display">\[\alpha_1 = \alpha_2 = \beta_1 = \beta_2 =
+\gamma_1 = \gamma_2 = 0.\]</span> La fonction nulle vérifiant bien
+l’équation <span
+class="math inline">\(\eqref{eq:exoc_absissement_ordre_2}\)</span>sur
+<span class="math inline">\(\mathbb{R},\)</span> on conclut que c’est la
+seule solution sur <span
+class="math inline">\(\mathbb{R}.\)</span></p></li>
+</ol>
+</details>
+</div>
+</body>
+</html>
+
+<script>
+
+const toggle = document.getElementById('theme-toggle');
+const body = document.body;
+
+// Appliquer le thème au chargement
+const currentTheme = localStorage.getItem('theme') || 'default';
+body.setAttribute('data-md-color-scheme', currentTheme);
+
+toggle.addEventListener('click', () => {
+    let scheme = body.getAttribute('data-md-color-scheme');
+    let newScheme = (scheme === 'default') ? 'slate' : 'default';
+    
+    body.setAttribute('data-md-color-scheme', newScheme);
+    localStorage.setItem('theme', newScheme);
+});
+
+// 4. CONVERSION TIKZ POUR TIKZJAX
+    document.querySelectorAll('pre').forEach(pre => {
+        let code = pre.querySelector('code');
+        if (code && code.textContent.includes('\\begin{tikzpicture}')) {
+            let script = document.createElement('script');
+            script.type = 'text/tikz';
+            // On force le chargement des librairies nécessaires pour vos matrices
+            script.innerHTML = '\\usetikzlibrary{matrix, calc}\n' + code.textContent;
+            pre.replaceWith(script);
+        }
+    });
+
+document.addEventListener("DOMContentLoaded", function() {
+
+    let secCount = -1;
+    let thmCount = -1;
+    let labels = {};
+
+    const noms = {
+        'wthm':'Théorème', 'wprop':'Proposition', 'wdefi':'Définition',
+        'wlem':'Lemme', 'wcor':'Corollaire', 'wappli':'Application',
+        'wrem':'Remarque', 'wrappel': 'Rappel', 'wex':'Exemple',
+        'wexs':'Exemples', 'wproof':'Preuve', 'wexoc':'Exercice','wcorrc':'Corrigé'
+    };
+
+    // Numérotation des environnements
+    document.querySelectorAll("h1, .wthm, .wprop, .wdefi, .wlem, .wcor, .wappli, .wrem, .wex,.wexs,.wexoc,.wcorrc, .wrappel,.wproof").forEach(el => {
+        if (el.tagName.toLowerCase() === "h1" && !el.closest("#TOC")) {
+            secCount++;
+            thmCount = 0;
+        } else if (noms[Array.from(el.classList).find(c => noms[c])]) {
+            let type = Array.from(el.classList).find(c => noms[c]);
+            if (type !== 'wproof') {
+                thmCount++;
+                let num = (secCount > 0) ? (secCount + "." + thmCount) : String(thmCount);
+                let id = el.querySelector("span[id]") ? el.querySelector("span[id]").id : null;
+                if(id) labels[id] = { num: num, type: type.substring(1) };
+                
+                let p = el.querySelector("p");
+                if (p) {
+                    let strong = p.querySelector("strong");
+                    let title = (strong && strong.innerText.includes("(")) ? ` <span class="env-title">${strong.outerHTML}</span>` : "";
+                    if (title) strong.remove();
+                    p.innerHTML = `<strong class="env-header">${noms[type]} ${num}</strong>` + title + " — " + p.innerHTML;
+                }
+            } else {
+                let p = el.querySelector("p");
+                if (p) p.innerHTML = `<strong class="env-header">Preuve</strong> — ` + p.innerHTML;
+            }
+        }
+    });
+
+    // Fonction lancée une fois MathJax terminé
+    function executerApresMathJax() {
+        
+        // 1. Capture des équations
+        document.querySelectorAll("mjx-math[display='true']").forEach((el, index) => {
+            let num = el.querySelector(".mjx-eqn-number");
+            if (num) {
+                let val = num.innerText.replace(/[()]/g, '');
+                let id = el.id || "eq-" + index;
+                el.id = id;
+                labels[id] = { num: val, type: 'eq' };
+            }
+        });
+
+        // 2. TRACÉ DES LIGNES PARTIELLES
+        document.querySelectorAll("mjx-mtext").forEach(el => {
+            let text = el.textContent;
+            
+            // DÉCODAGE MAGIQUE : si MathJax cache le texte dans les classes CSS
+            if (!text || text.trim() === "") {
+                text = Array.from(el.children).map(c => {
+                    let cls = Array.from(c.classList).find(className => className.startsWith('mjx-c'));
+                    return cls ? String.fromCharCode(parseInt(cls.replace('mjx-c', ''), 16)) : '';
+                }).join('');
+            }
+
+            // Remplacement des \ref{type:id} à l'intérieur de \text{} en mode math
+            const refRegex = /\\ref\{(prop|thm|def|cor|lem|appli|rem|rappel|ex|exs|exoc|corrc):(.*?)\}/g;
+
+            if (refRegex.test(text)) {
+                const nouveauTexte = text.replace(refRegex, (m, t, id) => {
+                    const f = t + ":" + id;
+                    return labels[f] ? labels[f].num : m;
+                });
+
+                if (nouveauTexte !== text) {
+                    el.textContent = nouveauTexte;
+                }
+            }
+
+            if (text.includes("CLINEX")) {
+                let regex = /CLINEX(\d+)X(\d+)X/g;
+                let match;
+                let row = el.closest("mjx-mtr");
+                let prevRow = row ? row.previousElementSibling : null;
+
+                while ((match = regex.exec(text)) !== null) {
+                    let start = parseInt(match[1]);
+                    let end = parseInt(match[2]);
+
+                    if (prevRow) {
+                        let cells = prevRow.querySelectorAll("mjx-mtd");
+                        for (let i = start - 1; i < end; i++) {
+                            if (cells[i]) {
+                                cells[i].style.borderBottom = "max(1px, 0.08em) solid currentColor";
+                                cells[i].style.paddingBottom = "0.2em";
+                            }
+                        }
+                    }
+                }
+                // On fait disparaître le marqueur texte
+                el.style.display = "none";
+            }
+        });
+
+       // 3. Remplacement des références
+        document.querySelectorAll("body *").forEach(el => {
+            if (el.childNodes.length === 1 && el.childNodes[0].nodeType === Node.TEXT_NODE) {
+                el.innerHTML = el.innerHTML
+                // Remplace les \eqref{...}
+                .replace(/\\eqref\{(.*?)\}/g, (m, id) => labels[id] ? `<a href="#${id}">(${labels[id].num})</a>` : m)
+                // NOUVEAU : Remplace les \ref{...} classiques (souvent utilisés dans les \text{} de MathJax)
+                .replace(/\\ref\{(prop|thm|def|cor|lem|appli|rem|rappel|ex|exs|exoc|corrc):(.*?)\}/g, (m, t, id) => {
+                    let f = t + ":" + id;
+                    return labels[f] ? `<a href="#${f}" class="ref-${t}">${labels[f].num}</a>` : m;
+                })
+                // Remplace ta syntaxe personnalisée entre crochets [...]
+                .replace(/\[(prop|thm|def|cor|lem|appli|rem|rappel|ex|exs|exoc|corrc):(.*?)\]/g, (m, t, id) => {
+                    let f = t + ":" + id;
+                    return labels[f] ? `<a href="#${f}" class="ref-${t}">${labels[f].num}</a>` : m;
+                });
+            }
+        });
+
+        // 3. Remplacement des références 
+        document.querySelectorAll("body *").forEach(el => { 
+            if (el.childNodes.length === 1 && el.childNodes[0].nodeType === Node.TEXT_NODE) {
+                 el.innerHTML = el.innerHTML 
+                 .replace(/\\eqref\{(.*?)\}/g, (m, id) => labels[id] ? `<a href="#${id}">(${labels[id].num})</a>` : m) 
+                 .replace(/\[(prop|thm|def|cor|lem|appli|rem|rappel|ex|exs|exoc|corrc):(.*?)\]/g, (m, t, id) => { 
+                    let f = t + ":" + id; 
+                    return labels[f] ? `<a href="#${f}" class="ref-${t}">${labels[f].num}</a>` : m; }); } }); } 
+
+    // Attente robuste de MathJax
+    function waitForMathJax() {
+        if (window.MathJax && window.MathJax.startup && window.MathJax.startup.promise) {
+            window.MathJax.startup.promise.then(() => {
+                setTimeout(executerApresMathJax, 50); 
+            }).catch(err => console.log('Erreur MathJax', err));
+        } else {
+            setTimeout(waitForMathJax, 100);
+        }
+    }
+
+    waitForMathJax();
+
+});
+</script>
+

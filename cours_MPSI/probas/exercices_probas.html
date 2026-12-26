@@ -1,0 +1,590 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="fr" xml:lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>Exercices du cours « Probabilités  »</title>
+  <style>
+    code{white-space: pre-wrap;}
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: min(4vw, 1.5em);}
+    div.column{flex: auto; overflow-x: auto;}
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+  </style>
+  <link rel="stylesheet" href="../style.css" />
+  <script
+  src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml-full.js"
+  type="text/javascript"></script>
+</head>
+<body>
+
+<link rel="stylesheet" type="text/css" href="https://tikzjax.com/v1/fonts.css">
+<script src="https://tikzjax.com/v1/tikzjax.js"></script>
+
+
+
+<style>
+  /* Correctif MathJax : fusion des bordures pour les divisions de polynômes (array + cline) */
+  mjx-container mjx-mtable {
+    border-collapse: collapse !important;
+  }
+  mjx-container mjx-mtd {
+    padding-top: 0.25em !important;
+    padding-bottom: 0.25em !important;
+  }
+
+  body[data-md-color-scheme="slate"] svg {
+    filter: invert(1) hue-rotate(180deg);
+  }
+  body[data-md-color-scheme="slate"] .site-logo {
+    filter: none;
+  }
+  
+</style>
+
+<header class="site-header">
+
+   <div class="site-header-left">
+      <a href="../../index.html">
+        <img src="../../assets/logo.svg"
+             class="site-logo"
+             alt="Logo">
+      </a>
+    </div>
+
+<div class="site-header-right">
+   <button id="theme-toggle"
+style="
+margin-right: 15px;
+cursor: pointer;
+background: transparent;
+border: none;
+font-size: 1.1rem;
+color: var(--md-primary-bg-color);
+">
+🌙 / ☀️
+</button>
+
+<a href="../../index.html" class="home-link">
+   Retour à l’accueil
+ </a>
+</div>
+
+</header>
+
+
+<header id="title-block-header">
+
+<h1 class="title">Exercices du cours<br />
+« Probabilités  »</h1>
+<p class="pdf-link">
+<a href="probas.html">[Cours]</a> <a href="exercices_probas.pdf" target="_blank">[PDF]</a>
+</p>
+
+</header>
+<div class="wexoc">
+<p>On lance un dé à <span class="math inline">\(6\)</span> faces et on
+considère <span class="math inline">\(\Omega = [\![ 1,6
+]\!]\)</span>.</p>
+<p>De plus, on suppose qu’il existe <span class="math inline">\(\alpha
+\in \mathbb{R}\)</span> tel que pour tout <span class="math inline">\(1
+\leq k \leq 6\)</span>, <span
+class="math inline">\(\mathbb{P}\left(\left\{k\right\}\right) = \alpha
+k\)</span>.</p>
+<p>Soit <span class="math inline">\(A\)</span> l’événement "le numéro
+obtenu est pair", calculer <span
+class="math inline">\(\mathbb{P}(A)\)</span>.</p>
+<details><summary>Corrigé</summary>
+<p>Commençons par déterminer <span
+class="math inline">\(\alpha\)</span>.</p>
+<p>On a <span class="math inline">\(1 = \sum_{k=1}^6 \alpha k = \alpha
+\frac{6\times 7}{2} = 21\alpha\)</span> donc <span
+class="math inline">\(\alpha = \frac{1}{21}\)</span>.</p>
+<p>On a donc <span class="math inline">\(\mathbb{P}(A) =
+\mathbb{P}\left(\left\{2\right\}\right)+
+\mathbb{P}\left(\left\{4\right\}\right)+
+\mathbb{P}\left(\left\{6\right\}\right) = \alpha(2+4+6) = \frac{12}{21}
+= \frac{4}{7}.\)</span></p>
+</details>
+</div>
+<div class="wexoc">
+<p>Une urne contient <span class="math inline">\(n\)</span> boules noire
+et <span class="math inline">\(b\)</span> boules blanches (avec <span
+class="math inline">\(n,b \geq 1\)</span>).</p>
+<p>On tire <span class="math inline">\(2\)</span> boules successivement
+sans remise et on considère les deux événements <span
+class="math inline">\(\begin{array}{ll}
+        A: &amp; \text{«~on obtient une boule noire lors du premier
+tirage ~»} \\
+        B: &amp; \text{«~on obtient une boule blanche lors du deuxème
+tirage ~»}
+    \end{array}\)</span>.</p>
+<p>Calculer <span class="math inline">\(\mathbb{P}(B\mid
+A)\)</span>.</p>
+<details><summary>Corrigé</summary>
+<ul>
+<li><p><strong>Première méthode:</strong> Après le premier tirage, il
+reste <span class="math inline">\(n+b-1\)</span> boules dans l’urne.
+Dans le cas où une boule noire a été tirée lors du premier tirage, il y
+a toujours <span class="math inline">\(b\)</span> boules blanches dans
+l’urne donc <span class="math inline">\(\mathbb{P}(B\mid A) =
+\frac{b}{b+n-1}\)</span>.</p></li>
+<li><p><strong>Deuxième méthode.</strong> On note <span
+class="math inline">\(E\)</span> l’ensemble des boules, on considère
+<span class="math inline">\(\Omega\)</span> l’ensemble des <span
+class="math inline">\(2\)</span>-arrangements de <span
+class="math inline">\(E\)</span> et <span
+class="math inline">\(\mathbb{P}\)</span> la probabilité uniforme sur
+<span class="math inline">\(\Omega\)</span>.</p>
+<p>On a <span class="math inline">\(\mathbb{P}(B\mid A) =
+\frac{\mathbb{P}(A \cap B)}{\mathbb{P}(A)}\)</span> et</p>
+<ul>
+<li><p><span class="math inline">\(\mathbb{P}(A) =
+\frac{\mathop{\mathrm{card}}A}{\mathop{\mathrm{card}}\Omega}\)</span>
+avec <span class="math inline">\(\mathop{\mathrm{card}}\Omega =
+(n+b)(n+b-1)\)</span> et <span
+class="math inline">\(\mathop{\mathrm{card}}A = n(n+b-1)\)</span> (choix
+d’une boule blanche puis une boule quelconque parmi les restantes) donc
+<span class="math inline">\(\mathbb{P}(A) =
+\frac{n}{n+b}\)</span>.</p></li>
+<li><p><span class="math inline">\(\mathbb{P}(A\cap B) =
+\frac{\mathop{\mathrm{card}}A\cap
+B}{\mathop{\mathrm{card}}\Omega}\)</span> avec <span
+class="math inline">\(\mathop{\mathrm{card}}\Omega =
+(n+b)(n+b-1)\)</span> et <span
+class="math inline">\(\mathop{\mathrm{card}}A\cap B = nb\)</span> (choix
+d’une boule blanche puis une boule noire) donc <span
+class="math inline">\(\mathbb{P}(A \cap B ) =
+\frac{nb}{(n+b)(n+b-1)}\)</span>.</p></li>
+</ul>
+<p>Finalement, on a donc <span class="math inline">\(\mathbb{P}(B\mid A)
+= \frac{b}{n+b-1}\)</span>.</p></li>
+</ul>
+</details>
+</div>
+<div class="wexoc">
+<p>On considère trois urnes <span
+class="math inline">\(U_1,U_2,U_3\)</span> telles que <span
+class="math display">\[\begin{array}{lll}
+            U_1 \text{ contient } &amp; 3 \text{ boules noires} &amp;
+\text{ et }5 \text{ boules blanches} \\
+            U_2 \text{ contient } &amp; 5 \text{ boules noires} &amp;
+\text{ et }3 \text{ boules blanches} \\
+            U_3 \text{ contient } &amp; 7 \text{ boules noires} &amp;
+\text{ et }1 \text{ boule blanche}.
+        \end{array}\]</span></p>
+<p>On choisit au hasard une urne et on tire une boule dans cette
+urne.</p>
+<p>Quelle est la probabilité que la boule provienne de l’urne <span
+class="math inline">\(U_1\)</span> sachant qu’elle est noire ?</p>
+<details><summary>Corrigé</summary>
+<p>On est typiquement dans une situation où la formule de Bayes est bien
+utile. Déterminer la probabilité qu’une boule soit noire sachant l’urne
+est tout à fait accessible mais le contraire est bien plus délicat.</p>
+<p>On note <span class="math display">\[\begin{array}{lll}
+            \text{Pour $1 \leq i \leq 3$}, &amp; A_i &amp; \text{«~on a
+choisi l&#39;urne $U_i$ ~»}, \\
+            &amp; N &amp; \text{«~La boule tirée est noire ~»}.
+        \end{array}\]</span> et la question est de déterminer <span
+class="math inline">\(\mathbb{P}(A_1 \mid N)\)</span>.</p>
+<p>Or, par formule de Bayes,</p>
+<p><span class="math display">\[\mathbb{P}(A_1\mid N) =
+\frac{\mathbb{P}(N \mid A_1) \mathbb{P}(A_1)}{\sum_{k=1}^3 \mathbb{P}(N
+\mid A_k) \mathbb{P}(A_k)}.\]</span></p>
+<p>et</p>
+<ul>
+<li><p>L’urne est choisie au hasard parmi les trois donc <span
+class="math inline">\(\mathbb{P}(A_k) = \frac{1}{3}\)</span> pour <span
+class="math inline">\(1 \leq k \leq 3\)</span>,</p></li>
+<li><p><span class="math inline">\(\mathbb{P}(N \mid A_1) =
+\frac{3}{8}\)</span>,</p></li>
+<li><p><span class="math inline">\(\mathbb{P}(N \mid A_2) =
+\frac{5}{8}\)</span>,</p></li>
+<li><p><span class="math inline">\(\mathbb{P}(N \mid A_3) =
+\frac{7}{8}\)</span>.</p></li>
+</ul>
+<p>Donc <span class="math display">\[\mathbb{P}(A_1\mid N) =
+\frac{\frac{3}{8}\times \frac{1}{3}}{\frac{3}{8}\times
+\frac{1}{3}+\frac{5}{8}\times \frac{1}{3}+\frac{7}{8}\times \frac{1}{3}}
+= \frac{3}{15} = \frac{1}{5}.\]</span></p>
+</details>
+</div>
+<div class="wexoc">
+<p>On considère une usine fabriquant des appareils pouvant devenir
+défectueux au bout de quelques années.</p>
+<p>On suppose qu’on dispose d’un test rapide permettant de détecter les
+appareils pouvant devenir défectueux.</p>
+<p>On choisit un appareil et on note <span
+class="math inline">\(\begin{array}{ll}
+             D &amp; \text{«~l&#39;appareil deviendra défectueux ~»}, \\
+             T &amp; \text{«~le test est positif ~»}.
+        \end{array}\)</span></p>
+<p>On suppose <span class="math inline">\(\mathbb{P}(D) = 10^{-3},
+\mathbb{P}(T\mid D) = 0,95\)</span> ((le test détecte correctement <span
+class="math inline">\(95\%\)</span> des appareils défectueux) et <span
+class="math inline">\(\mathbb{P}(T\mid \overline{D}) = 10^{-2}\)</span>
+(<span class="math inline">\(1\%\)</span> des appareils sains sont
+déclarés positifs).</p>
+<p>Calculer <span class="math inline">\(\mathbb{P}(D \mid
+T)\)</span>.</p>
+<details><summary>Corrigé</summary>
+<p><span class="math inline">\((D,\overline{D})\)</span> est un système
+complet d’événements donc par la formule de Bayes,</p>
+<p><span class="math display">\[\mathbb{P}(D \mid T) =
+\frac{\mathbb{P}(D)\mathbb{P}(T\mid D)}{\mathbb{P}(D)\mathbb{P}(T\mid
+D)+\mathbb{P}(\overline{D})\mathbb{P}(T\mid \overline{D})} =
+\frac{\mathbb{P}(D)\mathbb{P}(T\mid D)}{\mathbb{P}(D)\mathbb{P}(T\mid
+D)+(1-\mathbb{P}(D ))\mathbb{P}(T\mid \overline{D})}.\]</span></p>
+<p>Donc</p>
+<p><span class="math display">\[\mathbb{P}(D \mid T)=
+\frac{10^{-3}\times0,95}{10^{-3}\times0,95+(1-10^{-3})\times 10^{-2}} =
+\frac{1}{1+\frac{0,999\times 10^{-2}}{10^{-3}\times0,95}} =
+\frac{1}{1+\frac{999}{95}} = \frac{95}{1094}\approx 9\%.\]</span></p>
+<p>Bien que le test détecte correctement <span
+class="math inline">\(95\,\%\)</span> des appareils qui deviendront
+défectueux, un appareil dont le test est positif n’a qu’environ <span
+class="math inline">\(9\,\%\)</span> de chances d’être réellement
+défectueux. Ce résultat est souvent très surprenant lors d’une première
+lecture. Il s’explique par le fait que les appareils défectueux sont
+extrêmement rares : les faux positifs sont donc beaucoup plus nombreux
+que les vrais positifs.</p>
+</details>
+</div>
+<div class="wexoc">
+<p>Une urne contient <span class="math inline">\(9\)</span> jetons
+numérotés de <span class="math inline">\(1\)</span> à <span
+class="math inline">\(9\)</span>. On tire simultanément <span
+class="math inline">\(3\)</span> jetons dans l’urne tel que <span
+class="math inline">\(\Omega = \mathscr{P}_3([\![ 1,9]\!])\)</span> et
+<span class="math inline">\(\mathbb{P}\)</span> est la loi uniforme sur
+<span class="math inline">\(\Omega\)</span>.</p>
+<p>Soit <span class="math inline">\(X\)</span> la variable aléatoire
+égale au nombre d’entiers pairs obtenus, déterminer la loi de <span
+class="math inline">\(X\)</span>.</p>
+<details><summary>Corrigé</summary>
+<p>Notons que <span class="math inline">\(X(\Omega) = [\![
+0,3]\!]\)</span>. On cherche alors <span
+class="math inline">\(\mathbb{P}(X=k)\)</span> pour <span
+class="math inline">\(k \in \left\{0,1,2,3\right\}\)</span>.</p>
+<ul>
+<li><p>Pour <span class="math inline">\(k = 0\)</span>, <span
+class="math inline">\((X=0) = \left\{\left\{i_1,i_2,i_3\right\} \in
+\Omega / i_1,i_2,i_3\text{ impairs}\right\}.\)</span></p>
+<p>Or, il y a <span class="math inline">\(5\)</span> entiers impairs
+entre <span class="math inline">\(1\)</span> et <span
+class="math inline">\(9\)</span>.</p>
+<p>Donc <span class="math inline">\(\mathop{\mathrm{card}}(X=0) =
+\binom{5}{3}\)</span> et <span class="math inline">\(\mathbb{P}(X=0) =
+\frac{ \binom{5}{3}}{ \binom{9}{3}}\)</span>.</p></li>
+<li><p>Pour <span class="math inline">\(k = 1\)</span>,</p>
+<p><span class="math inline">\((X=1) =\left\{\left\{i_1,i_2,i_3\right\}
+\in \Omega / \text{ un des entiers } i_1,i_2,i_3\text{ est pair et les
+deux autres impairs}\right\}.\)</span></p>
+<p>Il y a <span class="math inline">\(4\)</span> choix pour l’entier
+pair puis <span class="math inline">\(\binom{5}{2}\)</span> choix pour
+les impairs.</p>
+<p>Donc <span class="math inline">\(\mathbb{P}(X=1) = \frac{
+4\binom{5}{2}}{ \binom{9}{3}}\)</span>.</p></li>
+<li><p>Pour <span class="math inline">\(k = 2\)</span>,</p>
+<p><span class="math inline">\((X=2) =\left\{\left\{i_1,i_2,i_3\right\}
+\in \Omega / \text{ deux des entiers } i_1,i_2,i_3\text{ sont pairs et
+l&#39;autre impair}\right\}.\)</span></p>
+<p>Il y a <span class="math inline">\(\binom{4}{2}\)</span> choix pour
+les entiers pairs puis <span class="math inline">\(5\)</span> choix pour
+l’impair.</p>
+<p>Donc <span class="math inline">\(\mathbb{P}(X=2) = \frac{
+5\binom{4}{2}}{ \binom{9}{3}}\)</span>.</p></li>
+<li><p>Pour <span class="math inline">\(k = 3\)</span>,</p>
+<p><span class="math inline">\((X=3) = \left\{\left\{i_1,i_2,i_3\right\}
+\in \Omega / i_1,i_2,i_3\text{ pairs}\right\}.\)</span></p>
+<p>Donc <span class="math inline">\(\mathbb{P}(X=3) = \frac{
+\binom{4}{3}}{ \binom{9}{3}}\)</span>.</p></li>
+</ul>
+</details>
+</div>
+<div class="wexoc">
+<p>Soit <span class="math inline">\(X : \Omega \to \mathbb{R}\)</span>
+telle que <span class="math inline">\(X(\Omega) = [\![ -n,n
+]\!]\)</span> avec <span class="math inline">\(n \in
+\mathbb{N}^{\star}\)</span> avec <span
+class="math inline">\(\mathbb{P}_X\)</span> la probabilité uniforme sur
+<span class="math inline">\([\![ -n,n]\!]\)</span>.</p>
+<p>Calculer <span class="math inline">\(\mathbb{E}(X^2)\)</span>.</p>
+<details><summary>Corrigé</summary>
+<p><span class="math inline">\(X^2 = f(X)\)</span> avec <span
+class="math inline">\(\begin{array}{lllll}
+f &amp; : &amp; \mathbb{R} &amp; \to &amp; \mathbb{R} \\
+   &amp;   &amp; x &amp; \mapsto &amp; x^2
+\end{array}\)</span> donc par théorème de transfert,</p>
+<p><span class="math display">\[\mathbb{E}(X^2) = \sum_{k=-n}^n k^2
+\mathbb{P}(X=k) =  \sum_{k=-n}^n k^2 \frac{1}{2n+1} =
+\frac{2}{2n+1}\sum_{k=1}^n k^2 = \frac{n(n+1)}{3}.\]</span></p>
+</details>
+</div>
+<div class="wexoc">
+<p>On considère une urne contenant des boules numérotées de <span
+class="math inline">\(1\)</span> à <span
+class="math inline">\(4\)</span>. On tire successivement deux boules
+dans l’une avec remise. On considère</p>
+<ul>
+<li><p><span class="math inline">\(X\)</span> la variable aléatoire
+donnant le numéro obtenu lors du premier tirage,</p></li>
+<li><p><span class="math inline">\(Y\)</span> la variable aléatoire
+donnant le numéro obtenu lors du deuxième tirage,</p></li>
+<li><p><span class="math inline">\(Z\)</span> la variable aléatoire
+donnant le maximum des numéros obtenus lors des deux tirages.</p></li>
+</ul>
+<p>On a <span class="math inline">\(\Omega = [\![ 1,4 ]\!]^2\)</span> et
+on le munit de <span class="math inline">\(\mathbb{P}\)</span> la loi
+uniforme sur <span class="math inline">\(\Omega\)</span>.</p>
+<p>Calculer la loi de <span class="math inline">\((X,Y)\)</span> puis
+celle de <span class="math inline">\((X,Z)\)</span>.</p>
+<details><summary>Corrigé</summary>
+<p>On a <span class="math inline">\(X(\Omega)= Y(\Omega)= Z(\Omega) =
+[\![ 1, 4]\!]\)</span>.</p>
+<ul>
+<li><p>De plus, pour <span class="math inline">\(k, \ell\in [\![ 1,4
+]\!]\)</span>, <span class="math display">\[\begin{aligned}
+        \mathbb{P}(X=k,Y=\ell) =
+\frac{\mathop{\mathrm{card}}\left\{(k,\ell)\right\}}{\mathop{\mathrm{card}}\Omega}
+= \frac{1}{16}
+    \end{aligned}\]</span> donc la loi de <span
+class="math inline">\((X,Y)\)</span> est donnée par <span
+class="math display">\[\begin{array}{|c|c|c|c|c|c|}
+\hline
+X \setminus Y &amp; 1 &amp; 2 &amp; 3 &amp; 4 &amp; \text{Loi de }  X \\
+\hline
+1 &amp; 1/16&amp;1/16 &amp;1/16 &amp; 1/16&amp; 1/4\\
+\hline
+2   &amp; 1/16&amp;1/16 &amp;1/16 &amp; 1/16&amp; 1/4\\
+\hline
+3 &amp; 1/16&amp;1/16 &amp;1/16 &amp; 1/16&amp; 1/4\\
+\hline
+4  &amp; 1/16&amp;1/16 &amp;1/16 &amp; 1/16&amp; 1/4\\
+\hline
+\text{Loi de $Y$}  &amp; 1/4  &amp; 1/4 &amp; 1/4&amp; 1/4&amp; \\
+\hline
+\end{array}\]</span></p></li>
+<li><p>Soient <span class="math inline">\(k,\ell \in [\![
+1,4]\!]\)</span>,</p>
+<ul>
+<li><p>Si <span class="math inline">\(\ell &lt; k\)</span>, <span
+class="math inline">\(\mathbb{P}(X=k,Z=\ell) = 0\)</span>,</p></li>
+<li><p>Si <span class="math inline">\(\ell = k\)</span>, <span
+class="math inline">\(\mathbb{P}(X=k,Z=\ell) =
+\mathbb{P}\left(\bigcup_{i=1}^k(X=k)\cap Y=i\right) = \sum_{i=1}^k
+\mathbb{P}(X=k,Y=i) = \frac{k}{16}\)</span>,</p></li>
+<li><p>Si <span class="math inline">\(\ell &gt; k\)</span>, <span
+class="math inline">\(\mathbb{P}(X=k,Z=\ell) = \mathbb{P}(X=k,Y=\ell) =
+\frac{1}{16}\)</span>.</p></li>
+</ul>
+<p>donc la loi de <span class="math inline">\((X,Y)\)</span> est donnée
+par <span class="math display">\[\begin{array}{|c|c|c|c|c|c|}
+\hline
+X \setminus Z &amp; 1 &amp; 2 &amp; 3 &amp; 4 &amp; \text{Loi de }  X \\
+\hline
+1 &amp; 1/16&amp; 1/16&amp; 1/16&amp; 1/16&amp; 1/4\\
+\hline
+2   &amp;0 &amp; 1/8&amp; 1/16&amp;1/16&amp; 1/4\\
+\hline
+3 &amp;0 &amp;0 &amp;3/16 &amp; 1/16&amp; 1/4\\
+\hline
+4  &amp;0 &amp;0 &amp;0 &amp; 1/4&amp; 1/4\\
+\hline
+\text{Loi de $Y$}  &amp; 1/16  &amp; 3/16 &amp; 5/16&amp; 7/16&amp; \\
+\hline
+\end{array}\]</span></p></li>
+</ul>
+</details>
+</div>
+</body>
+</html>
+
+<script>
+
+const toggle = document.getElementById('theme-toggle');
+const body = document.body;
+
+// Appliquer le thème au chargement
+const currentTheme = localStorage.getItem('theme') || 'default';
+body.setAttribute('data-md-color-scheme', currentTheme);
+
+toggle.addEventListener('click', () => {
+    let scheme = body.getAttribute('data-md-color-scheme');
+    let newScheme = (scheme === 'default') ? 'slate' : 'default';
+    
+    body.setAttribute('data-md-color-scheme', newScheme);
+    localStorage.setItem('theme', newScheme);
+});
+
+// 4. CONVERSION TIKZ POUR TIKZJAX
+    document.querySelectorAll('pre').forEach(pre => {
+        let code = pre.querySelector('code');
+        if (code && code.textContent.includes('\\begin{tikzpicture}')) {
+            let script = document.createElement('script');
+            script.type = 'text/tikz';
+            // On force le chargement des librairies nécessaires pour vos matrices
+            script.innerHTML = '\\usetikzlibrary{matrix, calc}\n' + code.textContent;
+            pre.replaceWith(script);
+        }
+    });
+
+document.addEventListener("DOMContentLoaded", function() {
+
+    let secCount = -1;
+    let thmCount = -1;
+    let labels = {};
+
+    const noms = {
+        'wthm':'Théorème', 'wprop':'Proposition', 'wdefi':'Définition',
+        'wlem':'Lemme', 'wcor':'Corollaire', 'wappli':'Application',
+        'wrem':'Remarque', 'wrappel': 'Rappel', 'wex':'Exemple',
+        'wexs':'Exemples', 'wproof':'Preuve', 'wexoc':'Exercice','wcorrc':'Corrigé'
+    };
+
+    // Numérotation des environnements
+    document.querySelectorAll("h1, .wthm, .wprop, .wdefi, .wlem, .wcor, .wappli, .wrem, .wex,.wexs,.wexoc,.wcorrc, .wrappel,.wproof").forEach(el => {
+        if (el.tagName.toLowerCase() === "h1" && !el.closest("#TOC")) {
+            secCount++;
+            thmCount = 0;
+        } else if (noms[Array.from(el.classList).find(c => noms[c])]) {
+            let type = Array.from(el.classList).find(c => noms[c]);
+            if (type !== 'wproof') {
+                thmCount++;
+                let num = (secCount > 0) ? (secCount + "." + thmCount) : String(thmCount);
+                let id = el.querySelector("span[id]") ? el.querySelector("span[id]").id : null;
+                if(id) labels[id] = { num: num, type: type.substring(1) };
+                
+                let p = el.querySelector("p");
+                if (p) {
+                    let strong = p.querySelector("strong");
+                    let title = (strong && strong.innerText.includes("(")) ? ` <span class="env-title">${strong.outerHTML}</span>` : "";
+                    if (title) strong.remove();
+                    p.innerHTML = `<strong class="env-header">${noms[type]} ${num}</strong>` + title + " — " + p.innerHTML;
+                }
+            } else {
+                let p = el.querySelector("p");
+                if (p) p.innerHTML = `<strong class="env-header">Preuve</strong> — ` + p.innerHTML;
+            }
+        }
+    });
+
+    // Fonction lancée une fois MathJax terminé
+    function executerApresMathJax() {
+        
+        // 1. Capture des équations
+        document.querySelectorAll("mjx-math[display='true']").forEach((el, index) => {
+            let num = el.querySelector(".mjx-eqn-number");
+            if (num) {
+                let val = num.innerText.replace(/[()]/g, '');
+                let id = el.id || "eq-" + index;
+                el.id = id;
+                labels[id] = { num: val, type: 'eq' };
+            }
+        });
+
+        // 2. TRACÉ DES LIGNES PARTIELLES
+        document.querySelectorAll("mjx-mtext").forEach(el => {
+            let text = el.textContent;
+            
+            // DÉCODAGE MAGIQUE : si MathJax cache le texte dans les classes CSS
+            if (!text || text.trim() === "") {
+                text = Array.from(el.children).map(c => {
+                    let cls = Array.from(c.classList).find(className => className.startsWith('mjx-c'));
+                    return cls ? String.fromCharCode(parseInt(cls.replace('mjx-c', ''), 16)) : '';
+                }).join('');
+            }
+
+            // Remplacement des \ref{type:id} à l'intérieur de \text{} en mode math
+            const refRegex = /\\ref\{(prop|thm|def|cor|lem|appli|rem|rappel|ex|exs|exoc|corrc):(.*?)\}/g;
+
+            if (refRegex.test(text)) {
+                const nouveauTexte = text.replace(refRegex, (m, t, id) => {
+                    const f = t + ":" + id;
+                    return labels[f] ? labels[f].num : m;
+                });
+
+                if (nouveauTexte !== text) {
+                    el.textContent = nouveauTexte;
+                }
+            }
+
+            if (text.includes("CLINEX")) {
+                let regex = /CLINEX(\d+)X(\d+)X/g;
+                let match;
+                let row = el.closest("mjx-mtr");
+                let prevRow = row ? row.previousElementSibling : null;
+
+                while ((match = regex.exec(text)) !== null) {
+                    let start = parseInt(match[1]);
+                    let end = parseInt(match[2]);
+
+                    if (prevRow) {
+                        let cells = prevRow.querySelectorAll("mjx-mtd");
+                        for (let i = start - 1; i < end; i++) {
+                            if (cells[i]) {
+                                cells[i].style.borderBottom = "max(1px, 0.08em) solid currentColor";
+                                cells[i].style.paddingBottom = "0.2em";
+                            }
+                        }
+                    }
+                }
+                // On fait disparaître le marqueur texte
+                el.style.display = "none";
+            }
+        });
+
+       // 3. Remplacement des références
+        document.querySelectorAll("body *").forEach(el => {
+            if (el.childNodes.length === 1 && el.childNodes[0].nodeType === Node.TEXT_NODE) {
+                el.innerHTML = el.innerHTML
+                // Remplace les \eqref{...}
+                .replace(/\\eqref\{(.*?)\}/g, (m, id) => labels[id] ? `<a href="#${id}">(${labels[id].num})</a>` : m)
+                // NOUVEAU : Remplace les \ref{...} classiques (souvent utilisés dans les \text{} de MathJax)
+                .replace(/\\ref\{(prop|thm|def|cor|lem|appli|rem|rappel|ex|exs|exoc|corrc):(.*?)\}/g, (m, t, id) => {
+                    let f = t + ":" + id;
+                    return labels[f] ? `<a href="#${f}" class="ref-${t}">${labels[f].num}</a>` : m;
+                })
+                // Remplace ta syntaxe personnalisée entre crochets [...]
+                .replace(/\[(prop|thm|def|cor|lem|appli|rem|rappel|ex|exs|exoc|corrc):(.*?)\]/g, (m, t, id) => {
+                    let f = t + ":" + id;
+                    return labels[f] ? `<a href="#${f}" class="ref-${t}">${labels[f].num}</a>` : m;
+                });
+            }
+        });
+
+        // 3. Remplacement des références 
+        document.querySelectorAll("body *").forEach(el => { 
+            if (el.childNodes.length === 1 && el.childNodes[0].nodeType === Node.TEXT_NODE) {
+                 el.innerHTML = el.innerHTML 
+                 .replace(/\\eqref\{(.*?)\}/g, (m, id) => labels[id] ? `<a href="#${id}">(${labels[id].num})</a>` : m) 
+                .replace(/\[(prop|thm|def|cor|lem|appli|rem|rappel|ex|exs|exoc|corrc):(.*?)\]/g, (m, t, id) => { 
+                    let f = t + ":" + id; 
+                    return labels[f] ? `<a href="#${f}" class="ref-${t}">${labels[f].num}</a>` : m; }); } }); } 
+
+    // Attente robuste de MathJax
+    function waitForMathJax() {
+        if (window.MathJax && window.MathJax.startup && window.MathJax.startup.promise) {
+            window.MathJax.startup.promise.then(() => {
+                setTimeout(executerApresMathJax, 50); 
+            }).catch(err => console.log('Erreur MathJax', err));
+        } else {
+            setTimeout(waitForMathJax, 100);
+        }
+    }
+
+    waitForMathJax();
+
+});
+</script>
+

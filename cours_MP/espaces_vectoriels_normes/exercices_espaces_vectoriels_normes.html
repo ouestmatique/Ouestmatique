@@ -1,0 +1,1874 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="fr" xml:lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>Exercices du cours « Topologie des espaces vectoriels normés  »</title>
+  <style>
+    code{white-space: pre-wrap;}
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: min(4vw, 1.5em);}
+    div.column{flex: auto; overflow-x: auto;}
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+  </style>
+  <link rel="stylesheet" href="../style.css" />
+  <script
+  src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml-full.js"
+  type="text/javascript"></script>
+</head>
+<body>
+
+<link rel="stylesheet" type="text/css" href="https://tikzjax.com/v1/fonts.css">
+<script src="https://tikzjax.com/v1/tikzjax.js"></script>
+
+
+
+<style>
+  /* Correctif MathJax : fusion des bordures pour les divisions de polynômes (array + cline) */
+  mjx-container mjx-mtable {
+    border-collapse: collapse !important;
+  }
+  mjx-container mjx-mtd {
+    padding-top: 0.25em !important;
+    padding-bottom: 0.25em !important;
+  }
+
+  body[data-md-color-scheme="slate"] svg {
+    filter: invert(1) hue-rotate(180deg);
+  }
+  body[data-md-color-scheme="slate"] .site-logo {
+    filter: none;
+  }
+  
+</style>
+
+<header class="site-header">
+
+   <div class="site-header-left">
+      <a href="../../index.html">
+        <img src="../../assets/logo.svg"
+             class="site-logo"
+             alt="Logo">
+      </a>
+    </div>
+
+<div class="site-header-right">
+   <button id="theme-toggle"
+style="
+margin-right: 15px;
+cursor: pointer;
+background: transparent;
+border: none;
+font-size: 1.1rem;
+color: var(--md-primary-bg-color);
+">
+🌙 / ☀️
+</button>
+
+<a href="../../index.html" class="home-link">
+   Retour à l’accueil
+ </a>
+</div>
+
+</header>
+
+
+<header id="title-block-header">
+
+<h1 class="title">Exercices du cours<br />
+« Topologie des espaces vectoriels normés  »</h1>
+<p class="pdf-link">
+<a href="espaces_vectoriels_normes.html">[Cours]</a> <a href="exercices_espaces_vectoriels_normes.pdf" target="_blank">[PDF]</a>
+</p>
+
+</header>
+<div class="wexoc">
+<p><span id="exoc:norme_p" label="exoc:norme_p"></span> Soient <span
+class="math inline">\(p,q \in \mathbb{R}\)</span> tels que <span
+class="math inline">\(p &gt; 1, q &gt; 1\)</span> et <span
+class="math inline">\(\frac{1}{p}+\frac{1}{q}=1\)</span> (ie <span
+class="math inline">\(q = \frac{1}{p-1}\)</span>).</p>
+<ol>
+<li><p>Prouver le lemme suivant.</p>
+<div class="wlem">
+<p><span id="lem:pour_holder" label="lem:pour_holder"></span> Pour <span
+class="math inline">\(a,b \in \mathbb{R}^{+}\)</span>, <span
+class="math inline">\(ab \leq \frac{1}{p}a^p +
+\frac{1}{q}b^q.\)</span></p>
+</div></li>
+<li><p>Montrer l’inégalité d’Hölder : pour tout <span
+class="math inline">\(x,y \in \mathbb{K}^n\)</span>, <span
+class="math display">\[\left|\sum_{j=1}^n x_j y_j\right| \leq
+\sum_{j=1}^n \left|x_j\right|\left|y_j\right| \leq  \left(\sum_{j=1}^n
+\left|x_j\right|^p\right)^{\tfrac{1}{p}}\left(\sum_{j=1}^n
+\left|y_j\right|^q\right)^{\tfrac{1}{q}}\]</span></p></li>
+<li><p>En déduire qu’en posant <span
+class="math inline">\(\left\|x\right\|_p = \left(\sum_{j=1}^p
+\left|x_j\right|^p\right)^{\tfrac{1}{p}}\)</span>, on définit une norme
+sur <span class="math inline">\(\mathbb{K}^n.\)</span></p></li>
+</ol>
+<details><summary>Corrigé</summary>
+<ol>
+<li><ul>
+<li><p>Si <span class="math inline">\(a=0\)</span> ou <span
+class="math inline">\(b=0\)</span>, l’inégalité est évidente.</p></li>
+<li><p>Si <span class="math inline">\(a &gt; 0\)</span> et <span
+class="math inline">\(b &gt; 0\)</span>, remarquons que <span
+class="math display">\[ab \leq \frac{1}{p}a^p + \frac{1}{q}b^q \iff
+\ln(ab) \leq \ln\left(\frac{1}{p}a^p +
+\frac{1}{q}b^q\right).\]</span></p>
+<p>Or, <span class="math inline">\(\ln(ab) = \ln(a)+\ln(b) =
+\frac{p}{p}\ln(a)+\frac{q}{q}\ln(b) = \frac{1}{p}\ln\left(a^p\right) +
+\frac{1}{q}\ln\left(b^q\right).\)</span></p>
+<p>L’inégalité recherchée devient donc <span
+class="math display">\[\begin{aligned}
+                &amp; \frac{1}{p}\ln\left(a^p\right) +
+\frac{1}{q}\ln\left(b^q\right) \leq \ln\left(\frac{1}{p}a^p +
+\frac{1}{q}b^q\right) \\
+                &amp; \iff \lambda
+\ln\left(a^p\right)+(1-\lambda)\ln\left(b^q\right)\leq \ln\left(\lambda
+a^p + (1-\lambda)b^q\right)\text{ avec }\lambda = \frac{1}{p} \in [0,1]
+            \end{aligned}\]</span> et cette inégalité est vérifiée par
+concavité de <span class="math inline">\(\ln.\)</span></p></li>
+</ul></li>
+<li><p>La première inégalité s’obtient par inégalité triangulaire dans
+<span class="math inline">\(\mathbb{K}.\)</span></p>
+<p>Posons <span class="math inline">\(\left\|x\right\|_p =
+\left(\sum_{j=1}^n \left|x_j\right|^p\right)^{\tfrac{1}{p}}\)</span> et
+<span class="math inline">\(\left\|y\right\|_q = \left(\sum_{j=1}^n
+\left|y_j\right|^q\right)^{\tfrac{1}{q}}.\)</span> On cherche alors à
+montrer <span class="math display">\[\sum_{j=1}^n
+\left|x_j\right|\left|y_j\right|
+\leq  \left\|x\right\|_p\left\|y\right\|_q.\]</span></p>
+<ul>
+<li><p>Commençons par le cas particulier où <span
+class="math inline">\(\left\|x\right\|_p=\left\|y\right\|_q=1.\)</span></p>
+<p>On cherche alors à montrer <span class="math inline">\(\sum_{j=1}^n
+\left|x_j\right|\left|y_j\right| \leq 1.\)</span></p>
+<p>En utilisant le lemme <a href="#lem:pour_holder"
+data-reference-type="ref"
+data-reference="lem:pour_holder">[lem:pour_holder]</a>, on a <span
+class="math display">\[\begin{aligned}
+                \sum_{j=1}^n \left|x_j\right|\left|y_j\right|
+                &amp; \leq \sum_{j=1}^n
+\left(\frac{1}{p}\left|x_j\right|^p+\frac{1}{q}\left|y_j\right|^\frac{1}{q}\right)
+\\
+                &amp; = \frac{1}{p}\sum_{j=1}^n
+\left|x_j\right|^p+\frac{1}{q}\sum_{j=1}^n\left|y_j\right|^\frac{1}{q}
+\\
+                &amp; = \frac{1}{p}+\frac{1}{q}=1
+            \end{aligned}\]</span> et l’inégalité est donc
+vérifiée.</p></li>
+<li><p>Sinon,</p>
+<ul>
+<li><p>Si <span class="math inline">\(\left\|x\right\|_p = 0\)</span>,
+on a <span class="math inline">\(\sum_{j=1}^n
+\underbrace{\left|x_j\right|^p}_{\geq 0} = 0\)</span> donc <span
+class="math inline">\(\left|x_1\right|=\ldots=\left|x_n\right| =
+0\)</span> et <span class="math inline">\(x_1=\ldots=x_n = 0\)</span>
+puis l’inégalité est évidente,</p></li>
+<li><p>Si <span class="math inline">\(\left\|y\right\|_q = 0\)</span>,
+de même, on a <span class="math inline">\(y_1=\ldots=y_n = 0\)</span>
+donc l’inégalité est évidente,</p></li>
+<li><p>Si <span class="math inline">\(\left\|x\right\|_p &gt; 0\)</span>
+et <span class="math inline">\(\left\|y\right\|_q &gt; 0\)</span>,</p>
+<p>alors <span class="math inline">\(x&#39; =
+\frac{1}{\left\|x\right\|_p}x\)</span> vérifie <span
+class="math display">\[\begin{aligned}
+            \left\|x&#39;\right\|_p
+            &amp; = \left(\sum_{j=1}^n
+\left|x&#39;_j\right|^p\right)^{\frac{1}{p}}\\
+            &amp; = \left(\sum_{j=1}^n
+\frac{\left|x_j\right|^p}{\left\|x\right\|_p^p}\right)^{\frac{1}{p}} \\
+            &amp; = \left(\frac{1}{\left\|x\right\|_p^p}\sum_{j=1}^n
+\left|x_j\right|^p\right)^{\frac{1}{p}} \\
+            &amp; = \frac{1}{\left\|x\right\|_p}\left(\sum_{j=1}^n
+\left|x_j\right|^p\right)^{\frac{1}{p}} \\
+            &amp; = \frac{\left\|x\right\|_p}{\left\|x\right\|_p}=1.
+            \end{aligned}\]</span> De même, <span
+class="math inline">\(y&#39; = \frac{1}{\left\|y\right\|_q}y\)</span>
+vérifie <span class="math inline">\(\left\|y&#39;\right\|_q =
+1.\)</span></p>
+<p>On a donc, par le cas précédent, <span
+class="math display">\[\begin{aligned}
+                &amp; \sum_{j=1}^n
+\left|x&#39;_j\right|\left|y&#39;_j\right| \leq 1 \\
+                 \iff &amp; \sum_{j=1}^n
+\frac{\left|x_j\right|}{\left\|x\right\|_p}\frac{\left|y_j\right|}{\left\|x\right\|_q}\leq
+1 \\
+                 \iff &amp; \sum_{j=1}^n
+\left|x_j\right|\left|y_j\right|
+\leq  \left\|x\right\|_p\left\|y\right\|_q
+            \end{aligned}\]</span></p></li>
+</ul></li>
+</ul></li>
+<li><p>Il ne reste qu’à démontrer l’inégalité triangulaire,
+l’homogénéité et le caractère défini positif ayant été démontrés au
+détour de la question précédente. Soient <span class="math inline">\(x,y
+\in \mathbb{K}^n\)</span>,</p>
+<ul>
+<li><p>Si <span class="math inline">\(x=0\)</span> ou <span
+class="math inline">\(y=0\)</span>, l’inégalité triangulaire est
+évidente.</p></li>
+<li><p>Sinon, <span class="math inline">\(\left\|x\right\|_p &gt;
+0\)</span> et <span class="math inline">\(\left\|y\right\|_p &gt;
+0.\)</span></p>
+<p>On a alors <span class="math display">\[\begin{aligned}
+                \left\|x+y\right\|_p^p
+                &amp; = \sum_{j=1}^n \left|x_j+y_j\right|^p \\
+                &amp; = \sum_{j=1}^n
+\left|x_j+y_j\right|\left|x_j+y_j\right|^{p-1} \\
+                &amp; \leq \sum_{j=1}^n
+\left|x_j\right|\left|x_j+y_j\right|^{p-1}+\sum_{j=1}^n
+\left|y_j\right|\left|x_j+y_j\right|^{p-1}
+            \end{aligned}\]</span></p>
+<p>Alors, en utilisant l’inégalité d’Hölder sur chaque somme, on en
+déduit <span class="math display">\[\begin{aligned}
+                \left\|x+y\right\|_p^p
+                 \leq &amp; \left(\sum_{j=1}^n
+\left|x_j\right|^p\right)^{\frac{1}{p}}
+\left(\sum_{j=1}^n\left|x_j+y_j\right|^{(p-1)q}\right)^{\tfrac{1}{q}} \\
+                 + &amp; \left(\sum_{j=1}^n
+\left|y_j\right|^p\right)^{\frac{1}{p}}
+\left(\sum_{j=1}^n\left|x_j+y_j\right|^{(p-1)q}\right)^{\tfrac{1}{q}} \\
+                 &amp; =
+\left(\left\|x\right\|_p+\left\|y\right\|_p\right)\left(\sum_{j=1}^n\left|x_j+y_j\right|^{(p-1)q}\right)^{\tfrac{1}{q}}
+            \end{aligned}\]</span> Or, <span
+class="math inline">\((p-1)q=\frac{(p-1)p}{p-1}=p\)</span> donc <span
+class="math display">\[\begin{aligned}
+                \left\|x+y\right\|_p^p
+                 &amp; \leq
+\left(\left\|x\right\|_p+\left\|y\right\|_p\right)\left(\sum_{j=1}^n\left|x_j+y_j\right|^{p}\right)^{\tfrac{1}{q}}
+\\
+                 &amp; =
+\left(\left\|x\right\|_p+\left\|y\right\|_p\right)\left\|x+y\right\|_p^{\frac{p}{q}}.
+            \end{aligned}\]</span> On en déduit <span
+class="math display">\[\begin{aligned}
+            \left\|x+y\right\|_p^p
+\leq  \left(\left\|x\right\|_p+\left\|y\right\|_p\right)\left\|x+y\right\|_p^{\frac{p}{q}}
+            &amp; \iff \left\|x+y\right\|_p^{p-\frac{p}{q}} \leq
+\left\|x\right\|_p+\left\|y\right\|_p \\
+            &amp; \iff
+\left\|x+y\right\|_p^{p\left(1-\frac{1}{q}\right)} \leq
+\left\|x\right\|_p+\left\|y\right\|_p \\
+            &amp; \iff \left\|x+y\right\|_p \leq
+\left\|x\right\|_p+\left\|y\right\|_p.
+            \end{aligned}\]</span></p></li>
+</ul></li>
+</ol>
+</details>
+<div class="wrem">
+<p>De même, on a la norme <span class="math inline">\(\left\|f\right\|_p
+=\left(\int_a^b \left|f\right|^p\right)^\frac{1}{p}\)</span> sur <span
+class="math inline">\(\mathscr{C}([a,b],\mathbb{K}).\)</span></p>
+</div>
+</div>
+<div class="wexoc">
+<p><span id="exoc:diametre" label="exoc:diametre"></span> Soit <span
+class="math inline">\((E,\left\|\cdot\right\|)\)</span> un espace
+vectoriel normé et <span class="math inline">\(A \subset E\)</span> non
+vide, on définit le diamètre de <span class="math inline">\(A\)</span>
+comme <span class="math inline">\(\mathop{\mathrm{diam}}A = \sup
+\left\{\left\|x-y\right\|/x,y \in A\right\} \in
+[0,+\infty].\)</span></p>
+<ol>
+<li><p>Calculer <span
+class="math inline">\(\mathop{\mathrm{diam}}\overline{B}(a,r).\)</span></p></li>
+<li><p>Calculer <span
+class="math inline">\(\mathop{\mathrm{diam}}S(a,r).\)</span></p></li>
+<li><p>Calculer <span
+class="math inline">\(\mathop{\mathrm{diam}}B(a,r).\)</span></p></li>
+</ol>
+<details><summary>Corrigé</summary>
+<p>Montrons assez naturellement <span
+class="math inline">\(\mathop{\mathrm{diam}}\overline{B}(a,r)=\mathop{\mathrm{diam}}B(a,r)=\mathop{\mathrm{diam}}S(a,r)
+= 2r.\)</span></p>
+<ol>
+<li><p>D’abord, <span
+class="math inline">\(\mathop{\mathrm{diam}}\overline{B}(a,r) =
+2r.\)</span></p>
+<ul>
+<li><p>On a <span
+class="math inline">\(\mathop{\mathrm{diam}}\overline{B}(a,r) \leq
+2r.\)</span></p>
+<p>En effet, si <span class="math inline">\(x,y \in
+\overline{B}(a,r)\)</span>, <span
+class="math inline">\(\left\|x-y\right\| = \left\|x-a+a-y\right\| \leq
+\left\|x-a\right\|+\left\|a-y\right\|\leq 2r\)</span> donc <span
+class="math inline">\(\mathop{\mathrm{diam}}\overline{B}(a,r)= \sup_{x,y
+\in \overline{B}(a,r)}\left\|x-y\right\| \leq 2r.\)</span></p></li>
+<li><p>On a <span
+class="math inline">\(\mathop{\mathrm{diam}}\overline{B}(a,r) \geq
+2r.\)</span></p>
+<div class="webtextfigure">
+<div class="webtext">
+<p>En effet, soit <span class="math inline">\(u \in E\)</span> tel que
+<span class="math inline">\(u \neq 0_E.\)</span></p>
+<p>Alors, <span class="math inline">\(a\pm r\frac{u}{\left\|u\right\|}
+\in \overline{B}(a,r)\)</span> car <span
+class="math inline">\(\left\|a\pm r\frac{u}{\left\|u\right\|}-a\right\|
+= \left\|r\frac{u}{\left\|u\right\|}\right\| =
+r\frac{\left\|u\right\|}{\left\|u\right\|} = r.\)</span></p>
+<p>De plus, en posant <span class="math inline">\(x =
+a+r\frac{u}{\left\|u\right\|}\)</span> et <span class="math inline">\(y
+= a-r\frac{u}{\left\|u\right\|}\)</span>, on a <span
+class="math inline">\(\left\|x-y\right\| =
+\left\|2r\frac{u}{\left\|u\right\|}\right\|=2r.\)</span></p>
+<p>Donc <span
+class="math inline">\(\mathop{\mathrm{diam}}\overline{B}(a,r)= \sup_{x,y
+\in \overline{B}(a,r)}\left\|x-y\right\| \geq 2r.\)</span></p>
+</div>
+<div class="webimg">
+<p><img src="vecteurs_boule_euclidienne_diam.png" alt="image" /></p>
+</div>
+</div></li>
+</ul></li>
+<li><p>La preuve précédente pour <span
+class="math inline">\(\overline{B}(a,r)\)</span> fonctionne exactement
+pour <span class="math inline">\(S(a,r).\)</span></p></li>
+<li><p>La preuve précédente pour <span
+class="math inline">\(\overline{B}(a,r)\)</span> est la même pour
+obtenir <span class="math inline">\(\mathop{\mathrm{diam}}B(a,r) \leq
+2r.\)</span> En revanche, la deuxième partie ne fonctionne pas pour
+<span class="math inline">\(B(a,r)\)</span> car <span
+class="math inline">\(a\pm r\frac{u}{\left\|u\right\|} \notin
+{B}(a,r).\)</span> Remarquons néanmoins que pour <span
+class="math inline">\(0 &lt; \varepsilon &lt;r\)</span>, <span
+class="math inline">\(a\pm (r-\varepsilon)\frac{u}{\left\|u\right\|} \in
+B(a,r).\)</span></p>
+<p>En posant <span class="math inline">\(x_{\varepsilon} =
+a+(r-\varepsilon)\frac{u}{\left\|u\right\|}\)</span> et <span
+class="math inline">\(y_\varepsilon =
+a-(r-\varepsilon)\frac{u}{\left\|u\right\|}\)</span>, on a <span
+class="math inline">\(\left\|x_\varepsilon-y_\varepsilon\right\| =
+\left\|2(r-\varepsilon)\frac{u}{\left\|u\right\|}\right\|=2r-\varepsilon.\)</span></p>
+<p>On a donc <span
+class="math inline">\(\mathop{\mathrm{diam}}B(a,r)=\sup_{x,y \in
+B(a,r)}\left\|x-y\right\| \geq 2(r-\varepsilon)\)</span> pour tout <span
+class="math inline">\(0 &lt; \varepsilon &lt;r.\)</span> Ce <span
+class="math inline">\(\varepsilon\)</span> étant arbitrairement petit,
+on en déduit bien aussi <span
+class="math inline">\(\mathop{\mathrm{diam}}B(a,r) \geq
+2r.\)</span></p></li>
+</ol>
+</details>
+</div>
+<div class="wexoc">
+<p>Soient <span class="math inline">\((E,\left\|\cdot\right\|)\)</span>
+un espace vectoriel normé <span class="math inline">\(A,B\)</span> deux
+parties de <span class="math inline">\(E\)</span> non vide. On rappelle
+que la définition de <span
+class="math inline">\(\mathop{\mathrm{diam}}A\)</span> est donnée dans
+l’exercice <a href="#exoc:diametre" data-reference-type="ref"
+data-reference="exoc:diametre">[exoc:diametre]</a>.</p>
+<p>Montrer que <span class="math inline">\(\mathop{\mathrm{diam}}\left(A
+\cup B\right) \leq \mathop{\mathrm{diam}}A + \mathop{\mathrm{diam}}B +
+d(A,B).\)</span></p>
+<details><summary>Corrigé</summary>
+<p>Soient <span class="math inline">\(x,y \in A \cup B\)</span>,</p>
+<ul>
+<li><p>Soit <span class="math inline">\(x,y \in A\)</span> et donc <span
+class="math inline">\(\left\|x-y\right\| \leq \mathop{\mathrm{diam}}A
+\leq  \mathop{\mathrm{diam}}A + \mathop{\mathrm{diam}}B +
+d(A,B)\)</span>,</p></li>
+<li><p>Soit <span class="math inline">\(x,y \in B\)</span> et donc <span
+class="math inline">\(\left\|x-y\right\| \leq \mathop{\mathrm{diam}}B
+\leq  \mathop{\mathrm{diam}}A + \mathop{\mathrm{diam}}B +
+d(A,B)\)</span>,</p></li>
+<li><p>Soit <span class="math inline">\(x \in A\)</span> et <span
+class="math inline">\(y \in B.\)</span> Considérons alors <span
+class="math inline">\(\left(a_n\right)\)</span> suite de <span
+class="math inline">\(A\)</span> et <span
+class="math inline">\(\left(b_n\right)\)</span> suite de <span
+class="math inline">\(B\)</span> telles que <span
+class="math inline">\(\left\|a_n-b_n\right\|\xrightarrow[n \to
++\infty]{} d(A,B).\)</span> On a alors <span
+class="math display">\[\begin{aligned}
+            \left\|x-y\right\| \\
+            &amp; = \left\|x-a_n+a_n-b_n+b_n-y\right\| \\
+            &amp;
+\leq  \left\|x-a_n\right\|+\left\|a_n-b_n\right\|+\left\|b_n-y\right\|
+\\
+            &amp; \leq  \mathop{\mathrm{diam}}A+\left\|a_n-b_n\right\| +
+\mathop{\mathrm{diam}}B.
+            \end{aligned}\]</span> Puis en passant à la limite quand
+<span class="math inline">\(n \longrightarrow +\infty\)</span>, on a
+<span class="math inline">\(\left\|x-y\right\| \leq
+\mathop{\mathrm{diam}}A+d(A,B) +
+\mathop{\mathrm{diam}}B.\)</span></p></li>
+<li><p>Soit <span class="math inline">\(x\in B\)</span> et <span
+class="math inline">\(y\in A\)</span> et on peut procéder comme
+précédemment.</p></li>
+</ul>
+<p>On a donc <span class="math inline">\(\left\|x-y\right\| \leq
+\mathop{\mathrm{diam}}A + \mathop{\mathrm{diam}}B + d(A,B)\)</span> pour
+tout <span class="math inline">\(x \in A, y \in B\)</span></p>
+<p>et donc <span class="math inline">\(\mathop{\mathrm{diam}}\left(A\cup
+B\right) = \sup_{\substack{x \in A \\ y \in B}}\left\|x-y\right\| \leq
+\mathop{\mathrm{diam}}A + \mathop{\mathrm{diam}}B + d(A,B).\)</span></p>
+</details>
+</div>
+<div class="wexoc">
+<p>Soit <span class="math inline">\(\mathcal{A}\)</span> une algèbre et
+<span class="math inline">\(\left\|\cdot\right\|\)</span> une norme sur
+<span class="math inline">\(\mathcal{A}.\)</span> On pose, pour <span
+class="math inline">\(x \in \mathcal{A}\)</span>, <span
+class="math inline">\(N(x) = \sup_{\substack{z \in \mathcal{A}\\ z\neq
+0}} \frac{\left\|x \times z\right\|}{\left\|z\right\|}\)</span></p>
+<p>Montrer que <span class="math inline">\(N\)</span> est une norme
+d’algèbre.</p>
+<div class="wrem">
+<p>On a alors l’existence d’une norme d’algèbre sur toute <span
+class="math inline">\(\mathbb{K}\)</span>-algèbre normée (en particulier
+pour les <span class="math inline">\(\mathbb{K}\)</span>-algèbre de
+dimension finie).</p>
+</div>
+<details><summary>Corrigé</summary>
+<p>D’abord, montrons que <span class="math inline">\(N\)</span> est une
+norme. Soient <span class="math inline">\(x,y \in
+\mathcal{A}\)</span>,</p>
+<ul>
+<li><p>Si <span class="math inline">\(N(x) = 0\)</span>, on a <span
+class="math inline">\(\left\|x\right\| =\frac{\left\|x \times
+1\right\|}{\left\|1\right\|}\left\|1\right\| \leq N(x) \left\|1\right\|
+= 0\)</span> donc <span class="math inline">\(x=0.\)</span></p></li>
+<li><p>Soit <span class="math inline">\(\lambda \in
+\mathbb{K}\)</span>,</p>
+<p><span class="math inline">\(N(\lambda x) = \sup_{\substack{z \in
+\mathcal{A}\\ z\neq 0}} \frac{\left\| \lambda x \times
+z\right\|}{\left\|z\right\|}=  \sup_{\substack{z \in \mathcal{A}\\ z\neq
+0}} \frac{\left|\lambda\right| \left\|x \times
+z\right\|}{\left\|z\right\|}=\left|\lambda\right| \sup_{\substack{z \in
+\mathcal{A}\\ z\neq 0}} \frac{\left\|x \times
+z\right\|}{\left\|z\right\|} =  \left|\lambda\right|
+N(x).\)</span></p></li>
+<li><p>Soit <span class="math inline">\(z \in \mathcal{A}\setminus
+\left\{0\right\}\)</span>,</p>
+<p><span class="math inline">\(\frac{\left\|(x+y) \times
+z\right\|}{\left\|z\right\|} = \frac{\left\|x \times z+y \times
+z\right\|}{\left\|z\right\|} \leq \frac{\left\|x \times
+z\right\|}{\left\|z\right\|}+\frac{\left\|y \times
+z\right\|}{\left\|z\right\|} \leq N(x)+N(y).\)</span></p>
+<p>Donc <span class="math inline">\(N(x+y) \leq
+N(x)+N(y).\)</span></p></li>
+</ul>
+<p>Ensuite, montrons que <span class="math inline">\(N\)</span> est une
+norme d’algèbre.</p>
+<ol>
+<li><p><span class="math inline">\(N(1) = \sup_{\substack{z \in
+\mathcal{A}\\ z\neq 0}} \frac{\left\|1 \times
+z\right\|}{\left\|z\right\|}=\sup_{\substack{z \in \mathcal{A}\\ z\neq
+0}} \frac{\left\|z\right\|}{\left\|z\right\|}=1\)</span>,</p></li>
+<li><p>Soient <span class="math inline">\(x,y,z \in
+\mathcal{A}\)</span>,</p>
+<ul>
+<li><p>Si <span class="math inline">\(y \times z = 0\)</span>,</p>
+<p><span class="math inline">\(\frac{\left\|(x\times y) \times
+z\right\|}{\left\|z\right\|} =  \frac{\left\|x\times ( y \times
+z)\right\|}{\left\|z\right\|} = 0 \leq N(x)N(y).\)</span></p></li>
+<li><p>Si <span class="math inline">\(y \times z \neq 0\)</span>,</p>
+<p><span class="math inline">\(\frac{\left\|(x\times y) \times
+z\right\|}{\left\|z\right\|}  = \frac{\left\|x\times ( y \times
+z)\right\|}{\left\|y \times z\right\|}\frac{\left\|y \times
+z\right\|}{\left\|z\right\|}\leq N(x) N(y).\)</span></p></li>
+</ul>
+<p>Donc <span class="math inline">\(N(x \times y) = \sup_{\substack{z
+\in \mathcal{A}\\ z\neq 0}}  \frac{\left\|(x\times y) \times
+z\right\|}{\left\|z\right\|}\leq N(x)N(y).\)</span></p></li>
+</ol>
+</details>
+</div>
+<div class="wexoc">
+<p>Soient <span class="math inline">\((E,\left\|\cdot\right\|)\)</span>
+un espace vectoriel normé et <span
+class="math inline">\(\left(u_n\right)\)</span> une suite de <span
+class="math inline">\(E\)</span> telle que <span
+class="math inline">\(u_n \xrightarrow[n \to +\infty]{} \ell \in
+E.\)</span></p>
+<p>Déterminer la limite de <span
+class="math inline">\(\left(v_n\right)\)</span> définie par <span
+class="math inline">\(v_n = \frac{\sum_{k=0}^n k^3u_k}{n^4}\)</span>
+pour <span class="math inline">\(n \in \mathbb{N}^{\star}.\)</span></p>
+<details><summary>Corrigé</summary>
+<p>Pour <span class="math inline">\(n \in \mathbb{N}^{\star}\)</span>,
+<span class="math display">\[v_n =  \frac{\sum_{k=0}^n
+k^3u_k}{\sum_{k=0}^n k^3}\frac{\sum_{k=0}^n k^3}{n^4}.\]</span></p>
+<p>Or, par théorème de Césaro, <span
+class="math inline">\(\frac{\sum_{k=0}^n k^3u_k}{\sum_{k=0}^n k^3}
+\xrightarrow[n \to +\infty]{} \ell.\)</span></p>
+<p>De plus, on reconnaît une somme de Riemann telle que <span
+class="math display">\[\frac{\sum_{k=0}^n k^3}{n^4} =
+\frac{1}{n}\sum_{k=0}^n \left(\frac{k}{n}\right)^3 \xrightarrow[n \to
++\infty]{} \int_0^1 x^3dx =
+\left[\frac{1}{4}x^4\right]_0^1=\frac{1}{4}.\]</span></p>
+<p>Donc <span class="math inline">\(v_n \xrightarrow[n \to +\infty]{}
+\frac{\ell}{4}.\)</span></p>
+</details>
+</div>
+<div class="wexoc">
+<p>Soit <span class="math inline">\(z \in \mathbb{C}.\)</span></p>
+<ol>
+<li><p>Etudier la convergence de <span
+class="math inline">\(\left(z^n\right)\)</span> en fonction de <span
+class="math inline">\(z.\)</span></p></li>
+<li><p>Etudier la convergence de <span
+class="math inline">\(\left(\frac{1+z+\ldots+z^n}{n+1}\right)\)</span>
+en fonction de <span class="math inline">\(z.\)</span></p></li>
+</ol>
+<details><summary>Corrigé</summary>
+<ol>
+<li><p>On a <span class="math inline">\(\left(z^n\right)\)</span>
+converge <span class="math inline">\(\iff\)</span> <span
+class="math inline">\(\left|z\right| &lt; 1\)</span> ou <span
+class="math inline">\(z=1.\)</span></p>
+<ul>
+<li><p>Si <span class="math inline">\(\left|z\right| &lt; 1\)</span>,
+pour <span class="math inline">\(n\in \mathbb{N}\)</span>, <span
+class="math inline">\(\left|z^n\right| = \left|z\right|^n = e^{n
+\underbrace{\ln(\left|z\right|)}_{&lt;0}}.\)</span> Or, <span
+class="math inline">\(e^x \xrightarrow[x \to -\infty]{} 0\)</span> donc
+<span class="math inline">\(\left|z^n\right| \xrightarrow[n \to
++\infty]{} 0\)</span> puis <span class="math inline">\(z^n
+\xrightarrow[n \to +\infty]{} 0.\)</span></p></li>
+<li><p>Si <span class="math inline">\(\left|z\right| &gt; 1\)</span>,
+pour <span class="math inline">\(n \in \mathbb{N}\)</span>, <span
+class="math inline">\(\left|z\right|^n =
+e^{n\underbrace{\ln(\left|z\right|)}_{&gt; 0}}.\)</span> Or, <span
+class="math inline">\(e^x \xrightarrow[x \to +\infty]{} +\infty\)</span>
+donc <span class="math inline">\(\left(z^n\right)\)</span> n’est pas
+bornée et ne converge donc pas.</p></li>
+<li><p>Si <span class="math inline">\(z = 1\)</span>, <span
+class="math inline">\(\left(z^n\right)\)</span> est la suite constante
+égale à <span class="math inline">\(1\)</span> qui tend vers <span
+class="math inline">\(1.\)</span></p></li>
+<li><p>Si <span class="math inline">\(\left|z\right| = 1\)</span> et
+<span class="math inline">\(z\neq 1.\)</span></p>
+<p>Par l’absurde, s’il existe <span class="math inline">\(\ell \in
+\mathbb{C}\)</span> telle que <span class="math inline">\(z^n
+\xrightarrow[n \to +\infty]{} \ell.\)</span></p>
+<p>Alors, <span class="math inline">\(z^{n+1} \xrightarrow[n \to
++\infty]{} \ell\)</span> et <span class="math inline">\(zz^{n}
+\xrightarrow[n \to +\infty]{} z\ell\)</span> donc par unicité de la
+limite, <span class="math inline">\(\ell = z\ell \iff \ell(1-z) =
+0.\)</span></p>
+<p>Cela imposte <span class="math inline">\(\ell = 0\)</span>, ce qui
+est absurde car <span class="math inline">\(\left|z^n\right| = 1
+\centernot{\xrightarrow[n \to +\infty]{}} 0.\)</span></p></li>
+</ul></li>
+<li><ul>
+<li><p>Si <span class="math inline">\(z=1\)</span>, pour <span
+class="math inline">\(n \in \mathbb{N}\)</span>, <span
+class="math inline">\(\frac{1+z+\ldots+z^n}{n+1} = \frac{n+1}{n+1} =1
+\xrightarrow[n \to +\infty]{} 1.\)</span></p></li>
+<li><p>Si <span class="math inline">\(z \neq 1\)</span>, <span
+class="math inline">\(\frac{1+z+\ldots+z^n}{n+1} =
+\frac{1}{n+1}\frac{1-z^{n+1}}{1-z}.\)</span></p>
+<ul>
+<li><p>Si <span class="math inline">\(\left|z\right| \leq 1\)</span>,
+pour tout <span class="math inline">\(n \in \mathbb{N}\)</span>, on a
+<span class="math display">\[\left|\frac{1+z+\ldots+z^n}{n+1}\right|
+\leq \frac{1}{n+1}\frac{1+\left|z\right|^{n+1}}{\left|1-z\right|} \leq
+\frac{1}{n+1}\frac{2}{\left|1-z\right|} \xrightarrow[n \to +\infty]{}
+0\]</span> donc <span class="math inline">\(\frac{1+z+\ldots+z^n}{n+1}
+\xrightarrow[n \to +\infty]{} 0.\)</span></p></li>
+<li><p>Si <span class="math inline">\(\left|z\right| &gt; 1\)</span>,
+<span class="math display">\[\left|\frac{1+z+\ldots+z^n}{n+1}\right|
+\geq \frac{1}{n+1}\frac{\left|z\right|^{n+1}-1}{\left|1-z\right|} \sim
+\frac{1}{n+1}\frac{\left|z\right|^{n+1}}{\left|1-z\right|}\xrightarrow[n
+\to +\infty]{} +\infty \substack{\text{ par croissance}\\
+\text{comparée}}\]</span> donc <span
+class="math inline">\(\left(\frac{1+z+\ldots+z^n}{n+1}\right)\)</span>
+n’est pas bornée et diverge.</p></li>
+</ul></li>
+</ul>
+<p>On en déduit que <span
+class="math inline">\(\left(\frac{1+z+\ldots+z^n}{n+1}\right)\)</span>
+converge <span class="math inline">\(\iff\)</span> <span
+class="math inline">\(\left|z\right| \leq 1.\)</span></p></li>
+</ol>
+</details>
+</div>
+<div class="wexoc">
+<ol>
+<li><p>Construire une suite réelle <span
+class="math inline">\(\left(u_n\right)\)</span> telle que <span
+class="math inline">\(\left\{\text{valeurs d&#39;adhérence de
+$\left(u_n\right)$}\right\}=[0,1].\)</span></p></li>
+<li><p>Construire une suite réelle <span
+class="math inline">\(\left(v_n\right)\)</span> telle que <span
+class="math inline">\(\left\{\text{valeurs d&#39;adhérence de
+$\left(v_n\right)$}\right\}=\mathbb{R}^{+}.\)</span></p></li>
+</ol>
+<details><summary>Corrigé</summary>
+<ol>
+<li><p>On construit une suite comme illustré ci-dessous.</p>
+<div class="center">
+<p><img src="suite_tranches_dyadiques.png" alt="image" /></p>
+</div>
+<ul>
+<li><p>Dans la tranche <span class="math inline">\(0\)</span>, on pose
+<span class="math inline">\(u_0=0\)</span> (tranches de taille <span
+class="math inline">\(1\)</span>).</p></li>
+<li><p>Dans la tranche <span class="math inline">\(1\)</span>, on pose
+<span class="math inline">\(u_1=0, u_2 = \frac{1}{2}\)</span> (tranches
+de taille <span class="math inline">\(\frac{1}{2}\)</span>).</p></li>
+<li><p>Dans la tranche <span class="math inline">\(2\)</span>, on pose
+<span class="math inline">\(u_3=0, u_4 = \frac{1}{4}, u_5 = \frac{2}{4},
+u_6 = \frac{3}{4}\)</span> (tranches de taille <span
+class="math inline">\(\frac{1}{4}\)</span>).</p></li>
+<li><p><span class="math inline">\(\vdots\)</span></p></li>
+<li><p>Soit <span class="math inline">\(k \in \mathbb{N}\)</span>, dans
+la tranche <span class="math inline">\(k\)</span>, on pose <span
+class="math inline">\(u_{2^k} = 0\)</span>, <span
+class="math inline">\(u_{2^k+1} = \frac{1}{2^k}\)</span>, <span
+class="math inline">\(u_{2^k+2} = \frac{2}{2^k}\)</span>, <span
+class="math inline">\(\ldots\)</span>, <span
+class="math inline">\(u_{2^k+2^{k}-1} =
+\frac{2^{k}-1}{2^k}.\)</span></p>
+<p>Autrement dit, pour <span class="math inline">\(0 \leq j \leq
+2^k-1\)</span>, on a <span class="math inline">\(u_{2^k+j} =
+\frac{j}{2^k}\)</span></p>
+<p>Ou pour <span class="math inline">\(n \in [\![ 2^k,
+2^{k+1}-1]\!]\)</span>, on a <span class="math inline">\(u_n =
+\frac{n-2^k}{2^k}.\)</span></p></li>
+</ul>
+<p>Montrons maintenant que <span
+class="math inline">\(\left\{\text{valeurs d&#39;adhérence de
+$\left(u_n\right)$}\right\} = [0,1]\)</span> par double inclusion.</p>
+<ul>
+<li><p><span class="math inline">\((\subset)\)</span> Si <span
+class="math inline">\(\ell\)</span> est valeur d’adhérence de <span
+class="math inline">\(\left(u_n\right)\)</span> il existe <span
+class="math inline">\(\left(u_{\varphi(n)}\right)\)</span> sous-suite de
+<span class="math inline">\(\left(u_n\right)\)</span> telle que <span
+class="math inline">\(u_{\varphi(n)} \xrightarrow[n \to +\infty]{}
+\ell.\)</span></p>
+<p>Or, pour tout <span class="math inline">\(n \geq 0\)</span>, <span
+class="math inline">\(0 \leq u_{\varphi(n)} &lt;1\)</span> donc <span
+class="math inline">\(\ell \in [0,1].\)</span></p></li>
+<li><p><span class="math inline">\((\supset)\)</span> Soit <span
+class="math inline">\(\ell \in [0,1]\)</span>, <span
+class="math inline">\(\varepsilon &gt; 0\)</span> et <span
+class="math inline">\(N \in \mathbb{N}.\)</span></p>
+<p>Dans la tranche <span class="math inline">\(k\)</span>, il existe
+<span class="math inline">\(u_n\)</span> telle que <span
+class="math inline">\(\left|u_n-\ell\right| \leq
+\frac{1}{2^k}.\)</span></p>
+<p>En effet, dans la tranche <span class="math inline">\(k\)</span>, les
+éléments de la suite s’écrivent <span
+class="math inline">\(\frac{j}{2^k}\)</span> avec <span
+class="math inline">\(j \in [\![ 0, 2^k-1]\!].\)</span></p>
+<p>Or, <span class="math inline">\(\frac{j}{2^k} \leq \ell \leq
+\frac{j+1}{2^k} \iff j \leq 2^k \ell \leq j+1\)</span></p>
+<ul>
+<li><p>Pour <span class="math inline">\(\ell &lt; 1\)</span>, <span
+class="math inline">\(j = \lfloor 2^k \ell\rfloor\)</span> convient car
+alors <span class="math inline">\(j \geq 0\)</span> et <span
+class="math inline">\(j \leq 2^k \ell &lt; 2^k\)</span> donc <span
+class="math inline">\(j \leq 2^{k}-1.\)</span></p>
+<p>Avec <span class="math inline">\(n = 2^k+j\)</span>, on a donc <span
+class="math inline">\(u_{n} = \frac{j}{2^k}\)</span> qui vérifie <span
+class="math inline">\(\left|u_{n}-\ell\right| \leq
+\frac{1}{2^k}.\)</span></p></li>
+<li><p>Pour <span class="math inline">\(\ell = 1\)</span>, <span
+class="math inline">\(j = 2^k-1\)</span> convient car alors <span
+class="math inline">\(\frac{j}{2^k} = 1-\frac{1}{2^k}\)</span> et avec
+<span class="math inline">\(n = 2^k+2^k-1 = 2^{k+1}-1\)</span>, on a
+<span class="math inline">\(u_{n} = 1-\frac{1}{2^k}\)</span> qui vérifie
+<span class="math inline">\(\left|u_{n}-1\right| \leq
+\frac{1}{2^k}.\)</span></p></li>
+</ul>
+<p>En considérant <span class="math inline">\(k \in \mathbb{N}\)</span>
+tel que <span class="math inline">\(\frac{1}{2^k} \leq
+\varepsilon\)</span> et <span class="math inline">\(2^k \geq N\)</span>,
+on a donc l’existence d’un <span class="math inline">\(n\)</span> tel
+que <span class="math inline">\(u_n\)</span> est dans la tranche <span
+class="math inline">\(k\)</span> et tel que <span
+class="math inline">\(n \geq 2^k \geq N\)</span> et <span
+class="math inline">\(\left|u_n-\ell\right| \leq
+\varepsilon.\)</span></p>
+<p>On a donc bien <span class="math inline">\(\ell\)</span> qui est une
+valeur d’adhérence de <span
+class="math inline">\(\left(u_n\right).\)</span></p></li>
+</ul></li>
+<li><p>Pour rappel, <span class="math inline">\(\tan
+\left(\left[0,\frac{\pi}{2}\right[\right) = \mathbb{R}^{+}.\)</span>
+Donc en posant <span class="math inline">\(f : t \mapsto \tan
+\left(\frac{\pi}{2}t\right)\)</span>, <span
+class="math inline">\(f([0,1[) = \mathbb{R}^{+}.\)</span></p>
+<p>Posons alors <span class="math inline">\(v_n = f(u_n)= \tan
+\left(\frac{\pi}{2} u_n\right)\)</span> pour <span
+class="math inline">\(n \in \mathbb{N}.\)</span></p>
+<p>D’abord, <span class="math inline">\(\left(v_n\right)\)</span> est
+bien définie car <span class="math inline">\(u_n \in [0,1[\)</span> donc
+<span class="math inline">\(\frac{\pi}{2} u_n \neq
+\frac{\pi}{2}.\)</span></p>
+<p>Ensuite, soit <span class="math inline">\(\ell \in
+\mathbb{R}^{+}\)</span>, il existe <span class="math inline">\(t \in
+[0,1[\)</span> tel que <span class="math inline">\(f(t) = \tan
+\left(\frac{\pi}{2}t\right) = \ell.\)</span></p>
+<p>Comme les éléments de <span class="math inline">\([0,1[\)</span> sont
+valeurs d’adhérence de <span
+class="math inline">\(\left(u_n\right)\)</span>, en considérant une
+extraction <span class="math inline">\(\varphi\)</span> tel que <span
+class="math inline">\(u_{\varphi(n)} \xrightarrow[n \to +\infty]{} t \in
+[0,1[\)</span> on a donc <span class="math inline">\(v_{\varphi(n)} =
+\tan\left(\frac{\pi}{2}u_{\varphi(n)}\right) = f(u_{\varphi(n)})
+\xrightarrow[n \to +\infty]{} f(t)=\ell.\)</span> Cela donne <span
+class="math inline">\(\left\{\text{valeurs d&#39;adhérence de
+$\left(v_n\right)$}\right\} \supset \mathbb{R}^{+}\)</span> et
+l’inclusion inverse est donnée par la positivité de <span
+class="math inline">\(\left(v_n\right)\)</span> (car <span
+class="math inline">\(\left(u_n\right)\)</span> est à valeurs dans <span
+class="math inline">\([0,1[\)</span>).</p>
+<div class="wrem">
+<ul>
+<li><p>Il existe aussi une sous-suite de <span
+class="math inline">\(\left(v_n\right)\)</span> qui tend vers <span
+class="math inline">\(+\infty.\)</span> En effet, il existe une
+sous-suite <span
+class="math inline">\(\left(u_{\varphi(n)}\right)\)</span> telle que
+<span class="math inline">\(u_{\varphi(n)} \xrightarrow[n \to +\infty]{}
+1\)</span> donc <span class="math inline">\(v_{\varphi(n)}
+\xrightarrow[n \to +\infty]{} +\infty.\)</span> On dit parfois que <span
+class="math inline">\(+\infty\)</span> est valeur d’adhérence de <span
+class="math inline">\(\left(v_n\right)\)</span> dans <span
+class="math inline">\(\overline{\mathbb{R}}.\)</span></p></li>
+<li><p>On peut aussi construire une suite qui admet <span
+class="math inline">\(\mathbb{R}\)</span> comme valeurs d’adhérence. Le
+plus simple est de modifier légèrement <span
+class="math inline">\(\left(u_n\right)\)</span> pour qu’elle soit à
+valeurs dans <span class="math inline">\(]0,1[\)</span> (en posant <span
+class="math inline">\(u_{2^k} = \frac{1}{2^k}\)</span> par exemple). On
+peut alors montrer qu’elle admet toujours <span
+class="math inline">\([0,1]\)</span> comme valeurs d’adhérence puis on
+peut considérer <span class="math inline">\(v_n = f(u_n)\)</span> avec
+<span class="math inline">\(f\)</span> telle que <span
+class="math inline">\(f(]0,1[) = \mathbb{R}\)</span> (<span
+class="math inline">\(f : t \in ]0,1[ \mapsto
+\tan\left((1-t)\left(-\frac{\pi}{2}\right)+t\frac{\pi}{2}\right)\)</span>
+par exemple).</p></li>
+</ul>
+</div></li>
+</ol>
+</details>
+</div>
+<div class="wexoc">
+<ol>
+<li><p>Soit <span class="math inline">\(\left(u_n\right)\)</span> la
+suite complexe définie par <span class="math inline">\(u_n =
+e^{i\sqrt{n}}\)</span> pour <span class="math inline">\(n \in
+\mathbb{N}.\)</span> Montrer que <span
+class="math inline">\(\left\{\text{valeurs d&#39;adhérence de
+$\left(u_n\right)$}\right\}=\mathbb{U}= \left\{z \in \mathbb{C}/
+\left|z\right|=1\right\}.\)</span></p></li>
+<li><p>En déduire que la suite réelle <span
+class="math inline">\(\left(v_n\right)\)</span> définie par <span
+class="math inline">\(v_n = \cos\left(\sqrt{n}\right)\)</span> pour
+<span class="math inline">\(n \in \mathbb{N}\)</span> vérifie <span
+class="math inline">\(\left\{\text{valeurs d&#39;adhérence de
+$\left(v_n\right)$}\right\}=\left[-1,1\right].\)</span></p></li>
+</ol>
+<details><summary>Corrigé</summary>
+<ol>
+<li><p>Montrons <span class="math inline">\(\left\{\text{valeurs
+d&#39;adhérence de $\left(u_n\right)$}\right\}=\mathbb{U}\)</span> par
+double inclusion.</p>
+<ul>
+<li><p><span class="math inline">\((\subset).\)</span> D’abord, pour
+tout <span class="math inline">\(n \in \mathbb{N}\)</span>, <span
+class="math inline">\(\left|u_n\right| = 1.\)</span></p>
+<p>Donc s’il existe <span class="math inline">\(\varphi\)</span> une
+extraction et <span class="math inline">\(\ell \in \mathbb{C}\)</span>
+telle que <span class="math inline">\(u_{\varphi(n)} \xrightarrow[n \to
++\infty]{} \ell\)</span> alors <span class="math inline">\(1 =
+\left|u_{\varphi(n)}\right| \xrightarrow[n \to +\infty]{}
+\left|\ell\right|\)</span> donc <span
+class="math inline">\(\left|\ell\right| = 1\)</span> et <span
+class="math inline">\(\ell \in \mathbb{U}.\)</span></p></li>
+<li><p><span class="math inline">\((\supset).\)</span> Soit <span
+class="math inline">\(z \in \mathbb{U}\)</span>, il existe <span
+class="math inline">\(\theta \in \mathbb{R}\)</span> tel que <span
+class="math inline">\(z = e^{i\theta}.\)</span></p>
+<p>Soit <span class="math inline">\(\varepsilon &gt; 0\)</span> et <span
+class="math inline">\(N \in \mathbb{N}.\)</span> En introduisant <span
+class="math inline">\(f : t \in \mathbb{R}\mapsto e^{it}\)</span>, <span
+class="math inline">\(f\)</span> est dérivable de dérivée <span
+class="math inline">\(f&#39;: t \in \mathbb{R}\mapsto ie^{it}\)</span>
+qui vérifie <span class="math inline">\(\left|f&#39;(t)\right| \leq
+1\)</span> pour tout <span class="math inline">\(t \in
+\mathbb{R}.\)</span></p>
+<p>Donc <span class="math inline">\(f\)</span> est <span
+class="math inline">\(1\)</span>-lipschitzienne et pour <span
+class="math inline">\(n \in \mathbb{N}\)</span>, <span
+class="math inline">\(\left|u_n-z\right|=\left|e^{i\sqrt{n}}-e^{it}\right|
+\leq \left|\sqrt{n}-t\right|.\)</span></p>
+<p>Or, <span class="math inline">\(\sqrt{n+1}-\sqrt{n} =
+\frac{n+1-n}{\sqrt{n+1}+\sqrt{n}}=\frac{1}{\sqrt{n+1}+\sqrt{n}}
+\xrightarrow[n \to +\infty]{} 0.\)</span></p>
+<p>Il existe donc <span class="math inline">\(n_0 \in
+\mathbb{N}\)</span> tel que pour tout <span class="math inline">\(n \geq
+n_0\)</span>, <span class="math inline">\(\sqrt{n+1}-\sqrt{n} \leq
+\varepsilon.\)</span></p>
+<p>Enfin, en posant <span class="math inline">\(n_1 =
+\max(n_0,N)\)</span>, il existe un entier <span class="math inline">\(k
+\in \mathbb{N}\)</span> tel que <span class="math inline">\(t+2k\pi \geq
+\sqrt{n_1}\)</span> (car <span class="math inline">\(t+2k\pi
+\xrightarrow[k \to +\infty]{}+\infty\)</span>).</p>
+<p>En considérant alors <span class="math inline">\(n_2 = \max\left\{n
+\geq n_1 / \sqrt{n} \leq t+2k\pi\right\}\)</span>, on a</p>
+<ul>
+<li><p><span class="math inline">\(n_2 \geq n_1 \geq
+N\)</span>,</p></li>
+<li><p><span class="math inline">\(\sqrt{n_2} \leq
+t+2k\pi\)</span>,</p></li>
+<li><p><span class="math inline">\(n_2\)</span> est un maximum donc
+<span class="math inline">\(n_2+1 \notin \left\{n \geq n_1 / \sqrt{n}
+\leq t+2k\pi\right\}\)</span> donc <span class="math inline">\(t+2k\pi
+&lt; \sqrt{n_2+1}\)</span>,</p></li>
+<li><p>donc <span class="math inline">\(\sqrt{n_2} \leq t+2k\pi&lt;
+\sqrt{n_2+1}\)</span> puis <span class="math inline">\(0 \leq
+t+2k\pi-\sqrt{n_2}&lt; \sqrt{n_2+1}-\sqrt{n_2}
+\underbrace{\leq}_{\substack{\text{car}\\ n_2 \geq n_1}}
+\varepsilon\)</span> puis <span
+class="math inline">\(\left|u_{n_2}-z\right| =
+\left|e^{i\sqrt{n_2}}-e^{it}\right|=
+\left|e^{i\sqrt{n_2}}-e^{i(t+2k\pi)}\right|\leq
+\left|t+2k\pi-\sqrt{n_2}\right| \leq \varepsilon.\)</span></p></li>
+</ul>
+<p>Donc <span class="math inline">\(z\)</span> est bien valeur
+d’adhérence de <span
+class="math inline">\(\left(u_n\right).\)</span></p></li>
+</ul></li>
+<li><p>Comme précédemment, on a <span
+class="math inline">\(\left\{\text{valeurs d&#39;adhérence de
+$\left(v_n\right)$}\right\}\subset [-1,1]\)</span> car <span
+class="math inline">\(\left(v_n\right)\)</span> est à valeurs dans <span
+class="math inline">\([-1,1].\)</span></p>
+<p>Considérons l’inclusion inverse, soit <span class="math inline">\(x
+\in [-1,1]\)</span>, il existe <span class="math inline">\(t \in
+\mathbb{R}\)</span> tel que <span class="math inline">\(x =
+\cos(t).\)</span></p>
+<p>Alors, <span class="math inline">\(z = e^{it} = \cos(t)+i\sin(t) \in
+\mathbb{U}\)</span> et par la question précédente, il existe une
+extraction <span class="math inline">\(\varphi\)</span> telle que <span
+class="math inline">\(u_{\varphi(n)} \xrightarrow[n \to +\infty]{}
+z.\)</span></p>
+<p>On en déduit alors <span
+class="math inline">\(\mathop{\mathrm{Re}}(u_{\varphi(n)}) =
+\cos\left(\sqrt{\varphi(n)}\right) =v_{\varphi(n)}\xrightarrow[n \to
++\infty]{} \mathop{\mathrm{Re}}(z) = \cos(t) = x\)</span> donc <span
+class="math inline">\(x\)</span> est valeur d’adhérence de <span
+class="math inline">\(\left(v_n\right).\)</span></p></li>
+</ol>
+</details>
+</div>
+<div class="wexoc">
+<p>Soient <span class="math inline">\((E,\left\|\cdot\right\|)\)</span>
+un espace vectoriel normé et <span class="math inline">\(A,B \subset
+E.\)</span></p>
+<ol>
+<li><p>Comparer <span class="math inline">\(\overbracket{A\cap
+B}^{\circ}\)</span> et <span class="math inline">\(\mathring{A} \cap
+\mathring{B}.\)</span></p></li>
+<li><p>Comparer <span class="math inline">\(\overbracket{A\cup
+B}^{\circ}\)</span> et <span class="math inline">\(\mathring{A} \cup
+\mathring{B}.\)</span></p></li>
+</ol>
+<details><summary>Corrigé</summary>
+<ol>
+<li><p>Montrons <span class="math inline">\(\overbracket{A\cap
+B}^{\circ}=\mathring{A} \cap \mathring{B}.\)</span></p>
+<ul>
+<li><p>(<span class="math inline">\(\subset\)</span>) D’abord, on a
+<span class="math inline">\(A\cap B \subset A\)</span> et <span
+class="math inline">\(A\cap B \subset B\)</span> donc <span
+class="math inline">\(\overbracket{A\cap B}^{\circ}\subset
+\mathring{A}\)</span> et <span class="math inline">\(\overbracket{A\cap
+B}^{\circ}\subset \mathring{B}\)</span> puis <span
+class="math inline">\(\overbracket{A\cap B}^{\circ}\subset \mathring{A}
+\cap \mathring{B}.\)</span></p></li>
+<li><p>(<span class="math inline">\(\supset\)</span>) Soit <span
+class="math inline">\(x \in \mathring{A} \cap \mathring{B}\)</span>, il
+existe <span class="math inline">\(r_A &gt; 0\)</span> tel que <span
+class="math inline">\(B(x,r_A) \subset A\)</span> et <span
+class="math inline">\(r_B &gt; 0\)</span> tel que <span
+class="math inline">\(B(x,r_B) \subset B.\)</span></p>
+<p>Avec <span class="math inline">\(r = \min(r_A,r_B)\)</span>, on a
+donc <span class="math inline">\(B(x,r) \subset A\)</span> et <span
+class="math inline">\(B(x,r) \subset B\)</span>, ce qui donne <span
+class="math inline">\(B(x,r) \subset A \cap B.\)</span></p>
+<p>On en déduit donc <span class="math inline">\(x \in
+\overbracket{A\cap B}^{\circ}\)</span> puis <span
+class="math inline">\(\overbracket{A\cap B}^{\circ}\supset\mathring{A}
+\cap \mathring{B}.\)</span></p></li>
+</ul></li>
+<li><p>On a bien <span class="math inline">\(\overbracket{A\cup
+B}^{\circ}\supset \mathring{A} \cup \mathring{B}.\)</span></p>
+<p>En effet, <span class="math inline">\(A \subset A\cup B\)</span> et
+<span class="math inline">\(B \subset A\cup B\)</span> donc <span
+class="math inline">\(\mathring{A}  \subset \overbracket{A\cup
+B}^{\circ}\)</span> et <span class="math inline">\(\mathring{B}  \subset
+\overbracket{A\cup B}^{\circ}\)</span> puis finalement <span
+class="math inline">\(\mathring{A} \cup \mathring{B} \subset
+\overbracket{A\cup B}^{\circ}.\)</span></p>
+<p>En revanche, l’inclusion réciproque est fausse en général. Par
+exemple, avec <span class="math inline">\(A = [0,1]\)</span> et <span
+class="math inline">\(B = [1,2]\)</span>, on a <span
+class="math inline">\(\mathring{A} = ]0,1[\)</span>, <span
+class="math inline">\(\mathring{B} = ]1,2[\)</span> et <span
+class="math inline">\(A\cup B = [0,2]\)</span> donc <span
+class="math inline">\(\overbracket{A\cup B}^{\circ} =
+]0,2[.\)</span></p>
+<p>On a alors <span class="math inline">\(1 \in \overbracket{A\cup
+B}^{\circ}\)</span> mais <span class="math inline">\(1 \notin
+\mathring{A} \cup \mathring{B}.\)</span></p></li>
+</ol>
+</details>
+</div>
+<div class="wexoc">
+<p>Soient <span class="math inline">\((E,\left\|\cdot\right\|)\)</span>
+et <span class="math inline">\(\left(x_n\right)\)</span> une suite de
+<span class="math inline">\(E.\)</span> On pose <span
+class="math inline">\(V = \left\{\text{valeurs d&#39;adhérence de
+$\left(x_n\right)$}\right\}.\)</span></p>
+<ol>
+<li><p>Montrer que <span class="math inline">\(V\)</span> est une partie
+fermée de <span class="math inline">\(E.\)</span></p></li>
+<li><p>Pour <span class="math inline">\(N \in \mathbb{N}\)</span>, on
+pose <span class="math inline">\(X_N = \left\{x_n / n \geq
+N\right\}.\)</span> Montrer que <span class="math inline">\(V =
+\bigcap_{N \geq 0} \overline{X_N}.\)</span></p></li>
+</ol>
+<details><summary>Corrigé</summary>
+<ol>
+<li><p>Soit <span class="math inline">\(\varepsilon &gt; 0\)</span> et
+<span class="math inline">\(N \geq 0.\)</span></p>
+<p>Soit <span class="math inline">\(x \in \overline{V}\)</span>, il
+existe <span class="math inline">\(\ell \in V\)</span> tel que <span
+class="math inline">\(\left\|x-\ell\right\| \leq
+\frac{\varepsilon}{2}.\)</span></p>
+<p>Or, <span class="math inline">\(\ell\)</span> est valeur d’adhérence
+de <span class="math inline">\(\left(x_n\right)\)</span> donc il existe
+<span class="math inline">\(n \geq N\)</span> tel que <span
+class="math inline">\(\left\|x_n-\ell\right\| \leq
+\frac{\varepsilon}{2}.\)</span></p>
+<p>On a donc <span class="math inline">\(\left\|x_n-x\right\| =
+\left\|x_n-\ell+\ell-x\right\|\leq
+\left\|x_n-\ell\right\|+\left\|\ell-x\right\| \leq \varepsilon\)</span>
+donc <span class="math inline">\(x\)</span> est valeur d’adhérence de
+<span class="math inline">\(\left(x_n\right)\)</span> et <span
+class="math inline">\(x \in V.\)</span></p>
+<p>Donc <span class="math inline">\(\overline{V} = V\)</span> est un
+fermé de <span class="math inline">\(E.\)</span></p></li>
+<li><p>Soit <span class="math inline">\(x \in E\)</span>, <span
+class="math display">\[\begin{aligned}
+                x \in \bigcap_{N \geq 0} \overline{X_N}
+                &amp; \iff \forall N \geq 0, x\in \overline{X_N} \\
+                &amp; \iff \forall N \geq 0, \forall \varepsilon &gt;
+0,{X_N} \cap \overline{B}(x,\varepsilon) \neq \emptyset \\
+                &amp; \iff \forall N \geq 0, \forall \varepsilon &gt; 0,
+\exists n \geq N \text{ tel que }x_n \in \overline{B}(x,\varepsilon) \\
+                &amp; \iff  \forall N \geq 0, \forall \varepsilon &gt;
+0, \exists n \geq N \text{ tel que }\left\|x_n-x\right\|\leq \varepsilon
+\\
+                &amp; \iff x \in V.
+            \end{aligned}\]</span></p></li>
+</ol>
+</details>
+</div>
+<div class="wexoc">
+<p>Soit <span class="math inline">\((E,\left\|\cdot\right\|)\)</span> un
+espace vectoriel normé et <span class="math inline">\(F\)</span> un
+sous-espace vectoriel de <span class="math inline">\(E\)</span> tel que
+<span class="math inline">\(F \neq E.\)</span> Montrer que <span
+class="math inline">\(E \setminus F\)</span> est dense dans <span
+class="math inline">\(E.\)</span></p>
+<details><summary>Corrigé</summary>
+<p>Soit <span class="math inline">\(x \in E\)</span>,</p>
+<ul>
+<li><p>soit <span class="math inline">\(x \in E \setminus F\)</span> et
+donc <span class="math inline">\(x \in \overline{E \setminus
+F}\)</span>,</p></li>
+<li><p>soit <span class="math inline">\(x \in F\)</span> et en
+considérant <span class="math inline">\(u \in E \setminus F\)</span>, on
+a pour <span class="math inline">\(n \in \mathbb{N}^{\star}\)</span>,
+<span class="math inline">\(x_n = x+\frac{1}{n}u \in E \setminus
+F\)</span> (car sinon on aurait <span class="math inline">\(u=n(x_n-x)
+\in F\)</span>) et <span class="math inline">\(x_n \xrightarrow[n \to
++\infty]{} x \in \overline{E \setminus F}.\)</span></p></li>
+</ul>
+</details>
+</div>
+<div class="wexoc">
+<p>Montrer que <span class="math inline">\(A =
+\left\{\frac{k}{2^n}/  \substack{n \in \mathbb{N}, \\
+            k \in [\![ 0,2^n ]\!]}\right\}\)</span> (l’ensemble des
+nombres dyadiques de <span class="math inline">\([0,1]\)</span>) est
+dense dans <span class="math inline">\([0,1].\)</span></p>
+<details><summary>Corrigé</summary>
+<p>On a <span class="math inline">\(A \subset [0,1]\)</span> et il reste
+à montrer <span class="math inline">\([0,1] \subset
+\overline{A}.\)</span></p>
+<p>Soient <span class="math inline">\(x \in [0,1]\)</span> et <span
+class="math inline">\(\varepsilon &gt; 0.\)</span> On considère <span
+class="math inline">\(n \in \mathbb{N}\)</span> tel que <span
+class="math inline">\(\frac{1}{2^n} \leq \varepsilon.\)</span></p>
+<p>Il existe <span class="math inline">\(k \in [\![ 0, 2^n ]\!]\)</span>
+tel que <span class="math inline">\(\frac{k}{2^n} \leq x &lt;
+\frac{k+1}{2^n}.\)</span></p>
+<p>En effet, <span class="math inline">\(\frac{k}{2^n} \leq x &lt;
+\frac{k+1}{2^n} \iff k \leq 2^n x &lt; k+1\)</span> et il suffit de
+considérer <span class="math inline">\(k = \lfloor 2^n x
+\rfloor\)</span> qui vérifie bien <span class="math inline">\(k \geq
+0\)</span> et <span class="math inline">\(k \leq 2^n x \leq
+2^n.\)</span></p>
+<p>Alors, <span class="math inline">\(\frac{k}{2^n} \in A\)</span> et
+<span class="math inline">\(\left|x-\frac{k}{2^n}\right| \leq
+\frac{1}{2^n} \leq \varepsilon.\)</span></p>
+<p>Donc <span class="math inline">\(x \in \overline{A}.\)</span></p>
+</details>
+</div>
+<div class="wexoc">
+<p>Soit <span class="math inline">\((E,\left\|\cdot\right\|)\)</span> un
+espace vectoriel normé et <span class="math inline">\(A,B,C \subset
+E\)</span> tels que</p>
+<ul>
+<li><p><span class="math inline">\(A\)</span> est dense dans <span
+class="math inline">\(B\)</span>,</p></li>
+<li><p>et <span class="math inline">\(B\)</span> est dense dans <span
+class="math inline">\(C.\)</span></p></li>
+</ul>
+<p>Montrer que <span class="math inline">\(A\)</span> est dans dans
+<span class="math inline">\(C.\)</span></p>
+<details><summary>Corrigé</summary>
+<p>D’abord, on a <span class="math inline">\(A \subset B\)</span> et
+<span class="math inline">\(B \subset C\)</span> donc <span
+class="math inline">\(A \subset C.\)</span></p>
+<p>Ensuite, on a <span class="math inline">\(B \subset
+\overline{A}\)</span> qui donne <span class="math inline">\(\overline{B}
+\subset \overline{\overline{A}} = \overline{A}.\)</span></p>
+<p>De plus, <span class="math inline">\(C \subset \overline{B}\)</span>
+donc <span class="math inline">\(C \subset \overline{A}.\)</span></p>
+</details>
+</div>
+<div class="wexoc">
+<p><span id="exoc:sous_groupe_de_R"
+label="exoc:sous_groupe_de_R"></span> Soit <span
+class="math inline">\(G\)</span> un sous-groupe de <span
+class="math inline">\(\left(\mathbb{R},+\right)\)</span> (par exemple,
+<span class="math inline">\(\mathbb{R}\)</span>, <span
+class="math inline">\(\left\{0\right\}\)</span>, <span
+class="math inline">\(\mathbb{Z}\)</span> ou <span
+class="math inline">\(\mathbb{Q}\)</span>).</p>
+<ol>
+<li><p>Montrer que</p>
+<ul>
+<li><p>soit <span class="math inline">\(\overline{G} =
+\mathbb{R}\)</span>,</p></li>
+<li><p>soit il existe <span class="math inline">\(a \geq 0\)</span>,
+<span class="math inline">\(G=a\mathbb{Z}\)</span> (et dans ce cas <span
+class="math inline">\(\overline{G}=G\)</span>).</p></li>
+</ul></li>
+<li><p>Soient <span class="math inline">\(a,b \in
+\mathbb{R}^{\star}\)</span> tels que <span
+class="math inline">\(\frac{a}{b} \notin \mathbb{Q}\)</span>, montrer
+que <span class="math inline">\(G = a\mathbb{Z}+b\mathbb{Z}=
+\left\{ak+b\ell/ k,\ell \in \mathbb{Z}\right\}\)</span> est dense dans
+<span class="math inline">\(\mathbb{R}.\)</span></p></li>
+</ol>
+<details><summary>Corrigé</summary>
+<ol>
+<li><ul>
+<li><p>Soit <span class="math inline">\(G = \left\{0\right\}\)</span> et
+donc <span class="math inline">\(G = 0\mathbb{Z}.\)</span></p></li>
+<li><p>soit il existe <span class="math inline">\(x \in G\)</span> tel
+que <span class="math inline">\(x \neq 0\)</span> et comme <span
+class="math inline">\(G\)</span> est un groupe, <span
+class="math inline">\(-x \in G\)</span> donc <span
+class="math inline">\(G \cap \mathbb{R}^{+\star}\neq
+\emptyset.\)</span></p>
+<p>Dans ce cas, on pose <span class="math inline">\(a = \inf G \cap
+\mathbb{R}^{+\star}.\)</span></p>
+<ul>
+<li><p>Si <span class="math inline">\(a = 0\)</span>, montrons <span
+class="math inline">\(\overline{G} = \mathbb{R}.\)</span></p>
+<p>Soit <span class="math inline">\(x \in \mathbb{R}\)</span> et <span
+class="math inline">\(\varepsilon &gt; 0\)</span>, il existe <span
+class="math inline">\(g \in G\)</span> tel que <span
+class="math inline">\(0 &lt; g &lt; \varepsilon\)</span> (car <span
+class="math inline">\(\inf G \cap \mathbb{R}^{+\star}= 0\)</span>).</p>
+<p>Considérons ensuite <span class="math inline">\(k \in
+\mathbb{Z}\)</span> tel que <span class="math inline">\(kg \leq x
+&lt;(k+1)g\)</span>, ce qui revient à considérer <span
+class="math inline">\(k = \left\lfloor
+\frac{x}{g}\right\rfloor.\)</span></p>
+<p>On a alors <span class="math inline">\(\left|x-kg\right| \leq g &lt;
+\varepsilon\)</span> et <span class="math inline">\(kg =
+\underbrace{g+\ldots+g}_{k \text{ fois}} \in G\)</span> (car <span
+class="math inline">\(G\)</span> est un groupe) donc <span
+class="math inline">\(x \in \overline{G}\)</span> et finalement, <span
+class="math inline">\(\overline{G} = \mathbb{R}.\)</span></p></li>
+<li><p>Si <span class="math inline">\(a &gt; 0\)</span>, montrons <span
+class="math inline">\(G = a\mathbb{Z}.\)</span></p>
+<ul>
+<li><p>D’abord, <span class="math inline">\(a \in G.\)</span></p>
+<p>Sinon, il existe <span class="math inline">\(g \in G\)</span> tel que
+<span class="math inline">\(a &lt; g &lt; 2a\)</span> car <span
+class="math inline">\(a = \inf G \cap \mathbb{R}^{+\star}.\)</span> Il
+existe aussi <span class="math inline">\(g&#39; \in G\)</span> tel que
+<span class="math inline">\(a &lt;g&#39;&lt; g &lt; 2a.\)</span> Donc
+<span class="math inline">\(0 &lt; g-g&#39; &lt; a\)</span> et <span
+class="math inline">\(g-g&#39; \in G\cap \mathbb{R}^{+\star}\)</span>,
+ce qui est absurde.</p>
+<p>On en déduit alors <span class="math inline">\(G \supset
+a\mathbb{Z}.\)</span></p></li>
+<li><p>Ensuite, soit <span class="math inline">\(g \in G\)</span>, il
+existe <span class="math inline">\(k \in \mathbb{Z}\)</span> tel que
+<span class="math inline">\(ka \leq g &lt; (k+1)a\)</span> (en
+considérant <span class="math inline">\(k=\left\lfloor
+\frac{g}{a}\right\rfloor\)</span>).</p>
+<p>On a donc <span class="math inline">\(0 \leq g-ka &lt; a\)</span> et
+donc <span class="math inline">\(g-ka=0.\)</span></p>
+<p>En effet, sinon <span class="math inline">\(g-ka &gt; 0\)</span> donc
+<span class="math inline">\(g-ka\in G\cap \mathbb{R}^{+\star}\)</span>
+avec <span class="math inline">\(g-ka &lt; a\)</span>, ce qui est
+absurde.</p>
+<p>On en déduit alors <span class="math inline">\(g \in
+a\mathbb{Z}\)</span> et finalement <span class="math inline">\(G \subset
+a\mathbb{Z}.\)</span></p></li>
+</ul></li>
+</ul></li>
+</ul></li>
+<li><p>Par l’absurde, si <span class="math inline">\(G\)</span> n’est
+pas dense dans <span class="math inline">\(\mathbb{R}\)</span>, il
+existe <span class="math inline">\(c \in \mathbb{R}^{\star}\)</span> tel
+que <span class="math inline">\(G = c\mathbb{Z}.\)</span></p>
+<p>On a donc l’existence de <span class="math inline">\(k \in
+\mathbb{Z}^{\star}\)</span> tel que <span
+class="math inline">\(a=kc\)</span> et <span class="math inline">\(\ell
+\in \mathbb{Z}^{\star}\)</span> tel que <span class="math inline">\(b =
+\ell c.\)</span></p>
+<p>Cela donne <span class="math inline">\(\frac{a}{b} = \frac{k}{\ell}
+\in \mathbb{Q}\)</span>, ce qui est faux par hypothèse.</p></li>
+</ol>
+</details>
+</div>
+<div class="wexoc">
+<p>Appliquer le théorème de la limite monotone pour montrer :</p>
+<p>Soit <span class="math inline">\(f : I \to \mathbb{R}\)</span>
+convexe et dérivable (avec <span class="math inline">\(I\)</span>
+intervalle de <span class="math inline">\(\mathbb{R}\)</span>). Montrer
+que <span class="math inline">\(f\)</span> est <span
+class="math inline">\(\mathscr{C}^1.\)</span></p>
+<details><summary>Corrigé</summary>
+<p>Soit <span class="math inline">\(a \in I\)</span> tel que <span
+class="math inline">\(a \neq \inf I.\)</span></p>
+<p>Comme <span class="math inline">\(f&#39;\)</span> est croissante,
+<span class="math inline">\(\ell = \lim_{x \to a^-} f&#39;(x)\)</span>
+existe dans <span class="math inline">\(\mathbb{R}.\)</span></p>
+<p>De plus, par l’inégalité des accroissements finis, pour <span
+class="math inline">\(x &lt; a\)</span>, il existe <span
+class="math inline">\(c_x \in ]x,a[\)</span> tel que <span
+class="math inline">\(f&#39;(c_x) = \frac{f(x)-f(a)}{x-a}.\)</span></p>
+<p>On a donc, en passant à la limite <span class="math inline">\(x
+\longrightarrow a^-\)</span>, <span class="math inline">\(\ell =
+f&#39;(a).\)</span></p>
+<p>De même, on peut montrer que <span
+class="math inline">\(f&#39;\)</span> est continue à droite en <span
+class="math inline">\(a.\)</span></p>
+</details>
+</div>
+<div class="wexoc">
+<p>Soit <span class="math inline">\(f : I \to \mathbb{R}\)</span>,
+convexe avec <span class="math inline">\(I\)</span> intervalle de <span
+class="math inline">\(\mathbb{R}.\)</span></p>
+<p>Soient <span class="math inline">\(a&lt;b \in \mathring{I}\)</span>,
+montrer que <span class="math inline">\(f_{\mid [a,b]}\)</span> est
+lipschitzienne.</p>
+<details><summary>Corrigé</summary>
+<p><span class="math inline">\(\quad\)</span></p>
+<div class="webtextfigure">
+<div class="webtext">
+<p>Soient <span class="math inline">\(a&#39;,b&#39; \in I\)</span> tels
+que <span class="math inline">\(a&#39; &lt; a\)</span> et <span
+class="math inline">\(b&#39; &gt; b\)</span> (ce qui est possible car
+<span class="math inline">\(a,b \in \mathring{I}\)</span>).</p>
+<p>Soient <span class="math inline">\(x &lt; y \in [a,b]\)</span>, par
+l’inégalité des pentes pour une fonction convexe, on a <span
+class="math display">\[\frac{f(a&#39;)-f(a)}{a&#39;-a}
+        \leq
+        \frac{f(y)-f(a)}{y-a}
+        \leq
+        \frac{f(y)-f(x)}{y-x}
+        \leq
+        \frac{f(x)-f(a)}{x-a}
+        \leq
+        \frac{f(b&#39;)-f(b)}{b&#39;-b}\]</span></p>
+<p>Donc <span class="math display">\[\left|\frac{f(y)-f(x)}{y-x}\right|
+\leq
+\underbrace{\max\left\{\left|\frac{f(a&#39;)-f(a)}{a&#39;-a}\right|,\left|\frac{f(b&#39;)-f(b)}{b&#39;-b}\right|\right\}}_{=k}\]</span>
+et <span class="math inline">\(f\)</span> est <span
+class="math inline">\(k\)</span>-lipschitzienne sur <span
+class="math inline">\([a,b].\)</span></p>
+</div>
+<div class="webimg">
+<p><img src="convex_function_non_uniform_points.png" alt="image" /></p>
+</div>
+</div>
+<div class="wrem">
+<ul>
+<li><p>En faisant <span class="math inline">\(a&#39; \longrightarrow
+a^{-}\)</span> et <span class="math inline">\(b&#39; \longrightarrow
+b^+\)</span>, on a même <span class="math inline">\(k = \max
+\left\{f_d&#39;(a),f_g&#39;(b)\right\}.\)</span></p></li>
+<li><div class="webtextfigure">
+<div class="webtext">
+<p>On reverra que <span class="math inline">\(f\)</span> lipschitzienne
+implique <span class="math inline">\(f\)</span> continue.</p>
+<p>Cet exemple de fonction convexe implique donc qu’en général, <span
+class="math inline">\(f\)</span> n’est pas lipschitzienne sur tout <span
+class="math inline">\(I.\)</span></p>
+</div>
+<div class="webimg">
+<p><img src="contrex_convexe_c0.png" alt="image" /></p>
+</div>
+</div></li>
+</ul>
+</div>
+</details>
+</div>
+<div class="wexoc">
+<p><span id="exoc:continuite_max_deux_points"
+label="exoc:continuite_max_deux_points"></span> Montrer <span
+class="math inline">\(\begin{array}{llll}
+  &amp; (\mathbb{R}^2,\left\|\cdot\right\|_\infty) &amp; \to &amp;
+(\mathbb{R},\left|\cdot\right|) \\
+     &amp; (x,y) &amp; \mapsto &amp; \max(x,y)
+\end{array}\)</span> est 2-lipschitzienne.</p>
+<details><summary>Corrigé</summary>
+<p>Soient <span class="math inline">\(x,y \in \mathbb{R}\)</span>, une
+remarque très utile est la suivante : <span
+class="math display">\[\begin{aligned}
+            \max(x,y)+\min(x,y) &amp; = x+y, \\
+            \max(x,y)-\min(x,y) &amp; =\left|x-y\right|.
+        \end{aligned}\]</span> On en déduit alors <span
+class="math display">\[\begin{aligned}
+            \max(x,y) &amp; = \frac{x+y+\left|x-y\right|}{2} \\
+            (\text{ et }\min(x,y) &amp; =
+\frac{x+y-\left|x-y\right|}{2}).
+        \end{aligned}\]</span></p>
+<p>Or,</p>
+<ul>
+<li><p><span class="math inline">\((x,y) \in \mathbb{R}^2 \mapsto
+x\)</span> est 1-lipschitzienne,</p></li>
+<li><p><span class="math inline">\((x,y) \in \mathbb{R}^2 \mapsto
+y\)</span> est 1-lipschitzienne,</p></li>
+<li><p>donc par combinaison linéaire, <span class="math inline">\((x,y)
+\in \mathbb{R}^2 \mapsto x-y\)</span> est 2-lipschitzienne.</p></li>
+</ul>
+<p>De plus,</p>
+<ul>
+<li><p><span class="math inline">\(t \in \mathbb{R}\mapsto
+\left|t\right|\)</span> est 1-lipschitzienne</p></li>
+<li><p>donc par composition, <span class="math inline">\((x,y) \in
+\mathbb{R}^2 \mapsto \left|x-y\right|\)</span> est
+2-lipschitzienne.</p></li>
+</ul>
+<p>On en déduit donc que <span class="math inline">\((x,y) \in
+\mathbb{R}^2 \mapsto \max(x,y) = \frac{x+y+\left|x-y\right|}{2}\)</span>
+est 2-lipschitzienne par combinaison linéaire.</p>
+</details>
+</div>
+<div class="wexoc">
+<p>Soient <span class="math inline">\((E,\left\|\cdot\right\|)\)</span>
+un espace vectoriel normé, <span class="math inline">\(A \subset
+E\)</span> tel que <span class="math inline">\(A \neq \emptyset\)</span>
+et <span class="math inline">\(f,g : A \to \mathbb{R}\)</span>
+continues.</p>
+<p>Montrer que <span class="math inline">\(\begin{array}{lllll}
+\sup(f,g) &amp; : &amp; A &amp; \to &amp; \mathbb{R} \\
+   &amp;   &amp; x &amp; \mapsto &amp; \sup(f(x),g(x))
+\end{array}\)</span> est continue.</p>
+<details><summary>Corrigé</summary>
+<p>En fait, on a <span class="math inline">\(\sup(f,g) =
+\max(f,g).\)</span> Alors, en faisant la même remarque que dans
+l’exercice <a href="#exoc:continuite_max_deux_points"
+data-reference-type="ref"
+data-reference="exoc:continuite_max_deux_points">[exoc:continuite_max_deux_points]</a>,
+ie pour <span class="math inline">\(x,y \in \mathbb{R}\)</span>, <span
+class="math display">\[\begin{aligned}
+            \max(x,y)+\min(x,y) &amp; = x+y, \\
+            \max(x,y)-\min(x,y) &amp; =\left|x-y\right|
+        \end{aligned}\]</span> donc <span
+class="math display">\[\begin{aligned}
+            \max(x,y) &amp; = \frac{x+y+\left|x-y\right|}{2} \\
+            (\text{ et }\min(x,y) &amp; =
+\frac{x+y-\left|x-y\right|}{2}),
+        \end{aligned}\]</span> on a <span
+class="math inline">\(\sup(f,g) =
+\frac{f+g+\left|f-g\right|}{2}\)</span> qui est continue par opérations
+sur des fonctions continues.</p>
+</details>
+</div>
+<div class="wexoc">
+<p>Soit <span class="math inline">\(\theta \in \mathbb{R}\)</span> tel
+que <span class="math inline">\(\tfrac{\theta}{2\pi} \notin
+\mathbb{Q}.\)</span> Montrer que <span class="math inline">\(\left\{\cos
+(n\theta) / n \in \mathbb{N}\right\}\)</span> est dense dans <span
+class="math inline">\([-1,1].\)</span></p>
+<details><summary>Corrigé</summary>
+<p>Par la question 2. de l’exercice <a href="#exoc:sous_groupe_de_R"
+data-reference-type="ref"
+data-reference="exoc:sous_groupe_de_R">[exoc:sous_groupe_de_R]</a>,
+<span class="math inline">\(G = \theta \mathbb{Z}+2\pi
+\mathbb{Z}\)</span> est dense dans <span
+class="math inline">\(\mathbb{R}.\)</span></p>
+<p>Or, <span class="math inline">\(\cos\)</span> est continue sur <span
+class="math inline">\(\mathbb{R}\)</span> avec <span
+class="math inline">\(\cos(\mathbb{R}) = [-1,1].\)</span></p>
+<p>Donc <span class="math inline">\(\cos(G)\)</span> est dense dans
+<span class="math inline">\([-1,1]\)</span> et il reste à remarquer
+<span class="math display">\[\begin{aligned}
+        \cos(G)
+        &amp; = \cos(\theta \mathbb{Z}+2\pi \mathbb{Z}) \\
+        &amp; = \cos(\theta \mathbb{Z}) \text{ car $\cos$ est
+$2\pi$-périodique}\\
+        &amp; = \left\{\cos(n\theta)/n \in \mathbb{Z}\right\} \\
+        &amp; = \left\{\cos(n\theta)/n \in \mathbb{N}\right\} \text{ car
+$\cos$ est paire.}
+        \end{aligned}\]</span></p>
+</details>
+</div>
+<div class="wexoc">
+<p>Dans <span class="math inline">\(E=\mathbb{K}[X]\)</span>, normé par
+<span class="math inline">\(\left\|\cdot\right\|\)</span> tel que <span
+class="math inline">\(\left\|P\right\| = \sup_{j \geq 0}
+\left|a_j\right|\)</span> pour <span class="math inline">\(P = \sum_{j
+\geq 0} a_j X^j \in E\)</span>, pour <span class="math inline">\(x \in
+\mathbb{K}\)</span>, on considère <span
+class="math inline">\(\begin{array}{lllll}
+\varphi_x &amp; : &amp; E &amp; \to &amp; \mathbb{K} \\
+   &amp;   &amp; P &amp; \mapsto &amp; P\left(x\right)
+\end{array}
+.\)</span></p>
+<p>Montrer que <span class="math inline">\(\varphi_x\)</span> est
+continue <span class="math inline">\(\iff\)</span> <span
+class="math inline">\(\left|x\right| &lt; 1.\)</span></p>
+<details><summary>Corrigé</summary>
+<ul>
+<li><p>Si <span class="math inline">\(\left|x\right| &lt; 1\)</span>,
+pour <span class="math inline">\(P = \sum_{j = 0}^n a_j X^j \in
+E\)</span>, <span class="math display">\[\begin{aligned}
+        \left|\varphi_x(P)\right|
+        &amp; = \left|\sum_{j = 0}^n a_jx^j\right|
+        &amp; = \sum_{j = 0}^n \left|a_j\right|\left|x\right|^j
+        &amp; \leq \left\|P\right\| \sum_{j = 0}^n\left|x\right|^j
+        &amp; \leq \left\|P\right\| \sum_{j =
+0}^{+\infty}\left|x\right|^j
+        &amp; = \left\|P\right\| \frac{1}{1-\left|x\right|}.
+    \end{aligned}\]</span> Donc <span
+class="math inline">\(\varphi_x\)</span> est continue.</p></li>
+<li><p>Si <span class="math inline">\(\left|x\right| &gt;1\)</span>, en
+considérant <span class="math inline">\(P_n = 1+X+\ldots+X^n\)</span>,
+on a <span class="math inline">\(P_n \neq 0\)</span> et <span
+class="math display">\[\frac{\left|\varphi_x(P_n)\right|}{\left\|P_n\right\|}
+=
+    \left\{
+    \begin{array}{ll}
+    \frac{\left|\sum_{j=0}^n x^j\right|}{1} =
+\left|\frac{1-x^{n+1}}{1-x}\right| \geq
+\frac{\left|x\right|^{n+1}-1}{\left|1-x\right|} \xrightarrow[n \to
++\infty]{}+\infty &amp; \mbox{ si $x \neq 1$} \\
+    \frac{\left|\sum_{j=0}^n 1^j\right|}{1} = n+1 \xrightarrow[n \to
++\infty]{}+\infty &amp; \mbox{ si $x = 1$}
+    \end{array}
+    \right..\]</span> Donc <span
+class="math inline">\(\left\{\frac{\left|\varphi_x(P)\right|}{\left\|P\right\|}/
+P \in \mathbb{K}[X], P\neq 0\right\}\)</span> n’est pas majoré et <span
+class="math inline">\(\varphi_x\)</span> n’est pas continue.</p></li>
+</ul>
+</details>
+</div>
+<div class="wexoc">
+<p><span id="exoc:normetriple_sur_sphere"
+label="exoc:normetriple_sur_sphere"></span> Soient <span
+class="math inline">\((E,\left\|\cdot\right\|)\)</span>, <span
+class="math inline">\((F,N(\cdot))\)</span> deux espaces vectoriels
+normés et <span class="math inline">\(f \in \mathscr{L}_c(E,F).\)</span>
+Montrer que <span
+class="math display">\[\left|\!\left|\!\left|f\right|\!\right|\!\right|
+= \sup_{\substack{x \in E \\ \left\|x\right\| = 1}} N(f(x)) = \sup_{y
+\in S(0,1)} N(f(y)).\]</span></p>
+<details><summary>Corrigé</summary>
+<ul>
+<li><p>D’abord, pour <span class="math inline">\(y \in S(0,1)\)</span>,
+<span class="math inline">\(\frac{N(f(y))}{\left\|y\right\|} = N(f(y))
+\leq \left|\!\left|\!\left|f\right|\!\right|\!\right|\)</span> donc
+<span class="math inline">\(\sup_{y \in S(0,1)} N(f(y)) \leq
+\left|\!\left|\!\left|f\right|\!\right|\!\right|.\)</span></p></li>
+<li><p>Ensuite, soit <span class="math inline">\(x \in E\)</span> tel
+que <span class="math inline">\(x \neq 0\)</span> alors</p>
+<p><span class="math inline">\(\frac{N(f(x))}{\left\|x\right\|} =
+N\left(f\left(\frac{x}{\left\|x\right\|}\right)\right) \leq \sup_{y \in
+S(0,1)} N(f(y))\)</span> car <span
+class="math inline">\(y=\frac{x}{\left\|x\right\|} \in S(0,1).\)</span>
+Donc <span class="math inline">\(\sup_{y \in S(0,1)} N(f(y)) N(f(x))
+\geq \left|\!\left|\!\left|f\right|\!\right|\!\right|.\)</span></p></li>
+</ul>
+</details>
+</div>
+<div class="wexoc">
+<p>Soit <span class="math inline">\((E,\left\|\cdot\right\|)\)</span> un
+espace vectoriel normé et <span
+class="math inline">\(\left(A_n\right)_{n\geq 0}\)</span> une suite de
+parties compactes de <span class="math inline">\(E\)</span> décroissante
+(ie <span class="math inline">\(A_{n+1} \subset A_n\)</span>). Montrer
+que <span class="math inline">\(A = \bigcap_{n\geq 0} A_n\)</span> est
+une partie compacte non vide.</p>
+<details><summary>Corrigé</summary>
+<p>Pour tout <span class="math inline">\(n \geq 0\)</span>, on considère
+<span class="math inline">\(x_n \in A_n\)</span> et on construit ainsi
+une suite de <span class="math inline">\(A_0\)</span> (car <span
+class="math inline">\(x_n \in A_n \subset A_{n-1} \subset \ldots \subset
+A_0\)</span>).</p>
+<ul>
+<li><p><span class="math inline">\(A_0\)</span> est une partie compacte
+de <span class="math inline">\(E\)</span> donc il existe <span
+class="math inline">\(\varphi:\mathbb{N}\to\mathbb{N}\)</span> une
+extraction telle que <span class="math inline">\(x_{\varphi(n)}
+\xrightarrow[n \to +\infty]{} \ell \in A_0.\)</span></p></li>
+<li><p>Pour <span class="math inline">\(n \geq 1\)</span>, <span
+class="math inline">\(\varphi(n) \geq 1\)</span> donc <span
+class="math inline">\(x_{\varphi(n)} \in A_{\varphi(n)} \subset
+A_{\varphi(n)-1}\subset \ldots \subset A_1\)</span> et <span
+class="math inline">\(\ell \in \overline{A_1} = A_1\)</span> (<span
+class="math inline">\(A_1\)</span> est fermée car compacte).</p></li>
+<li><p>Soit <span class="math inline">\(p \in \mathbb{N}\)</span>, pour
+<span class="math inline">\(n \geq p\)</span>, <span
+class="math inline">\(\varphi(n) \geq p\)</span> donc <span
+class="math inline">\(x_{\varphi(n)} \in A_{\varphi(n)} \subset
+A_{\varphi(n)-1}\subset \ldots \subset A_p\)</span> et <span
+class="math inline">\(\ell \in \overline{A_p} = A_p\)</span> (<span
+class="math inline">\(A_p\)</span> est fermée car compacte).</p></li>
+</ul>
+<p>On en déduit que <span class="math inline">\(\ell \in \bigcap_{n\geq
+0} A_n = A\)</span> et donc que <span class="math inline">\(A\)</span>
+est non vide.</p>
+<p>D’autre part, <span class="math inline">\(A\)</span> est fermé comme
+intersection de fermés et <span class="math inline">\(A \subset
+A_0\)</span> qui est compacte donc <span
+class="math inline">\(A\)</span> est compacte.</p>
+<div class="wrem">
+<p>Ce résultat est faux sans compacité. Avec <span
+class="math inline">\(A_n = [n,+\infty[\)</span>, <span
+class="math inline">\(\bigcap_{n \geq 0} A_n =\emptyset\)</span></p>
+</div>
+</details>
+</div>
+<div class="wexoc">
+<p>Soit <span class="math inline">\((E,\left\|\cdot\right\|)\)</span> un
+espace vectoriel normé et <span class="math inline">\(A \subset
+E\)</span> une partie compacte de <span
+class="math inline">\(E.\)</span></p>
+<ol>
+<li><p>Montrer que pour tout <span class="math inline">\(x \in
+E\)</span>, <span class="math inline">\(d(x,A)\)</span> est
+atteinte.</p></li>
+<li><p>Soit <span class="math inline">\(B \subset E\)</span> une partie
+compacte de <span class="math inline">\(E\)</span>, montrer que <span
+class="math inline">\(d(A,B)\)</span> est atteinte.</p></li>
+</ol>
+<details><summary>Corrigé</summary>
+<ol>
+<li><p>Pour rappel, <span class="math inline">\(\begin{array}{lllll}
+f &amp; : &amp; A &amp; \to &amp; \mathbb{R} \\
+   &amp;   &amp; y &amp; \mapsto &amp; \left\|x-y\right\|
+\end{array}\)</span> est continue car 1-lipschitzienne.</p>
+<p>De plus, <span class="math inline">\(A\)</span> est compacte donc
+<span class="math inline">\(\inf_A f = d(x,A)\)</span> est
+atteinte.</p></li>
+<li><p><span class="math inline">\(\begin{array}{lllll}
+g &amp; : &amp; A \times B &amp; \to &amp; \mathbb{R} \\
+   &amp;   &amp; (x,y) &amp; \mapsto &amp; \left\|x-y\right\|
+\end{array}\)</span> est continue pour <span
+class="math inline">\(\left\|\cdot\right\|_\infty\)</span> et <span
+class="math inline">\(A \times B\)</span> est une partie compacte de
+<span class="math inline">\(E \times E\)</span> (comme produit de
+compacts).</p>
+<p>Donc <span class="math inline">\(\inf_{A\times B} g = d(A,B)\)</span>
+est atteinte.</p></li>
+</ol>
+</details>
+</div>
+<div class="wexoc">
+<p>Soit <span class="math inline">\(E\)</span> un espace vectoriel de
+dimension finie et <span class="math inline">\(A\)</span> une partie
+fermée non vide de <span class="math inline">\(E.\)</span></p>
+<ol>
+<li><p>Soit <span class="math inline">\(x \in E\)</span>, montrer que
+<span class="math inline">\(d(x,A)\)</span> est atteinte.</p></li>
+<li><p>Soit <span class="math inline">\(B\)</span> une partie compacte
+non vide de <span class="math inline">\(E\)</span>, montrer que <span
+class="math inline">\(d(A,B)\)</span> est atteinte.</p></li>
+</ol>
+<details><summary>Corrigé</summary>
+<ol>
+<li><p>Comme <span class="math inline">\(d(x,A) = \inf_{y \in A}
+\left\|x-y\right\|\)</span>, il existe une suite <span
+class="math inline">\(\left(y_n\right)\)</span> de <span
+class="math inline">\(A\)</span> telle que <span
+class="math inline">\(\left\|x-y_n\right\| \xrightarrow[n \to +\infty]{}
+d(x,A).\)</span></p>
+<p>On a donc que la suite <span
+class="math inline">\(\left(y_n\right)\)</span> est bornée car alors
+pour tout <span class="math inline">\(n \in \mathbb{N}\)</span>, <span
+class="math inline">\(\left\|y_n\right\| \leq
+\left\|y_n-x\right\|+\left\|x\right\|\)</span> et <span
+class="math inline">\(\left(\left\|y_n-x\right\|\right)_{n \geq
+0}\)</span> est bornée car convergente.</p>
+<p>Par théorème de Bolzano-Weirstrass, il existe une extraction <span
+class="math inline">\(\varphi:\mathbb{N}\to\mathbb{N}\)</span> et <span
+class="math inline">\(\ell \in E\)</span> tels que <span
+class="math inline">\(y_{\varphi(n)} \xrightarrow[n \to +\infty]{}
+\ell.\)</span></p>
+<p>Or, <span class="math inline">\(A\)</span> est fermée donc <span
+class="math inline">\(\ell \in A\)</span> et finalement, <span
+class="math inline">\(\left\|x-y_{\varphi(n)}\right\| \xrightarrow[n \to
++\infty]{} d(x,A)\)</span> et <span
+class="math inline">\(\left\|x-y_{\varphi(n)}\right\| \xrightarrow[n \to
++\infty]{} \left\|x-\ell\right\|\)</span> donc la distante est atteinte
+en <span class="math inline">\(\ell.\)</span></p></li>
+<li><p>Comme <span class="math inline">\(d(A,B) = \inf_{\substack{x \in
+A\\ y \in B}} \left\|x-y\right\|\)</span>, il existe une suite <span
+class="math inline">\(\left(x_n\right)\)</span> de <span
+class="math inline">\(A\)</span> et une suite <span
+class="math inline">\(\left(y_n\right)\)</span> de <span
+class="math inline">\(B\)</span> telles que <span
+class="math inline">\(\left\|x_n-y_n\right\| \xrightarrow[n \to
++\infty]{} d(A,B).\)</span> Or, <span class="math inline">\(B\)</span>
+est compacte donc il existe une extraction <span
+class="math inline">\(\varphi:\mathbb{N}\to\mathbb{N}\)</span> et <span
+class="math inline">\(y \in B\)</span> tels que <span
+class="math inline">\(y_{\varphi(n)} \xrightarrow[n \to +\infty]{}
+y.\)</span></p>
+<p>On a donc que la suite <span
+class="math inline">\(\left(x_{\varphi(n)}\right)\)</span> est bornée
+car alors pour tout <span class="math inline">\(n \in
+\mathbb{N}\)</span>, <span
+class="math inline">\(\left\|x_{\varphi(n)}\right\| \leq
+\left\|x_{\varphi(n)}-y_{\varphi(n)}\right\|+\left\|y_{\varphi(n)}\right\|\)</span>
+et <span
+class="math inline">\(\left(\left\|y_{\varphi(n)}-x_{\varphi(n)}\right\|\right)_{n
+\geq 0}\)</span>,<span
+class="math inline">\(\left(y_{\varphi(n)}\right)_{n \geq 0}\)</span>
+sont bornées car convergentes.</p>
+<p>Par théorème de Bolzano-Weirstrass, il existe une extraction <span
+class="math inline">\(\psi:\mathbb{N}\to\mathbb{N}\)</span> et <span
+class="math inline">\(x \in E\)</span> tels que <span
+class="math inline">\(x_{\varphi(\psi(n))} \xrightarrow[n \to +\infty]{}
+x\)</span> et on a même <span class="math inline">\(x \in A\)</span> car
+<span class="math inline">\(A\)</span> est fermée.</p>
+<p>On en déduit <span
+class="math inline">\(\left\|x_{\varphi(\psi(n))}-y_{\varphi(\psi(n))}\right\|
+\xrightarrow[n \to +\infty]{} d(A,B)\)</span> et <span
+class="math inline">\(\left\|x_{\varphi(\psi(n))}-y_{\varphi(\psi(n))}\right\|
+\xrightarrow[n \to +\infty]{} \left\|x-y\right\|\)</span> donc la
+distante est atteinte en <span class="math inline">\(x \in A\)</span> et
+<span class="math inline">\(y \in B.\)</span></p></li>
+</ol>
+</details>
+</div>
+<div class="wexoc">
+<p>Soit <span class="math inline">\((E,\left\|\cdot\right\|)\)</span> un
+<span class="math inline">\(\mathbb{K}\)</span>-espace vectoriel
+normé.</p>
+<div class="wdefi">
+<p>Soit <span class="math inline">\(\left(x_n\right)_{n \geq 0}\)</span>
+une suite de <span class="math inline">\(E\)</span>. On dit que <span
+class="math inline">\(\left(x_n\right)\)</span> est une suite de Cauchy
+si <span class="math display">\[\forall \varepsilon &gt;0, \exists N \in
+\mathbb{N}/ \forall n,m \geq N, \left\|x_n-x_m\right\| \leq
+\varepsilon.\]</span></p>
+</div>
+<ol>
+<li><p>Montrer que si <span
+class="math inline">\(\left(x_n\right)\)</span> est une suite de Cauchy
+alors <span class="math inline">\(\left(x_n\right)\)</span> est
+bornée.</p></li>
+<li><p>Soit <span class="math inline">\(\left(x_n\right)_{n \geq
+0}\)</span> une suite de <span class="math inline">\(E\)</span> telle
+que <span class="math inline">\(x_n \xrightarrow[n \to +\infty]{} \ell
+\in E\)</span>. Montrer que <span
+class="math inline">\(\left(x_n\right)\)</span> est une suite de
+Cauchy.</p></li>
+<li><p>Soit <span class="math inline">\(\left(x_n\right)_{n \geq
+0}\)</span> une suite de Cauchy de <span
+class="math inline">\(E\)</span> et <span class="math inline">\(\ell \in
+E\)</span> une valeur d’adhérence de <span
+class="math inline">\(\left(x_n\right)\)</span>. Montrer <span
+class="math inline">\(x_n \xrightarrow[n \to +\infty]{}
+\ell\)</span>.</p></li>
+<li><p><u>Si <span class="math inline">\(E\)</span> est de dimension
+finie</u>, montrer que toute suite de Cauchy de <span
+class="math inline">\(E\)</span> converge.</p></li>
+</ol>
+<details><summary>Corrigé</summary>
+<ol>
+<li><p>Avec <span class="math inline">\(\varepsilon = 1\)</span>, il
+existe <span class="math inline">\(N \in \mathbb{N}\)</span> tel que
+pour tout <span class="math inline">\(n,m \geq N, \left\|x_n-x_m\right\|
+\leq 1.\)</span></p>
+<p>Donc, pour tout <span class="math inline">\(n \geq N\)</span>, <span
+class="math display">\[\left\|x_n\right\|=\left\|x_n-x_N+x_N\right\|
+\leq \left\|x_n-x_N\right\|+\left\|x_N\right\| \leq
+1+\left\|x_N\right\|.\]</span></p></li>
+<li><p>Soit <span class="math inline">\(\varepsilon &gt;0\)</span>, il
+existe <span class="math inline">\(N \in \mathbb{N}\)</span> tel que
+pour tout <span class="math inline">\(n \geq N, \left\|x_n-\ell\right\|
+\leq \frac{\varepsilon}{2}.\)</span></p>
+<p>Donc pour tout <span class="math inline">\(n,m \geq N\)</span>, <span
+class="math display">\[\left\|x_n-x_m\right\| =
+\left\|x_n-\ell+\ell-x_m\right\| \leq
+\left\|x_n-\ell\right\|+\left\|\ell-x_m\right\| \leq
+\frac{\varepsilon}{2}+\frac{\varepsilon}{2}=  \varepsilon.\]</span></p></li>
+<li><p>Soit <span class="math inline">\(\varepsilon\)</span>, il existe
+<span class="math inline">\(N \in \mathbb{N}\)</span> tel que pour tout
+<span class="math inline">\(n,m \geq N, \left\|x_n-x_m\right\| \leq
+\varepsilon.\)</span></p>
+<p>Or, comme <span class="math inline">\(\ell\)</span> est valeur
+d’adhérence de <span class="math inline">\(\left(x_n\right)\)</span>, il
+existe <span class="math inline">\(N&#39; \geq N\)</span> tel que <span
+class="math inline">\(\left\|x_{N&#39;}-\ell\right\| \leq
+\varepsilon\)</span>.</p>
+<p>On a donc pour tout <span class="math inline">\(n \geq N\)</span>,
+<span class="math display">\[\left\|x_n-\ell\right\| =
+\left\|x_n-x_{N&#39;}+x_{N&#39;}-\ell\right\| \leq
+\left\|x_n-x_{N&#39;}\right\|+\left\|x_{N&#39;}-\ell\right\| \leq
+2\varepsilon\]</span> ie <span class="math inline">\(x_n \xrightarrow[n
+\to +\infty]{} \ell\)</span>.</p></li>
+<li><p>Soit <span class="math inline">\(\left(x_n\right)\)</span> une
+suite de Cauchy de <span class="math inline">\(E\)</span>.</p>
+<p>Alors, par la question 1., <span
+class="math inline">\(\left(x_n\right)\)</span> est bornée.</p>
+<p>Donc par le théorème de Bolzano-Weierstrass (<span
+class="math inline">\(E\)</span> est de dimension finie), <span
+class="math inline">\(\left(x_n\right)\)</span> admet une valeur
+d’adhérence <span class="math inline">\(\ell \in E\)</span>.</p>
+<p>Donc par la question 3., <span class="math inline">\(x_n
+\xrightarrow[n \to +\infty]{} \ell\)</span>.</p></li>
+</ol>
+</details>
+</div>
+<div class="wexoc">
+<p><span class="math inline">\(\begin{array}{llll}
+  &amp; \mathscr{M}_{n,p}(\mathbb{K}) &amp; \to &amp; \mathbb{R} \\
+     &amp; A &amp; \mapsto &amp; \mathop{\mathrm{rg}}(A)
+\end{array}\)</span> est-elle continue ?</p>
+<details><summary>Corrigé</summary>
+<p>Non. En considérant <span class="math inline">\(A_k =
+\frac{1}{k+1}J_{r,n,p} = \begin{pmatrix}
+\tfrac{1}{k+1} &amp; \cdots &amp; 0 &amp; 0 &amp; \cdots &amp; 0 \\
+\vdots &amp; \ddots &amp; \vdots &amp; \vdots &amp; &amp; \vdots \\
+0 &amp; \cdots &amp; \tfrac{1}{k+1} &amp; 0 &amp; \cdots &amp; 0 \\
+0 &amp; \cdots &amp; 0 &amp; 0 &amp; \cdots &amp; 0 \\
+\vdots &amp; &amp; \vdots &amp; \vdots &amp; &amp; \vdots \\
+0 &amp; \cdots &amp; 0 &amp; 0 &amp; \cdots &amp; 0
+\end{pmatrix}\)</span> on a <span
+class="math inline">\(\mathop{\mathrm{rg}}(A_k) = r\)</span> pour tout
+<span class="math inline">\(k \in \mathbb{N}\)</span> mais <span
+class="math inline">\(A_k \xrightarrow[k \to +\infty]{} 0\)</span>, de
+rang <span class="math inline">\(0.\)</span></p>
+</details>
+</div>
+</body>
+</html>
+
+<script>
+
+const toggle = document.getElementById('theme-toggle');
+const body = document.body;
+
+// Appliquer le thème au chargement
+const currentTheme = localStorage.getItem('theme') || 'default';
+body.setAttribute('data-md-color-scheme', currentTheme);
+
+toggle.addEventListener('click', () => {
+    let scheme = body.getAttribute('data-md-color-scheme');
+    let newScheme = (scheme === 'default') ? 'slate' : 'default';
+    
+    body.setAttribute('data-md-color-scheme', newScheme);
+    localStorage.setItem('theme', newScheme);
+});
+
+// 4. CONVERSION TIKZ POUR TIKZJAX
+    document.querySelectorAll('pre').forEach(pre => {
+        let code = pre.querySelector('code');
+        if (code && code.textContent.includes('\\begin{tikzpicture}')) {
+            let script = document.createElement('script');
+            script.type = 'text/tikz';
+            // On force le chargement des librairies nécessaires pour vos matrices
+            script.innerHTML = '\\usetikzlibrary{matrix, calc}\n' + code.textContent;
+            pre.replaceWith(script);
+        }
+    });
+
+document.addEventListener("DOMContentLoaded", function() {
+
+    let secCount = -1;
+    let thmCount = -1;
+    let labels = {};
+
+    const noms = {
+        'wthm':'Théorème', 'wprop':'Proposition', 'wdefi':'Définition',
+        'wlem':'Lemme', 'wcor':'Corollaire', 'wappli':'Application',
+        'wrem':'Remarque', 'wrappel': 'Rappel', 'wex':'Exemple',
+        'wexs':'Exemples', 'wproof':'Preuve', 'wexoc':'Exercice','wcorrc':'Corrigé'
+    };
+
+    // Numérotation des environnements
+    document.querySelectorAll("h1, .wthm, .wprop, .wdefi, .wlem, .wcor, .wappli, .wrem, .wex,.wexs,.wexoc,.wcorrc, .wrappel,.wproof").forEach(el => {
+        if (el.tagName.toLowerCase() === "h1" && !el.closest("#TOC")) {
+            secCount++;
+            thmCount = 0;
+        } else if (noms[Array.from(el.classList).find(c => noms[c])]) {
+            let type = Array.from(el.classList).find(c => noms[c]);
+            if (type !== 'wproof') {
+                thmCount++;
+                let num = (secCount > 0) ? (secCount + "." + thmCount) : String(thmCount);
+                let id = el.querySelector("span[id]") ? el.querySelector("span[id]").id : null;
+                if(id) labels[id] = { num: num, type: type.substring(1) };
+                
+                let p = el.querySelector("p");
+                if (p) {
+                    let strong = p.querySelector("strong");
+                    let title = (strong && strong.innerText.includes("(")) ? ` <span class="env-title">${strong.outerHTML}</span>` : "";
+                    if (title) strong.remove();
+                    p.innerHTML = `<strong class="env-header">${noms[type]} ${num}</strong>` + title + " — " + p.innerHTML;
+                }
+            } else {
+                let p = el.querySelector("p");
+                if (p) p.innerHTML = `<strong class="env-header">Preuve</strong> — ` + p.innerHTML;
+            }
+        }
+    });
+
+    // Fonction lancée une fois MathJax terminé
+    function executerApresMathJax() {
+        
+        // 1. Capture des équations
+        document.querySelectorAll("mjx-math[display='true']").forEach((el, index) => {
+            let num = el.querySelector(".mjx-eqn-number");
+            if (num) {
+                let val = num.innerText.replace(/[()]/g, '');
+                let id = el.id || "eq-" + index;
+                el.id = id;
+                labels[id] = { num: val, type: 'eq' };
+            }
+        });
+
+        // 2. TRACÉ DES LIGNES PARTIELLES
+        document.querySelectorAll("mjx-mtext").forEach(el => {
+            let text = el.textContent;
+            
+            // DÉCODAGE MAGIQUE : si MathJax cache le texte dans les classes CSS
+            if (!text || text.trim() === "") {
+                text = Array.from(el.children).map(c => {
+                    let cls = Array.from(c.classList).find(className => className.startsWith('mjx-c'));
+                    return cls ? String.fromCharCode(parseInt(cls.replace('mjx-c', ''), 16)) : '';
+                }).join('');
+            }
+
+            // Remplacement des \ref{type:id} à l'intérieur de \text{} en mode math
+            const refRegex = /\\ref\{(prop|thm|def|cor|lem|appli|rem|rappel|ex|exs|exoc|corrc):(.*?)\}/g;
+
+            if (refRegex.test(text)) {
+                const nouveauTexte = text.replace(refRegex, (m, t, id) => {
+                    const f = t + ":" + id;
+                    return labels[f] ? labels[f].num : m;
+                });
+
+                if (nouveauTexte !== text) {
+                    el.textContent = nouveauTexte;
+                }
+            }
+
+            if (text.includes("CLINEX")) {
+                let regex = /CLINEX(\d+)X(\d+)X/g;
+                let match;
+                let row = el.closest("mjx-mtr");
+                let prevRow = row ? row.previousElementSibling : null;
+
+                while ((match = regex.exec(text)) !== null) {
+                    let start = parseInt(match[1]);
+                    let end = parseInt(match[2]);
+
+                    if (prevRow) {
+                        let cells = prevRow.querySelectorAll("mjx-mtd");
+                        for (let i = start - 1; i < end; i++) {
+                            if (cells[i]) {
+                                cells[i].style.borderBottom = "max(1px, 0.08em) solid currentColor";
+                                cells[i].style.paddingBottom = "0.2em";
+                            }
+                        }
+                    }
+                }
+                // On fait disparaître le marqueur texte
+                el.style.display = "none";
+            }
+        });
+
+       // 3. Remplacement des références
+        document.querySelectorAll("body *").forEach(el => {
+            if (el.childNodes.length === 1 && el.childNodes[0].nodeType === Node.TEXT_NODE) {
+                el.innerHTML = el.innerHTML
+                // Remplace les \eqref{...}
+                .replace(/\\eqref\{(.*?)\}/g, (m, id) => labels[id] ? `<a href="#${id}">(${labels[id].num})</a>` : m)
+                // NOUVEAU : Remplace les \ref{...} classiques (souvent utilisés dans les \text{} de MathJax)
+                .replace(/\\ref\{(prop|thm|def|cor|lem|appli|rem|rappel|ex|exs|exoc|corrc):(.*?)\}/g, (m, t, id) => {
+                    let f = t + ":" + id;
+                    return labels[f] ? `<a href="#${f}" class="ref-${t}">${labels[f].num}</a>` : m;
+                })
+                // Remplace ta syntaxe personnalisée entre crochets [...]
+                .replace(/\[(prop|thm|def|cor|lem|appli|rem|rappel|ex|exs|exoc|corrc):(.*?)\]/g, (m, t, id) => {
+                    let f = t + ":" + id;
+                    return labels[f] ? `<a href="#${f}" class="ref-${t}">${labels[f].num}</a>` : m;
+                });
+            }
+        });
+
+        // 3. Remplacement des références 
+        document.querySelectorAll("body *").forEach(el => { 
+            if (el.childNodes.length === 1 && el.childNodes[0].nodeType === Node.TEXT_NODE) {
+                 el.innerHTML = el.innerHTML 
+                 .replace(/\\eqref\{(.*?)\}/g, (m, id) => labels[id] ? `<a href="#${id}">(${labels[id].num})</a>` : m) 
+                 .replace(/\[(prop|thm|def|cor|lem|appli|rem|rappel|ex|exs|exoc|corrc):(.*?)\]/g, (m, t, id) => { 
+                    let f = t + ":" + id; 
+                    return labels[f] ? `<a href="#${f}" class="ref-${t}">${labels[f].num}</a>` : m; }); } }); } 
+
+    // Attente robuste de MathJax
+    function waitForMathJax() {
+        if (window.MathJax && window.MathJax.startup && window.MathJax.startup.promise) {
+            window.MathJax.startup.promise.then(() => {
+                setTimeout(executerApresMathJax, 50); 
+            }).catch(err => console.log('Erreur MathJax', err));
+        } else {
+            setTimeout(waitForMathJax, 100);
+        }
+    }
+
+    waitForMathJax();
+
+});
+</script>
+

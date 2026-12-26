@@ -1,0 +1,719 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="fr" xml:lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>Exercices du cours « Compléments sur la dérivation et l’intégrale sur un segment  »</title>
+  <style>
+    code{white-space: pre-wrap;}
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: min(4vw, 1.5em);}
+    div.column{flex: auto; overflow-x: auto;}
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+  </style>
+  <link rel="stylesheet" href="../style.css" />
+  <script
+  src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml-full.js"
+  type="text/javascript"></script>
+</head>
+<body>
+
+<link rel="stylesheet" type="text/css" href="https://tikzjax.com/v1/fonts.css">
+<script src="https://tikzjax.com/v1/tikzjax.js"></script>
+
+
+
+<style>
+  /* Correctif MathJax : fusion des bordures pour les divisions de polynômes (array + cline) */
+  mjx-container mjx-mtable {
+    border-collapse: collapse !important;
+  }
+  mjx-container mjx-mtd {
+    padding-top: 0.25em !important;
+    padding-bottom: 0.25em !important;
+  }
+
+  body[data-md-color-scheme="slate"] svg {
+    filter: invert(1) hue-rotate(180deg);
+  }
+  body[data-md-color-scheme="slate"] .site-logo {
+    filter: none;
+  }
+  
+</style>
+
+<header class="site-header">
+
+   <div class="site-header-left">
+      <a href="../../index.html">
+        <img src="../../assets/logo.svg"
+             class="site-logo"
+             alt="Logo">
+      </a>
+    </div>
+
+<div class="site-header-right">
+   <button id="theme-toggle"
+style="
+margin-right: 15px;
+cursor: pointer;
+background: transparent;
+border: none;
+font-size: 1.1rem;
+color: var(--md-primary-bg-color);
+">
+🌙 / ☀️
+</button>
+
+<a href="../../index.html" class="home-link">
+   Retour à l’accueil
+ </a>
+</div>
+
+</header>
+
+
+<header id="title-block-header">
+
+<h1 class="title">Exercices du cours<br />
+« Compléments sur la dérivation et l’intégrale sur un segment  »</h1>
+<p class="pdf-link">
+<a href="complements_derivation.html">[Cours]</a> <a href="exercices_complements_derivation.pdf" target="_blank">[PDF]</a>
+</p>
+
+</header>
+<div class="wexoc">
+<p><span id="exoc:somme_Riemann" label="exoc:somme_Riemann"></span>
+Soient <span class="math inline">\(a &lt; b\)</span> deux réels et <span
+class="math inline">\(f \in \mathscr{C}_{\mathrm{m}}([a,b],E).\)</span>
+On appelle somme de Riemann de <span class="math inline">\(f\)</span>
+sur <span class="math inline">\([a,b]\)</span> toute somme <span
+class="math inline">\(S\)</span> de la forme <span
+class="math inline">\(\sum_{k=0}^{n-1} (a_{k+1}-a_k)f(c_k)\)</span> avec
+<span class="math inline">\(a_0 = a &lt; \ldots &lt; a_n = b\)</span>
+une subdivision de <span class="math inline">\([a,b]\)</span> et, pour
+tout <span class="math inline">\(0 \leq k \leq n-1,\)</span> <span
+class="math inline">\(c_k \in \left[a_k,a_{k+1}\right].\)</span></p>
+<p>Montrer que, pour tout <span class="math inline">\(\varepsilon &gt;
+0,\)</span> il existe <span class="math inline">\(\eta &gt; 0\)</span>
+tel que, pour toute somme de Riemann <span
+class="math inline">\(S\)</span> vérifiant <span
+class="math inline">\(\max_{0 \leq k \leq n-1}(a_{k+1}-a_k) \leq
+\eta,\)</span> on a <span class="math inline">\(\left\|\int_a^b f(t)dt -
+S\right\| \leq \varepsilon.\)</span></p>
+<details><summary>Corrigé</summary>
+<p>L’idée est d’approximer uniformément <span
+class="math inline">\(f\)</span> par une fonction en escalier <span
+class="math inline">\(g\)</span> sur <span
+class="math inline">\([a,b],\)</span> puis de contrôler l’erreur entre
+les sommes de Riemann de <span class="math inline">\(f\)</span> et
+celles de <span class="math inline">\(g.\)</span></p>
+<p>Soit <span class="math inline">\(\varepsilon &gt; 0.\)</span> Comme
+<span class="math inline">\(f \in \mathscr{C}_{\mathrm{m}}([a,b],
+E),\)</span> il existe une fonction en escalier <span
+class="math inline">\(g : [a,b]\to E\)</span> telle que <span
+class="math display">\[\left\|f - g\right\|_\infty \leq
+\frac{\varepsilon}{3(b - a)}.\]</span> Fixons une subdivision <span
+class="math inline">\(x_0 = a &lt; x_1 &lt; \ldots &lt; x_p = b\)</span>
+adaptée à <span class="math inline">\(g.\)</span> Comme <span
+class="math inline">\(g\)</span> est en escalier, elle est bornée sur
+<span class="math inline">\([a,b]\)</span> par une constante <span
+class="math inline">\(M = \left\|g\right\|_\infty \in
+\mathbb{R}^{+}.\)</span></p>
+<p>Considérons une somme de Riemann <span class="math inline">\(S =
+\sum_{k=0}^{n-1} (a_{k+1} - a_k) f(c_k)\)</span> associée à une
+subdivision <span class="math inline">\(a_0 = a &lt; \ldots &lt; a_n =
+b\)</span> de pas <span class="math inline">\(\delta = \max_{0 \leq k
+\leq n-1} (a_{k+1} - a_k) \leq \eta\)</span> (où <span
+class="math inline">\(\eta &gt; 0\)</span> sera choisi plus bas) et à
+des points <span class="math inline">\(c_k \in \left[a_k,
+a_{k+1}\right].\)</span></p>
+<p>Notons <span class="math inline">\(S_g = \sum_{k=0}^{n-1} (a_{k+1} -
+a_k) g(c_k)\)</span> la somme de Riemann correspondante pour <span
+class="math inline">\(g.\)</span> Par inégalité triangulaire, on a <span
+class="math display">\[\left\|\int_a^b f(t)dt - S\right\|
+\leq \underbrace{\left\|\int_a^b (f(t) - g(t))dt\right\|}_{(1)}
++ \underbrace{\left\|\int_a^b g(t)dt - S_g\right\|}_{(2)}
++ \underbrace{\left\|S_g - S\right\|}_{(3)}.\]</span></p>
+<p>Majorons chacun des trois termes :</p>
+<ul>
+<li><p>Pour <span class="math inline">\((1)\)</span> et <span
+class="math inline">\((3),\)</span> le choix de <span
+class="math inline">\(g\)</span> donne directement <span
+class="math display">\[\left\|\int_a^b (f(t) - g(t))dt\right\| \leq (b -
+a)\left\|f - g\right\|_\infty \leq \frac{\varepsilon}{3}\]</span> et
+<span class="math display">\[\left\|S_g - S\right\| \leq
+\sum_{k=0}^{n-1} (a_{k+1} - a_k) \left\|g(c_k) - f(c_k)\right\| \leq (b
+- a)\left\|f - g\right\|_\infty \leq
+\frac{\varepsilon}{3}.\]</span></p></li>
+<li><p>Pour <span class="math inline">\((2),\)</span> par la relation de
+Chasles, on écrit <span class="math display">\[\int_a^b g(t)dt - S_g =
+\sum_{k=0}^{n-1} \int_{a_k}^{a_{k+1}} \left(g(t) - g(c_k)\right)
+dt.\]</span> Si l’intervalle <span class="math inline">\(\left[a_k,
+a_{k+1}\right]\)</span> ne contient aucun des points <span
+class="math inline">\(x_j\)</span> (<span class="math inline">\(0 \leq j
+\leq p\)</span>), alors <span class="math inline">\(\left[a_k,
+a_{k+1}\right]\)</span> est inclus dans un intervalle ouvert <span
+class="math inline">\(\left]x_j, x_{j+1}\right[\)</span> sur lequel
+<span class="math inline">\(g\)</span> est constante : l’intégrale
+correspondante est donc nulle.</p>
+<p>Dans le cas contraire, on a <span class="math inline">\(\left\|g(t) -
+g(c_k)\right\| \leq 2M,\)</span> donc <span
+class="math display">\[\left\|\int_{a_k}^{a_{k+1}} \left(g(t) -
+g(c_k)\right) dt\right\| \leq 2M(a_{k+1} - a_k) \leq 2M\eta.\]</span>
+Or, chaque point <span class="math inline">\(x_j\)</span> (<span
+class="math inline">\(0 \leq j \leq p\)</span>) appartient à au plus
+<span class="math inline">\(2\)</span> segments <span
+class="math inline">\(\left[a_k, a_{k+1}\right]\)</span> (exactement
+<span class="math inline">\(2\)</span> si <span
+class="math inline">\(x_j\)</span> est l’un des points <span
+class="math inline">\(a_k\)</span> intérieur à <span
+class="math inline">\([a,b],\)</span> et <span
+class="math inline">\(1\)</span> sinon). Il y a donc au plus <span
+class="math inline">\(2(p+1)\)</span> indices <span
+class="math inline">\(k\)</span> donnant une contribution non nulle. On
+en déduit <span class="math display">\[\left\|\int_a^b g(t)dt -
+S_g\right\| \leq 2(p+1) \cdot 2M\eta = 4M(p+1)\eta.\]</span></p></li>
+</ul>
+<p>Il suffit alors de choisir <span class="math inline">\(\eta &gt;
+0\)</span> tel que <span class="math inline">\(4M(p+1)\eta \leq
+\frac{\varepsilon}{3}\)</span> (par exemple <span
+class="math inline">\(\eta = \frac{\varepsilon}{12(p+1)(M+1)}\)</span>
+pour éviter le cas <span class="math inline">\(M = 0\)</span>). On
+obtient ainsi <span class="math display">\[\left\|\int_a^b f(t)dt -
+S\right\| \leq \frac{\varepsilon}{3} + \frac{\varepsilon}{3} +
+\frac{\varepsilon}{3} = \varepsilon.\]</span></p>
+</details>
+<div class="wrem">
+<ul>
+<li><p><span class="math inline">\(\frac{b-a}{n} \sum_{k=0}^{n-1}
+f\left(a + k\frac{b-a}{n}\right)\)</span> est donc bien une telle somme
+de Riemann de <span class="math inline">\(f,\)</span> associée à la
+subdivision régulière de <span class="math inline">\([a,b],\)</span> de
+pas <span class="math inline">\(\frac{b-a}{n}\)</span> ie <span
+class="math inline">\(a_k = a + k\frac{b-a}{n}\)</span> (et en prenant
+<span class="math inline">\(c_k = a_k\)</span>).</p></li>
+<li><p>On énonce parfois ce résultat sous la forme : les sommes de
+Riemann de <span class="math inline">\(f\)</span> sur <span
+class="math inline">\([a,b]\)</span> tendent vers l’intégrale de <span
+class="math inline">\(f\)</span> sur <span
+class="math inline">\([a,b]\)</span> quand le pas de la subdivision tend
+vers <span class="math inline">\(0\)</span> (le pas étant égal à <span
+class="math inline">\(\max_{0 \leq k \leq
+n-1}(a_{k+1}-a_k)\)</span>).</p></li>
+</ul>
+</div>
+</div>
+<div class="wexoc">
+<ol>
+<li><p>Trouver un équivalent simple de la suite <span
+class="math inline">\((u_n)_{n \in \mathbb{N}^{\star}}\)</span> définie
+par <span class="math display">\[u_n = \sum_{k=1}^n \frac{1}{k^2 +
+n^2}.\]</span></p></li>
+<li><p>Soit <span class="math inline">\(\alpha \in \mathbb{R}\)</span>
+tel que <span class="math inline">\(\alpha &lt; 2.\)</span> Trouver un
+équivalent simple de la suite <span class="math inline">\((v_n)_{n \in
+\mathbb{N}^{\star}}\)</span> définie par <span
+class="math display">\[v_n = \sum_{k=1}^n
+\mathop{\mathrm{Arcsin}}\left(\frac{n^\alpha}{k^2 +
+n^2}\right).\]</span></p></li>
+</ol>
+<details><summary>Corrigé</summary>
+<ol>
+<li><p>Pour tout <span class="math inline">\(n \in
+\mathbb{N}^{\star},\)</span> on met <span
+class="math inline">\(n^2\)</span> en facteur au dénominateur afin de
+faire apparaître une somme de Riemann sur <span
+class="math inline">\(\left[0,1\right]\)</span> : <span
+class="math display">\[n u_n = \frac{1}{n} \sum_{k=1}^n \frac{1}{1 +
+\left(\frac{k}{n}\right)^2}.\]</span> La fonction <span
+class="math inline">\(f : t \in \left[0,1\right] \mapsto
+\frac{1}{1+t^2}\)</span> étant continue sur <span
+class="math inline">\(\left[0,1\right],\)</span> la convergence des
+sommes de Riemann donne <span class="math display">\[n u_n
+\xrightarrow[n \to +\infty]{} \int_0^1 \frac{dt}{1 + t^2} =
+\left[\mathop{\mathrm{Arctan}}t\right]_0^1 = \frac{\pi}{4}.\]</span>
+Comme <span class="math inline">\(\frac{\pi}{4} \neq 0,\)</span> on en
+déduit l’équivalent <span class="math display">\[u_n \underset{n\to
++\infty}{\sim} \frac{\pi}{4n}.\]</span></p></li>
+<li><p>Notons que pour tout <span class="math inline">\(n \in
+\mathbb{N}^{\star}\)</span> et tout <span class="math inline">\(1 \leq k
+\leq n,\)</span> on a <span class="math display">\[0 &lt;
+\frac{n^\alpha}{k^2 + n^2} \leq \frac{n^\alpha}{n^2} = n^{\alpha -
+2}.\]</span> Comme <span class="math inline">\(\alpha &lt; 2,\)</span>
+on a <span class="math inline">\(n^{\alpha - 2} \xrightarrow[n \to
++\infty]{} 0.\)</span> En particulier, à partir d’un certain rang <span
+class="math inline">\(N,\)</span> on a <span class="math inline">\(0
+&lt; \frac{n^\alpha}{k^2 + n^2} \leq 1\)</span> pour tout <span
+class="math inline">\(1 \leq k \leq n,\)</span> ce qui assure que <span
+class="math inline">\(v_n\)</span> est bien définie pour <span
+class="math inline">\(n \geq N.\)</span></p>
+<p>Montrons que <span class="math inline">\(v_n \underset{n\to
++\infty}{\sim} n^\alpha u_n.\)</span> Pour cela, on utilise le fait que
+<span class="math inline">\(\mathop{\mathrm{Arcsin}}(x) \underset{x\to
+0}{\sim} x\)</span> : pour tout <span class="math inline">\(\varepsilon
+&gt; 0,\)</span> il existe <span class="math inline">\(\eta \in
+\left[0,1\right]\)</span> tel que, pour tout <span
+class="math inline">\(x \in \left[0, \eta\right],\)</span> <span
+class="math display">\[\left|\mathop{\mathrm{Arcsin}}(x) - x\right| \leq
+\varepsilon x.\]</span> Puisque <span class="math inline">\(n^{\alpha -
+2} \xrightarrow[n \to +\infty]{} 0,\)</span> il existe un rang <span
+class="math inline">\(N_\varepsilon \geq N\)</span> tel que, pour tout
+<span class="math inline">\(n \geq N_\varepsilon\)</span> et tout <span
+class="math inline">\(1 \leq k \leq n,\)</span> on ait <span
+class="math inline">\(0 &lt; \frac{n^\alpha}{k^2 + n^2} \leq n^{\alpha -
+2} \leq \eta.\)</span> Par inégalité triangulaire, on obtient alors pour
+tout <span class="math inline">\(n \geq N_\varepsilon\)</span> : <span
+class="math display">\[\left|v_n - n^\alpha u_n\right|
+= \left|\sum_{k=1}^n
+\left(\mathop{\mathrm{Arcsin}}\left(\frac{n^\alpha}{k^2 + n^2}\right) -
+\frac{n^\alpha}{k^2 + n^2}\right)\right|
+\leq \sum_{k=1}^n \varepsilon \frac{n^\alpha}{k^2 + n^2}
+= \varepsilon n^\alpha u_n.\]</span> Comme <span
+class="math inline">\(n^\alpha u_n &gt; 0,\)</span> cela se réécrit
+<span class="math inline">\(\left|\frac{v_n}{n^\alpha u_n} - 1\right|
+\leq \varepsilon\)</span> pour tout <span class="math inline">\(n \geq
+N_\varepsilon.\)</span> On en déduit que <span
+class="math inline">\(\frac{v_n}{n^\alpha u_n} \xrightarrow[n \to
++\infty]{} 1,\)</span> ie <span class="math inline">\(v_n \underset{n\to
++\infty}{\sim} n^\alpha u_n.\)</span></p>
+<p>En combinant avec le résultat de la première question (<span
+class="math inline">\(u_n \underset{n\to +\infty}{\sim}
+\frac{\pi}{4n}\)</span>), il vient finalement <span
+class="math display">\[v_n \underset{n\to +\infty}{\sim} \frac{\pi}{4}
+n^{\alpha - 1}.\]</span></p></li>
+</ol>
+</details>
+</div>
+<div class="wexoc">
+<div class="webtextfigure">
+<div class="webtext">
+<p>Soit <span class="math inline">\(f : [-1, 1] \to \mathbb{R}\)</span>
+la fonction définie par <span class="math inline">\(f(t) = -1\)</span>
+si <span class="math inline">\(t &lt; 0\)</span> et <span
+class="math inline">\(f(t) = 2\)</span> si <span class="math inline">\(t
+\ge 0\)</span>. On pose <span class="math inline">\(\phi(x) = \int_0^x
+f(t)dt\)</span> pour tout <span class="math inline">\(x \in [-1,
+1]\)</span>.</p>
+</div>
+<div class="webimg">
+<p><img src="fonction_f_escalier.png" alt="image" /></p>
+</div>
+</div>
+<ol>
+<li><p>Justifier que <span class="math inline">\(f \in
+\mathscr{C}_{\mathrm{m}}([-1, 1], \mathbb{R})\)</span>.</p></li>
+<li><p>Calculer explicitement <span
+class="math inline">\(\phi_0(x)\)</span> pour tout <span
+class="math inline">\(x \in [-1, 1]\)</span>.</p></li>
+<li><p>Étudier la dérivabilité à gauche et à droite de <span
+class="math inline">\(\phi_0\)</span> en <span
+class="math inline">\(0\)</span>, puis en tout point <span
+class="math inline">\(x\)</span> de <span class="math inline">\([-1,
+1]\)</span>.</p></li>
+<li><p>Plus généralement, montrer que si <span class="math inline">\(f
+\in \mathscr{C}_{\mathrm{m}}(I, E)\)</span> est seulement continue par
+morceaux sur un intervalle <span class="math inline">\(I\)</span> (à
+valeurs dans un espace vectoriel normé <span
+class="math inline">\(E\)</span> de dimension finie), alors la fonction
+<span class="math inline">\(\phi_a : x \in I \mapsto \int_a^x
+f(t)dt\)</span> est dérivable à droite et à gauche en tout point <span
+class="math inline">\(x\)</span> de <span
+class="math inline">\(I\)</span>. De plus, la dérivée à droite de <span
+class="math inline">\(\phi_a\)</span> en <span
+class="math inline">\(x\)</span> est égale à <span
+class="math inline">\(\underset{ \to x^+}{\lim}\text{ } f\)</span> et la
+dérivée à gauche de <span class="math inline">\(\phi_a\)</span> en <span
+class="math inline">\(x\)</span> est égale à <span
+class="math inline">\(\underset{ \to x^-}{\lim}\text{ }
+f\)</span>.</p></li>
+</ol>
+<details><summary>Corrigé</summary>
+<ol>
+<li><p>La fonction <span class="math inline">\(f\)</span> est constante
+sur <span class="math inline">\([-1, 0[\)</span> et constante sur <span
+class="math inline">\([0, 1]\)</span>. Elle est donc continue sur chacun
+de ces sous-intervalles et admet des limites finies en <span
+class="math inline">\(0\)</span>, à savoir <span
+class="math inline">\(\underset{ \to 0^-}{\lim}\text{ } f = -1\)</span>
+et <span class="math inline">\(\underset{ \to 0^+}{\lim}\text{ } f =
+2\)</span>. Ainsi, <span class="math inline">\(f \in
+\mathscr{C}_{\mathrm{m}}([-1, 1], \mathbb{R})\)</span>.</p></li>
+<li><p>Pour tout <span class="math inline">\(x \in [-1, 1]\)</span>, on
+distingue deux cas selon le signe de <span
+class="math inline">\(x\)</span>.</p>
+<ul>
+<li><p>Si <span class="math inline">\(x \ge 0\)</span>, alors <span
+class="math inline">\(f(t) = 2\)</span> sur <span
+class="math inline">\([0, x]\)</span>, d’où <span
+class="math inline">\(\phi(x) = \int_0^x 2\,dt = 2x\)</span>.</p></li>
+<li><p>Si <span class="math inline">\(x &lt; 0\)</span>, alors <span
+class="math inline">\(f(t) = -1\)</span> sur <span
+class="math inline">\([x, 0[\)</span>. La valeur de <span
+class="math inline">\(f\)</span> en <span
+class="math inline">\(0\)</span> ne modifiant pas l’intégrale, on
+obtient <span class="math inline">\(\phi(x) = \int_0^x (-1)\,dt =
+-x\)</span>.</p></li>
+</ul>
+<div class="center">
+<p><img src="fonction_phi_integrale.png" alt="image" /></p>
+</div></li>
+<li><p>En <span class="math inline">\(0\)</span>, on a <span
+class="math inline">\(\phi_0(0) = 0\)</span>. Le taux d’accroissement de
+<span class="math inline">\(\phi_0\)</span> en <span
+class="math inline">\(0\)</span> vaut : <span
+class="math display">\[\frac{\phi_0(x) - \phi_0(0)}{x - 0} =
+\begin{cases} -1 &amp; \text{si } x &lt; 0, \\ 2 &amp; \text{si } x &gt;
+0. \end{cases}\]</span> Ainsi, <span
+class="math inline">\(\phi_0\)</span> admet une dérivée à gauche <span
+class="math inline">\(\phi&#39;_{0,g}(0) = -1 = \underset{ \to
+0^-}{\lim}\text{ } f\)</span> et une dérivée à droite <span
+class="math inline">\(\phi&#39;_{0,d}(0) = 2 = \underset{ \to
+0^+}{\lim}\text{ } f\)</span>. Comme ces deux valeurs sont distinctes,
+<span class="math inline">\(\phi_0\)</span> n’est pas dérivable en <span
+class="math inline">\(0\)</span>. En tout autre point <span
+class="math inline">\(x \in [-1, 1] \setminus \{0\}\)</span>, <span
+class="math inline">\(f\)</span> est constante au voisinage de <span
+class="math inline">\(x\)</span>, donc <span
+class="math inline">\(\phi_0\)</span> est dérivable en <span
+class="math inline">\(x\)</span> de dérivée <span
+class="math inline">\(f(x) = \underset{ \to x^-}{\lim}\text{ } f =
+\underset{ \to x^+}{\lim}\text{ } f\)</span>.</p></li>
+<li><p>Soit <span class="math inline">\(x_0 \in I\)</span>. Montrons que
+<span class="math inline">\(\phi_a\)</span> est dérivable à droite en
+<span class="math inline">\(x_0\)</span> (si <span
+class="math inline">\(x_0\)</span> n’est pas la borne supérieure de
+<span class="math inline">\(I\)</span>) de dérivée <span
+class="math inline">\(\underset{x \to x_0^+}{\lim}\text{ } f\)</span>.
+La preuve à gauche (si <span class="math inline">\(x_0\)</span> n’est
+pas la borne inférieure de <span class="math inline">\(I\)</span>) est
+identique.</p>
+<p>Comme <span class="math inline">\(f \in \mathscr{C}_{\mathrm{m}}(I,
+E)\)</span>, il existe <span class="math inline">\(\eta &gt; 0\)</span>
+tel que <span class="math inline">\([x_0, x_0 + \eta] \subset I\)</span>
+et tel que <span class="math inline">\(f\)</span> soit continue sur
+<span class="math inline">\(]x_0, x_0 + \eta]\)</span> et admette une
+limite finie <span class="math inline">\(\ell^+ = \underset{x \to
+x_0^+}{\lim}\text{ } f \in E\)</span> en <span
+class="math inline">\(x_0\)</span>.</p>
+<p>On définit une fonction <span class="math inline">\(\tilde{f} : [x_0,
+x_0 + \eta] \to E\)</span> en posant <span
+class="math inline">\(\tilde{f}(t) = f(t)\)</span> pour <span
+class="math inline">\(t \in ]x_0, x_0 + \eta]\)</span> et <span
+class="math inline">\(\tilde{f}(x_0) = \ell^+\)</span>. Ainsi, <span
+class="math inline">\(\tilde{f}\)</span> est <u>continue</u> sur <span
+class="math inline">\([x_0, x_0 + \eta]\)</span>.</p>
+<p>Pour tout <span class="math inline">\(x \in [x_0, x_0 +
+\eta]\)</span>, la relation de Chasles donne : <span
+class="math display">\[\phi_a(x) - \phi_a(x_0) = \int_{x_0}^x f(t)\,dt =
+\int_{x_0}^x \tilde{f}(t)\,dt,\]</span> car modifier la valeur d’une
+fonction continue par morceaux en un seul point ne change pas son
+intégrale.</p>
+<p>D’après le théorème <a href="#thm:prim_sous_forme_int"
+data-reference-type="ref"
+data-reference="thm:prim_sous_forme_int">[thm:prim_sous_forme_int]</a>
+appliquée à la fonction continue <span
+class="math inline">\(\tilde{f}\)</span> sur <span
+class="math inline">\([x_0, x_0 + \eta]\)</span>, la fonction <span
+class="math inline">\(x \mapsto \int_{x_0}^x \tilde{f}(t)\,dt\)</span>
+est dérivable en <span class="math inline">\(x_0\)</span> de dérivée
+<span class="math inline">\(\tilde{f}(x_0) = \ell^+\)</span>. On en
+déduit que : <span class="math display">\[\lim_{x \to x_0^+}
+\frac{\phi_a(x) - \phi_a(x_0)}{x - x_0} = \lim_{x \to x_0^+} \frac{1}{x
+- x_0}\int_{x_0}^x \tilde{f}(t)\,dt = \tilde{f}(x_0) = \underset{x \to
+x_0^+}{\lim}\text{ } f.\]</span></p>
+<p>Ainsi, <span class="math inline">\(\phi_a\)</span> est dérivable à
+droite en <span class="math inline">\(x_0\)</span> et <span
+class="math inline">\(\phi&#39;_{a,d}(x_0) = \underset{x \to
+x_0^+}{\lim}\text{ } f\)</span>. De même, <span
+class="math inline">\(\phi_a\)</span> est dérivable à gauche en <span
+class="math inline">\(x_0\)</span> et <span
+class="math inline">\(\phi&#39;_{a,g}(x_0) = \underset{x \to
+x_0^-}{\lim}\text{ } f\)</span>.</p></li>
+</ol>
+<div class="wrem">
+<p>En particulier, <span class="math inline">\(\phi_a\)</span> est
+dérivable en <span class="math inline">\(x_0\)</span> si et seulement si
+<span class="math inline">\(\underset{x \to x_0^-}{\lim}\text{ } f =
+\underset{x \to x_0^+}{\lim}\text{ } f\)</span>, c’est-à-dire en tout
+point de continuité de <span class="math inline">\(f\)</span> (ou de
+fausse discontinuité), et non dérivable en tout point de discontinuité
+de première espèce (saut) de <span class="math inline">\(f\)</span>.</p>
+</div>
+</details>
+</div>
+<div class="wexoc">
+<p>Pour tous <span class="math inline">\(a, b \in ]-1, 1[\)</span>,
+calculer l’intégrale <span class="math inline">\(\displaystyle \int_a^b
+\mathop{\mathrm{Arcsin}}(t)\,dt\)</span> à l’aide d’une intégration par
+parties.</p>
+<details><summary>Corrigé</summary>
+<p>On pose <span class="math inline">\(u(t) =
+\mathop{\mathrm{Arcsin}}(t)\)</span> et <span
+class="math inline">\(v&#39;(t) = 1\)</span>, qui sont de classe <span
+class="math inline">\(\mathcal{C}^1\)</span> sur <span
+class="math inline">\(]-1, 1[\)</span>, avec <span
+class="math inline">\(u&#39;(t) = \frac{1}{\sqrt{1 - t^2}}\)</span> et
+<span class="math inline">\(v(t) = t\)</span>. Par intégration par
+parties : <span class="math display">\[\int_a^b
+\mathop{\mathrm{Arcsin}}(t)\,dt =
+\Big[t\mathop{\mathrm{Arcsin}}(t)\Big]_a^b - \int_a^b \frac{t}{\sqrt{1 -
+t^2}}\,dt.\]</span> On reconnaît dans la seconde intégrale la dérivée de
+<span class="math inline">\(t \mapsto -\sqrt{1 - t^2}\)</span>. On
+obtient donc : <span class="math display">\[\int_a^b
+\mathop{\mathrm{Arcsin}}(t)\,dt = \Big[t\mathop{\mathrm{Arcsin}}(t) +
+\sqrt{1 - t^2}\Big]_a^b = b\mathop{\mathrm{Arcsin}}(b) -
+a\mathop{\mathrm{Arcsin}}(a) + \sqrt{1 - b^2} - \sqrt{1 -
+a^2}.\]</span></p>
+</details>
+</div>
+<div class="wexoc">
+<p>Soit <span class="math inline">\(f : \left[0,1\right] \to
+\mathbb{C}\)</span> une fonction de classe <span
+class="math inline">\(\mathscr{C}^1.\)</span> Déterminer la limite de la
+suite <span class="math inline">\((u_n)_{n \in
+\mathbb{N}^{\star}}\)</span> définie par <span
+class="math display">\[u_n = \frac{1}{n} \sum_{k=0}^{n-1}
+f\left(\frac{k+1}{n}\right) f&#39;\left(\frac{k}{n}\right).\]</span></p>
+<details><summary>Corrigé</summary>
+<p>L’expression de <span class="math inline">\(u_n\)</span> ressemble à
+une somme de Riemann de la fonction <span class="math inline">\(f
+f&#39;\)</span> sur <span
+class="math inline">\(\left[0,1\right],\)</span> à ceci près que <span
+class="math inline">\(f\)</span> et <span
+class="math inline">\(f&#39;\)</span> ne sont pas évaluées au même
+point. On va donc comparer <span class="math inline">\(u_n\)</span> à la
+somme de Riemann <span class="math display">\[S_n = \frac{1}{n}
+\sum_{k=0}^{n-1} f\left(\frac{k}{n}\right)
+f&#39;\left(\frac{k}{n}\right).\]</span> D’une part, comme <span
+class="math inline">\(f\)</span> est de classe <span
+class="math inline">\(\mathscr{C}^1\)</span> sur <span
+class="math inline">\(\left[0,1\right],\)</span> la fonction <span
+class="math inline">\(f f&#39;\)</span> est continue sur <span
+class="math inline">\(\left[0,1\right].\)</span> Par convergence des
+sommes de Riemann, on a <span class="math display">\[S_n \xrightarrow[n
+\to +\infty]{} \int_0^1 f(t)f&#39;(t)dt = \left[\frac{1}{2}
+f(t)^2\right]_0^1 = \frac{f(1)^2 - f(0)^2}{2}.\]</span> D’autre part,
+montrons que <span class="math inline">\(u_n - S_n \xrightarrow[n \to
++\infty]{} 0.\)</span> Comme <span class="math inline">\(f&#39;\)</span>
+est continue sur le compact <span
+class="math inline">\(\left[0,1\right],\)</span> elle y est bornée :
+notons <span class="math inline">\(M = \sup_{t \in \left[0,1\right]}
+\left|f&#39;(t)\right| &lt; +\infty.\)</span></p>
+<p>Par l’inégalité des accroissements finis appliquée à <span
+class="math inline">\(f\)</span> sur le segment <span
+class="math inline">\(\left[\frac{k}{n}, \frac{k+1}{n}\right],\)</span>
+on a pour tout <span class="math inline">\(0 \leq k \leq n-1\)</span> :
+<span class="math display">\[\left|f\left(\frac{k+1}{n}\right) -
+f\left(\frac{k}{n}\right)\right| \leq M \left|\frac{k+1}{n} -
+\frac{k}{n}\right| = \frac{M}{n}.\]</span> Par inégalité triangulaire,
+on obtient alors pour tout <span class="math inline">\(n \in
+\mathbb{N}^{\star}\)</span> : <span
+class="math display">\[\begin{aligned}
+\left|u_n - S_n\right|
+&amp;= \left|\frac{1}{n} \sum_{k=0}^{n-1}
+\left(f\left(\frac{k+1}{n}\right) - f\left(\frac{k}{n}\right)\right)
+f&#39;\left(\frac{k}{n}\right)\right| \\
+&amp;\leq \frac{1}{n} \sum_{k=0}^{n-1} \left|f\left(\frac{k+1}{n}\right)
+- f\left(\frac{k}{n}\right)\right| \cdot
+\left|f&#39;\left(\frac{k}{n}\right)\right| \\
+&amp;\leq \frac{1}{n} \sum_{k=0}^{n-1} \frac{M}{n} \cdot M \\
+&amp;= \frac{M^2}{n} \xrightarrow[n \to +\infty]{} 0.
+\end{aligned}\]</span> Ainsi, <span class="math inline">\(u_n = S_n +
+(u_n - S_n)\)</span> converge vers la même limite que <span
+class="math inline">\(S_n,\)</span> à savoir <span
+class="math display">\[\underset{n \to +\infty}{\lim}\text{ } u_n =
+\frac{f(1)^2 - f(0)^2}{2}.\]</span></p>
+</details>
+</div>
+</body>
+</html>
+
+<script>
+
+const toggle = document.getElementById('theme-toggle');
+const body = document.body;
+
+// Appliquer le thème au chargement
+const currentTheme = localStorage.getItem('theme') || 'default';
+body.setAttribute('data-md-color-scheme', currentTheme);
+
+toggle.addEventListener('click', () => {
+    let scheme = body.getAttribute('data-md-color-scheme');
+    let newScheme = (scheme === 'default') ? 'slate' : 'default';
+    
+    body.setAttribute('data-md-color-scheme', newScheme);
+    localStorage.setItem('theme', newScheme);
+});
+
+// 4. CONVERSION TIKZ POUR TIKZJAX
+    document.querySelectorAll('pre').forEach(pre => {
+        let code = pre.querySelector('code');
+        if (code && code.textContent.includes('\\begin{tikzpicture}')) {
+            let script = document.createElement('script');
+            script.type = 'text/tikz';
+            // On force le chargement des librairies nécessaires pour vos matrices
+            script.innerHTML = '\\usetikzlibrary{matrix, calc}\n' + code.textContent;
+            pre.replaceWith(script);
+        }
+    });
+
+document.addEventListener("DOMContentLoaded", function() {
+
+    let secCount = -1;
+    let thmCount = -1;
+    let labels = {};
+
+    const noms = {
+        'wthm':'Théorème', 'wprop':'Proposition', 'wdefi':'Définition',
+        'wlem':'Lemme', 'wcor':'Corollaire', 'wappli':'Application',
+        'wrem':'Remarque', 'wrappel': 'Rappel', 'wex':'Exemple',
+        'wexs':'Exemples', 'wproof':'Preuve', 'wexoc':'Exercice','wcorrc':'Corrigé'
+    };
+
+    // Numérotation des environnements
+    document.querySelectorAll("h1, .wthm, .wprop, .wdefi, .wlem, .wcor, .wappli, .wrem, .wex,.wexs,.wexoc,.wcorrc, .wrappel,.wproof").forEach(el => {
+        if (el.tagName.toLowerCase() === "h1" && !el.closest("#TOC")) {
+            secCount++;
+            thmCount = 0;
+        } else if (noms[Array.from(el.classList).find(c => noms[c])]) {
+            let type = Array.from(el.classList).find(c => noms[c]);
+            if (type !== 'wproof') {
+                thmCount++;
+                let num = (secCount > 0) ? (secCount + "." + thmCount) : String(thmCount);
+                let id = el.querySelector("span[id]") ? el.querySelector("span[id]").id : null;
+                if(id) labels[id] = { num: num, type: type.substring(1) };
+                
+                let p = el.querySelector("p");
+                if (p) {
+                    let strong = p.querySelector("strong");
+                    let title = (strong && strong.innerText.includes("(")) ? ` <span class="env-title">${strong.outerHTML}</span>` : "";
+                    if (title) strong.remove();
+                    p.innerHTML = `<strong class="env-header">${noms[type]} ${num}</strong>` + title + " — " + p.innerHTML;
+                }
+            } else {
+                let p = el.querySelector("p");
+                if (p) p.innerHTML = `<strong class="env-header">Preuve</strong> — ` + p.innerHTML;
+            }
+        }
+    });
+
+    // Fonction lancée une fois MathJax terminé
+    function executerApresMathJax() {
+        
+        // 1. Capture des équations
+        document.querySelectorAll("mjx-math[display='true']").forEach((el, index) => {
+            let num = el.querySelector(".mjx-eqn-number");
+            if (num) {
+                let val = num.innerText.replace(/[()]/g, '');
+                let id = el.id || "eq-" + index;
+                el.id = id;
+                labels[id] = { num: val, type: 'eq' };
+            }
+        });
+
+        // 2. TRACÉ DES LIGNES PARTIELLES
+        document.querySelectorAll("mjx-mtext").forEach(el => {
+            let text = el.textContent;
+            
+            // DÉCODAGE MAGIQUE : si MathJax cache le texte dans les classes CSS
+            if (!text || text.trim() === "") {
+                text = Array.from(el.children).map(c => {
+                    let cls = Array.from(c.classList).find(className => className.startsWith('mjx-c'));
+                    return cls ? String.fromCharCode(parseInt(cls.replace('mjx-c', ''), 16)) : '';
+                }).join('');
+            }
+
+            // Remplacement des \ref{type:id} à l'intérieur de \text{} en mode math
+            const refRegex = /\\ref\{(prop|thm|def|cor|lem|appli|rem|rappel|ex|exs|exoc|corrc):(.*?)\}/g;
+
+            if (refRegex.test(text)) {
+                const nouveauTexte = text.replace(refRegex, (m, t, id) => {
+                    const f = t + ":" + id;
+                    return labels[f] ? labels[f].num : m;
+                });
+
+                if (nouveauTexte !== text) {
+                    el.textContent = nouveauTexte;
+                }
+            }
+
+            if (text.includes("CLINEX")) {
+                let regex = /CLINEX(\d+)X(\d+)X/g;
+                let match;
+                let row = el.closest("mjx-mtr");
+                let prevRow = row ? row.previousElementSibling : null;
+
+                while ((match = regex.exec(text)) !== null) {
+                    let start = parseInt(match[1]);
+                    let end = parseInt(match[2]);
+
+                    if (prevRow) {
+                        let cells = prevRow.querySelectorAll("mjx-mtd");
+                        for (let i = start - 1; i < end; i++) {
+                            if (cells[i]) {
+                                cells[i].style.borderBottom = "max(1px, 0.08em) solid currentColor";
+                                cells[i].style.paddingBottom = "0.2em";
+                            }
+                        }
+                    }
+                }
+                // On fait disparaître le marqueur texte
+                el.style.display = "none";
+            }
+        });
+
+       // 3. Remplacement des références
+        document.querySelectorAll("body *").forEach(el => {
+            if (el.childNodes.length === 1 && el.childNodes[0].nodeType === Node.TEXT_NODE) {
+                el.innerHTML = el.innerHTML
+                // Remplace les \eqref{...}
+                .replace(/\\eqref\{(.*?)\}/g, (m, id) => labels[id] ? `<a href="#${id}">(${labels[id].num})</a>` : m)
+                // NOUVEAU : Remplace les \ref{...} classiques (souvent utilisés dans les \text{} de MathJax)
+                .replace(/\\ref\{(prop|thm|def|cor|lem|appli|rem|rappel|ex|exs|exoc|corrc):(.*?)\}/g, (m, t, id) => {
+                    let f = t + ":" + id;
+                    return labels[f] ? `<a href="#${f}" class="ref-${t}">${labels[f].num}</a>` : m;
+                })
+                // Remplace ta syntaxe personnalisée entre crochets [...]
+                .replace(/\[(prop|thm|def|cor|lem|appli|rem|rappel|ex|exs|exoc|corrc):(.*?)\]/g, (m, t, id) => {
+                    let f = t + ":" + id;
+                    return labels[f] ? `<a href="#${f}" class="ref-${t}">${labels[f].num}</a>` : m;
+                });
+            }
+        });
+
+        // 3. Remplacement des références 
+        document.querySelectorAll("body *").forEach(el => { 
+            if (el.childNodes.length === 1 && el.childNodes[0].nodeType === Node.TEXT_NODE) {
+                 el.innerHTML = el.innerHTML 
+                 .replace(/\\eqref\{(.*?)\}/g, (m, id) => labels[id] ? `<a href="#${id}">(${labels[id].num})</a>` : m) 
+                 .replace(/\[(prop|thm|def|cor|lem|appli|rem|rappel|ex|exs|exoc|corrc):(.*?)\]/g, (m, t, id) => { 
+                    let f = t + ":" + id; 
+                    return labels[f] ? `<a href="#${f}" class="ref-${t}">${labels[f].num}</a>` : m; }); } }); } 
+
+    // Attente robuste de MathJax
+    function waitForMathJax() {
+        if (window.MathJax && window.MathJax.startup && window.MathJax.startup.promise) {
+            window.MathJax.startup.promise.then(() => {
+                setTimeout(executerApresMathJax, 50); 
+            }).catch(err => console.log('Erreur MathJax', err));
+        } else {
+            setTimeout(waitForMathJax, 100);
+        }
+    }
+
+    waitForMathJax();
+
+});
+</script>
+
