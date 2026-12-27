@@ -191,29 +191,42 @@ img {
 
 /* Ajustement spécifique pour les petits écrans */
 @media (max-width: 768px) {
+    /* Corrige le débordement global sur mobile (95vw + 48px > 100vw) */
+    body {
+        width: 100%;
+        padding: 12px;
+        box-sizing: border-box;
+    }
+
     /* 1) Empêche les images et schémas TikZ centrés d'être coupés */
     .center {
         max-width: 100%;
         overflow-x: auto;
     }
 
-    .center img,
-    .center svg {
+    .center img {
         max-width: 100% !important;
+        width: auto !important;
         height: auto !important;
+        display: block;
+        margin: 0 auto;
     }
 
-    /* 2) Empile le texte et l'image pour que la figure soit lisible */
+    .center svg {
+        width: 100% !important;
+        max-width: 100% !important;
+        height: auto !important;
+        display: block;
+        margin: 0 auto;
+    }
+
+    /* 2) textfigure : reste côte à côte, avec l'image agrandie */
     .webtextfigure {
-        flex-direction: column;
-        align-items: center;
         gap: 12px;
     }
 
     .webimg {
-        flex: none;
-        width: 100%;
-        max-width: 420px;
+        flex: 0 0 48%;
     }
 }
 
