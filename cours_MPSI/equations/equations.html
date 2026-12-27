@@ -687,9 +687,9 @@ ci-dessous) :</p>
   row sep=3mm,
   column sep=4mm
 ]{
-  |[pivot]| \boldsymbol{p_1} &amp; * &amp; * &amp; * &amp; * &amp; b&#39;_1 \\
-  0 &amp; |[pivot]| \boldsymbol{p_2} &amp; * &amp; * &amp; * &amp; b&#39;_2 \\
-  0 &amp; 0 &amp; 0 &amp; |[pivot]| \boldsymbol{p_3} &amp; * &amp; b&#39;_3 \\
+  |[pivot]| \mathbf{p}_1 &amp; * &amp; * &amp; * &amp; * &amp; b&#39;_1 \\
+  0 &amp; |[pivot]| \mathbf{p}_2 &amp; * &amp; * &amp; * &amp; b&#39;_2 \\
+  0 &amp; 0 &amp; 0 &amp; |[pivot]| \mathbf{p}_3 &amp; * &amp; b&#39;_3 \\
   0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; b&#39;_4 \\
 };
 
@@ -713,13 +713,13 @@ ci-dessous) :</p>
 \coordinate (top) at ($(M.north)+(0,0.3)$);
 \node[red, font=\footnotesize\bfseries, anchor=base] at (M-1-1 |- top) {princ.};
 \node[red, font=\footnotesize\bfseries, anchor=base] at (M-1-2 |- top) {princ.};
-\node[OliveGreen, font=\footnotesize\bfseries, anchor=base] at (M-1-3 |- top) {param.};
+\node[green!50!black, font=\footnotesize\bfseries, anchor=base] at (M-1-3 |- top) {param.};
 \node[red, font=\footnotesize\bfseries, anchor=base] at (M-1-4 |- top) {princ.};
-\node[OliveGreen, font=\footnotesize\bfseries, anchor=base] at (M-1-5 |- top) {param.};
+\node[green!50!black, font=\footnotesize\bfseries, anchor=base] at (M-1-5 |- top) {param.};
 
 \draw[&lt;-, purple!70!black, thick]
   ($(M.east |- M-4-6.center)+(0.25,0)$) -- ++(0.9,0)
-  node[right, font=\footnotesize] {compatibilité ($b&#39;_4 = 0$ ?)};
+  node[right, font=\footnotesize] {compatibile ? ($b&#39;_4 = 0$ ?)};
 \end{tikzpicture}</code></pre>
 </div>
 <p><strong>Méthode en 4 étapes :</strong></p>
