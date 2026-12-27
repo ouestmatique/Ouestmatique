@@ -271,3 +271,17 @@ details[open] summary {
   margin-bottom: 0.75rem;
 }
 
+/* Adaptation des figures centrées et des schémas TikZ (SVG) sur mobile */
+.center {
+    max-width: 100%;
+    text-align: center;
+}
+
+.center svg,
+.center img {
+    max-width: 100%;
+    height: auto;
+    display: block;
+    margin: 20px auto;
+}
+
