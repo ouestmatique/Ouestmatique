@@ -87,7 +87,7 @@ color: var(--md-primary-bg-color);
 
 <h1 class="title">Rappels de trigonométrie</h1>
 <p class="pdf-link">
-<a href="rappels_trigo.pdf" target="_blank">[PDF]</a>
+<a href="exercices_rappels_trigo.html">[Exercices]</a> <a href="rappels_trigo.pdf" target="_blank">[PDF]</a>
 </p>
 
 </header>
@@ -402,6 +402,184 @@ ci-dessous.</p>
 </tbody>
 </table>
 </div>
+</div>
+<div class="wexoc">
+<p>On définit, lorsque c’est possible, <span class="math display">\[\tan
+x = \frac{\sin x}{\cos x} \qquad \text{ et }\qquad \cot x = \frac{\cos
+x}{\sin x}.\]</span> Déterminer l’ensemble de définition de chacune des
+fonctions suivantes :</p>
+<ol>
+<li><p><span class="math inline">\(x \mapsto \cos x\)</span> et <span
+class="math inline">\(x \mapsto \sin x\)</span> ;</p></li>
+<li><p><span class="math inline">\(x \mapsto \tan x\)</span> ;</p></li>
+<li><p><span class="math inline">\(x \mapsto \cot x\)</span>.</p></li>
+</ol>
+<details><summary>Corrigé</summary>
+<ol>
+<li><p>Par construction sur le cercle trigonométrique, à tout réel <span
+class="math inline">\(x\)</span> correspond un unique point <span
+class="math inline">\(M\)</span> de <span
+class="math inline">\((C)\)</span>, donc <span
+class="math inline">\(\cos x\)</span> et <span
+class="math inline">\(\sin x\)</span> sont définis pour tout <span
+class="math inline">\(x \in \mathbb{R}\)</span> : <span
+class="math display">\[\mathscr{D}_{\cos} = \mathscr{D}_{\sin} =
+\mathbb{R}.\]</span></p></li>
+<li><p><span class="math inline">\(\tan x\)</span> est définie si et
+seulement si <span class="math inline">\(\cos x \neq 0\)</span>. Or,
+d’après le cours, <span class="math inline">\(\cos x = 0\)</span> si et
+seulement si <span class="math inline">\(x = \frac{\pi}{2} +
+k\pi\)</span> avec <span class="math inline">\(k \in
+\mathbb{Z}\)</span>. Donc : <span
+class="math display">\[\mathscr{D}_{\tan} = \mathbb{R}\setminus
+\left\{\frac{\pi}{2} + k\pi \;\middle|\; k \in
+\mathbb{Z}\right\}.\]</span></p></li>
+<li><p><span class="math inline">\(\cot x\)</span> est définie si et
+seulement si <span class="math inline">\(\sin x \neq 0\)</span>. Or,
+d’après le cours, <span class="math inline">\(\sin x = 0\)</span> si et
+seulement si <span class="math inline">\(x = k\pi\)</span> avec <span
+class="math inline">\(k \in \mathbb{Z}\)</span>. Donc : <span
+class="math display">\[\mathscr{D}_{\cot} = \mathbb{R}\setminus
+\left\{k\pi \;\middle|\; k \in \mathbb{Z}\right\}.\]</span></p></li>
+</ol>
+</details>
+</div>
+<div class="wexoc">
+<p><strong>(La fonction tangente)</strong> On définit la fonction
+tangente, notée <span class="math inline">\(\tan\)</span>, par : <span
+class="math display">\[\tan x = \frac{\sin x}{\cos x}.\]</span> En
+utilisant uniquement les résultats du cours :</p>
+<ol>
+<li><p>Déterminer l’ensemble de définition <span
+class="math inline">\(\mathscr{D}_{\tan}\)</span> de la fonction <span
+class="math inline">\(\tan\)</span>.</p></li>
+<li><p>Calculer les valeurs remarquables <span
+class="math inline">\(\tan 0\)</span>, <span
+class="math inline">\(\tan\left(\frac{\pi}{6}\right)\)</span>, <span
+class="math inline">\(\tan\left(\frac{\pi}{4}\right)\)</span>, <span
+class="math inline">\(\tan\left(\frac{\pi}{3}\right)\)</span>, ainsi que
+<span class="math inline">\(\tan(k\pi)\)</span> pour <span
+class="math inline">\(k \in \mathbb{Z}\)</span>.</p></li>
+<li><p>Pour tout <span class="math inline">\(a \in
+\mathscr{D}_{\tan}\)</span>, montrer que <span class="math inline">\(1 +
+\tan^2 a = \dfrac{1}{\cos^2 a}\)</span>.</p></li>
+<li><p>Exprimer en fonction de <span class="math inline">\(\tan
+a\)</span> (en précisant quand c’est défini) : <span
+class="math display">\[\tan(\pi - a), \qquad \tan(\pi + a), \qquad
+\tan\left(\frac{\pi}{2} - a\right), \qquad \tan\left(\frac{\pi}{2} +
+a\right).\]</span></p></li>
+<li><p>Soient <span class="math inline">\(a, b \in
+\mathscr{D}_{\tan}\)</span> tels que <span class="math inline">\(a+b \in
+\mathscr{D}_{\tan}\)</span>. Montrer que : <span
+class="math display">\[\tan(a+b) = \frac{\tan a + \tan b}{1 - \tan a
+\tan b}.\]</span> En déduire une expression de <span
+class="math inline">\(\tan(2a)\)</span> en fonction de <span
+class="math inline">\(\tan a\)</span> (pour <span
+class="math inline">\(a, 2a \in \mathscr{D}_{\tan}\)</span>).</p></li>
+</ol>
+<details><summary>Corrigé</summary>
+<ol>
+<li><p><span class="math inline">\(\tan x\)</span> est définie si et
+seulement si <span class="math inline">\(\cos x \neq 0\)</span>.<br />
+Sur le cercle trigonométrique, l’abscisse <span
+class="math inline">\(\cos x = \overline{OH}\)</span> est nulle si et
+seulement si le point <span class="math inline">\(M\)</span> est en
+<span class="math inline">\(J\)</span> ou en <span
+class="math inline">\(J&#39;\)</span>, c’est-à-dire d’après le cours
+lorsque <span class="math inline">\(x = \frac{\pi}{2} + k\pi\)</span>
+avec <span class="math inline">\(k \in \mathbb{Z}\)</span>. Ainsi :
+<span class="math display">\[\mathscr{D}_{\tan} = \mathbb{R}\setminus
+\left\{\frac{\pi}{2} + k\pi \;\middle|\; k \in
+\mathbb{Z}\right\}.\]</span></p></li>
+<li><p>D’après les valeurs remarquables de <span
+class="math inline">\(\cos\)</span> et <span
+class="math inline">\(\sin\)</span> du cours :</p>
+<ul>
+<li><p><span class="math inline">\(\tan 0 = \dfrac{\sin 0}{\cos 0} =
+\dfrac{0}{1} = 0\)</span>.</p></li>
+<li><p><span class="math inline">\(\tan\left(\frac{\pi}{6}\right) =
+\dfrac{1/2}{\sqrt{3}/2} = \dfrac{1}{\sqrt{3}} =
+\dfrac{\sqrt{3}}{3}\)</span>.</p></li>
+<li><p><span class="math inline">\(\tan\left(\frac{\pi}{4}\right) =
+\dfrac{\sqrt{2}/2}{\sqrt{2}/2} = 1\)</span>.</p></li>
+<li><p><span class="math inline">\(\tan\left(\frac{\pi}{3}\right) =
+\dfrac{\sqrt{3}/2}{1/2} = \sqrt{3}\)</span>.</p></li>
+<li><p>Pour tout <span class="math inline">\(k \in \mathbb{Z}\)</span>,
+<span class="math inline">\(\tan(k\pi) = \dfrac{\sin(k\pi)}{\cos(k\pi)}
+= \dfrac{0}{(-1)^k} = 0\)</span>.</p></li>
+</ul></li>
+<li><p>Soit <span class="math inline">\(a \in
+\mathscr{D}_{\tan}\)</span> (donc <span class="math inline">\(\cos a
+\neq 0\)</span>). En divisant l’égalité <span
+class="math inline">\(\cos^2 a + \sin^2 a = 1\)</span> par <span
+class="math inline">\(\cos^2 a\)</span>, on obtient : <span
+class="math display">\[1 + \frac{\sin^2 a}{\cos^2 a} = \frac{1}{\cos^2
+a}, \qquad \text{soit} \qquad 1 + \tan^2 a = \frac{1}{\cos^2
+a}.\]</span></p></li>
+<li><p>D’après la dernière proposition du cours :</p>
+<ul>
+<li><p>Pour <span class="math inline">\(a \in
+\mathscr{D}_{\tan}\)</span> (ce qui assure <span
+class="math inline">\(\pi - a \in \mathscr{D}_{\tan}\)</span> et <span
+class="math inline">\(\pi + a \in \mathscr{D}_{\tan}\)</span>) : <span
+class="math display">\[\tan(\pi - a) = \frac{\sin(\pi - a)}{\cos(\pi -
+a)} = \frac{\sin a}{-\cos a} = -\tan a,\]</span> <span
+class="math display">\[\tan(\pi + a) = \frac{\sin(\pi + a)}{\cos(\pi +
+a)} = \frac{-\sin a}{-\cos a} = \tan a.\]</span></p></li>
+<li><p>Pour <span class="math inline">\(a \in
+\mathscr{D}_{\tan}\)</span> tel que <span class="math inline">\(\sin a
+\neq 0\)</span> (c’est-à-dire <span class="math inline">\(a \notin
+\left\{\frac{k\pi}{2} \mid k \in \mathbb{Z}\right\}\)</span>, ce qui
+assure <span class="math inline">\(\frac{\pi}{2} \pm a \in
+\mathscr{D}_{\tan}\)</span> et <span class="math inline">\(\tan a \neq
+0\)</span>) : <span class="math display">\[\tan\left(\frac{\pi}{2} -
+a\right) = \frac{\sin\left(\frac{\pi}{2} -
+a\right)}{\cos\left(\frac{\pi}{2} - a\right)} = \frac{\cos a}{\sin a} =
+\frac{1}{\tan a},\]</span> <span
+class="math display">\[\tan\left(\frac{\pi}{2} + a\right) =
+\frac{\sin\left(\frac{\pi}{2} + a\right)}{\cos\left(\frac{\pi}{2} +
+a\right)} = \frac{\cos a}{-\sin a} = -\frac{1}{\tan
+a}.\]</span></p></li>
+</ul></li>
+<li><p>Soient <span class="math inline">\(a, b \in
+\mathscr{D}_{\tan}\)</span> tels que <span class="math inline">\(a+b \in
+\mathscr{D}_{\tan}\)</span>. On a donc <span class="math inline">\(\cos
+a \neq 0\)</span>, <span class="math inline">\(\cos b \neq 0\)</span> et
+<span class="math inline">\(\cos(a+b) \neq 0\)</span>.<br />
+En utilisant les formules d’addition puis en divisant numérateur et
+dénominateur par <span class="math inline">\(\cos a \cos b \neq
+0\)</span> : <span class="math display">\[\tan(a+b) =
+\frac{\sin(a+b)}{\cos(a+b)} = \frac{\sin a \cos b + \sin b \cos a}{\cos
+a \cos b - \sin a \sin b} = \frac{\dfrac{\sin a}{\cos a} + \dfrac{\sin
+b}{\cos b}}{1 - \dfrac{\sin a}{\cos a}\dfrac{\sin b}{\cos b}} =
+\frac{\tan a + \tan b}{1 - \tan a \tan b}.\]</span> En prenant <span
+class="math inline">\(b = a\)</span> (pour <span
+class="math inline">\(a, 2a \in \mathscr{D}_{\tan}\)</span>), on en
+déduit directement : <span class="math display">\[\tan(2a) = \tan(a+a) =
+\frac{2\tan a}{1 - \tan^2 a}.\]</span></p></li>
+</ol>
+</details>
+</div>
+<div class="wexoc">
+<p><strong>(Expression de <span
+class="math inline">\(\cos(3a)\)</span>)</strong> Soit <span
+class="math inline">\(a \in \mathbb{R}\)</span>. En utilisant uniquement
+les formules du cours, exprimer <span
+class="math inline">\(\cos(3a)\)</span> uniquement en fonction de <span
+class="math inline">\(\cos a\)</span>.</p>
+<details><summary>Corrigé</summary>
+<p>En écrivant <span class="math inline">\(3a = 2a + a\)</span> et en
+appliquant la formule d’addition du cosinus : <span
+class="math display">\[\cos(3a) = \cos(2a + a) = \cos(2a)\cos a -
+\sin(2a)\sin a.\]</span> D’après les formules de duplication du cours,
+on a <span class="math inline">\(\cos(2a) = 2\cos^2 a - 1\)</span> et
+<span class="math inline">\(\sin(2a) = 2\sin a \cos a\)</span>, d’où :
+<span class="math display">\[\cos(3a) = (2\cos^2 a - 1)\cos a - (2\sin a
+\cos a)\sin a = 2\cos^3 a - \cos a - 2\sin^2 a \cos a.\]</span> En
+utilisant <span class="math inline">\(\sin^2 a = 1 - \cos^2 a\)</span>,
+on obtient finalement : <span class="math display">\[\cos(3a) = 2\cos^3
+a - \cos a - 2(1 - \cos^2 a)\cos a = 4\cos^3 a - 3\cos a.\]</span></p>
+</details>
 </div>
 </body>
 </html>
