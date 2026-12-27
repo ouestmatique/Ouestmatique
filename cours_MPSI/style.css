@@ -191,11 +191,29 @@ img {
 
 /* Ajustement spécifique pour les petits écrans */
 @media (max-width: 768px) {
+    /* 1) Empêche les images et schémas TikZ centrés d'être coupés */
+    .center {
+        max-width: 100%;
+        overflow-x: auto;
+    }
+
+    .center img,
+    .center svg {
+        max-width: 100% !important;
+        height: auto !important;
+    }
+
+    /* 2) Empile le texte et l'image pour que la figure soit lisible */
     .webtextfigure {
+        flex-direction: column;
+        align-items: center;
         gap: 12px;
     }
+
     .webimg {
-        flex: 0 0 38%;
+        flex: none;
+        width: 100%;
+        max-width: 420px;
     }
 }
 
