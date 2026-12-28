@@ -197,18 +197,42 @@ img {
         padding: 14px;
     }
     .webtextfigure {
-        flex-direction: column;
-        align-items: center;
-        gap: 16px;
+        gap: 10px;
     }
     .webtext {
-        width: 100%;
+        overflow-x: auto; /* Bloque tout débordement sur l'image */
+    }
+    .webtext mjx-container {
+        font-size: 82% !important; /* Ajuste la taille des maths à la colonne */
     }
     .webimg {
-        flex: none;
-        width: 100%;
-        max-width: 320px;
+        flex: 0 0 35%;
     }
+}
+
+/* Adaptation des figures centrées et des schémas TikZ (SVG) */
+.center {
+    display: flex;
+    flex-direction: column;
+    align-items: safe center; /* Centre sur ordi, et évite de couper à gauche sur mobile */
+    text-align: center;
+    width: 100%;
+    max-width: 100%;
+    overflow-x: auto;
+}
+
+.center > * {
+    max-width: 100%;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.center svg,
+.center img {
+    max-width: 100% !important;
+    height: auto !important;
+    display: block;
+    margin: 20px auto;
 }
 
 embed[src$=".pdf"] {
