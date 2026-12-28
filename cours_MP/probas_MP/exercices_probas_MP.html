@@ -52,17 +52,7 @@ body[data-md-color-scheme="slate"] .site-logo {
     filter: none;
   }
 
-  .center {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    text-align: center;
-  }
-  .center svg {
-    display: block !important;
-    margin-left: auto !important;
-    margin-right: auto !important;
-  }
+
 </style>
 
 <header class="site-header">
@@ -278,16 +268,10 @@ class="math display">\[\mathbb{P}\left(A_1 \cup \ldots \cup A_n\right) =
 \sum_{k=1}^n \left(-1\right)^{k-1} \sum_{\substack{J \subset [\![ 1,n
 ]\!]\\ \mathop{\mathrm{card}}J = k} } \mathbb{P}\Big(\bigcap_{j \in J}
 A_j\Big)\]</span> en calculant l’espérance de <span
-class="math inline">\(1_{A_1 \cup \ldots \cup A_n}\)</span>
-(définition <a href="#def:indicatrice_evnement"
-data-reference-type="ref"
-data-reference="def:indicatrice_evnement">[def:indicatrice_evnement]</a>).</p>
+class="math inline">\(1_{A_1 \cup \ldots \cup A_n}\)</span>.</p>
 <details><summary>Corrigé</summary>
-<p>Par la proposition <a href="#prop:props_indicatrice_evenements"
-data-reference-type="ref"
-data-reference="prop:props_indicatrice_evenements">[prop:props_indicatrice_evenements]</a>,
-<span class="math inline">\(1_{A_1 \cup \ldots \cup A_n} = 1-(1-1_{A_1})
-\ldots (1-1_{A_n}).\)</span></p>
+<p>On a <span class="math inline">\(1_{A_1 \cup \ldots \cup A_n} =
+1-(1-1_{A_1}) \ldots (1-1_{A_n}).\)</span></p>
 <p>Or, d’une part <span class="math inline">\(\mathbb{E}(1_{A_1 \cup
 \ldots \cup A_n}) = \mathbb{P}\left(A_1 \cup \ldots \cup
 A_n\right)\)</span> et d’autre part, <span
@@ -402,13 +386,10 @@ class="math inline">\(\sum_{n \geq 1} \mathbb{P}(X \geq
 n).\)</span></p></li>
 <li><p>On peut vérifier la formule pour <span class="math inline">\(X
 \sim \mathscr{G}(p)\)</span> (<span class="math inline">\(p \in
-\left]0,1\right]\)</span>) car alors comme déjà calculé dans la preuve
-de la proposition <a href="#prop:loi_geom_sans_memoire"
-data-reference-type="ref"
-data-reference="prop:loi_geom_sans_memoire">[prop:loi_geom_sans_memoire]</a>,
-<span class="math display">\[\mathbb{P}(X \geq n) = \sum_{\ell =
-n}^{+\infty} (1-p)^{\ell-1}p = p(1-p)^{n-1}\sum_{\ell = 0}^{+\infty}
-(1-p)^{\ell} = (1-p)^{n-1}.\]</span> puis <span
+\left]0,1\right]\)</span>) car <span class="math display">\[\mathbb{P}(X
+\geq n) = \sum_{\ell = n}^{+\infty} (1-p)^{\ell-1}p =
+p(1-p)^{n-1}\sum_{\ell = 0}^{+\infty} (1-p)^{\ell} =
+(1-p)^{n-1}.\]</span> puis <span
 class="math display">\[\sum_{n=1}^{+\infty} (1-p)^{n-1}
 =  \sum_{n=0}^{+\infty} (1-p)^{n} = \frac{1}{1-(1-p)} =
 \frac{1}{p}.\]</span></p></li>
@@ -463,23 +444,16 @@ class="math display">\[\left|\lambda X(\omega) + \mu Y(\omega)\right|^n
 \mathscr{L}^n(\Omega,\mathcal{T},\mathbb{P}),\)</span> les variables
 aléatoires <span class="math inline">\(\left|X\right|^n\)</span> et
 <span class="math inline">\(\left|Y\right|^n\)</span> sont d’espérance
-finie (par la proposition <a href="#prop:esp_De_abs_X"
-data-reference-type="ref"
-data-reference="prop:esp_De_abs_X">[prop:esp_De_abs_X]</a>).</p>
+finie.</p>
 <p>Par linéarité de l’espérance, <span
 class="math inline">\(2^n\left(\left|\lambda\right|^n\left|X\right|^n +
 \left|\mu\right|^n\left|Y\right|^n\right)\)</span> est d’espérance finie
-donc par comparaison (proposition <a href="#prop:croissance_Esp_pos"
-data-reference-type="ref"
-data-reference="prop:croissance_Esp_pos">[prop:croissance_Esp_pos]</a>),
-<span class="math inline">\(\left|\lambda X + \mu Y\right|^n\)</span>
-est d’espérance finie.</p>
-<p>Toujours par la proposition <a href="#prop:esp_De_abs_X"
-data-reference-type="ref"
-data-reference="prop:esp_De_abs_X">[prop:esp_De_abs_X]</a>, <span
-class="math inline">\(\left(\lambda X + \mu Y\right)^n\)</span> est donc
-d’espérance finie, c’est-à-dire <span class="math inline">\(\lambda X +
-\mu Y \in \mathscr{L}^n(\Omega,\mathcal{T},\mathbb{P}).\)</span></p>
+donc par comparaison, <span class="math inline">\(\left|\lambda X + \mu
+Y\right|^n\)</span> est d’espérance finie.</p>
+<p>Donc <span class="math inline">\(\left(\lambda X + \mu
+Y\right)^n\)</span> est donc d’espérance finie, c’est-à-dire <span
+class="math inline">\(\lambda X + \mu Y \in
+\mathscr{L}^n(\Omega,\mathcal{T},\mathbb{P}).\)</span></p>
 </details>
 </div>
 <div class="wexoc">
@@ -751,21 +725,15 @@ donc sa fonction génératrice est donnée par <span
 class="math display">\[\forall t \in \mathbb{R}, G_{X_j}(t) =
 e^{\lambda_j(t-1)}.\]</span> Les variables aléatoires <span
 class="math inline">\(X_1,\ldots,X_n\)</span> étant à valeurs entières
-et mutuellement indépendantes, par la proposition <a
-href="#prop:produit_mut_indep_gene" data-reference-type="ref"
-data-reference="prop:produit_mut_indep_gene">[prop:produit_mut_indep_gene]</a>,
-pour tout <span class="math inline">\(t \in \mathbb{R},\)</span> <span
-class="math display">\[G_S(t)
+et mutuellement indépendantes, pour tout <span class="math inline">\(t
+\in \mathbb{R},\)</span> <span class="math display">\[G_S(t)
                  = \prod_{j=1}^n G_{X_j}(t)
                  = \prod_{j=1}^n e^{\lambda_j(t-1)}
                  = e^{(\lambda_1+\ldots+\lambda_n)(t-1)}.\]</span> On
 reconnaît la fonction génératrice d’une loi de Poisson de paramètre
 <span class="math inline">\(\lambda = \lambda_1+\ldots+\lambda_n \in
 \mathbb{R}^{+}.\)</span></p>
-<p>Donc par la proposition <a href="#prop:meme_loi_meme_gene"
-data-reference-type="ref"
-data-reference="prop:meme_loi_meme_gene">[prop:meme_loi_meme_gene]</a>,
-on en déduit que <span class="math display">\[S = X_1+\ldots+X_n \sim
+<p>Donc <span class="math display">\[S = X_1+\ldots+X_n \sim
 \mathscr{P}(\lambda_1+\ldots+\lambda_n).\]</span></p></li>
 <li><p>Soit <span class="math inline">\(k \in \mathbb{N}.\)</span> D’une
 part, comme <span class="math inline">\(S \sim
@@ -879,20 +847,14 @@ fonction génératrice est donnée par <span class="math display">\[\forall
 t \in \mathbb{R}, \quad G_{X_j}(t) = \left(1-p+tp\right)^{n_j}.\]</span>
 Les variables aléatoires <span
 class="math inline">\(X_1,\ldots,X_r\)</span> étant à valeurs entières
-et mutuellement indépendantes, par la proposition <a
-href="#prop:produit_mut_indep_gene" data-reference-type="ref"
-data-reference="prop:produit_mut_indep_gene">[prop:produit_mut_indep_gene]</a>,
-pour tout <span class="math inline">\(t \in \mathbb{R},\)</span> <span
-class="math display">\[G_S(t)
+et mutuellement indépendantes, pour tout <span class="math inline">\(t
+\in \mathbb{R},\)</span> <span class="math display">\[G_S(t)
                  = \prod_{j=1}^r G_{X_j}(t)
                  = \prod_{j=1}^r \left(1-p+tp\right)^{n_j}
                  = \left(1-p+tp\right)^{n_1+\ldots+n_r}.\]</span> On
 reconnaît la fonction génératrice d’une loi binomiale de paramètres
 <span class="math inline">\((n_1+\ldots+n_r, p).\)</span></p>
-<p>Donc par la proposition <a href="#prop:meme_loi_meme_gene"
-data-reference-type="ref"
-data-reference="prop:meme_loi_meme_gene">[prop:meme_loi_meme_gene]</a>,
-on en déduit que <span class="math display">\[S = X_1+\ldots+X_r \sim
+<p>Donc <span class="math display">\[S = X_1+\ldots+X_r \sim
 \mathscr{B}(n_1+\ldots+n_r, p).\]</span></p></li>
 <li><p>On note <span class="math inline">\(N = n_1+\ldots+n_r\)</span>
 et soit <span class="math inline">\(k \in [\![ 0, N ]\!].\)</span> D’une
@@ -944,6 +906,72 @@ class="math inline">\(k = n,\)</span> on obtient <span
 class="math inline">\(\sum_{j=0}^n \binom{n}{j}^2 =
 \binom{2n}{n}.\)</span></p>
 </div>
+</details>
+</div>
+<div class="wexoc">
+<p>Soit <span
+class="math inline">\((\Omega,\mathcal{T},\mathbb{P})\)</span> un espace
+probabilisé. On considère une variable aléatoire discrète <span
+class="math inline">\(N : \Omega \to \mathbb{N}\)</span> à valeurs
+entières et une suite <span class="math inline">\(\left(X_n\right)_{n
+\geq 1}\)</span> une suite de variables aléatoires discrètes à valeurs
+réelles.</p>
+<p>On considère ensuite <span
+class="math display">\[\begin{array}{lllll}
+S &amp; : &amp; \Omega &amp; \to &amp; \mathbb{R} \\
+   &amp;   &amp; \omega &amp; \mapsto &amp; \sum_{n=1}^{N(\omega)}
+X_n(\omega) =
+\left\{
+\begin{array}{ll}
+    X_1(\omega)+\ldots+X_{N(\omega)} &amp; \mbox{ si $N(\omega) \geq
+1,$} \\
+    0 &amp; \mbox{sinon.}
+\end{array}
+\right.
+\end{array}\]</span></p>
+<details><summary>Corrigé</summary>
+<ol>
+<li><p>Montrer que <span class="math inline">\(S\)</span> est une
+variable aléatoire discrète.</p></li>
+<li><p>On suppose que</p>
+<ul>
+<li><p>les variables aléatoires <span
+class="math inline">\(\left(X_n\right)_{n \geq 1}\)</span> sont de même
+loi qu’une variable aléatoire <span class="math inline">\(X\)</span> ie
+<span class="math inline">\(X_n \sim X\)</span> pour tout <span
+class="math inline">\(n \geq 1.\)</span></p></li>
+<li><p>Pour tout <span class="math inline">\(n \geq 1\)</span>, <span
+class="math inline">\((X_1,\ldots,X_n,N)\)</span> sont mutuellement
+indépendantes.</p></li>
+</ul>
+<ol>
+<li><p>En supposant <span class="math inline">\(X\)</span> et <span
+class="math inline">\(N\)</span> d’espérance finie, montrer que <span
+class="math inline">\(S\)</span> est d’espérance finie et calculer <span
+class="math inline">\(G_S\)</span>.</p></li>
+<li><p>En supposant <span class="math inline">\(X \in
+\mathscr{L}^2(\Omega,\mathcal{T},\mathbb{P})\)</span> et <span
+class="math inline">\(N\in
+\mathscr{L}^2(\Omega,\mathcal{T},\mathbb{P})\)</span>, montrer que <span
+class="math inline">\(S\in
+\mathscr{L}^2(\Omega,\mathcal{T},\mathbb{P})\)</span> et calculer <span
+class="math inline">\(\mathbb{E}(S^2)\)</span> puis <span
+class="math inline">\(V(S)\)</span>.</p></li>
+<li><p>On suppose de plus que <span class="math inline">\(X\)</span> est
+à valeurs dans <span class="math inline">\(\mathbb{N}\)</span>. Calculer
+<span class="math inline">\(G_S\)</span> en fonction de <span
+class="math inline">\(G_N\)</span> et <span
+class="math inline">\(G_X\)</span> et retrouver les formules
+précédentes.</p></li>
+<li><p>On suppose <span class="math inline">\(X \sim
+\mathscr{B}(p)\)</span> et <span class="math inline">\(N \sim
+\mathscr{P}(\lambda)\)</span> avec <span class="math inline">\(p \in
+\left[0,1\right]\)</span> et <span class="math inline">\(\lambda \in
+\mathbb{R}^{+}.\)</span> Montrer que <span
+class="math inline">\(S\)</span> et <span class="math inline">\(T =
+N-S\)</span> sont indépendantes.</p></li>
+</ol></li>
+</ol>
 </details>
 </div>
 </body>
