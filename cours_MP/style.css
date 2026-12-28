@@ -286,62 +286,107 @@ details[open] summary {
 }
 
 /* =========================================================
-   LISTES IMBRIQUÉES (enumerate LaTeX)
+   LISTES NUMÉROTÉES IMBRIQUÉES (enumerate — niveaux 2 à 5)
 ========================================================= */
-/* Niveau 2 : (a), (b), (c) */
 ol ol {
+  list-style-type: none;
   counter-reset: subitem;
 }
-
 ol ol > li {
   counter-increment: subitem;
+  position: relative;
 }
-
-ol ol > li::marker {
-  content: "(" counter(subitem, lower-alpha) ") ";
+ol ol > li::before {
+  content: "(" counter(subitem, lower-alpha) ")";
+  position: absolute;
+  left: -2em;
 }
 
 /* Niveau 3 : i., ii., iii. */
 ol ol ol {
+  list-style-type: none;
   counter-reset: subsubitem;
 }
-
 ol ol ol > li {
   counter-increment: subsubitem;
+  position: relative;
 }
-
-ol ol ol > li::marker {
-  content: counter(subsubitem, lower-roman) ". ";
+ol ol ol > li::before {
+  content: counter(subsubitem, lower-roman) ".";
+  position: absolute;
+  left: -2em;
 }
 
 /* Niveau 4 : A., B., C. */
 ol ol ol ol {
+  list-style-type: none;
   counter-reset: subsubsubitem;
 }
-
 ol ol ol ol > li {
   counter-increment: subsubsubitem;
+  position: relative;
+}
+ol ol ol ol > li::before {
+  content: counter(subsubsubitem, upper-alpha) ".";
+  position: absolute;
+  left: -2em;
 }
 
-ol ol ol ol > li::marker {
-  content: counter(subsubsubitem, upper-alpha) ". ";
+/* Niveau 5 : (1), (2), (3) */
+ol ol ol ol ol {
+  list-style-type: none;
+  counter-reset: sub5item;
+}
+ol ol ol ol ol > li {
+  counter-increment: sub5item;
+  position: relative;
+}
+ol ol ol ol ol > li::before {
+  content: "(" counter(sub5item, decimal) ")";
+  position: absolute;
+  left: -2em;
 }
 
 /* =========================================================
-   LISTES À PUCES IMBRIQUÉES (itemize sans tirets)
+   LISTES À PUCES IMBRIQUÉES (itemize — niveaux 1 à 5)
 ========================================================= */
 /* Niveau 1 : • */
-ul { list-style-type: disc; }
+ul {
+  list-style-type: disc;
+}
 
 /* Niveau 2 : ◦ */
-ul ul { list-style-type: circle; }
+ul ul {
+  list-style-type: circle;
+}
 
 /* Niveau 3 : ▪ */
-ul ul ul { list-style-type: square; }
+ul ul ul {
+  list-style-type: square;
+}
 
 /* Niveau 4 : ▸ */
-ul ul ul ul > li::marker { content: "▸ "; }
+ul ul ul ul {
+  list-style-type: none;
+}
+ul ul ul ul > li {
+  position: relative;
+}
+ul ul ul ul > li::before {
+  content: "▸";
+  position: absolute;
+  left: -1.2em;
+}
 
 /* Niveau 5 : ▹ */
-ul ul ul ul ul > li::marker { content: "▹ "; }
-
+ul ul ul ul ul {
+  list-style-type: none;
+}
+ul ul ul ul ul > li {
+  position: relative;
+}
+ul ul ul ul ul > li::before {
+  content: "▹";
+  position: absolute;
+  left: -1.2em;
+}
