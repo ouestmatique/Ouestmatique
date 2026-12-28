@@ -20,12 +20,10 @@
 }
 
 /* Application globale */
-/* Application globale */
 body {
     background: var(--bg) !important;
     color: var(--text) !important;
-    box-sizing: border-box;
-    width: min(100%, 1200px);
+    width: min(95vw, 1200px);
     margin: 0 auto;
     padding: 24px;
     font-family: sans-serif;
@@ -193,46 +191,12 @@ img {
 
 /* Ajustement spécifique pour les petits écrans */
 @media (max-width: 768px) {
-    body {
-        padding: 14px;
-    }
     .webtextfigure {
-        gap: 10px;
-    }
-    .webtext {
-        overflow-x: auto; /* Bloque tout débordement sur l'image */
-    }
-    .webtext mjx-container {
-        font-size: 82% !important; /* Ajuste la taille des maths à la colonne */
+        gap: 12px;
     }
     .webimg {
-        flex: 0 0 35%;
+        flex: 0 0 38%;
     }
-}
-
-/* Adaptation des figures centrées et des schémas TikZ (SVG) */
-.center {
-    display: flex;
-    flex-direction: column;
-    align-items: safe center; /* Centre sur ordi, et évite de couper à gauche sur mobile */
-    text-align: center;
-    width: 100%;
-    max-width: 100%;
-    overflow-x: auto;
-}
-
-.center > * {
-    max-width: 100%;
-    margin-left: auto;
-    margin-right: auto;
-}
-
-.center svg,
-.center img {
-    max-width: 100% !important;
-    height: auto !important;
-    display: block;
-    margin: 20px auto;
 }
 
 embed[src$=".pdf"] {
@@ -309,26 +273,16 @@ details[open] summary {
 
 /* Adaptation des figures centrées et des schémas TikZ (SVG) sur mobile */
 .center {
-    width: 100%;
     max-width: 100%;
     text-align: center;
-    overflow-x: auto;
 }
 
 .center svg,
 .center img {
-    max-width: 100% !important;
-    height: auto !important;
+    max-width: 100%;
+    height: auto;
     display: block;
     margin: 20px auto;
-}
-
-/* Équations MathJax trop larges sur mobile */
-mjx-container[display="true"] {
-    max-width: 100%;
-    overflow-x: auto;
-    overflow-y: hidden;
-    padding: 4px 0;
 }
 
 /* =========================================================
