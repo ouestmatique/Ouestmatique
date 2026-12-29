@@ -52,7 +52,17 @@ body[data-md-color-scheme="slate"] .site-logo {
     filter: none;
   }
 
-
+  .center {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+  .center svg {
+    display: block !important;
+    margin-left: auto !important;
+    margin-right: auto !important;
+  }
 </style>
 
 <header class="site-header">
@@ -457,6 +467,47 @@ class="math inline">\(\lambda X + \mu Y \in
 </details>
 </div>
 <div class="wexoc">
+<ol>
+<li><p>Donner une variable aléatoire discrète d’espérance finie mais
+telle que <span class="math inline">\(X^2\)</span> n’est pas d’espérance
+finie.</p></li>
+<li><p>Donner une variable aléatoire discrète qui est dans <span
+class="math inline">\(\mathscr{L}^p\)</span> mais non dans <span
+class="math inline">\(\mathscr{L}^{p+1}\)</span> (<span
+class="math inline">\(p \in \mathbb{N}^{\star}\)</span>).</p></li>
+</ol>
+<details><summary>Corrigé</summary>
+<ol>
+<li><p>Sur un espace probabilisé <span
+class="math inline">\((\Omega,\mathcal{T},\mathbb{P})\)</span> on peut
+considérer <span class="math inline">\(X\)</span> telle que <span
+class="math inline">\(X(\Omega) = \mathbb{N}^{\star}\)</span> et <span
+class="math inline">\(\mathbb{P}(X=n) = \frac{1}{n^3 \zeta(3)}\)</span>
+pour <span class="math inline">\(n \in \mathbb{N}^{\star}\)</span>.</p>
+<p>On a alors <span class="math inline">\(\mathbb{E}(X) =
+\sum_{n=1}^{+\infty} \frac{n}{n^3 \zeta(3)} =
+\frac{\zeta(2)}{\zeta(3)}\)</span> et <span
+class="math inline">\(\mathbb{E}(X^2) = \frac{1}{\zeta(3)}
+\sum_{n=1}^{+\infty} \frac{1}{n} = +\infty.\)</span></p></li>
+<li><p>Sur un espace probabilisé <span
+class="math inline">\((\Omega,\mathcal{T},\mathbb{P})\)</span> on peut
+considérer <span class="math inline">\(X\)</span> telle que <span
+class="math inline">\(X(\Omega) = \mathbb{N}^{\star}\)</span> et <span
+class="math inline">\(\mathbb{P}(X=n) = \frac{1}{n^\alpha
+\zeta(\alpha)}\)</span> pour <span class="math inline">\(n \in
+\mathbb{N}^{\star}\)</span> avec <span class="math inline">\(p+1
+&lt;\alpha \leq p+2\)</span>.</p>
+<p>On a alors <span class="math inline">\(\mathbb{E}(X^p) =
+\sum_{n=1}^{+\infty} \frac{n^p}{n^{\alpha} \zeta(\alpha)} =
+\frac{\zeta(\alpha-p)}{\zeta(\alpha)}\)</span> (on a bien <span
+class="math inline">\(\alpha-p &gt; 1\)</span>) et <span
+class="math inline">\(\mathbb{E}(X^{p+1}) = \frac{1}{\zeta(\alpha)}
+\sum_{n=1}^{+\infty} \frac{1}{n^{\alpha-p}} = +\infty\)</span> car <span
+class="math inline">\(\alpha-p \leq 1.\)</span></p></li>
+</ol>
+</details>
+</div>
+<div class="wexoc">
 <p>Soit <span class="math inline">\(X\)</span> une variable aléatoire
 telle que <span class="math inline">\(X \sim
 \mathscr{G}\left(\frac{1}{2}\right).\)</span></p>
@@ -480,6 +531,224 @@ class="math display">\[\begin{aligned}
         &amp; = 1-\frac{2}{100}\\
         &amp; = \frac{98}{100}.
         \end{aligned}\]</span></p>
+</details>
+</div>
+<div class="wexoc">
+<p>Soit <span class="math inline">\(\left(X_n\right)_{n \geq 1}\)</span>
+une suite de variables aléatoires mutuellement indépendantes telles que
+<span class="math inline">\(X_n \sim \mathscr{B}(p)\)</span> pour tout
+<span class="math inline">\(n \geq 1\)</span> avec <span
+class="math inline">\(0 &lt; p &lt; 1.\)</span></p>
+<p>Pour <span class="math inline">\(n \geq 1,\)</span> on considère
+<span class="math inline">\(S_n = X_1+\ldots+X_n \sim
+\mathscr{B}(n,p).\)</span></p>
+<ol>
+<li><p>Soit <span class="math inline">\(\varepsilon &gt; 0\)</span> et
+<span class="math inline">\(t &gt; 0\)</span>, montrer que <span
+class="math display">\[\mathbb{P}\Big(\frac{S_n}{n}-p \geq
+\varepsilon\Big) \leq
+e^{\frac{nt^2}{8}-nt\varepsilon}.\]</span></p></li>
+<li><p>En déduire que <span
+class="math display">\[\mathbb{P}\Big(\frac{S_n}{n}-p \geq
+\varepsilon\Big) \leq 2e^{-2n\varepsilon^2}.\]</span></p></li>
+<li><p>Comparer avec la majoration obtenue avec l’inégalité de
+Bienaymé-Tchebychev.</p></li>
+</ol>
+<details><summary>Corrigé</summary>
+<ol>
+<li><p>Pour <span class="math inline">\(t &gt; 0,\)</span> <span
+class="math display">\[\begin{aligned}
+                \mathbb{P}\Big(\frac{S_n}{n}-p \geq \varepsilon\Big)
+                &amp; = \mathbb{P}\Big(S_n-np \geq n\varepsilon\Big) \\
+                &amp; = \mathbb{P}\Big(tS_n-tnp \geq tn\varepsilon\Big)
+\\
+                &amp; = \mathbb{P}\Big(e^{tS_n-tnp} \geq
+e^{tn\varepsilon}\Big) \\
+                &amp; = e^{-tn\varepsilon}
+\mathbb{E}\left(e^{tS_n-tnp}\right)\text{ par inégalité de Markov car
+$e^{tS_n-tnp} \geq 0$.}
+            \end{aligned}\]</span> Or, <span
+class="math display">\[\begin{aligned}
+             \mathbb{E}\left(e^{tS_n-tnp}\right)
+             &amp; = e^{-tnp} \mathbb{E}\left(e^{tS_n}\right)\text{ par
+linéarité de l&#39;espérance} \\
+             &amp; =
+e^{-tnp}\mathbb{E}\left(e^{t(X_1+\ldots+X_n)}\right) \\
+             &amp; = e^{-tnp}\mathbb{E}\Big(\prod_{j=1}^n e^{tX_j}\Big).
+        \end{aligned}\]</span></p>
+<p>Or, les variables <span class="math inline">\(X_1,\ldots,X_n\)</span>
+sont mutuellement indépendantes donc les variables <span
+class="math inline">\(f_t(X_1),\ldots,f_t(X_n)\)</span> avec <span
+class="math inline">\(f_t : x \mapsto e^{tx}\)</span> aussi.</p>
+<p>On en déduit <span class="math display">\[\begin{aligned}
+             \mathbb{E}\left(e^{tS_n-tnp}\right)
+             &amp; = e^{-tnp}\mathbb{E}\Big(\prod_{j=1}^n e^{tX_j}\Big)
+\\
+             &amp; =
+e^{-tnp}\prod_{j=1}^n\mathbb{E}\left(e^{tX_j}\right) \text{ par
+indépendance} \\
+             &amp; =
+e^{-tnp}\left(\mathbb{E}\left(e^{tX_1}\right)\right)^n \text{ car les
+variables sont de même loi} \\
+             &amp; = e^{-tnp}\left(pe^{t}+(1-p)\right)^n\text{ par
+théorème de transfert.}
+        \end{aligned}\]</span> L’inégalité de Markov précédente nous
+donne donc <span class="math display">\[\mathbb{P}\Big(\frac{S_n}{n}-p
+\geq \varepsilon\Big) \leq
+e^{-tn(p+\varepsilon)}\left(pe^{t}+(1-p)\right)^n.\]</span></p>
+<p>Pour résoudre la question il reste donc à prouver <span
+class="math display">\[\begin{aligned}
+            e^{-tn(p+\varepsilon)}\left(pe^{t}+(1-p)\right)^n
+            \leq
+            e^{\frac{nt^2}{8}-nt\varepsilon}
+            &amp; \iff
+e^{-tn(p+\varepsilon)+n\ln\left(pe^{t}+(1-p)\right)}
+            \leq
+            e^{\frac{nt^2}{8}-nt\varepsilon} \\
+            &amp; \iff  e^{n\ln\left(pe^{t}+(1-p)\right)}
+            \leq
+            e^{\frac{nt^2}{8}+ntp} \\
+            &amp; \iff \ln\left(pe^{t}+(1-p)\right) \leq
+\frac{t^2}{8}+tp
+        \end{aligned}\]</span></p>
+<p>Etudions le signe de <span class="math inline">\(\begin{array}{lllll}
+\varphi &amp; : &amp; \mathbb{R}^{+\star} &amp; \to &amp; \mathbb{R} \\
+   &amp;   &amp; t &amp; \mapsto &amp;
+\frac{t^2}{8}+tp-\ln\left(pe^{t}+(1-p)\right)
+\end{array}
+.\)</span></p>
+<p><span class="math inline">\(\varphi\)</span> est de classe <span
+class="math inline">\(\mathscr{C}^\infty\)</span> avec <span
+class="math inline">\(\begin{array}{lllll}
+\varphi&#39; &amp; : &amp; \mathbb{R}^{+\star} &amp; \to &amp;
+\mathbb{R} \\
+   &amp;   &amp; t &amp; \mapsto &amp;
+\frac{t}{4}+p-\frac{pe^t}{pe^{t}+(1-p)}
+\end{array}\)</span></p>
+<p>et <span class="math inline">\(\begin{array}{lllll}
+\varphi&#39;&#39; &amp; : &amp; \mathbb{R}^{+\star} &amp; \to &amp;
+\mathbb{R} \\
+   &amp;   &amp; t &amp; \mapsto &amp;
+\frac{1}{4}-\frac{pe^t(pe^{t}+(1-p))-pe^{t}pe^{t}}{\left(pe^{t}+(1-p)\right)^2}
+= \frac{1}{4}-\frac{p(1-p)e^t}{\left(pe^{t}+(1-p)\right)^2}
+\end{array}
+.\)</span></p>
+<p>On remarque alors que pour <span class="math inline">\(t &gt;
+0\)</span>, <span class="math display">\[\begin{aligned}
+            \varphi&#39;&#39;(t)
+            &amp; = \frac{1}{4}-\frac{ab}{\left(a+b\right)^2} \text{
+avec }a = pe^{t} \text{ et }b = 1-p.
+        \end{aligned}\]</span> Or, <span class="math display">\[0 \geq
+\left(a-b\right)^2 = \left(a+b\right)^2-4ab \Longrightarrow
+\left(a+b\right)^2 \geq 4ab
+\Longrightarrow  \frac{ab}{\left(a+b\right)^2} \leq \frac{1}{4}\]</span>
+Donc <span class="math inline">\(\varphi&#39;&#39;\)</span> est positive
+sur <span class="math inline">\(\mathbb{R}^{+\star}.\)</span> Cela donne
+que <span class="math inline">\(\varphi&#39;\)</span> est croissante sur
+<span class="math inline">\(\mathbb{R}^{+\star}.\)</span></p>
+<p>Or, <span class="math inline">\(\varphi&#39;(0) = p-\frac{p}{p+(1-p)}
+= p-p=0\)</span> donc <span class="math inline">\(\varphi&#39;\)</span>
+est et <span class="math inline">\(\varphi\)</span> est croissante sur
+<span class="math inline">\(\mathbb{R}^{+\star}.\)</span></p>
+<p>Enfin, <span class="math inline">\(\varphi(0) = -\ln(1-p) \geq
+0\)</span> (car <span class="math inline">\(1-p &lt; 1\)</span>) donc
+<span class="math inline">\(\varphi\)</span> est positive sur <span
+class="math inline">\(\mathbb{R}^{+\star}\)</span> puis on a bien
+l’inégalité souhaitée.</p></li>
+<li><p>Remarquons que <span
+class="math inline">\(\left(\left|S_n-np\right| \geq \varepsilon\right)
+= \left({S_n-np} \geq \varepsilon\right)\cup \left({S_n-np} \leq
+-\varepsilon\right)\)</span> et que ces deux événements sont disjoints
+donc <span
+class="math display">\[\mathbb{P}\left(\left|\frac{S_n}{n}-p\right| \geq
+\varepsilon\right) = \mathbb{P}\left(\frac{S_n}{n}-p \geq
+\varepsilon\right)+\mathbb{P}\left(\frac{S_n}{n}-p \leq
+-\varepsilon\right) \leq
+e^{\frac{nt^2}{8}-nt\varepsilon}+\mathbb{P}\left(\frac{S_n}{n}-p \leq
+-\varepsilon\right)\]</span> avec <span class="math inline">\(t &gt;
+0.\)</span></p>
+<p>En cherchant à minimiser <span
+class="math inline">\(e^{\frac{nt^2}{8}-nt\varepsilon}\)</span> selon
+<span class="math inline">\(t\)</span>, cela revient à miniser <span
+class="math inline">\({\frac{nt^2}{8}-nt\varepsilon}\)</span> dont la
+courbe est une parabole qui pointe en <span class="math inline">\(t =
+\frac{n\varepsilon}{2n/8} = 4\varepsilon &gt; 0\)</span> (<span
+class="math inline">\(-b/2a\)</span> pour <span
+class="math inline">\(ax^2+bx+c\)</span>), ce qui donne <span
+class="math inline">\({2n\varepsilon^2-4n\varepsilon^2 =
+-2n\varepsilon^2 }\)</span> donc pour tout <span class="math inline">\(t
+&gt; 0\)</span>, <span
+class="math display">\[\mathbb{P}\left(\left|\frac{S_n}{n}-p\right| \geq
+\varepsilon\right)  \leq
+e^{\frac{nt^2}{8}-nt\varepsilon}+\mathbb{P}\left(\frac{S_n}{n}-p \leq
+-\varepsilon\right) \leq e^{-2n\varepsilon^2
+}+\mathbb{P}\left(\frac{S_n}{n}-p \leq -\varepsilon\right)\]</span></p>
+<p>Aussi remarquons que <span class="math display">\[\begin{aligned}
+            \left(\frac{S_n}{n}-p \leq -\varepsilon\right)
+            &amp; = \left(p-\frac{S_n}{n} \geq \varepsilon\right) \\
+            &amp;= \Big(p-\frac{1}{n}\sum_{j=1}^nX_j \geq
+\varepsilon\Big) \\
+            &amp;= \Big(p-1+\frac{1}{n}\sum_{j=1}^n(1-X_j) \geq
+\varepsilon\Big) \\
+            &amp;= \Big(\frac{1}{n}\sum_{j=1}^nY_j - (1-p) \geq
+\varepsilon\Big)
+        \end{aligned}\]</span> avec <span class="math inline">\(Y_j =
+1-X_j\)</span> pour <span class="math inline">\(1 \leq j \leq
+n\)</span>. Or, <span class="math inline">\(Y_j \sim
+\mathscr{B}(1-p)\)</span> et ces variables sont mutuellement
+indépendantes donc en appliquant la question 1 à <span
+class="math inline">\(T_n =\sum_{j=1}^nY_j\)</span>, on a pour tout
+<span class="math inline">\(t &gt; 0\)</span>, <span
+class="math display">\[\mathbb{P}\left(\frac{S_n}{n}-p \leq
+-\varepsilon\right) =\mathbb{P}\Big(\frac{1}{n}\sum_{j=1}^nY_j - (1-p)
+\geq \varepsilon\Big) \leq e^{\frac{nt^2}{8}-nt\varepsilon}\leq
+e^{-2n\varepsilon^2}.\]</span> Donc <span
+class="math display">\[\mathbb{P}\left(\left|\frac{S_n}{n}-p\right| \geq
+\varepsilon\right)  \leq 2 e^{-2n\varepsilon^2 }.\]</span></p></li>
+<li><p>Par Bienaymé-Tchebychev, comme <span
+class="math inline">\(\mathbb{E}\left(\frac{S_n}{n}\right) = p\)</span>,
+on a <span
+class="math display">\[\mathbb{P}\left(\left|\frac{S_n}{n}-p\right| \geq
+\varepsilon\right)  \leq
+\frac{\mathop{\mathrm{V}}\left(\frac{S_n}{n}\right)}{\varepsilon^2}.\]</span>
+Or, par indépendance des <span class="math inline">\(X_j\)</span>, <span
+class="math inline">\(\mathop{\mathrm{V}}\left(\frac{S_n}{n}\right) =
+\frac{1}{n^2}\mathop{\mathrm{V}}(S_n) = \frac{p(1-p)}{n}\)</span> donc
+la borne obtenue est <span
+class="math display">\[\mathbb{P}\left(\left|\frac{S_n}{n}-p\right| \geq
+\varepsilon\right)  \leq \frac{p(1-p)}{n\varepsilon^2}.\]</span> En
+posant <span class="math inline">\(u = n\varepsilon^2\)</span>, les deux
+majorations ne dépendent que de <span class="math inline">\(u\)</span> :
+on compare <span class="math inline">\(2e^{-2u}\)</span> et <span
+class="math inline">\(\frac{p(1-p)}{u}\)</span>.</p>
+<ul>
+<li><p><strong>Lorsque <span class="math inline">\(u \to
++\infty\)</span></strong> (par exemple à <span
+class="math inline">\(\varepsilon &gt; 0\)</span> fixé et <span
+class="math inline">\(n \to +\infty\)</span>) : par croissances
+comparées, <span
+class="math display">\[\frac{2e^{-2u}}{\frac{p(1-p)}{u}} =
+\frac{2}{p(1-p)}\, u e^{-2u} \xrightarrow[u \to +\infty]{} 0.\]</span>
+La majoration de la question 2 est donc nettement plus fine que celle de
+Bienaymé-Tchebychev grâce à sa décroissance exponentielle.</p></li>
+<li><p><strong>Lorsque <span class="math inline">\(\varepsilon \to
+0^+\)</span> à <span class="math inline">\(n\)</span> fixé</strong>
+(<span class="math inline">\(u \to 0^+\)</span>) : les deux bornes
+dépassent <span class="math inline">\(1\)</span> et deviennent triviales
+(celle de Bienaymé-Tchebychev diverge vers <span
+class="math inline">\(+\infty\)</span> tandis que <span
+class="math inline">\(2e^{-2u} \to 2\)</span>).</p></li>
+<li><p><strong>Pour des valeurs intermédiaires de <span
+class="math inline">\(u\)</span></strong> (ou lorsque <span
+class="math inline">\(p\)</span> est proche de <span
+class="math inline">\(0\)</span> ou <span
+class="math inline">\(1\)</span>) : l’inégalité de Bienaymé-Tchebychev
+peut être meilleure. Par exemple, pour <span class="math inline">\(u =
+\frac{1}{2}\)</span>, on a <span class="math inline">\(\frac{p(1-p)}{u}
+= 2p(1-p) \leq \frac{1}{2} &lt; 2e^{-1} \approx
+0{,}74\)</span>.</p></li>
+</ul></li>
+</ol>
 </details>
 </div>
 <div class="wexoc">
@@ -909,7 +1178,8 @@ class="math inline">\(\sum_{j=0}^n \binom{n}{j}^2 =
 </details>
 </div>
 <div class="wexoc">
-<p>Soit <span
+<p><span id="exoc:somme_aleatoire" label="exoc:somme_aleatoire"></span>
+Soit <span
 class="math inline">\((\Omega,\mathcal{T},\mathbb{P})\)</span> un espace
 probabilisé. On considère une variable aléatoire discrète <span
 class="math inline">\(N : \Omega \to \mathbb{N}\)</span> à valeurs
@@ -929,7 +1199,6 @@ X_n(\omega) =
 \end{array}
 \right.
 \end{array}\]</span></p>
-<details><summary>Corrigé</summary>
 <ol>
 <li><p>Montrer que <span class="math inline">\(S\)</span> est une
 variable aléatoire discrète.</p></li>
@@ -937,9 +1206,10 @@ variable aléatoire discrète.</p></li>
 <ul>
 <li><p>les variables aléatoires <span
 class="math inline">\(\left(X_n\right)_{n \geq 1}\)</span> sont de même
-loi qu’une variable aléatoire <span class="math inline">\(X\)</span> ie
-<span class="math inline">\(X_n \sim X\)</span> pour tout <span
-class="math inline">\(n \geq 1.\)</span></p></li>
+loi qu’une variable aléatoire discrète <span
+class="math inline">\(X\)</span> ie <span class="math inline">\(X_n \sim
+X\)</span> pour tout <span class="math inline">\(n \geq
+1.\)</span></p></li>
 <li><p>Pour tout <span class="math inline">\(n \geq 1\)</span>, <span
 class="math inline">\((X_1,\ldots,X_n,N)\)</span> sont mutuellement
 indépendantes.</p></li>
@@ -948,7 +1218,7 @@ indépendantes.</p></li>
 <li><p>En supposant <span class="math inline">\(X\)</span> et <span
 class="math inline">\(N\)</span> d’espérance finie, montrer que <span
 class="math inline">\(S\)</span> est d’espérance finie et calculer <span
-class="math inline">\(G_S\)</span>.</p></li>
+class="math inline">\(\mathbb{E}(S)\)</span>.</p></li>
 <li><p>En supposant <span class="math inline">\(X \in
 \mathscr{L}^2(\Omega,\mathcal{T},\mathbb{P})\)</span> et <span
 class="math inline">\(N\in
@@ -972,6 +1242,553 @@ class="math inline">\(S\)</span> et <span class="math inline">\(T =
 N-S\)</span> sont indépendantes.</p></li>
 </ol></li>
 </ol>
+<details><summary>Corrigé</summary>
+<ol>
+<li><ul>
+<li><p><span class="math display">\[S(\Omega) \subset \bigcup_{n \geq
+0}\left\{X_1(\Omega)+\ldots+X_n(\Omega)\right\}\]</span> qui est
+dénombrable comme union dénombrable d’ensembles dénombrables (comme
+somme finie de finis ou dénombrables).</p></li>
+<li><p>Soit <span class="math inline">\(x \in \mathbb{R},\)</span> <span
+class="math display">\[\begin{aligned}
+                (S=x)
+                &amp; = \left\{\omega \in \Omega / S(\omega) = x\right\}
+\\
+                &amp; = \left\{\omega \in \Omega / \exists n \in
+\mathbb{N}/N(\omega) = n \text{ et }X_1(\omega)+\ldots+X_n(\omega) =
+x\right\} \\
+                &amp; =  \bigcup_{n \geq 0}\left\{\omega \in \Omega
+/N(\omega) = n \text{ et }X_1(\omega)+\ldots+X_n(\omega) = x\right\} \\
+                &amp; = \bigcup_{n \geq 0}\left\{\omega \in \Omega
+/N(\omega) = n \text{ et }S_n(\omega) = x\right\} \\
+                &amp; = \bigcup_{n \geq 0}(N=n,S_n=x)
+            \end{aligned}\]</span> avec <span class="math inline">\(S_n
+= X_1+\ldots+X_n\)</span> pour <span class="math inline">\(n \in
+\mathbb{N}\)</span>.</p>
+<p>Or, <span class="math inline">\(S_n\)</span> est une variable
+aléatoire discrète comme somme (finie) de variables aléatoires discrètes
+donc <span class="math inline">\((N=n,S_n=x) = (N=n) \cap (S_n=x) \in
+\mathcal{T}\)</span> et <span class="math inline">\((S=x) = \bigcup_{n
+\geq 0}(N=n,S_n=x) \in \mathcal{T}\)</span> comme union dénombrable
+d’éléments de <span class="math inline">\(\mathcal{T}.\)</span></p></li>
+</ul></li>
+<li><ol>
+<li><p><span class="math inline">\(S_n\)</span> est d’espérance finie
+avec <span class="math inline">\(\mathbb{E}(S_n) = \sum_{j=1}^n
+\mathbb{E}(X_j) = n\mathbb{E}(X).\)</span></p>
+<p>De plus, <span class="math display">\[\begin{aligned}
+                \sum_{x \in S(\Omega)}\left|x\right|\mathbb{P}(S=x)
+                &amp; = \sum_{x \in
+S(\Omega)}\left|x\right|\mathbb{P}\Big(\bigcup_{n \geq
+0}(N=n,S_n=x)\Big)  \\
+                &amp; = \sum_{x \in S(\Omega)}\left|x\right|\sum_{n \geq
+0}\mathbb{P}(N=n,S_n=x) \text{ car l&#39;union est disjointe.}
+            \end{aligned}\]</span></p>
+<p>Or, pour <span class="math inline">\(n \in
+\mathbb{N}^{\star}\)</span>, <span
+class="math inline">\((X_1,\ldots,X_n)\)</span> et <span
+class="math inline">\(N\)</span> sont indépendantes (par mutuelle
+indépendance de <span class="math inline">\((X_1,\ldots,X_n,N)\)</span>)
+donc <span class="math inline">\(S_n=f(X_1,\ldots,X_n)\)</span> et <span
+class="math inline">\(N\)</span> sont indépendantes avec <span
+class="math inline">\(\begin{array}{lllll}
+f &amp; : &amp; \mathbb{R}^n &amp; \to &amp; \mathbb{R} \\
+   &amp;   &amp; (x_1,\ldots,x_n) &amp; \mapsto &amp; x_1+\ldots+x_n
+\end{array}
+.\)</span></p>
+<p>On a donc <span class="math inline">\(\mathbb{P}(N=n,S_n=x) =
+\mathbb{P}\left(N=n\right)\mathbb{P}(S_n=x)\)</span> puis</p>
+<p><span class="math display">\[\begin{aligned}
+                \sum_{x \in S(\Omega)}\left|x\right|\mathbb{P}(S=x)
+                &amp; =  \sum_{x \in S(\Omega)}\left|x\right|\sum_{n
+\geq 0}\mathbb{P}(N=n)\mathbb{P}(S_n=x) \\
+                &amp; = \sum_{n \geq 0}\mathbb{P}(N=n)\Big(\sum_{x \in
+S(\Omega)}\left|x\right|\mathbb{P}(S_n=x)\Big) \\
+                &amp; \text{(on peut échanger les sommes infinies car
+les termes sont positifs)} \\
+                &amp; = \sum_{n \geq 0}\mathbb{P}(N=n)
+\mathbb{E}(\left|S_n\right|) \text{ par théorème de transfert} \\
+                &amp; \leq \sum_{n \geq
+0}\mathbb{P}(N=n)\mathbb{E}(\left|X_1\right|+\ldots+\left|x_n\right|) \\
+                &amp; \leq \sum_{n \geq
+0}\mathbb{P}(N=n)n\mathbb{E}(\left|X\right|) \text{ par linéarité de
+l&#39;espérance} \\
+                &amp; = \mathbb{E}(\left|X\right|)\sum_{n \geq
+0}n\mathbb{P}(N=n) \\
+                &amp; = \mathbb{E}(\left|X\right|)\mathbb{E}(N).
+            \end{aligned}\]</span></p>
+<p>Donc <span class="math inline">\(S\)</span> est d’espérance finie et
+en reprenant les calculs maintenant autorisés sans valeurs absolues, on
+a <span class="math display">\[\mathbb{E}(S) =
+\mathbb{E}(X)\mathbb{E}(N).\]</span></p></li>
+<li><p><span class="math inline">\(S_n\)</span> appartient à <span
+class="math inline">\(\mathscr{L}^2(\Omega,\mathcal{T},\mathbb{P})\)</span>
+comme somme finie de variables aléatoires dans <span
+class="math inline">\(\mathscr{L}^2(\Omega,\mathcal{T},\mathbb{P}).\)</span></p>
+<p>De plus, les variables aléatoires <span
+class="math inline">\((X_1,\ldots,X_n)\)</span> étant mutuellement
+indépendantes et de même loi que <span class="math inline">\(X,\)</span>
+on a <span class="math display">\[V(S_n) = \sum_{j=1}^n V(X_j) = n
+V(X)\]</span> et donc, comme <span class="math inline">\(V(S_n) =
+\mathbb{E}(S_n^2)-(\mathbb{E}(S_n))^2,\)</span> <span
+class="math display">\[\mathbb{E}(S_n^2) = V(S_n) + (\mathbb{E}(S_n))^2
+= n V(X) + n^2 (\mathbb{E}(X))^2.\]</span></p>
+<p>En utilisant la même décomposition que dans la question précédente
+(les termes étant tous positifs), on obtient : <span
+class="math display">\[\begin{aligned}
+    \sum_{x \in S(\Omega)} x^2 \mathbb{P}(S=x)
+    &amp; = \sum_{x \in S(\Omega)} x^2 \sum_{n \geq 0}
+\mathbb{P}(N=n)\mathbb{P}(S_n=x) \\
+    &amp; = \sum_{n \geq 0} \mathbb{P}(N=n) \Big(\sum_{x \in S(\Omega)}
+x^2 \mathbb{P}(S_n=x)\Big) \\
+    &amp; \text{(on peut échanger les sommes infinies car les termes
+sont positifs)} \\
+    &amp; = \sum_{n \geq 0} \mathbb{P}(N=n) \mathbb{E}(S_n^2) \text{ par
+théorème de transfert} \\
+    &amp; = \sum_{n \geq 0} \mathbb{P}(N=n) \left(n V(X) + n^2
+(\mathbb{E}(X))^2\right) \\
+    &amp; = V(X) \sum_{n \geq 0} n \mathbb{P}(N=n) + (\mathbb{E}(X))^2
+\sum_{n \geq 0} n^2 \mathbb{P}(N=n) \\
+    &amp; = V(X)\mathbb{E}(N) + (\mathbb{E}(X))^2 \mathbb{E}(N^2) &lt;
++\infty
+\end{aligned}\]</span> car <span class="math inline">\(N \in
+\mathscr{L}^2(\Omega,\mathcal{T},\mathbb{P})\)</span> (et donc <span
+class="math inline">\(N\)</span> est aussi d’espérance finie).</p>
+<p>Donc <span class="math inline">\(S \in
+\mathscr{L}^2(\Omega,\mathcal{T},\mathbb{P})\)</span> avec <span
+class="math display">\[\mathbb{E}(S^2) = V(X)\mathbb{E}(N) +
+(\mathbb{E}(X))^2 \mathbb{E}(N^2).\]</span></p>
+<p>Enfin, <span class="math display">\[\begin{aligned}
+    V(S)
+    &amp; = \mathbb{E}(S^2) - (\mathbb{E}(S))^2 \\
+    &amp; = V(X)\mathbb{E}(N) + (\mathbb{E}(X))^2 \mathbb{E}(N^2) -
+(\mathbb{E}(X))^2 (\mathbb{E}(N))^2 \\
+    &amp; = V(X)\mathbb{E}(N) + (\mathbb{E}(X))^2 \left(\mathbb{E}(N^2)
+- (\mathbb{E}(N))^2\right) \\
+    &amp; = V(X)\mathbb{E}(N) + (\mathbb{E}(X))^2 V(N).
+\end{aligned}\]</span></p></li>
+<li><p>Comme <span class="math inline">\(X\)</span> est à valeurs dans
+<span class="math inline">\(\mathbb{N},\)</span> <span
+class="math inline">\(S\)</span> et les <span
+class="math inline">\(S_n\)</span> sont également à valeurs dans <span
+class="math inline">\(\mathbb{N}.\)</span></p>
+<p>Soit <span class="math inline">\(t \in \left[0,1\right].\)</span> En
+utilisant la même décomposition que dans les questions précédentes (tous
+les termes étant positifs), on a : <span
+class="math display">\[\begin{aligned}
+    G_S(t)
+    &amp; = \sum_{k=0}^{+\infty} t^k \mathbb{P}(S=k) \\
+    &amp; = \sum_{k=0}^{+\infty} t^k \sum_{n=0}^{+\infty}
+\mathbb{P}(N=n)\mathbb{P}(S_n=k) \\
+    &amp; = \sum_{n=0}^{+\infty} \mathbb{P}(N=n)
+\Big(\sum_{k=0}^{+\infty} t^k \mathbb{P}(S_n=k)\Big) \\
+    &amp; \text{(on peut échanger les sommes infinies car les termes
+sont positifs)} \\
+    &amp; = \sum_{n=0}^{+\infty} \mathbb{P}(N=n) G_{S_n}(t).
+\end{aligned}\]</span></p>
+<p>Or, pour tout <span class="math inline">\(n \in \mathbb{N},\)</span>
+les variables aléatoires <span
+class="math inline">\((X_1,\ldots,X_n)\)</span> sont mutuellement
+indépendantes et de même loi que <span class="math inline">\(X,\)</span>
+donc <span class="math display">\[G_{S_n}(t) = \prod_{j=1}^n G_{X_j}(t)
+= \left(G_X(t)\right)^n\]</span> (ce qui reste vrai pour <span
+class="math inline">\(n=0\)</span> car <span class="math inline">\(S_0 =
+0\)</span> donc <span class="math inline">\(G_{S_0}(t) = 1 =
+\left(G_X(t)\right)^0\)</span>).</p>
+<p>De plus, pour <span class="math inline">\(t \in
+\left[0,1\right],\)</span> on a <span class="math inline">\(G_X(t) \in
+\left[0,1\right],\)</span> d’où <span class="math display">\[G_S(t) =
+\sum_{n=0}^{+\infty} \mathbb{P}(N=n) \left(G_X(t)\right)^n =
+G_N\left(G_X(t)\right).\]</span></p>
+<p>On retrouve alors les formules précédentes par dérivation en <span
+class="math inline">\(1^-\)</span> :</p>
+<ul>
+<li><p><strong>Espérance :</strong> Si <span
+class="math inline">\(X\)</span> et <span
+class="math inline">\(N\)</span> sont d’espérance finie, <span
+class="math inline">\(G_X\)</span> et <span
+class="math inline">\(G_N\)</span> sont dérivables en <span
+class="math inline">\(1^-\)</span> avec <span
+class="math inline">\(G_X(1) = 1,\)</span> <span
+class="math inline">\(G_X&#39;(1) = \mathbb{E}(X)\)</span> et <span
+class="math inline">\(G_N&#39;(1) = \mathbb{E}(N).\)</span> Par
+composition, <span class="math inline">\(G_S = G_N \circ G_X\)</span>
+est dérivable en <span class="math inline">\(1^-\)</span> donc <span
+class="math inline">\(S\)</span> est d’espérance finie et pour tout
+<span class="math inline">\(t \in \left[0,1\right],\)</span> <span
+class="math display">\[G_S&#39;(t) = G_X&#39;(t)
+G_N&#39;\left(G_X(t)\right).\]</span> En évaluant en <span
+class="math inline">\(t = 1,\)</span> on obtient : <span
+class="math display">\[\mathbb{E}(S) = G_S&#39;(1) = G_X&#39;(1)
+G_N&#39;\left(G_X(1)\right) = G_X&#39;(1) G_N&#39;(1) =
+\mathbb{E}(X)\mathbb{E}(N).\]</span></p></li>
+<li><p><strong>Variance :</strong> Si <span class="math inline">\(X, N
+\in \mathscr{L}^2(\Omega,\mathcal{T},\mathbb{P}),\)</span> <span
+class="math inline">\(G_X\)</span> et <span
+class="math inline">\(G_N\)</span> sont deux fois dérivables en <span
+class="math inline">\(1^-.\)</span> Par composition, <span
+class="math inline">\(G_S\)</span> est deux fois dérivable en <span
+class="math inline">\(1^-\)</span> donc <span class="math inline">\(S
+\in \mathscr{L}^2(\Omega,\mathcal{T},\mathbb{P})\)</span> et pour tout
+<span class="math inline">\(t \in \left[0,1\right],\)</span> <span
+class="math display">\[G_S&#39;&#39;(t) = G_X&#39;&#39;(t)
+G_N&#39;\left(G_X(t)\right) + \left(G_X&#39;(t)\right)^2
+G_N&#39;&#39;\left(G_X(t)\right).\]</span> En évaluant en <span
+class="math inline">\(t = 1,\)</span> on obtient : <span
+class="math display">\[G_S&#39;&#39;(1) = G_X&#39;&#39;(1) G_N&#39;(1) +
+\left(G_X&#39;(1)\right)^2 G_N&#39;&#39;(1).\]</span> En utilisant la
+formule <span class="math inline">\(V(Y) = G_Y&#39;&#39;(1) +
+G_Y&#39;(1) - \left(G_Y&#39;(1)\right)^2,\)</span> il vient : <span
+class="math display">\[\begin{aligned}
+        V(S)
+        &amp; = G_S&#39;&#39;(1) + G_S&#39;(1) -
+\left(G_S&#39;(1)\right)^2 \\
+        &amp; = G_X&#39;&#39;(1) G_N&#39;(1) +
+\left(G_X&#39;(1)\right)^2 G_N&#39;&#39;(1) + G_X&#39;(1) G_N&#39;(1) -
+\left(G_X&#39;(1)\right)^2 \left(G_N&#39;(1)\right)^2 \\
+        &amp; = G_N&#39;(1)\left(G_X&#39;&#39;(1) + G_X&#39;(1) -
+\left(G_X&#39;(1)\right)^2\right) + \left(G_X&#39;(1)\right)^2
+\left(G_N&#39;&#39;(1) + G_N&#39;(1) - \left(G_N&#39;(1)\right)^2\right)
+\\
+        &amp; = \mathbb{E}(N) V(X) + (\mathbb{E}(X))^2 V(N).
+    \end{aligned}\]</span></p></li>
+</ul></li>
+<li><p>Comme les <span class="math inline">\(X_n\)</span> sont à valeurs
+dans <span class="math inline">\(\left\{0,1\right\},\)</span> on a <span
+class="math inline">\(0 \leq S \leq N,\)</span> donc <span
+class="math inline">\(S\)</span> et <span class="math inline">\(T = N -
+S\)</span> sont à valeurs dans <span
+class="math inline">\(\mathbb{N}.\)</span></p>
+<p>Soit <span class="math inline">\((k,\ell) \in \mathbb{N}^2.\)</span>
+On a : <span class="math display">\[\begin{aligned}
+    \mathbb{P}(S=k, T=\ell)
+    &amp; = \mathbb{P}(S=k, N-S=\ell) \\
+    &amp; = \mathbb{P}(S=k, N=k+\ell) \\
+    &amp; = \mathbb{P}(S_{k+\ell}=k, N=k+\ell) \\
+    &amp; = \mathbb{P}(S_{k+\ell}=k)\mathbb{P}(N=k+\ell) \text{ par
+indépendance de $S_{k+\ell}$ et $N$.}
+\end{aligned}\]</span></p>
+<p>Or, pour <span class="math inline">\(n = k+\ell,\)</span> les
+variables aléatoires <span
+class="math inline">\((X_1,\ldots,X_{k+\ell})\)</span> sont mutuellement
+indépendantes de loi <span
+class="math inline">\(\mathscr{B}(p),\)</span> donc <span
+class="math inline">\(S_{k+\ell} \sim \mathscr{B}(k+\ell, p)\)</span>
+(ce qui reste vrai pour <span class="math inline">\(k+\ell = 0\)</span>
+avec la convention <span class="math inline">\(\binom{0}{0} p^0 (1-p)^0
+= 1\)</span>). De plus, <span class="math inline">\(N \sim
+\mathscr{P}(\lambda).\)</span></p>
+<p>On obtient alors : <span class="math display">\[\begin{aligned}
+    \mathbb{P}(S=k, T=\ell)
+    &amp; = \binom{k+\ell}{k} p^k (1-p)^\ell \cdot e^{-\lambda}
+\frac{\lambda^{k+\ell}}{(k+\ell)!} \\
+    &amp; = \frac{(k+\ell)!}{k!\ell!} p^k (1-p)^\ell e^{-\lambda}
+\frac{\lambda^k \lambda^\ell}{(k+\ell)!} \\
+    &amp; = \Big(e^{-\lambda p} \frac{(\lambda p)^k}{k!}\Big)
+\Big(e^{-\lambda(1-p)} \frac{(\lambda(1-p))^\ell}{\ell!}\Big).
+\end{aligned}\]</span></p>
+<p>En sommant sur <span class="math inline">\(\ell \in
+\mathbb{N},\)</span> on obtient la loi marginale de <span
+class="math inline">\(S\)</span> : <span
+class="math display">\[\mathbb{P}(S=k) = \sum_{\ell=0}^{+\infty}
+\mathbb{P}(S=k, T=\ell) = e^{-\lambda p} \frac{(\lambda p)^k}{k!}
+\underbrace{\sum_{\ell=0}^{+\infty} e^{-\lambda(1-p)}
+\frac{(\lambda(1-p))^\ell}{\ell!}}_{=1} = e^{-\lambda p} \frac{(\lambda
+p)^k}{k!},\]</span> donc <span class="math inline">\(S \sim
+\mathscr{P}(\lambda p).\)</span></p>
+<p>De même, en sommant sur <span class="math inline">\(k \in
+\mathbb{N},\)</span> on obtient <span
+class="math inline">\(\mathbb{P}(T=\ell) = e^{-\lambda(1-p)}
+\frac{(\lambda(1-p))^\ell}{\ell!},\)</span> donc <span
+class="math inline">\(T \sim \mathscr{P}(\lambda(1-p)).\)</span></p>
+<p>Ainsi, pour tout <span class="math inline">\((k,\ell) \in
+\mathbb{N}^2,\)</span> <span class="math display">\[\mathbb{P}(S=k,
+T=\ell) = \mathbb{P}(S=k)\mathbb{P}(T=\ell),\]</span> ce qui prouve que
+les variables aléatoires <span class="math inline">\(S\)</span> et <span
+class="math inline">\(T\)</span> sont indépendantes.</p></li>
+</ol></li>
+</ol>
+</details>
+</div>
+<div class="wexoc">
+<p><strong>(Processus de Galton-Watson et probabilité
+d’extinction)</strong> On modélise l’évolution d’une population (ou la
+transmission d’un nom de famille) au fil des générations. À la
+génération <span class="math inline">\(0,\)</span> la population est
+constituée d’un unique individu : on pose <span
+class="math inline">\(Z_0 = 1.\)</span></p>
+<p>À chaque génération <span class="math inline">\(n \in
+\mathbb{N},\)</span> chacun des <span class="math inline">\(Z_n\)</span>
+individus donne naissance, indépendamment des autres et des générations
+précédentes, à un nombre aléatoire d’enfants de même loi qu’une variable
+aléatoire discrète <span class="math inline">\(X\)</span> à valeurs dans
+<span class="math inline">\(\mathbb{N},\)</span> d’espérance finie <span
+class="math inline">\(m = \mathbb{E}(X).\)</span></p>
+<p>On note <span class="math inline">\(Z_n\)</span> le nombre
+d’individus à la génération <span class="math inline">\(n.\)</span> On a
+donc, pour tout <span class="math inline">\(n \in \mathbb{N},\)</span>
+<span class="math display">\[Z_{n+1} = \sum_{k=1}^{Z_n} X_{n,k}\]</span>
+où les variables aléatoires <span
+class="math inline">\(\left(X_{n,k}\right)_{k \geq 1}\)</span> sont
+mutuellement indépendantes, indépendantes de <span
+class="math inline">\(Z_n,\)</span> et de même loi que <span
+class="math inline">\(X\)</span> (avec la convention qu’une somme vide
+vaut <span class="math inline">\(0\)</span>).</p>
+<ol>
+<li><p><strong>Fonctions génératrices et taille moyenne.</strong></p>
+<ol>
+<li><p>En utilisant l’exercice <a href="#exoc:somme_aleatoire"
+data-reference-type="ref"
+data-reference="exoc:somme_aleatoire">[exoc:somme_aleatoire]</a>,
+exprimer <span class="math inline">\(G_{Z_{n+1}}\)</span> en fonction de
+<span class="math inline">\(G_{Z_n}\)</span> et <span
+class="math inline">\(G_X.\)</span> En déduire que pour tout <span
+class="math inline">\(n \in \mathbb{N},\)</span> <span
+class="math display">\[G_{Z_n} = \underbrace{G_X \circ \cdots \circ
+G_X}_{n \text{ fois}} = G_X^{\circ n}.\]</span></p></li>
+<li><p>Montrer par récurrence que pour tout <span
+class="math inline">\(n \in \mathbb{N},\)</span> <span
+class="math inline">\(Z_n\)</span> est d’espérance finie et <span
+class="math inline">\(\mathbb{E}(Z_n) = m^n.\)</span></p></li>
+</ol></li>
+<li><p><strong>Probabilité d’extinction.</strong> On note <span
+class="math inline">\(E = \bigcup_{n \geq 0} (Z_n = 0)\)</span>
+l’événement « la population finit par s’éteindre  » et <span
+class="math inline">\(q = \mathbb{P}(E)\)</span> la probabilité
+d’extinction. Pour tout <span class="math inline">\(n \in
+\mathbb{N},\)</span> on pose <span class="math inline">\(u_n =
+\mathbb{P}(Z_n = 0).\)</span></p>
+<ol>
+<li><p>Montrer que la suite d’événements <span
+class="math inline">\(\left((Z_n = 0)\right)_{n \geq 0}\)</span> est
+croissante, puis en déduire que la suite <span
+class="math inline">\(\left(u_n\right)_{n \geq 0}\)</span> est
+croissante et converge vers <span
+class="math inline">\(q.\)</span></p></li>
+<li><p>Montrer que <span class="math inline">\(u_0 = 0\)</span> et que
+pour tout <span class="math inline">\(n \in \mathbb{N},\)</span> <span
+class="math inline">\(u_{n+1} = G_X(u_n).\)</span></p></li>
+<li><p>En déduire que <span class="math inline">\(q\)</span> est un
+point fixe de <span class="math inline">\(G_X\)</span> sur <span
+class="math inline">\(\left[0,1\right].\)</span></p></li>
+</ol></li>
+<li><p><strong>Étude de l’extinction selon <span class="math inline">\(m
+= \mathbb{E}(X)\)</span>.</strong> Pour écarter les cas triviaux, on
+suppose dans cette question que <span
+class="math inline">\(\mathbb{P}(X=0) &gt; 0\)</span> et <span
+class="math inline">\(\mathbb{P}(X=0) + \mathbb{P}(X=1) &lt;
+1.\)</span></p>
+<ol>
+<li><p>Montrer que <span class="math inline">\(G_X\)</span> est
+strictement croissante et convexe sur <span
+class="math inline">\(\left[0,1\right].\)</span></p></li>
+<li><p>En étudiant la fonction <span
+class="math inline">\(\begin{array}{lllll}
+\varphi &amp; : &amp; \left[0,1\right] &amp; \to &amp; \mathbb{R} \\
+   &amp;   &amp; t &amp; \mapsto &amp; G_X(t) - t
+\end{array}
+,\)</span> déterminer le nombre de points fixes de <span
+class="math inline">\(G_X\)</span> sur <span
+class="math inline">\(\left[0,1\right]\)</span> selon que <span
+class="math inline">\(m \leq 1\)</span> ou <span class="math inline">\(m
+&gt; 1.\)</span></p></li>
+<li><p>Conclure sur la valeur de <span class="math inline">\(q\)</span>
+dans chacun des deux cas :</p>
+<ul>
+<li><p>Si <span class="math inline">\(m \leq 1,\)</span> la population
+s’éteint presque sûrement (<span class="math inline">\(q =
+1\)</span>).</p></li>
+<li><p>Si <span class="math inline">\(m &gt; 1,\)</span> l’extinction
+n’est pas certaine : <span class="math inline">\(q\)</span> est l’unique
+point fixe de <span class="math inline">\(G_X\)</span> dans <span
+class="math inline">\(\left]0,1\right[.\)</span></p></li>
+</ul></li>
+</ol></li>
+</ol>
+<details><summary>Corrigé</summary>
+<ol>
+<li><ol>
+<li><p>Pour tout <span class="math inline">\(n \in \mathbb{N},\)</span>
+la variable <span class="math inline">\(Z_{n+1} = \sum_{k=1}^{Z_n}
+X_{n,k}\)</span> rentre exactement dans le cadre de l’exercice précédent
+(avec <span class="math inline">\(N = Z_n\)</span>). On a donc, pour
+tout <span class="math inline">\(t \in \left[0,1\right],\)</span> <span
+class="math display">\[G_{Z_{n+1}}(t) =
+G_{Z_n}\left(G_X(t)\right).\]</span> On en déduit par récurrence sur
+<span class="math inline">\(n \in \mathbb{N}\)</span> que <span
+class="math inline">\(G_{Z_n} = G_X^{\circ n}\)</span> :</p>
+<ul>
+<li><p><u>Initialisation.</u> Pour <span class="math inline">\(n =
+0,\)</span> <span class="math inline">\(Z_0 = 1\)</span> donc <span
+class="math inline">\(G_{Z_0}(t) = \mathbb{E}(t^1) = t = \mathrm{id}(t)
+= G_X^{\circ 0}(t).\)</span></p></li>
+<li><p><u>Hérédité.</u> Si <span class="math inline">\(G_{Z_n} =
+G_X^{\circ n},\)</span> alors <span class="math inline">\(G_{Z_{n+1}} =
+G_{Z_n} \circ G_X = G_X^{\circ n} \circ G_X = G_X^{\circ
+(n+1)}.\)</span></p></li>
+</ul></li>
+<li><p>Montrons par récurrence sur <span class="math inline">\(n \in
+\mathbb{N}\)</span> que <span class="math inline">\(Z_n\)</span> est
+d’espérance finie et <span class="math inline">\(\mathbb{E}(Z_n) =
+m^n.\)</span></p>
+<ul>
+<li><p><u>Initialisation.</u> Pour <span class="math inline">\(n =
+0,\)</span> <span class="math inline">\(Z_0 = 1\)</span> est constante
+donc d’espérance finie avec <span class="math inline">\(\mathbb{E}(Z_0)
+= 1 = m^0.\)</span></p></li>
+<li><p><u>Hérédité.</u> Supposons que <span
+class="math inline">\(Z_n\)</span> est d’espérance finie avec <span
+class="math inline">\(\mathbb{E}(Z_n) = m^n.\)</span> Comme <span
+class="math inline">\(X\)</span> est aussi d’espérance finie,
+l’exercice <a href="#exoc:somme_aleatoire" data-reference-type="ref"
+data-reference="exoc:somme_aleatoire">[exoc:somme_aleatoire]</a> assure
+que <span class="math inline">\(Z_{n+1}\)</span> est d’espérance finie
+et <span class="math display">\[\mathbb{E}(Z_{n+1}) =
+\mathbb{E}(Z_n)\mathbb{E}(X) = m^n \cdot m = m^{n+1}.\]</span></p></li>
+</ul></li>
+</ol></li>
+<li><ol>
+<li><p>Pour tout <span class="math inline">\(n \in \mathbb{N},\)</span>
+si <span class="math inline">\(Z_n(\omega) = 0,\)</span> alors la somme
+définissant <span class="math inline">\(Z_{n+1}(\omega)\)</span> est
+vide, donc <span class="math inline">\(Z_{n+1}(\omega) = 0\)</span>
+(s’il n’y a plus d’individu à la génération <span
+class="math inline">\(n,\)</span> il n’y en a plus non plus à la
+génération <span class="math inline">\(n+1\)</span>). On a donc <span
+class="math inline">\((Z_n = 0) \subset (Z_{n+1} = 0).\)</span></p>
+<p>La suite d’événements <span class="math inline">\(\left((Z_n =
+0)\right)_{n \geq 0}\)</span> étant croissante, la suite <span
+class="math inline">\(\left(u_n\right)_{n \geq 0}\)</span> est
+croissante et converge vers <span class="math display">\[\underset{n \to
++\infty}{\lim}\text{ } u_n = \mathbb{P}\Big(\bigcup_{n \geq 0} (Z_n =
+0)\Big) = \mathbb{P}(E) = q.\]</span></p></li>
+<li><p>On a <span class="math inline">\(u_0 = \mathbb{P}(Z_0 = 0) =
+\mathbb{P}(1 = 0) = 0.\)</span> De plus, pour tout <span
+class="math inline">\(n \in \mathbb{N},\)</span> <span
+class="math inline">\(u_n = \mathbb{P}(Z_n = 0) = G_{Z_n}(0).\)</span>
+Or, d’après la question 1(a), <span class="math display">\[G_{Z_{n+1}} =
+G_X^{\circ (n+1)} = G_X \circ G_X^{\circ n} = G_X \circ
+G_{Z_n}.\]</span> En évaluant en <span class="math inline">\(0,\)</span>
+on obtient bien <span class="math inline">\(u_{n+1} = G_{Z_{n+1}}(0) =
+G_X\left(G_{Z_n}(0)\right) = G_X(u_n).\)</span></p></li>
+<li><p>La fonction génératrice <span class="math inline">\(G_X\)</span>
+est continue sur <span class="math inline">\(\left[0,1\right]\)</span>
+et <span class="math inline">\(\left(u_n\right)_{n \geq 0}\)</span> est
+une suite de <span class="math inline">\(\left[0,1\right]\)</span> qui
+converge vers <span class="math inline">\(q \in
+\left[0,1\right].\)</span> En passant à la limite dans la relation <span
+class="math inline">\(u_{n+1} = G_X(u_n),\)</span> on obtient <span
+class="math display">\[q = G_X(q).\]</span></p></li>
+</ol></li>
+<li><ol>
+<li><p>Comme <span class="math inline">\(\mathbb{P}(X=0) +
+\mathbb{P}(X=1) &lt; 1\)</span> et <span
+class="math inline">\(\sum_{k=0}^{+\infty} \mathbb{P}(X=k) = 1,\)</span>
+il existe au moins un entier <span class="math inline">\(k_0 \geq
+2\)</span> tel que <span class="math inline">\(\mathbb{P}(X=k_0) &gt;
+0.\)</span></p>
+<p>Pour tout <span class="math inline">\(t \in
+\left]0,1\right[,\)</span> on a donc <span
+class="math display">\[G_X&#39;(t) = \sum_{k=1}^{+\infty}
+k\mathbb{P}(X=k)t^{k-1} \geq k_0\mathbb{P}(X=k_0)t^{k_0-1} &gt;
+0\]</span> et <span class="math display">\[G_X&#39;&#39;(t) =
+\sum_{k=2}^{+\infty} k(k-1)\mathbb{P}(X=k)t^{k-2} \geq
+k_0(k_0-1)\mathbb{P}(X=k_0)t^{k_0-2} &gt; 0.\]</span> Par continuité de
+<span class="math inline">\(G_X\)</span> sur <span
+class="math inline">\(\left[0,1\right],\)</span> <span
+class="math inline">\(G_X\)</span> est donc strictement croissante et
+convexe sur <span
+class="math inline">\(\left[0,1\right].\)</span></p></li>
+<li><p>La fonction <span class="math inline">\(\varphi : t \mapsto
+G_X(t) - t\)</span> est continue sur <span
+class="math inline">\(\left[0,1\right]\)</span> et dérivable sur <span
+class="math inline">\(\left[0,1\right]\)</span> (car <span
+class="math inline">\(X\)</span> est d’espérance finie), avec <span
+class="math inline">\(\varphi&#39;(t) = G_X&#39;(t) - 1.\)</span></p>
+<p>Comme <span class="math inline">\(G_X&#39;&#39;\)</span> est
+strictement positive, <span class="math inline">\(\varphi&#39;\)</span>
+est strictement croissante sur <span
+class="math inline">\(\left[0,1\right],\)</span> avec <span
+class="math inline">\(\varphi&#39;(1) = G_X&#39;(1) - 1 = m -
+1.\)</span> De plus, <span class="math inline">\(\varphi(0) = G_X(0) =
+\mathbb{P}(X=0) &gt; 0\)</span> et <span
+class="math inline">\(\varphi(1) = G_X(1) - 1 = 0.\)</span></p>
+<p>On distingue deux cas :</p>
+<ul>
+<li><p><strong>Cas <span class="math inline">\(m \leq 1\)</span>
+:</strong> Pour tout <span class="math inline">\(t \in
+\left[0,1\right[,\)</span> <span class="math inline">\(\varphi&#39;(t)
+&lt; \varphi&#39;(1) = m - 1 \leq 0.\)</span> La fonction <span
+class="math inline">\(\varphi\)</span> est donc strictement décroissante
+sur <span class="math inline">\(\left[0,1\right].\)</span> Comme <span
+class="math inline">\(\varphi(1) = 0,\)</span> l’équation <span
+class="math inline">\(\varphi(t) = 0\)</span> admet <span
+class="math inline">\(1\)</span> pour unique solution sur <span
+class="math inline">\(\left[0,1\right].\)</span></p></li>
+<li><p><strong>Cas <span class="math inline">\(m &gt; 1\)</span>
+:</strong> On a <span class="math inline">\(\varphi&#39;(1) = m - 1 &gt;
+0.\)</span> De plus, comme <span class="math inline">\(\mathbb{P}(X=0)
+&gt; 0,\)</span> on a <span class="math inline">\(\mathbb{P}(X=1) \leq 1
+- \mathbb{P}(X=0) &lt; 1,\)</span> d’où <span
+class="math inline">\(\varphi&#39;(0) = \mathbb{P}(X=1) - 1 &lt;
+0.\)</span></p>
+<p>Comme <span class="math inline">\(\varphi&#39;\)</span> est continue
+et strictement croissante sur <span
+class="math inline">\(\left[0,1\right],\)</span> elle s’annule en un
+unique point <span class="math inline">\(t_0 \in
+\left]0,1\right[.\)</span> Ainsi, <span
+class="math inline">\(\varphi\)</span> est strictement décroissante sur
+<span class="math inline">\(\left[0,t_0\right]\)</span> puis strictement
+croissante sur <span
+class="math inline">\(\left[t_0,1\right].\)</span></p>
+<p>En particulier, <span class="math inline">\(\varphi(t_0) &lt;
+\varphi(1) = 0\)</span> alors que <span class="math inline">\(\varphi(0)
+&gt; 0.\)</span> D’après le théorème de la bijection, <span
+class="math inline">\(\varphi\)</span> s’annule en un unique point <span
+class="math inline">\(\alpha \in \left]0,t_0\right[,\)</span> et ne
+s’annule plus sur <span
+class="math inline">\(\left[t_0,1\right[.\)</span> Les points fixes de
+<span class="math inline">\(G_X\)</span> sur <span
+class="math inline">\(\left[0,1\right]\)</span> sont donc exactement
+<span class="math inline">\(\alpha\)</span> et <span
+class="math inline">\(1.\)</span></p></li>
+</ul></li>
+<li><p>On conclut dans chaque cas :</p>
+<ul>
+<li><p><strong>Si <span class="math inline">\(m \leq 1\)</span>
+:</strong> <span class="math inline">\(q\)</span> est un point fixe de
+<span class="math inline">\(G_X\)</span> dans <span
+class="math inline">\(\left[0,1\right],\)</span> donc nécessairement
+<span class="math inline">\(q = 1.\)</span></p></li>
+<li><p><strong>Si <span class="math inline">\(m &gt; 1\)</span>
+:</strong> Montrons par récurrence que <span class="math inline">\(u_n
+\leq \alpha\)</span> pour tout <span class="math inline">\(n \in
+\mathbb{N}.\)</span> C’est vrai pour <span class="math inline">\(n =
+0\)</span> car <span class="math inline">\(u_0 = 0 &lt; \alpha.\)</span>
+Si <span class="math inline">\(u_n \leq \alpha,\)</span> alors par
+croissance de <span class="math inline">\(G_X,\)</span> <span
+class="math inline">\(u_{n+1} = G_X(u_n) \leq G_X(\alpha) =
+\alpha.\)</span></p>
+<p>En passant à la limite quand <span class="math inline">\(n \to
++\infty,\)</span> on obtient <span class="math inline">\(q \leq \alpha
+&lt; 1.\)</span> Comme <span class="math inline">\(q\)</span> est un
+point fixe de <span class="math inline">\(G_X\)</span> sur <span
+class="math inline">\(\left[0,1\right],\)</span> on en déduit que <span
+class="math inline">\(q = \alpha.\)</span></p></li>
+</ul>
+<div class="center">
+<p><img src="galton_watson_extinction.png" alt="image" /></p>
+</div></li>
+</ol></li>
+</ol>
+<div class="wrem">
+<p>Ce résultat est particulièrement frappant dans le cas critique <span
+class="math inline">\(m = 1\)</span> : même si la taille moyenne de la
+population reste constante égale à <span
+class="math inline">\(\mathbb{E}(Z_n) = 1\)</span> à chaque génération,
+la population s’éteint malgré tout presque sûrement (<span
+class="math inline">\(q = 1\)</span>).</p>
+</div>
 </details>
 </div>
 </body>
