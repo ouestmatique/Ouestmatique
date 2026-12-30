@@ -153,6 +153,532 @@ class="math inline">\(1 \leq k \leq 3,\)</span></p></li>
 </details>
 </div>
 <div class="wexoc">
+<p>Soit <span
+class="math inline">\((\Omega,\mathcal{T},\mathbb{P})\)</span> un espace
+probabilisé.</p>
+<ol>
+<li><p>Soient <span class="math inline">\(A_1,\ldots,A_5 \in
+\mathcal{T}\)</span> tels que <span
+class="math inline">\(\mathbb{P}(A_j) \geq \frac{9}{10}\)</span> pour
+<span class="math inline">\(1 \leq j \leq 5\)</span>. Que peut-on dire
+de <span class="math inline">\(\mathbb{P}(A_1\cap \ldots \cap
+A_5)\)</span> ?</p></li>
+<li><p>Plus généralement, soient <span
+class="math inline">\(A_1,\ldots,A_n \in \mathcal{T}\)</span>, borner
+<span class="math inline">\(\mathbb{P}(A_1\cap \ldots \cap A_n)\)</span>
+en fonction de la probabilité de chacun des <span
+class="math inline">\(A_j\)</span>.</p></li>
+</ol>
+<details><summary>Corrigé</summary>
+<ol>
+<li><p>D’abord, <span class="math inline">\(A_1\cap \ldots \cap A_5
+\subset A_j\)</span> pour <span class="math inline">\(1 \leq j \leq
+5\)</span> donc <span class="math inline">\(\mathbb{P}(A_1\cap \ldots
+\cap A_5) \leq \frac{9}{10}.\)</span></p>
+<p>Ensuite, <span class="math display">\[\begin{aligned}
+        \mathbb{P}(A_1\cap \ldots \cap A_5)
+        &amp; = 1-\mathbb{P}(\overline{A_1\cap \ldots \cap A_5})  \\
+        &amp; = 1-\mathbb{P}(\overline{A_1}\cup \ldots \cup
+\overline{A_5}) \\
+        &amp; \geq 1-
+\left(\mathbb{P}(\overline{A_1})+\ldots+\mathbb{P}(\overline{A_5})\right)
+\\
+        &amp; \geq 1-\left(\frac{1}{10}+\ldots+\frac{1}{10}\right) \\
+        &amp; \geq 1-\frac{5}{10} = \frac{1}{2}.
+        \end{aligned}\]</span></p></li>
+<li><p>En refaisant les mêmes calculs que dans la question précédent,
+<span class="math display">\[\mathbb{P}(A_1\cap \ldots \cap A_n) \leq
+\max_{1 \leq j \leq n}\mathbb{P}(A_j)\]</span> et <span
+class="math display">\[\begin{aligned}
+        \mathbb{P}(A_1\cap \ldots \cap A_n)
+        &amp; = 1- \mathbb{P}(\overline{A_1} \cup \ldots \cup
+\overline{A_n}) \\
+        &amp; \geq 1-\sum_{j=1}^n(1-\mathbb{P}(A_j)) \\
+        &amp; \geq \sum_{j=1}^n\mathbb{P}(A_j)-n+1.
+        \end{aligned}\]</span></p></li>
+</ol>
+</details>
+</div>
+<div class="wexoc">
+<p>On dispose d’une urne contenant des boules blanches et des boules
+noires, indiscernables au toucher. On effectue une suite de tirages
+successifs d’une boule : dès qu’une boule blanche est tirée, le jeu
+s’arrête ; si une boule noire est tirée, on la remet dans l’urne et on
+ajoute un certain nombre de boules noires avant le tirage suivant. Pour
+tout <span class="math inline">\(n \ge 1\)</span>, on note <span
+class="math inline">\(N_n\)</span> l’événement « les <span
+class="math inline">\(n\)</span> premiers tirages donnent tous une boule
+noire » et <span class="math inline">\(W_n\)</span> l’événement « la
+première boule blanche est tirée au <span
+class="math inline">\(n\)</span>-ième tirage ».</p>
+<ol>
+<li><p>On suppose que l’urne contient initialement <span
+class="math inline">\(1\)</span> boule blanche et <span
+class="math inline">\(1\)</span> boule noire, et qu’on ajoute <span
+class="math inline">\(1\)</span> boule noire après chaque tirage d’une
+boule noire.</p>
+<ol>
+<li><p>Calculer <span class="math inline">\(P(N_n)\)</span> pour tout
+<span class="math inline">\(n \ge 1\)</span>.</p></li>
+<li><p>Déterminer la probabilité de l’événement <span
+class="math inline">\(N\)</span> : « on ne tire jamais de boule
+blanche ».</p></li>
+<li><p>Calculer <span class="math inline">\(P(W_n)\)</span> pour tout
+<span class="math inline">\(n \ge 1\)</span> et vérifier la cohérence
+avec la question précédente.</p></li>
+</ol></li>
+<li><p>On suppose désormais que l’urne contient initialement <span
+class="math inline">\(1\)</span> boule blanche et <span
+class="math inline">\(3\)</span> boules noires, et qu’après le <span
+class="math inline">\(k\)</span>-ième tirage (<span
+class="math inline">\(k \ge 1\)</span>), si la boule tirée est noire, on
+la remet et on ajoute <span class="math inline">\(2k + 3\)</span> boules
+noires.</p>
+<ol>
+<li><p>Vérifier par récurrence que, si les <span
+class="math inline">\(k-1\)</span> premiers tirages ont donné une boule
+noire, l’urne contient <span class="math inline">\((k+1)^2\)</span>
+boules (dont <span class="math inline">\(1\)</span> blanche) au moment
+du <span class="math inline">\(k\)</span>-ième tirage.</p></li>
+<li><p>Montrer que pour tout <span class="math inline">\(n \ge
+1\)</span>, <span class="math inline">\(P(N_n) = \prod_{k=1}^{n} \left(1
+- \frac{1}{(k+1)^2}\right) = \frac{n+2}{2(n+1)}\)</span>.</p></li>
+<li><p>Déterminer <span class="math inline">\(P(N)\)</span> et <span
+class="math inline">\(P(W)\)</span>, puis commenter la différence avec
+la question précédente.</p></li>
+</ol></li>
+</ol>
+<details><summary>Corrigé</summary>
+<ol>
+<li><ol>
+<li><ul>
+<li><p><strong>Méthode 1:</strong> On connaît <span
+class="math inline">\(\mathbb{P}(N_1) = \frac{1}{2}\)</span> et, pour
+tout <span class="math inline">\(n \in \mathbb{N}^*\)</span>, <span
+class="math inline">\(\mathbb{P}(N_{n+1} \mid N_n) =
+\frac{n+1}{n+2}\)</span>.</p>
+<p>De plus, <span class="math inline">\(N_{n+1} \subset N_n\)</span>,
+donc <span class="math inline">\(\mathbb{P}(N_{n+1} \mid N_n) =
+\frac{\mathbb{P}(N_{n+1} \cap N_n)}{\mathbb{P}(N_n)} =
+\frac{\mathbb{P}(N_{n+1})}{\mathbb{P}(N_n)}\)</span>.</p>
+<p>On en déduit alors : <span class="math display">\[\left\{
+\begin{array}{ll}
+    (1+1)\mathbb{P}(N_1) &amp; = 2 \times \frac{1}{2} = 1 \\
+    \mathbb{P}(N_{n+1}) &amp; = \frac{n+1}{n+2}\mathbb{P}(N_n) \iff
+(n+2)\mathbb{P}(N_{n+1}) = (n+1)\mathbb{P}(N_n).
+\end{array}
+\right.\]</span></p>
+<p>La suite <span
+class="math inline">\(\left((n+1)\mathbb{P}(N_n)\right)_{n \geq
+1}\)</span> est donc constante égale à <span
+class="math inline">\(1\)</span>, d’où <span
+class="math inline">\(\mathbb{P}(N_n) = \frac{1}{n+1}\)</span> pour tout
+<span class="math inline">\(n \geq 1\)</span>.</p></li>
+<li><p><strong>Méthode 2:</strong> Pour tout <span
+class="math inline">\(k \in \mathbb{N}^*\)</span>, on note <span
+class="math inline">\(B_k\)</span> l’événement « le <span
+class="math inline">\(k\)</span>-ième tirage donne une boule noire », de
+sorte que <span class="math inline">\(N_n = \bigcap_{k=1}^{n}
+B_k\)</span>.</p>
+<p>Si l’événement <span class="math inline">\(N_{k-1}\)</span> est
+réalisé (pour <span class="math inline">\(k \geq 2\)</span>), l’urne
+contient <span class="math inline">\(1\)</span> boule blanche et <span
+class="math inline">\(k\)</span> boules noires au moment du <span
+class="math inline">\(k\)</span>-ième tirage, soit <span
+class="math inline">\(k+1\)</span> boules au total. On a donc : <span
+class="math display">\[\mathbb{P}(B_1) = \frac{1}{2} \quad \text{et,
+pour tout } k \geq 2, \quad \mathbb{P}(B_k \mid N_{k-1}) =
+\frac{k}{k+1}.\]</span></p>
+<p>Comme <span class="math inline">\(\mathbb{P}(N_{n-1}) &gt;
+0\)</span>, la formule des probabilités composées donne : <span
+class="math display">\[\mathbb{P}(N_n) = \mathbb{P}(B_1) \times
+\mathbb{P}(B_2 \mid N_1) \times \dots \times \mathbb{P}(B_n \mid
+N_{n-1}) = \prod_{k=1}^{n} \frac{k}{k+1}.\]</span></p>
+<p>Par télescopage, les facteurs intermédiaires se simplifient et on
+obtient, pour tout <span class="math inline">\(n \geq 1\)</span> : <span
+class="math display">\[\mathbb{P}(N_n) = \frac{1}{2} \times \frac{2}{3}
+\times \dots \times \frac{n}{n+1} = \frac{1}{n+1}.\]</span></p></li>
+</ul></li>
+<li><p><span class="math inline">\(\mathbb{P}(N) =
+\mathbb{P}\Big({\bigcap_{n \geq 1} N_n}\Big).\)</span></p>
+<p>Or, <span class="math inline">\(\left(N_n\right)_{n \geq 1}\)</span>
+est une suite décroissante d’événements donc <span
+class="math inline">\(\mathbb{P}\Big({\bigcap_{n \geq 1} N_n}\Big) =
+\underset{n \to +\infty}{\lim}\text{ } \mathbb{P}(N_n) = 0.\)</span></p>
+<p>On en déduit <span class="math inline">\(\mathbb{P}(N) =
+0.\)</span></p></li>
+<li><p><span class="math inline">\(W_n = N_1 \cap \ldots \cap N_{n-1}
+\cap \overline{N_n}\)</span> et par décroissance de la suite <span
+class="math inline">\(\left(N_n\right)_{n \geq 1}\)</span>, <span
+class="math inline">\(W_n = N_{n-1} \cap \overline{N_n} = N_{n-1}
+\setminus N_n.\)</span></p>
+<p>Donc <span class="math inline">\(\mathbb{P}(W_n) =
+\mathbb{P}(N_{n-1})-\mathbb{P}(N_n) =\frac{1}{n}-\frac{1}{n+1} =
+\frac{1}{n(n+1)}.\)</span></p>
+<p>On a <span class="math inline">\(N = \bigcap_{n=1}^{+\infty}
+\overline{W_n}\)</span> donc <span
+class="math inline">\(\mathbb{P}(\overline{N}) =
+\mathbb{P}\Big(\bigcup_{n=1}^{+\infty} {W_n}\Big).\)</span></p>
+<p>Comme l’union est disjointe, <span
+class="math inline">\(\mathbb{P}(\overline{N}) = \sum_{n=1}^{+\infty}
+\left(\frac{1}{n}-\frac{1}{n+1}\right) = 1\)</span> par
+télescopage.</p></li>
+</ol></li>
+<li><ol>
+<li><ul>
+<li><p><u>Initialisation.</u> Il y a en effet <span
+class="math inline">\((1+1)^2 = 3+1=4\)</span> boules avant le premier
+tirage.</p></li>
+<li><p><u>Hérédité.</u> Supposons que l’on ait tiré des boules noires
+jusque là. On en a alors ajouté successivement <span
+class="math inline">\(2\times 1+3\)</span>, <span
+class="math inline">\(2\times 2+3\)</span>, <span
+class="math inline">\(\ldots,\)</span> <span
+class="math inline">\(2\times (k-1)+3\)</span> boules noires et on a
+donc au total <span class="math display">\[\begin{aligned}
+             \underbrace{3}_{\text{boules noires
+initiales}}+\sum_{\ell=1}^{k-1}\left(2\ell+3\right)+\underbrace{1}_{\text{boule
+blanche}}
+            &amp; =  4+3(k-1)+2\frac{(k-1)k}{2} \\
+            &amp; =  4+3k-3+k^2-k \\
+            &amp; = k^2+2k+1 \\
+            &amp; = (k+1)^2.
+        \end{aligned}\]</span></p></li>
+</ul></li>
+<li><ul>
+<li><p><strong>Méthode 1:</strong> D’après la question précédente, on
+connaît <span class="math inline">\(\mathbb{P}(N_1) = 1 - \frac{1}{2^2}
+= \frac{3}{4}\)</span> et, pour tout <span class="math inline">\(n \in
+\mathbb{N}^*\)</span>, <span class="math inline">\(\mathbb{P}(N_{n+1}
+\mid N_n) = 1 - \frac{1}{(n+2)^2}\)</span>.</p>
+<p>De plus, <span class="math inline">\(N_{n+1} \subset N_n\)</span>,
+donc <span class="math inline">\(\mathbb{P}(N_{n+1} \mid N_n) =
+\frac{\mathbb{P}(N_{n+1} \cap N_n)}{\mathbb{P}(N_n)} =
+\frac{\mathbb{P}(N_{n+1})}{\mathbb{P}(N_n)}\)</span>, d’où : <span
+class="math display">\[\mathbb{P}(N_{n+1}) = \left(1 -
+\frac{1}{(n+2)^2}\right)\mathbb{P}(N_n).\]</span></p>
+<p>Par une récurrence immédiate, on en déduit la première égalité :
+<span class="math display">\[\mathbb{P}(N_n) = \prod_{k=1}^{n} \left(1 -
+\frac{1}{(k+1)^2}\right).\]</span></p>
+<p>Or, pour tout <span class="math inline">\(n \in
+\mathbb{N}^*\)</span>, <span class="math inline">\(1 - \frac{1}{(n+2)^2}
+= \frac{(n+2)^2 - 1}{(n+2)^2} = \frac{(n+1)(n+3)}{(n+2)^2}\)</span>. On
+en déduit alors : <span class="math display">\[\left\{
+\begin{array}{ll}
+    \frac{1+1}{1+2}\mathbb{P}(N_1) &amp; = \frac{2}{3} \times
+\frac{3}{4} = \frac{1}{2} \\
+    \mathbb{P}(N_{n+1}) &amp; =
+\frac{(n+1)(n+3)}{(n+2)^2}\mathbb{P}(N_n) \iff
+\frac{n+2}{n+3}\mathbb{P}(N_{n+1}) = \frac{n+1}{n+2}\mathbb{P}(N_n).
+\end{array}
+\right.\]</span></p>
+<p>La suite <span
+class="math inline">\(\left(\frac{n+1}{n+2}\mathbb{P}(N_n)\right)_{n
+\geq 1}\)</span> est donc constante égale à <span
+class="math inline">\(\frac{1}{2}\)</span>, d’où <span
+class="math inline">\(\mathbb{P}(N_n) = \frac{n+2}{2(n+1)}\)</span> pour
+tout <span class="math inline">\(n \geq 1\)</span>.</p></li>
+<li><p><strong>Méthode 2:</strong> Pour tout <span
+class="math inline">\(k \in \mathbb{N}^*\)</span>, on note <span
+class="math inline">\(B_k\)</span> l’événement « le <span
+class="math inline">\(k\)</span>-ième tirage donne une boule noire », de
+sorte que <span class="math inline">\(N_n = \bigcap_{k=1}^{n}
+B_k\)</span>.</p>
+<p>D’après la question précédente, si l’événement <span
+class="math inline">\(N_{k-1}\)</span> est réalisé (pour <span
+class="math inline">\(k \geq 2\)</span>), l’urne contient <span
+class="math inline">\((k+1)^2\)</span> boules dont <span
+class="math inline">\(1\)</span> blanche au moment du <span
+class="math inline">\(k\)</span>-ième tirage. On a donc : <span
+class="math display">\[\mathbb{P}(B_1) = 1 - \frac{1}{2^2} \quad
+\text{et, pour tout } k \geq 2, \quad \mathbb{P}(B_k \mid N_{k-1}) =
+\frac{(k+1)^2 - 1}{(k+1)^2} = 1 - \frac{1}{(k+1)^2}.\]</span></p>
+<p>Comme <span class="math inline">\(\mathbb{P}(N_{n-1}) &gt;
+0\)</span>, la formule des probabilités composées donne : <span
+class="math display">\[\mathbb{P}(N_n) = \mathbb{P}(B_1) \times
+\mathbb{P}(B_2 \mid N_1) \times \dots \times \mathbb{P}(B_n \mid
+N_{n-1}) = \prod_{k=1}^{n} \left(1 -
+\frac{1}{(k+1)^2}\right).\]</span></p>
+<p>En factorisant le terme général à l’aide de l’identité remarquable
+<span class="math inline">\(a^2 - b^2 = (a-b)(a+b)\)</span>, on obtient
+: <span class="math display">\[1 - \frac{1}{(k+1)^2} = \frac{(k+1)^2 -
+1}{(k+1)^2} = \frac{k(k+2)}{(k+1)^2} = \frac{k}{k+1} \times
+\frac{k+2}{k+1}.\]</span></p>
+<p>Par télescopage des deux produits, on obtient alors, pour tout <span
+class="math inline">\(n \geq 1\)</span> : <span
+class="math display">\[\mathbb{P}(N_n) = \left(\prod_{k=1}^{n}
+\frac{k}{k+1}\right) \times \left(\prod_{k=1}^{n} \frac{k+2}{k+1}\right)
+= \frac{1}{n+1} \times \frac{n+2}{2} =
+\frac{n+2}{2(n+1)}.\]</span></p></li>
+</ul></li>
+<li><p>On a <span class="math inline">\(\mathbb{P}(N) =
+\mathbb{P}\Big(\bigcap_{n \geq 1} N_n\Big)\)</span>.</p>
+<p>Or, <span class="math inline">\(\left(N_n\right)_{n \geq 1}\)</span>
+est une suite décroissante d’événements, donc <span
+class="math display">\[\mathbb{P}(N) = \underset{n \to
++\infty}{\lim}\text{ } \mathbb{P}(N_n) = \underset{n \to
++\infty}{\lim}\text{ } \frac{n+2}{2(n+1)} = \frac{1}{2}.\]</span></p>
+<p>Comme <span class="math inline">\(W = \overline{N}\)</span>, on en
+déduit : <span class="math display">\[\mathbb{P}(W) = 1 - \mathbb{P}(N)
+= 1 - \frac{1}{2} = \frac{1}{2}.\]</span></p>
+<p><strong>Commentaire :</strong> Dans la question 1, le nombre de
+boules noires croît linéairement, si bien que la boule blanche finit
+presque sûrement par être tirée (<span
+class="math inline">\(\mathbb{P}(W) = 1\)</span> et <span
+class="math inline">\(\mathbb{P}(N) = 0\)</span>). Dans la question 2,
+le nombre de boules noires croît quadratiquement : la boule blanche est
+diluée tellement vite qu’il y a désormais une chance sur deux de ne
+jamais la tirer (<span class="math inline">\(\mathbb{P}(N) =
+\frac{1}{2}\)</span>) et que le jeu ne s’arrête jamais.</p></li>
+</ol></li>
+</ol>
+</details>
+</div>
+<div class="wexoc">
+<p><strong>(Le singe dactylographe)</strong> Un singe (immortel et très
+patient) tape indéfiniment au hasard sur un clavier comportant <span
+class="math inline">\(K\)</span> touches (<span class="math inline">\(K
+\in \mathbb{N}^{\star}\)</span>). On suppose les frappes mutuellement
+indépendantes et équiprobables.</p>
+<ol>
+<li><p>Montrer que presque sûrement, le singe finit par taper
+intégralement <em>Les Misérables</em> de Victor Hugo, sans aucune faute
+de frappe.</p></li>
+<li><p>Montrer qu’en réalité, il le tape presque sûrement une infinité
+de fois.</p></li>
+<li><p>En déduire que presque sûrement, le singe tape une infinité de
+fois tous les livres de la Bibliothèque nationale de France (et plus
+généralement tous les textes finis possibles).</p></li>
+</ol>
+<details><summary>Corrigé</summary>
+<p>Notons <span class="math inline">\(L \in \mathbb{N}^{\star}\)</span>
+le nombre de caractères que comporte <em>Les Misérables</em> (environ
+<span class="math inline">\(3 \times 10^6\)</span>). Pour obtenir des
+événements indépendants, on découpe la suite des frappes en blocs
+disjoints de longueur <span class="math inline">\(L\)</span> : pour tout
+<span class="math inline">\(m \geq 1,\)</span> on note <span
+class="math inline">\(C_m\)</span> l’événement « les frappes numéros
+<span class="math inline">\((m-1)L+1, \ldots, mL\)</span> forment
+exactement le texte des <em>Misérables</em>  ».</p>
+<p>Les frappes étant mutuellement indépendantes et équiprobables, les
+événements <span class="math inline">\(\left(C_m\right)_{m \geq
+1}\)</span> sont mutuellement indépendants et vérifient <span
+class="math inline">\(\mathbb{P}(C_m) = \frac{1}{K^L} &gt; 0\)</span>
+pour tout <span class="math inline">\(m \geq 1.\)</span></p>
+<ol>
+<li><p>Notons <span class="math inline">\(E\)</span> l’événement « le
+singe tape au moins une fois <em>Les Misérables</em>  ». On a <span
+class="math inline">\(\bigcup_{m=1}^{+\infty} C_m \subset E,\)</span>
+d’où <span class="math inline">\(\overline{E} \subset
+\bigcap_{m=1}^{+\infty} \overline{C_m}.\)</span></p>
+<p>Or, pour tout <span class="math inline">\(N \geq 1,\)</span> les
+événements <span class="math inline">\(\overline{C_1}, \ldots,
+\overline{C_N}\)</span> sont mutuellement indépendants, donc <span
+class="math display">\[\mathbb{P}\Big(\bigcap_{m=1}^{N}
+\overline{C_m}\Big) = \prod_{m=1}^{N} \mathbb{P}(\overline{C_m}) =
+\left(1 - \frac{1}{K^L}\right)^N.\]</span> La suite d’événements <span
+class="math inline">\(\left(\bigcap_{m=1}^{N} \overline{C_m}\right)_{N
+\geq 1}\)</span> étant décroissante et <span class="math inline">\(0
+\leq 1 - \frac{1}{K^L} &lt; 1,\)</span> la continuité décroissante de
+<span class="math inline">\(\mathbb{P}\)</span> donne <span
+class="math display">\[\mathbb{P}\Big(\bigcap_{m=1}^{+\infty}
+\overline{C_m}\Big) = \underset{N \to +\infty}{\lim}\text{ } \left(1 -
+\frac{1}{K^L}\right)^N = 0.\]</span> Ainsi <span class="math inline">\(0
+\leq \mathbb{P}(\overline{E}) \leq
+\mathbb{P}\Big(\bigcap_{m=1}^{+\infty} \overline{C_m}\Big) = 0,\)</span>
+soit <span class="math inline">\(\mathbb{P}(E) = 1.\)</span></p></li>
+<li><p>Notons <span class="math inline">\(E_{\infty}\)</span>
+l’événement « le singe tape une infinité de fois <em>Les Misérables</em>
+ ». On a <span class="math inline">\(C = \bigcap_{r=1}^{+\infty}
+\bigcup_{m=r}^{+\infty} C_m \subset E_{\infty},\)</span> d’où <span
+class="math inline">\(\overline{E_{\infty}} \subset \overline{C} =
+\bigcup_{r=1}^{+\infty} \bigcap_{m=r}^{+\infty}
+\overline{C_m}.\)</span></p>
+<p>Pour tout <span class="math inline">\(r \geq 1\)</span> fixé, le même
+calcul qu’à la question 1 donne, pour tout <span class="math inline">\(N
+\geq r,\)</span> <span
+class="math display">\[\mathbb{P}\Big(\bigcap_{m=r}^{N}
+\overline{C_m}\Big) = \left(1 - \frac{1}{K^L}\right)^{N-r+1}
+\xrightarrow[N \to +\infty]{} 0,\]</span> donc <span
+class="math inline">\(\mathbb{P}\Big(\bigcap_{m=r}^{+\infty}
+\overline{C_m}\Big) = 0\)</span> par continuité décroissante. Par <span
+class="math inline">\(\sigma\)</span>-sous-additivité, <span
+class="math display">\[0 \leq \mathbb{P}(\overline{E_{\infty}}) \leq
+\mathbb{P}(\overline{C}) \leq \sum_{r=1}^{+\infty}
+\mathbb{P}\Big(\bigcap_{m=r}^{+\infty} \overline{C_m}\Big) = 0,\]</span>
+ce qui donne <span class="math inline">\(\mathbb{P}(E_{\infty}) =
+1.\)</span></p></li>
+<li><p>Notons <span class="math inline">\(\mathcal{A}\)</span>
+l’ensemble des <span class="math inline">\(K\)</span> touches du
+clavier. L’ensemble <span class="math inline">\(\mathcal{M} = \bigcup_{L
+\geq 1} \mathcal{A}^L\)</span> de tous les textes finis est dénombrable
+comme union dénombrable d’ensembles finis.</p>
+<p>En notant <span class="math inline">\(E_M\)</span> l’événement « le
+texte <span class="math inline">\(M\)</span> apparaît une infinité de
+fois  », la question 2 montre que <span
+class="math inline">\(\mathbb{P}(E_M) = 1\)</span> (soit <span
+class="math inline">\(\mathbb{P}(\overline{E_M}) = 0\)</span>) pour tout
+<span class="math inline">\(M \in \mathcal{M}.\)</span> L’événement
+considéré est <span class="math inline">\(F = \bigcap_{M \in
+\mathcal{M}} E_M,\)</span> et par <span
+class="math inline">\(\sigma\)</span>-sous-additivité, <span
+class="math display">\[0 \leq \mathbb{P}(\overline{F}) =
+\mathbb{P}\Big(\bigcup_{M \in \mathcal{M}} \overline{E_M}\Big) \leq
+\sum_{M \in \mathcal{M}} \mathbb{P}(\overline{E_M}) = 0,\]</span> d’où
+<span class="math inline">\(\mathbb{P}(F) = 1.\)</span></p></li>
+</ol>
+</details>
+</div>
+<div class="wexoc">
+<p><strong>(Lemmes de Borel-Cantelli)</strong> Soit <span
+class="math inline">\((\Omega,\mathcal{T},\mathbb{P})\)</span> un espace
+probabilisé et <span class="math inline">\(\left(A_n\right)_{n \geq
+1}\)</span> une suite d’événements de <span
+class="math inline">\(\mathcal{T}.\)</span> On note <span
+class="math display">\[A = \bigcap_{p=1}^{+\infty}
+\bigcup_{n=p}^{+\infty} A_n\]</span> l’événement « une infinité
+d’événements <span class="math inline">\(A_n\)</span> se réalisent
+ ».</p>
+<ol>
+<li><p><strong>Premier lemme de Borel-Cantelli.</strong> Montrer que si
+la série <span class="math inline">\(\sum_{n \geq 1}
+\mathbb{P}(A_n)\)</span> converge, alors <span
+class="math inline">\(\mathbb{P}(A) = 0.\)</span></p></li>
+<li><p><strong>Second lemme de Borel-Cantelli.</strong> On suppose
+désormais que les événements <span
+class="math inline">\(\left(A_n\right)_{n \geq 1}\)</span> sont
+mutuellement indépendants et que la série <span
+class="math inline">\(\sum_{n \geq 1} \mathbb{P}(A_n)\)</span> diverge.
+Montrer que <span class="math inline">\(\mathbb{P}(A) = 1\)</span> (on
+pourra utiliser l’inégalité <span class="math inline">\(1-x \leq
+e^{-x}\)</span> pour <span class="math inline">\(x \in
+\mathbb{R}\)</span>).</p></li>
+<li><p><strong>Application : le paradoxe du singe savant.</strong> Un
+singe tape indéfiniment au hasard sur un clavier comportant <span
+class="math inline">\(K\)</span> touches (<span class="math inline">\(K
+\in \mathbb{N}^{\star}\)</span>), de sorte que chaque frappe est
+indépendante des précédentes et choisit chaque touche de manière
+équiprobable.</p></li>
+<li><p><strong>Application : le singe dactylographe.</strong> Un singe
+(immortel et très patient) tape indéfiniment au hasard sur un clavier
+comportant <span class="math inline">\(K\)</span> touches (<span
+class="math inline">\(K \in \mathbb{N}^{\star}\)</span>). On suppose les
+frappes mutuellement indépendantes et équiprobables.</p>
+<ol>
+<li><p>Montrer que presque sûrement, le singe finit par taper
+intégralement <em>Les Misérables</em> de Victor Hugo, sans aucune faute
+de frappe (et même une infinité de fois).</p></li>
+<li><p>Montrer que presque sûrement, le singe tape une infinité de fois
+tous les livres de la Bibliothèque nationale de France (et plus
+généralement tous les textes finis possibles).</p></li>
+</ol></li>
+</ol>
+<details><summary>Corrigé</summary>
+<ol>
+<li><p>Pour tout <span class="math inline">\(p \geq 1,\)</span> posons
+<span class="math inline">\(B_p = \bigcup_{n=p}^{+\infty} A_n.\)</span>
+La suite d’événements <span class="math inline">\(\left(B_p\right)_{p
+\geq 1}\)</span> est décroissante (<span class="math inline">\(B_{p+1}
+\subset B_p\)</span>) et <span class="math inline">\(A =
+\bigcap_{p=1}^{+\infty} B_p.\)</span> On a donc <span
+class="math inline">\(\mathbb{P}(A) = \underset{p \to
++\infty}{\lim}\text{ } \mathbb{P}(B_p).\)</span></p>
+<p>Or, pour tout <span class="math inline">\(p \geq 1,\)</span> <span
+class="math display">\[0 \leq \mathbb{P}(B_p) =
+\mathbb{P}\Big(\bigcup_{n=p}^{+\infty} A_n\Big) \leq
+\sum_{n=p}^{+\infty} \mathbb{P}(A_n).\]</span> La série <span
+class="math inline">\(\sum_{n \geq 1} \mathbb{P}(A_n)\)</span> étant
+convergente, son reste tend vers <span class="math inline">\(0\)</span>
+quand <span class="math inline">\(p \to +\infty.\)</span> Par
+encadrement, on obtient <span class="math inline">\(\mathbb{P}(A) =
+0.\)</span></p></li>
+<li><p>Passons au complémentaire : <span
+class="math inline">\(\overline{A} = \bigcup_{p=1}^{+\infty}
+\overline{B_p}\)</span> avec <span class="math inline">\(\overline{B_p}
+= \bigcap_{n=p}^{+\infty} \overline{A_n}.\)</span></p>
+<p>Fixons <span class="math inline">\(p \geq 1.\)</span> Pour tout <span
+class="math inline">\(N \geq p,\)</span> posons <span
+class="math inline">\(D_{p,N} = \bigcap_{n=p}^{N}
+\overline{A_n}.\)</span> La suite <span
+class="math inline">\(\left(D_{p,N}\right)_{N \geq p}\)</span> est
+décroissante et d’intersection <span
+class="math inline">\(\overline{B_p}.\)</span> De plus, les événements
+<span class="math inline">\(\left(A_n\right)_{n \geq 1}\)</span> étant
+mutuellement indépendants, leurs complémentaires <span
+class="math inline">\(\left(\overline{A_n}\right)_{n \geq 1}\)</span> le
+sont aussi, d’où <span class="math display">\[\mathbb{P}(D_{p,N}) =
+\prod_{n=p}^{N} \mathbb{P}(\overline{A_n}) = \prod_{n=p}^{N} \left(1 -
+\mathbb{P}(A_n)\right).\]</span> En utilisant l’inégalité <span
+class="math inline">\(1-x \leq e^{-x}\)</span> (valable pour tout <span
+class="math inline">\(x \in \mathbb{R}\)</span>) et la positivité des
+facteurs <span class="math inline">\(1 - \mathbb{P}(A_n),\)</span> on
+obtient <span class="math display">\[0 \leq \mathbb{P}(D_{p,N}) \leq
+\prod_{n=p}^{N} e^{-\mathbb{P}(A_n)} = \exp\Big(-\sum_{n=p}^{N}
+\mathbb{P}(A_n)\Big).\]</span> Comme <span class="math inline">\(\sum_{n
+\geq 1} \mathbb{P}(A_n)\)</span> est une série à termes positifs
+divergente, <span class="math inline">\(\sum_{n=p}^{N} \mathbb{P}(A_n)
+\xrightarrow[N \to +\infty]{} +\infty,\)</span> donc <span
+class="math inline">\(\mathbb{P}(D_{p,N}) \xrightarrow[N \to +\infty]{}
+0.\)</span> POn en déduit <span
+class="math inline">\(\mathbb{P}(\overline{B_p}) = \underset{N \to
++\infty}{\lim}\text{ } \mathbb{P}(D_{p,N}) = 0.\)</span></p>
+<p>Enfin, <span class="math display">\[0 \leq \mathbb{P}(\overline{A}) =
+\mathbb{P}\Big(\bigcup_{p=1}^{+\infty} \overline{B_p}\Big) \leq
+\sum_{p=1}^{+\infty} \mathbb{P}(\overline{B_p}) = 0,\]</span> ce qui
+donne <span class="math inline">\(\mathbb{P}(\overline{A}) = 0,\)</span>
+et donc <span class="math inline">\(\mathbb{P}(A) = 1.\)</span></p></li>
+<li><ol>
+<li><p>Notons <span class="math inline">\(L \in
+\mathbb{N}^{\star}\)</span> le nombre de caractères que comporte <em>Les
+Misérables</em> (environ <span class="math inline">\(3 \times
+10^6\)</span>), et <span class="math inline">\(E\)</span> l’événement
+« le singe tape une infinité de fois <em>Les Misérables</em>  ».</p>
+<p>Pour pouvoir appliquer le second lemme de Borel-Cantelli, on découpe
+la suite des frappes en blocs disjoints de longueur <span
+class="math inline">\(L\)</span> : pour tout <span
+class="math inline">\(m \geq 1,\)</span> on note <span
+class="math inline">\(C_m\)</span> l’événement « les frappes numéros
+<span class="math inline">\((m-1)L+1, \ldots, mL\)</span> forment
+exactement le texte des <em>Misérables</em>  ».</p>
+<p>Comme ces blocs portent sur des frappes disjointes et que les frappes
+sont mutuellement indépendantes, les événements <span
+class="math inline">\(\left(C_m\right)_{m \geq 1}\)</span> sont
+mutuellement indépendants et vérifient <span
+class="math inline">\(\mathbb{P}(C_m) = \frac{1}{K^L} &gt; 0\)</span>
+pour tout <span class="math inline">\(m \geq 1.\)</span> La série <span
+class="math inline">\(\sum_{m \geq 1} \mathbb{P}(C_m)\)</span> diverge
+donc grossièrement.</p>
+<p>D’après le second lemme de Borel-Cantelli, l’événement <span
+class="math inline">\(C = \bigcap_{r=1}^{+\infty}
+\bigcup_{m=r}^{+\infty} C_m\)</span> vérifie <span
+class="math inline">\(\mathbb{P}(C) = 1.\)</span> Or <span
+class="math inline">\(C \subset E,\)</span> donc <span
+class="math inline">\(1 = \mathbb{P}(C) \leq \mathbb{P}(E) \leq
+1,\)</span> soit <span class="math inline">\(\mathbb{P}(E) =
+1.\)</span></p></li>
+<li><p>Notons <span class="math inline">\(\mathcal{A}\)</span>
+l’ensemble des <span class="math inline">\(K\)</span> touches du
+clavier. L’ensemble <span class="math inline">\(\mathcal{M} = \bigcup_{L
+\geq 1} \mathcal{A}^L\)</span> de tous les textes finis est dénombrable
+comme union dénombrable d’ensembles finis.</p>
+<p>En notant <span class="math inline">\(E_M\)</span> l’événement « le
+texte <span class="math inline">\(M\)</span> apparaît une infinité de
+fois  », la question précédente montre que <span
+class="math inline">\(\mathbb{P}(E_M) = 1\)</span> (soit <span
+class="math inline">\(\mathbb{P}(\overline{E_M}) = 0\)</span>) pour tout
+<span class="math inline">\(M \in \mathcal{M}.\)</span> L’événement
+considéré est <span class="math inline">\(F = \bigcap_{M \in
+\mathcal{M}} E_M,\)</span> et par <span
+class="math inline">\(\sigma\)</span>-sous-additivité, <span
+class="math display">\[0 \leq \mathbb{P}(\overline{F}) =
+\mathbb{P}\Big(\bigcup_{M \in \mathcal{M}} \overline{E_M}\Big) \leq
+\sum_{M \in \mathcal{M}} \mathbb{P}(\overline{E_M}) = 0,\]</span> d’où
+<span class="math inline">\(\mathbb{P}(F) = 1.\)</span></p></li>
+</ol></li>
+</ol>
+</details>
+</div>
+<div class="wexoc">
 <p>Soit <span class="math inline">\(X\)</span> une variable aléatoire à
 valeurs dans <span class="math inline">\(\mathbb{N}^{\star}\)</span>
 vérifiant, pour tous <span class="math inline">\(n, k \in
@@ -229,6 +755,148 @@ mémoire</u>.</p></li>
 </details>
 </div>
 <div class="wexoc">
+<p>Soient <span
+class="math inline">\((\Omega,\mathcal{T},\mathbb{P})\)</span> un espace
+probabilisé, <span class="math inline">\(X: \Omega \to
+\mathbb{R}\)</span> une variable aléatoire discrète et <span
+class="math inline">\(\left(X_n : \Omega \to \mathbb{R}\right)_{n \geq
+0}\)</span> une suite de variables aléatoires discrètes.</p>
+<ol>
+<li><p>Montrer que <span class="math inline">\(A = \left\{\omega \in
+\Omega / X_n(\omega) \xrightarrow[n \to +\infty]{} X(\omega)\right\} \in
+\mathcal{T}.\)</span></p></li>
+<li><p>Si <span class="math inline">\(\mathbb{P}(A) = 1\)</span>, on dit
+que <span class="math inline">\(X_n\)</span> converge presque sûrement
+vers <span class="math inline">\(X\)</span>. On suppose que <span
+class="math inline">\(X_n\)</span> converge presque sûrement vers <span
+class="math inline">\(X\)</span> et on introduit une autre suite <span
+class="math inline">\(\left(Y_n : \Omega \to \mathbb{R}\right)_{n \geq
+0}\)</span> une autre suite de variables aléatoires discrètes qui tend
+vers une variable aléatoire <span class="math inline">\(Y : \Omega \to
+\mathbb{R}\)</span>.</p>
+<p>Soient <span class="math inline">\(\lambda,\mu \in
+\mathbb{R}\)</span>, montrer que <span class="math inline">\(\lambda X_n
++ \mu Y_n\)</span> converge presque sûrement vers <span
+class="math inline">\(\lambda X+\mu Y\)</span>.</p></li>
+<li><p><strong>Un exemple :</strong> On lance une infinité de fois un dé
+équilibré à <span class="math inline">\(6\)</span> faces. Pour tout
+<span class="math inline">\(k \geq 1\)</span>, on note <span
+class="math inline">\(U_k\)</span> le résultat du <span
+class="math inline">\(k\)</span>-ième lancer (les variables aléatoires
+<span class="math inline">\(\left(U_k\right)_{k \geq 1}\)</span> sont
+donc indépendantes et de loi uniforme sur <span
+class="math inline">\([\![ 1, 6 ]\!]\)</span>).</p>
+<p>Pour tout <span class="math inline">\(n \geq 1\)</span>, on pose
+<span class="math inline">\(M_n = \max(U_1, \dots, U_n)\)</span>.
+Montrer que la suite <span class="math inline">\(\left(M_n\right)_{n
+\geq 1}\)</span> converge presque sûrement vers la variable aléatoire
+constante égale à <span class="math inline">\(6\)</span>.</p></li>
+</ol>
+<details><summary>Corrigé</summary>
+<ol>
+<li><p>Par définition de la limite d’une suite réelle, pour tout <span
+class="math inline">\(\omega \in \Omega\)</span> : <span
+class="math display">\[X_n(\omega) \xrightarrow[n \to +\infty]{}
+X(\omega)
+        \iff \forall \varepsilon &gt; 0,\ \exists N \in \mathbb{N},\
+\forall n \geq N,\ |X_n(\omega) - X(\omega)| \leq \varepsilon.\]</span>
+Pour se ramener à des opérations dénombrables (et ainsi utiliser la
+stabilité d’une tribu), on remplace le quantificateur sur <span
+class="math inline">\(\varepsilon &gt; 0\)</span> par un quantificateur
+sur <span class="math inline">\(k \in \mathbb{N}^*\)</span> avec <span
+class="math inline">\(\varepsilon = \frac{1}{k}\)</span> (ce qui est
+équivalent par caractère archimédien de <span
+class="math inline">\(\mathbb{R}\)</span>). On obtient : <span
+class="math display">\[A = \bigcap_{k \geq 1} \bigcup_{N \geq 0}
+\bigcap_{n \geq N} \left\{|X_n - X| \leq \frac{1}{k}\right\}.\]</span>
+Pour tout <span class="math inline">\(n \in \mathbb{N}\)</span>, les
+variables aléatoires <span class="math inline">\(X_n\)</span> et <span
+class="math inline">\(X\)</span> étant discrètes, la variable aléatoire
+<span class="math inline">\(Z_n = X_n - X\)</span> est également
+discrète. Son image <span class="math inline">\(Z_n(\Omega)\)</span> est
+donc au plus dénombrable, et pour tout <span class="math inline">\(k
+\geq 1\)</span> : <span class="math display">\[\left\{|X_n - X| \leq
+\frac{1}{k}\right\} = \bigcup_{\substack{z \in Z_n(\Omega) \\ |z| \leq
+\frac{1}{k}}} \left\{Z_n = z\right\}.\]</span> Comme chaque événement
+<span class="math inline">\(\left\{Z_n = z\right\}\)</span> appartient à
+<span class="math inline">\(\mathcal{T}\)</span>, cette réunion au plus
+dénombrable appartient à <span
+class="math inline">\(\mathcal{T}\)</span>. Par stabilité de la tribu
+<span class="math inline">\(\mathcal{T}\)</span> par intersections et
+réunions dénombrables, on en déduit que <span class="math inline">\(A
+\in \mathcal{T}\)</span>.</p></li>
+<li><p>Notons <span class="math inline">\(A = \left\{X_n \xrightarrow[n
+\to +\infty]{} X\right\}\)</span>, <span class="math inline">\(B =
+\left\{Y_n \xrightarrow[n \to +\infty]{} Y\right\}\)</span> et <span
+class="math inline">\(C = \left\{\lambda X_n + \mu Y_n \xrightarrow[n
+\to +\infty]{} \lambda X + \mu Y\right\}\)</span>. D’après la question
+1, ces trois ensembles appartiennent à <span
+class="math inline">\(\mathcal{T}\)</span> (les combinaisons linéaires
+de variables aléatoires discrètes restant discrètes), et par hypothèse
+<span class="math inline">\(\mathbb{P}(A) = \mathbb{P}(B) =
+1\)</span>.</p>
+<p>Par linéarité de la limite pour les suites réelles, pour tout <span
+class="math inline">\(\omega \in A \cap B\)</span>, on a <span
+class="math inline">\(\lambda X_n(\omega) + \mu Y_n(\omega)
+\xrightarrow[n \to +\infty]{} \lambda X(\omega) + \mu
+Y(\omega)\)</span>, autrement dit : <span class="math display">\[A \cap
+B \subset C.\]</span> Or, par passage au complémentaire et
+sous-additivité : <span class="math display">\[0 \leq
+\mathbb{P}(\overline{A \cap B}) = \mathbb{P}(\overline{A} \cup
+\overline{B}) \leq \mathbb{P}(\overline{A}) + \mathbb{P}(\overline{B}) =
+0 + 0 = 0,\]</span> donc <span class="math inline">\(\mathbb{P}(A \cap
+B) = 1\)</span>. Par croissance de la probabilité, on obtient : <span
+class="math display">\[1 = \mathbb{P}(A \cap B) \leq \mathbb{P}(C) \leq
+1,\]</span> d’où <span class="math inline">\(\mathbb{P}(C) = 1\)</span>.
+Ainsi, <span class="math inline">\(\lambda X_n + \mu Y_n\)</span>
+converge presque sûrement vers <span class="math inline">\(\lambda X +
+\mu Y\)</span>.</p></li>
+<li><p>Pour tout <span class="math inline">\(\omega \in \Omega\)</span>,
+la suite <span class="math inline">\(\left(M_n(\omega)\right)_{n \geq
+1}\)</span> est croissante et à valeurs dans l’ensemble fini <span
+class="math inline">\([\![racket 1, 6 ]\!]racket\)</span>. Elle converge
+donc vers <span class="math inline">\(6\)</span> si et seulement si elle
+atteint la valeur <span class="math inline">\(6\)</span> à partir d’un
+certain rang, c’est-à-dire s’il existe un lancer qui donne <span
+class="math inline">\(6\)</span> : <span class="math display">\[A =
+\left\{M_n \xrightarrow[n \to +\infty]{} 6\right\} =
+\bigcup_{k=1}^{+\infty} \left\{U_k = 6\right\}.\]</span> Passons au
+complémentaire : <span class="math display">\[\overline{A} =
+\bigcap_{k=1}^{+\infty} \left\{U_k \neq 6\right\} =
+\bigcap_{n=1}^{+\infty} B_n, \quad \text{où } B_n = \bigcap_{k=1}^{n}
+\left\{U_k \neq 6\right\}.\]</span> La suite d’événements <span
+class="math inline">\(\left(B_n\right)_{n \geq 1}\)</span> est
+décroissante (pour tout <span class="math inline">\(n \geq 1\)</span>,
+<span class="math inline">\(B_{n+1} \subset B_n\)</span>). Par
+continuité décroissante de <span
+class="math inline">\(\mathbb{P}\)</span> puis par indépendance des
+variables aléatoires <span class="math inline">\(\left(U_k\right)_{k
+\geq 1}\)</span> : <span class="math display">\[\mathbb{P}(\overline{A})
+= \lim_{n \to +\infty} \mathbb{P}(B_n) = \lim_{n \to +\infty}
+\prod_{k=1}^{n} \mathbb{P}(U_k \neq 6) = \lim_{n \to +\infty}
+\left(\frac{5}{6}\right)^n = 0.\]</span> On conclut que <span
+class="math inline">\(\mathbb{P}(A) = 1 - \mathbb{P}(\overline{A}) =
+1\)</span>, donc <span class="math inline">\(\left(M_n\right)_{n \geq
+1}\)</span> converge presque sûrement vers <span
+class="math inline">\(6\)</span>.</p>
+<div class="wrem">
+<p>Cet exemple illustre bien la nuance du « presque sûrement ».
+L’événement <span class="math inline">\(A\)</span> n’est pas égal à
+<span class="math inline">\(\Omega\)</span> tout entier : l’issue
+correspondant à une suite infinie de lancers ne donnant que des <span
+class="math inline">\(1\)</span> (soit <span
+class="math inline">\(U_k(\omega) = 1\)</span> pour tout <span
+class="math inline">\(k \geq 1\)</span>) appartient bien à <span
+class="math inline">\(\overline{A}\)</span>, puisque dans ce cas <span
+class="math inline">\(M_n(\omega) = 1\)</span> pour tout <span
+class="math inline">\(n \geq 1\)</span>. Ne jamais obtenir de <span
+class="math inline">\(6\)</span> n’est donc pas mathématiquement
+impossible, mais c’est un événement de probabilité nulle.</p>
+</div></li>
+</ol>
+</details>
+</div>
+<div class="wexoc">
 <p>Soient <span class="math inline">\(n \in \mathbb{N}^{\star}\)</span>
 et <span class="math inline">\(p \in \left]0,1\right[.\)</span> On
 suppose qu’il existe un espace probabilisé <span
@@ -266,6 +934,81 @@ au moins les <span class="math inline">\(n+1\)</span> éléments distincts
 <span class="math inline">\(\omega_0, \ldots, \omega_n,\)</span> d’où
 <span class="math inline">\(\mathop{\mathrm{card}}\Omega \geq
 n+1.\)</span></p>
+</details>
+</div>
+<div class="wexoc">
+<p>Soit <span
+class="math inline">\((\Omega,\mathcal{T},\mathbb{P})\)</span> un espace
+probabilisé, <span class="math inline">\(Y\)</span> une variable
+aléatoire discrète telle que <span class="math inline">\(Y(\Omega) =
+\left\{y_1,\ldots,y_n\right\}\)</span> est fini et <span
+class="math inline">\(X_1,\ldots,X_n\)</span> des variables aléatoires
+discrètes à valeurs réelles. On suppose que pour tout <span
+class="math inline">\(1 \leq j \leq n\)</span>, <span
+class="math inline">\(X_j\)</span> et <span
+class="math inline">\(Y\)</span> sont indépendantes et on considère
+<span class="math display">\[\begin{array}{lllll}
+Z &amp; : &amp; \Omega &amp; \to &amp; \mathbb{R} \\
+   &amp;   &amp; \omega &amp; \mapsto &amp; X_j(\omega) \text{si
+$Y(\omega) = y_j$.}
+\end{array}\]</span></p>
+<ol>
+<li><p>Montrer que <span class="math inline">\(Z\)</span> est une
+variable aléatoire discrète.</p></li>
+<li><p>On suppose que pour tout <span class="math inline">\(1 \leq j
+\leq n\)</span>, <span class="math inline">\(X_j\)</span> est
+d’espérance finie. Montrer que <span class="math inline">\(Z\)</span>
+est d’espérance finie et exprimer <span
+class="math inline">\(\mathbb{E}(Z)\)</span> en fonction de la loi de
+<span class="math inline">\(Y\)</span> et <span
+class="math inline">\(\mathbb{E}(X_j)\)</span> pour <span
+class="math inline">\(1 \leq j \leq n.\)</span></p></li>
+</ol>
+<details><summary>Corrigé</summary>
+<ol>
+<li><ul>
+<li><p><span class="math inline">\(\mathbb{Z}(\Omega) \subset
+\bigcup_{j=1}^n X_j(\Omega)\)</span> qui est une union finie de finis ou
+dénombrables et est donc dénombrable.</p></li>
+<li><p>Soit <span class="math inline">\(x \in \mathbb{R}\)</span>, <span
+class="math display">\[(Z=x) = \bigcup_{j=1}^n \left(Y=y_j,X_j=x\right)
+= \bigcup_{j=1}^n \underbrace{(Y=y_j)}_{\in \mathcal{T}}\cap
+\underbrace{(X_j = x)}_{\in \mathcal{T}} \in
+\mathcal{T}.\]</span></p></li>
+</ul></li>
+<li><p><span class="math display">\[\begin{aligned}
+                \sum_{x \in Z(\Omega)} \left|x\right|\mathbb{P}(X=x)
+                &amp; = \sum_{x \in Z(\Omega)}
+\left|x\right|\mathbb{P}\Big(\bigcup_{j=1}^n
+\left(Y=y_j,X_j=x\right)\Big) \\
+                &amp; = \sum_{x \in Z(\Omega)}
+\left|x\right|\sum_{j=1}^n\mathbb{P}\left(Y=y_j,X_j=x\right) \\
+                &amp; =   \sum_{x \in Z(\Omega)}
+\left|x\right|\sum_{j=1}^n\mathbb{P}\left(Y=y_j\right)\mathbb{P}\left(X_j=x\right)
+\text{ par indépendance de $X_j$ et $Y$} \\
+                &amp; =\sum_{j=1}^n\mathbb{P}\left(Y=y_j\right)\Big(
+\sum_{x \in Z(\Omega)} \left|x\right|\mathbb{P}\left(X_j=x\right)\Big)
+\\
+                &amp; \text{(on peut intervertir les sommes comme les
+termes sont positifs)} \\
+                &amp; =\sum_{j=1}^n\mathbb{P}\left(Y=y_j\right)\Big(
+\sum_{x \in X_j(\Omega)} \left|x\right|\mathbb{P}\left(X_j=x\right)\Big)
+\text{ car $\mathbb{P}\left(X_j=x\right) = 0$ pour $x \notin
+X_j(\Omega)$} \\
+                &amp;
+=  \sum_{j=1}^n\mathbb{P}\left(Y=y_j\right)\mathbb{E}(\left|X_j\right|)
+\text{ par théorème de transfert} \\
+                &amp; &lt; +\infty
+            \end{aligned}\]</span> Donc <span
+class="math inline">\(Z\)</span> est d’espérance finie. De plus, en
+reprenant les calculs précédents maintenant autorisés sans valeur
+absolue, <span class="math display">\[\begin{aligned}
+                \mathbb{E}(Z)
+                &amp; = \sum_{x \in Z(\Omega)} x\mathbb{P}(X=x) \\
+                &amp; =
+\sum_{j=1}^n\mathbb{P}\left(Y=y_j\right)\mathbb{E}(X_j).
+            \end{aligned}\]</span></p></li>
+</ol>
 </details>
 </div>
 <div class="wexoc">
@@ -752,213 +1495,143 @@ peut être meilleure. Par exemple, pour <span class="math inline">\(u =
 </details>
 </div>
 <div class="wexoc">
-<p><span id="exoc:vers_Derivee_et_esp_generatrice"
-label="exoc:vers_Derivee_et_esp_generatrice"></span> Soit <span
-class="math inline">\(\sum_{n \geq 0} a_n z^n\)</span> une série entière
-telle que <span class="math inline">\(\left(a_n\right)_{n \geq
-0}\)</span> est une suite de réels positifs et <span
-class="math inline">\(\sum_{n \geq 0} a_n\)</span> converge.</p>
-<p>On considère sa somme <span
-class="math display">\[\begin{array}{lllll}
-f &amp; : &amp; \left[-1,1\right] &amp; \to &amp; \mathbb{R} \\
-   &amp;   &amp; t &amp; \mapsto &amp; \sum_{n=0}^{+\infty}a_nt^n
-\end{array}\]</span> sur <span
-class="math inline">\(\left[-1,1\right].\)</span></p>
+<p><strong>(Temps d’attente du <span
+class="math inline">\(n\)</span>-ième succès)</strong> Soient <span
+class="math inline">\((\Omega,\mathcal{T},\mathbb{P})\)</span> un espace
+probabilisé, <span class="math inline">\(n \in
+\mathbb{N}^{\star}\)</span> et <span
+class="math inline">\(\left(X_k\right)_{k \geq 1}\)</span> une suite de
+variables aléatoires discrètes mutuellement indépendantes de même loi
+<span class="math inline">\(\mathscr{B}(p)\)</span> avec <span
+class="math inline">\(p \in \left]0,1\right].\)</span></p>
+<p>Pour tout <span class="math inline">\(k \in \mathbb{N},\)</span> on
+pose <span class="math inline">\(S_k = \sum_{j=1}^k X_j\)</span> (avec
+<span class="math inline">\(S_0 = 0\)</span>) le nombre de succès lors
+des <span class="math inline">\(k\)</span> premières épreuves, et l’on
+considère <span class="math display">\[\begin{array}{lllll}
+T_n &amp; : &amp; \Omega &amp; \to &amp; \mathbb{N}^{\star}\cup
+\left\{+\infty\right\} \\
+   &amp;   &amp; \omega &amp; \mapsto &amp; \left\{
+    \begin{array}{ll}
+        \inf \left\{k \geq 1 / S_k(\omega) = n\right\} &amp; \text{ si
+cet ensemble est non vide} \\
+        +\infty &amp; \mbox{sinon,}
+    \end{array}
+    \right.
+\end{array}\]</span> qui représente le temps d’attente du <span
+class="math inline">\(n\)</span>-ième succès de <span
+class="math inline">\(\left(X_k\right)_{k \geq 1}.\)</span></p>
 <ol>
-<li><p>Montrer que <span class="math inline">\(f\)</span> est définie,
-continue sur <span class="math inline">\(\left[-1,1\right]\)</span> et
-de classe <span class="math inline">\(\mathscr{C}^\infty\)</span> sur
-<span class="math inline">\(\left]-1,1\right[.\)</span></p></li>
-<li><p>Montrer que <span class="math display">\[f \text{ est dérivable
-en $1$} \iff \sum_{n \geq 0}na_n \text{ converge}\]</span> et que dans
-le cas contraire, <span class="math inline">\(f&#39;(t) \xrightarrow[t
-\to 1^-]{} +\infty.\)</span></p></li>
-<li><p>Montrer que <span class="math display">\[f \text{ est deux fois
-dérivable en $1$} \iff \sum_{n \geq 0}n(n-1)a_n \text{ converge} \iff
-\sum_{n \geq 0}n^2 a_n \text{ converge.}\]</span></p></li>
+<li><p>Montrer que pour tout <span class="math inline">\(x \in
+\left]-1,1\right[,\)</span> <span
+class="math inline">\(\sum_{k=n}^{+\infty} \binom{k-1}{n-1} x^{k-n} =
+\frac{1}{(1-x)^n}.\)</span></p></li>
+<li><p>Montrer que <span class="math inline">\(T_n\)</span> est une
+variable aléatoire discrète et déterminer sa loi (en précisant <span
+class="math inline">\(\mathbb{P}(T_n = k)\)</span> pour tout <span
+class="math inline">\(k \in \mathbb{N}^{\star}\)</span> ainsi que <span
+class="math inline">\(\mathbb{P}(T_n = +\infty)\)</span>).</p></li>
+<li><p>Calculer la fonction génératrice <span
+class="math inline">\(G_{T_n}\)</span> de <span
+class="math inline">\(T_n\)</span> sur <span
+class="math inline">\(\left[-1,1\right].\)</span></p></li>
+<li><p>En déduire que <span class="math inline">\(T_n\)</span> a même
+loi que la somme de <span class="math inline">\(n\)</span> variables
+aléatoires mutuellement indépendantes de loi géométrique <span
+class="math inline">\(\mathscr{G}(p),\)</span> puis déterminer <span
+class="math inline">\(\mathbb{E}(T_n)\)</span> et <span
+class="math inline">\(\mathop{\mathrm{V}}(T_n).\)</span></p></li>
 </ol>
 <details><summary>Corrigé</summary>
 <ol>
-<li><p>Comme <span class="math inline">\(\sum_{n \geq 0} a_n\)</span>
-converge, <span class="math inline">\(\sum_{n \geq 0} a_n z^n\)</span> a
-un rayon de convergence <span class="math inline">\(\geq 1.\)</span> Le
-cours sur les séries entières donne le caractère <span
-class="math inline">\(\mathscr{C}^\infty\)</span> sur <span
-class="math inline">\(\left]-1,1\right[\)</span> avec l’expression
-correspondante.</p>
-<p>Pour la continuité sur <span
-class="math inline">\(\left[-1,1\right],\)</span> on remarque que <span
-class="math inline">\(f = \sum_{n=0}^{+\infty}f_n\)</span> avec <span
-class="math inline">\(f_n : t \in \left[-1,1\right] \mapsto
-a_nt^n\)</span> qui vérifie <span
-class="math inline">\(\left\|f_n\right\|_{\infty,\left[-1,1\right]} =
-\left|f_n(1)\right| = a_n.\)</span> Donc il y a convergence normale sur
-<span class="math inline">\(\left[-1,1\right]\)</span> et <span
-class="math inline">\(f\)</span> y est continue.</p></li>
-<li><p>On procède par double-implication.</p>
-<ul>
-<li><p><span class="math inline">\((\Longleftarrow).\)</span> Si <span
-class="math inline">\(\sum_{n \geq 0}na_n\)</span> converge, alors <span
-class="math inline">\(f = \sum_{n=0}^{+\infty}f_n\)</span> avec <span
-class="math inline">\(f&#39;_n : t \in \left[-1,1\right] \mapsto
-na_nt^{n-1}\)</span> (pour <span class="math inline">\(n \geq
-1\)</span>) qui vérifie <span
-class="math inline">\(\left\|f&#39;_n\right\|_{\infty,\left[-1,1\right]}
-= \left|f&#39;_n(1)\right| = na_n.\)</span> Donc il y a convergence
-normale de <span
-class="math inline">\(\sum_{n=1}^{+\infty}f_n&#39;\)</span> sur <span
-class="math inline">\(\left[-1,1\right]\)</span> et donc par théorème de
-dérivation des séries de fonctions, <span
-class="math inline">\(f\)</span> est de classe <span
-class="math inline">\(\mathscr{C}^1\)</span> (et en particulier
-dérivable) sur <span class="math inline">\(\left[-1,1\right],\)</span>
-avec pour tout <span class="math inline">\(t \in
-\left[-1,1\right],\)</span> <span class="math display">\[f&#39;(t) =
-\sum_{n=1}^{+\infty}na_nt^{n-1}.\]</span></p></li>
-<li><p><span class="math inline">\((\Longrightarrow).\)</span> Par
-contraposée, si <span class="math inline">\(\sum_{n \geq 0}na_n\)</span>
-diverge, on sait par la première question que <span
-class="math inline">\(f\)</span> est dérivable sur <span
-class="math inline">\(\left]-1,1\right[\)</span> de dérivée <span
-class="math inline">\(\begin{array}{lllll}
-f&#39; &amp; : &amp; \left]-1,1\right[ &amp; \to &amp; \mathbb{R} \\
-   &amp;   &amp; t &amp; \mapsto &amp; \sum_{n=1}^{+\infty}na_nt^{n-1}
-\end{array}
-.\)</span></p>
-<p>Alors, pour <span class="math inline">\(N \in
-\mathbb{N}^{\star}\)</span> et <span class="math inline">\(t \in
-\left[0,1\right[,\)</span> <span class="math display">\[\sum_{n=1}^N
-na_nt^{n-1} \leq f&#39;(t).\]</span> Or, <span
-class="math inline">\(f&#39;\)</span> est croissante sur <span
-class="math inline">\(\left[0,1\right[\)</span> comme somme de fonctions
-croissantes donc elle admet une limite <span class="math inline">\(\ell
-\in \left]-\infty,+\infty\right]\)</span> en <span
-class="math inline">\(1^-.\)</span> En passant à la limite quand <span
-class="math inline">\(t \xrightarrow{} 1^-\)</span> dans l’inégalité
-précédente, on a donc <span class="math display">\[\sum_{n=1}^N na_n
-\leq \ell.\]</span> Puis en faisant <span class="math inline">\(N
-\xrightarrow{} +\infty,\)</span> on a <span
-class="math display">\[+\infty \leq \ell\]</span> car <span
-class="math inline">\(\sum_{n \geq 0}na_n\)</span> est une série
-divergente à termes positifs et on en déduit <span
-class="math inline">\(f&#39;(t) \xrightarrow[t \to 1^-]{}
-+\infty.\)</span></p>
-<p>Enfin, montrons que <span class="math inline">\(f\)</span> n’est pas
-dérivable en <span class="math inline">\(1\)</span> (on a a priori juste
-montré qu’elle n’est pas de classe <span
-class="math inline">\(\mathscr{C}^1\)</span>). Par l’égalité des
-accroissements finis, soit <span class="math inline">\(t \in
-\left[0,1\right[,\)</span> il existe <span class="math inline">\(c_t \in
-\left]t,1\right[\)</span> tel que <span
-class="math display">\[\frac{f(t)-f(1)}{t-1} = f&#39;(c_t)\]</span> où
-<span class="math inline">\(\frac{f(t)-f(1)}{t-1}\)</span> est le taux
-d’accroissement de <span class="math inline">\(f\)</span> en <span
-class="math inline">\(1.\)</span> Puis en faisant <span
-class="math inline">\(t \xrightarrow{} 1^-,\)</span> on a <span
-class="math inline">\(c_t \xrightarrow[t \to 1^-]{} 1\)</span> puis
-<span class="math inline">\(f&#39;(c_t) \xrightarrow[t \to 1^-]{}
-+\infty\)</span> donc <span class="math display">\[\frac{f(t)-f(1)}{t-1}
-\xrightarrow[t \to 1^-]{} +\infty.\]</span> Le taux d’accroissement
-n’admet pas de limite finie en <span class="math inline">\(1\)</span> et
-<span class="math inline">\(f\)</span> n’est donc pas dérivable en <span
-class="math inline">\(1.\)</span></p></li>
-</ul></li>
-<li><p>Remarquons d’abord l’équivalence entre la convergence des deux
-séries : <span class="math inline">\(n(n-1) \underset{n\to
-+\infty}{\sim} n^2a_n\)</span> et ces séries sont à termes positifs
-(pour <span class="math inline">\(n \geq 1\)</span>) donc <span
-class="math display">\[\sum_{n \geq 0} n(n-1)a_n \text{ converge} \iff
-\sum_{n \geq 0} n^2 a_n \text{ converge.}\]</span> Remarquons aussi que
-comme <span class="math inline">\(0 \leq na_n \leq n^2 a_n\)</span> pour
-tout <span class="math inline">\(n \in \mathbb{N},\)</span> la
-convergence de <span class="math inline">\(\sum_{n \geq 0} n^2
-a_n\)</span> implique celle de <span class="math inline">\(\sum_{n \geq
-0} na_n.\)</span></p>
-<p>Appliquons alors directement la question 2 à <span
-class="math inline">\(f&#39;.\)</span> Pour tout <span
-class="math inline">\(t \in \left]-1,1\right[,\)</span> <span
-class="math display">\[f&#39;(t) = \sum_{n=1}^{+\infty} na_n t^{n-1} =
-\sum_{m=0}^{+\infty} b_n t^n\]</span> en posant <span
-class="math inline">\(b_n = (n+1)a_{n+1} \geq 0.\)</span> Remarquons que
-<span class="math inline">\(\sum_{n \geq 0} b_n = \sum_{n \geq 1}
-na_n\)</span> et <span class="math display">\[\sum_{n \geq 0} n b_n =
-\sum_{n \geq 0} n(n+1)a_{n+1} = \sum_{n \geq 2} n(n-1)a_n.\]</span> On
-obtient donc directement l’équivalence :</p>
-<ul>
-<li><p><span class="math inline">\((\Longleftarrow).\)</span> Si <span
-class="math inline">\(\sum_{n \geq 0} n(n-1)a_n\)</span> converge, alors
-<span class="math inline">\(\sum_{n \geq 0} na_n = \sum_{n \geq 0}
-b_n\)</span> converge. Par la question 2 appliquée à <span
-class="math inline">\(f,\)</span> <span class="math inline">\(f\)</span>
-est dérivable sur <span class="math inline">\(\left[-1,1\right]\)</span>
-et <span class="math inline">\(f&#39;(t) = \sum_{n=0}^{+\infty} b_n
-t^n\)</span> sur <span class="math inline">\(\left[-1,1\right].\)</span>
-Puis, comme <span class="math inline">\(\sum_{n \geq 0} nb_n\)</span>
-converge, la question 2 appliquée à <span
-class="math inline">\(f&#39;\)</span> assure que <span
-class="math inline">\(f&#39;\)</span> est dérivable en <span
-class="math inline">\(1\)</span> : autrement dit, <span
-class="math inline">\(f\)</span> est deux fois dérivable en <span
-class="math inline">\(1.\)</span></p></li>
-<li><p><span class="math inline">\((\Longrightarrow).\)</span> Si <span
-class="math inline">\(f\)</span> est deux fois dérivable en <span
-class="math inline">\(1,\)</span> alors <span
-class="math inline">\(f\)</span> est en particulier dérivable en <span
-class="math inline">\(1,\)</span> donc par la question 2 appliquée à
-<span class="math inline">\(f,\)</span> <span
-class="math inline">\(\sum_{n \geq 0} na_n = \sum_{n \geq 0}
-b_n\)</span> converge et <span class="math inline">\(f&#39;\)</span> est
-la somme de <span class="math inline">\(\sum_{n \geq 0} b_n t^n\)</span>
-sur <span class="math inline">\(\left[-1,1\right].\)</span> Comme <span
-class="math inline">\(f&#39;\)</span> est dérivable en <span
-class="math inline">\(1,\)</span> la question 2 appliquée à <span
-class="math inline">\(f&#39;\)</span> assure alors que <span
-class="math inline">\(\sum_{n \geq 0} nb_n = \sum_{n \geq 2}
-n(n-1)a_n\)</span> converge.</p></li>
-</ul></li>
+<li><p>La série entière <span class="math inline">\(\sum_{j \geq 0}
+x^j\)</span> a pour rayon de convergence <span
+class="math inline">\(1\)</span> et pour somme <span
+class="math inline">\(f(x) = \frac{1}{1-x}\)</span> sur <span
+class="math inline">\(\left]-1,1\right[.\)</span> En dérivant <span
+class="math inline">\(n-1\)</span> fois terme à terme sur <span
+class="math inline">\(\left]-1,1\right[,\)</span> on obtient <span
+class="math display">\[\frac{(n-1)!}{(1-x)^n} = f^{(n-1)}(x) =
+\sum_{j=n-1}^{+\infty} \frac{j!}{(j-n+1)!} x^{j-n+1}.\]</span> En
+divisant par <span class="math inline">\((n-1)!\)</span> puis en posant
+<span class="math inline">\(k = j+1,\)</span> il vient bien <span
+class="math inline">\(\sum_{k=n}^{+\infty} \binom{k-1}{n-1} x^{k-n} =
+\frac{1}{(1-x)^n}.\)</span></p></li>
+<li><p>D’abord, <span class="math inline">\(T_n(\Omega) \subset
+\mathbb{N}^{\star}\cup \left\{+\infty\right\}\)</span> qui est
+dénombrable. Ensuite, comme <span class="math inline">\(S_k \leq
+k,\)</span> on ne peut pas obtenir <span
+class="math inline">\(n\)</span> succès en moins de <span
+class="math inline">\(n\)</span> épreuves, donc pour tout <span
+class="math inline">\(k \in [\![ 1, n-1 ]\!],\)</span> <span
+class="math inline">\((T_n = k) = \emptyset \in \mathcal{T}\)</span> et
+<span class="math inline">\(\mathbb{P}(T_n = k) = 0.\)</span></p>
+<p>Pour <span class="math inline">\(k \geq n,\)</span> obtenir le <span
+class="math inline">\(n\)</span>-ième succès exactement au rang <span
+class="math inline">\(k\)</span> équivaut à obtenir <span
+class="math inline">\(n-1\)</span> succès lors des <span
+class="math inline">\(k-1\)</span> premières épreuves puis un succès à
+la <span class="math inline">\(k\)</span>-ième épreuve, soit <span
+class="math display">\[(T_n = k) = (S_{k-1} = n-1) \cap (X_k = 1) \in
+\mathcal{T}.\]</span> Or, par mutuelle indépendance des <span
+class="math inline">\(X_j,\)</span> la variable <span
+class="math inline">\(S_{k-1} = X_1+\ldots+X_{k-1}\)</span> est
+indépendante de <span class="math inline">\(X_k\)</span> et suit la loi
+binomiale <span class="math inline">\(\mathscr{B}(k-1,p)\)</span> (ce
+qui reste vrai pour <span class="math inline">\(k = n = 1\)</span> avec
+<span class="math inline">\(S_0 = 0\)</span> et <span
+class="math inline">\(\binom{0}{0} = 1\)</span>). On en déduit <span
+class="math display">\[\mathbb{P}(T_n = k) = \mathbb{P}(S_{k-1} =
+n-1)\mathbb{P}(X_k = 1) = \binom{k-1}{n-1} p^{n-1}(1-p)^{k-n} \cdot p =
+\binom{k-1}{n-1} p^n (1-p)^{k-n}.\]</span> Enfin, <span
+class="math inline">\((T_n = +\infty) =
+\overline{\bigcup_{k=n}^{+\infty} (T_n = k)} \in \mathcal{T}.\)</span>
+Comme les événements <span class="math inline">\((T_n = k)\)</span> sont
+deux à deux disjoints et que <span class="math inline">\(1-p \in
+\left[0,1\right[,\)</span> la question 1 donne <span
+class="math display">\[\mathbb{P}(T_n = +\infty) = 1 -
+\sum_{k=n}^{+\infty} \mathbb{P}(T_n = k) = 1 - p^n \sum_{k=n}^{+\infty}
+\binom{k-1}{n-1} (1-p)^{k-n} = 1 - \frac{p^n}{(1-(1-p))^n} = 0.\]</span>
+Ainsi <span class="math inline">\(T_n\)</span> est bien une variable
+aléatoire discrète (presque sûrement finie).</p></li>
+<li><p>Comme <span class="math inline">\(\mathbb{P}(T_n = +\infty) =
+0,\)</span> on peut considérer la fonction génératrice de <span
+class="math inline">\(T_n.\)</span> Pour tout <span
+class="math inline">\(t \in \left[-1,1\right],\)</span> on a <span
+class="math inline">\(\left|(1-p)t\right| \leq 1-p &lt; 1,\)</span> donc
+d’après la question 1, <span class="math display">\[G_{T_n}(t) =
+\sum_{k=n}^{+\infty} \binom{k-1}{n-1} p^n (1-p)^{k-n} t^k = (pt)^n
+\sum_{k=n}^{+\infty} \binom{k-1}{n-1} \left((1-p)t\right)^{k-n} =
+\Big(\frac{pt}{1-(1-p)t}\Big)^n.\]</span></p></li>
+<li><p>Soient <span class="math inline">\(Y_1,\ldots,Y_n\)</span> des
+variables aléatoires mutuellement indépendantes de loi géométrique <span
+class="math inline">\(\mathscr{G}(p)\)</span>. Pour chaque <span
+class="math inline">\(j \in [\![ 1,n ]\!]\)</span> et tout <span
+class="math inline">\(t \in \left[-1,1\right],\)</span> <span
+class="math inline">\(G_{Y_j}(t) = \frac{pt}{1-(1-p)t}.\)</span> Par
+indépendance mutuelle, <span
+class="math display">\[G_{Y_1+\ldots+Y_n}(t) = \prod_{j=1}^n G_{Y_j}(t)
+= \Big(\frac{pt}{1-(1-p)t}\Big)^n = G_{T_n}(t).\]</span> La fonction
+génératrice caractérisant la loi, on en déduit que <span
+class="math inline">\(T_n \sim Y_1+\ldots+Y_n.\)</span> On obtient alors
+directement, par linéarité de l’espérance et additivité de la variance
+pour des variables indépendantes, <span
+class="math display">\[\mathbb{E}(T_n) = \sum_{j=1}^n \mathbb{E}(Y_j) =
+\frac{n}{p} \text{ et }\mathop{\mathrm{V}}(T_n) = \sum_{j=1}^n
+\mathop{\mathrm{V}}(Y_j) = \frac{n(1-p)}{p^2}.\]</span></p></li>
 </ol>
 <div class="wrem">
-<p><strong>(Cas où la suite <span
-class="math inline">\(\left(a_n\right)_{n \geq 0}\)</span> n’est pas
-positive)</strong> Si l’on retire l’hypothèse de positivité de <span
-class="math inline">\(\left(a_n\right)_{n \geq 0},\)</span> la majorité
-des résultats précédents s’effondrent :</p>
-<ul>
-<li><p>Le rayon de convergence de <span class="math inline">\(\sum_{n
-\geq 0} a_n z^n\)</span> reste <span class="math inline">\(\geq
-1,\)</span> et <span class="math inline">\(f\)</span> demeure donc <span
-class="math inline">\(\mathscr{C}^\infty\)</span> sur <span
-class="math inline">\(\left]-1,1\right[.\)</span></p></li>
-<li><p>La continuité en <span class="math inline">\(1\)</span> est en
-fait conservée (c’est le théorème radial d’Abel, hors programme), mais
-la convergence normale sur <span
-class="math inline">\(\left[-1,1\right]\)</span> est en général
-perdue.</p></li>
-<li><p>L’équivalence de la question 2 est fausse : la série <span
-class="math inline">\(\sum_{n \geq 0} na_n\)</span> peut diverger alors
-que <span class="math inline">\(f\)</span> est dérivable (et même <span
-class="math inline">\(\mathscr{C}^\infty\)</span> !) en <span
-class="math inline">\(1\)</span> (à gauche).</p></li>
-</ul>
-<div class="wex">
-<p>Considérons la suite <span class="math inline">\(a_n =
-\frac{(-1)^n}{n}\)</span> pour <span class="math inline">\(n \geq
-1\)</span> (et <span class="math inline">\(a_0 = 0\)</span>). La série
-<span class="math inline">\(\sum_{n \geq 1} \frac{(-1)^n}{n}\)</span>
-converge (par le critère spécial des séries alternées) et sa somme sur
-<span class="math inline">\(\left[-1,1\right[\)</span> vaut <span
-class="math display">\[f(t) = \sum_{n=1}^{+\infty} \frac{(-1)^n}{n}t^n =
--\ln(1+t).\]</span> La fonction <span class="math inline">\(f\)</span>
-est clairement de classe <span
-class="math inline">\(\mathscr{C}^\infty\)</span> sur <span
-class="math inline">\(\left[0,1\right]\)</span> (et en particulier
-dérivable à tout ordre en <span class="math inline">\(1\)</span>), avec
-<span class="math inline">\(f&#39;(1) = -\frac{1}{2}\)</span> et <span
-class="math inline">\(f&#39;&#39;(1) = \frac{1}{4}.\)</span> Pourtant,
-les séries <span class="math inline">\(\sum_{n \geq 1} na_n = \sum_{n
-\geq 1} (-1)^n\)</span> et <span class="math inline">\(\sum_{n \geq 1}
-n^2 a_n = \sum_{n \geq 1} (-1)^n n\)</span> divergent grossièrement.</p>
-</div>
+<p>La loi de <span class="math inline">\(T_n\)</span> s’appelle la
+<u>loi binomiale négative</u> (ou loi de Pascal) de paramètres <span
+class="math inline">\((n,p).\)</span> Le résultat de la question 4
+s’interprète très naturellement grâce à l’absence de mémoire de la loi
+géométrique. Attendre le <span class="math inline">\(n\)</span>-ième
+succès revient à attendre un premier succès (temps <span
+class="math inline">\(Y_1 \sim \mathscr{G}(p)\)</span>), puis à repartir
+à zéro pour attendre le succès suivant (temps <span
+class="math inline">\(Y_2 \sim \mathscr{G}(p)\)</span> indépendant de
+<span class="math inline">\(Y_1\)</span>), et ainsi de suite <span
+class="math inline">\(n\)</span> fois.</p>
 </div>
 </details>
 </div>
@@ -1788,6 +2461,364 @@ population reste constante égale à <span
 class="math inline">\(\mathbb{E}(Z_n) = 1\)</span> à chaque génération,
 la population s’éteint malgré tout presque sûrement (<span
 class="math inline">\(q = 1\)</span>).</p>
+</div>
+</details>
+</div>
+<div class="wexoc">
+<p><strong>(Fonction caractéristique d’une variable aléatoire
+discrète)</strong> <span id="exoc:fonction_caracteristique"
+label="exoc:fonction_caracteristique"></span> Soient <span
+class="math inline">\((\Omega,\mathcal{T},\mathbb{P})\)</span> un espace
+probabilisé et <span class="math inline">\(X : \Omega \to
+\mathbb{R}\)</span> une variable aléatoire discrète. On considère sa
+fonction caractéristique définie par <span
+class="math display">\[\begin{array}{lllll}
+\varphi_X &amp; : &amp; \mathbb{R} &amp; \to &amp; \mathbb{C} \\
+   &amp;   &amp; t &amp; \mapsto &amp; \mathbb{E}(e^{itX}) =
+\mathbb{E}(\cos(tX)) + i\mathbb{E}(\sin(tX)).
+\end{array}\]</span></p>
+<ol>
+<li><p>Vérifier que <span class="math inline">\(\varphi_X\)</span> est
+bien définie sur <span class="math inline">\(\mathbb{R},\)</span> que
+<span class="math inline">\(\varphi_X(0) = 1\)</span> et que <span
+class="math inline">\(\left|\varphi_X(t)\right| \leq 1\)</span> pour
+tout <span class="math inline">\(t \in \mathbb{R}.\)</span></p></li>
+<li><p>Montrer que <span class="math inline">\(\varphi_X\)</span> est
+continue sur <span class="math inline">\(\mathbb{R}.\)</span></p></li>
+<li><p>Montrer que si <span class="math inline">\(X\)</span> est
+d’espérance finie, alors <span class="math inline">\(\varphi_X\)</span>
+est de classe <span class="math inline">\(\mathscr{C}^1\)</span> sur
+<span class="math inline">\(\mathbb{R}\)</span> et exprimer <span
+class="math inline">\(\varphi_X&#39;(t)\)</span> puis <span
+class="math inline">\(\varphi_X&#39;(0).\)</span></p></li>
+<li><p>Soit <span class="math inline">\(Y : \Omega \to
+\mathbb{R}\)</span> une variable aléatoire discrète indépendante de
+<span class="math inline">\(X.\)</span> Montrer que <span
+class="math inline">\(\varphi_{X+Y} = \varphi_X
+\varphi_Y.\)</span></p></li>
+<li><p><u>Formules d’inversion et caractérisation de la loi.</u></p>
+<ol>
+<li><p>On suppose dans cette question que <span
+class="math inline">\(X\)</span> est à valeurs dans <span
+class="math inline">\(\mathbb{N}.\)</span> Montrer que pour tout <span
+class="math inline">\(k \in \mathbb{N},\)</span> <span
+class="math display">\[\mathbb{P}(X=k) = \frac{1}{2\pi}\int_0^{2\pi}
+e^{-ikt}\varphi_X(t)\,dt.\]</span></p></li>
+<li><p>Dans le cas général (<span class="math inline">\(X\)</span> à
+valeurs dans <span class="math inline">\(\mathbb{R}\)</span>), montrer
+que pour tout <span class="math inline">\(a \in \mathbb{R},\)</span>
+<span class="math display">\[\mathbb{P}(X=a) = \underset{T \to
++\infty}{\lim}\text{ } \frac{1}{2T}\int_{-T}^{T}
+e^{-iat}\varphi_X(t)\,dt.\]</span></p></li>
+<li><p>En déduire que pour toutes variables aléatoires discrètes <span
+class="math inline">\(X, Y : \Omega \to \mathbb{R},\)</span> on a <span
+class="math inline">\(X \sim Y \iff \varphi_X =
+\varphi_Y.\)</span></p></li>
+</ol></li>
+</ol>
+<details><summary>Corrigé</summary>
+<ol>
+<li><p>Pour tout <span class="math inline">\(t \in \mathbb{R},\)</span>
+les variables aléatoires réelles <span
+class="math inline">\(\cos(tX)\)</span> et <span
+class="math inline">\(\sin(tX)\)</span> sont bornées par <span
+class="math inline">\(1,\)</span> donc d’espérance finie. Ainsi <span
+class="math inline">\(\varphi_X(t)\)</span> est bien défini et, par
+théorème de transfert appliqué aux parties réelle et imaginaire, <span
+class="math inline">\(\varphi_X(t) = \sum_{x \in X(\Omega)}
+e^{itx}\mathbb{P}(X=x)\)</span> (la famille étant sommable car <span
+class="math inline">\(\left|e^{itx}\mathbb{P}(X=x)\right| =
+\mathbb{P}(X=x)\)</span>). En particulier, <span
+class="math inline">\(\varphi_X(0) = \sum_{x \in X(\Omega)}
+\mathbb{P}(X=x) = 1\)</span> et, par inégalité triangulaire, <span
+class="math inline">\(\left|\varphi_X(t)\right| \leq \sum_{x \in
+X(\Omega)} \left|e^{itx}\right|\mathbb{P}(X=x) = 1.\)</span></p></li>
+<li><p>Si <span class="math inline">\(X(\Omega)\)</span> est fini, <span
+class="math inline">\(\varphi_X\)</span> est une somme finie de
+fonctions continues donc est continue sur <span
+class="math inline">\(\mathbb{R}.\)</span> Si <span
+class="math inline">\(X(\Omega)\)</span> est dénombrable infini, on
+l’indexe sous la forme <span class="math inline">\(X(\Omega) =
+\left\{x_n / n \in \mathbb{N}\right\}\)</span> et l’on pose <span
+class="math inline">\(f_n : t \in \mathbb{R}\mapsto
+\mathbb{P}(X=x_n)e^{itx_n}\)</span> pour tout <span
+class="math inline">\(n \in \mathbb{N}.\)</span> Chaque <span
+class="math inline">\(f_n\)</span> est continue sur <span
+class="math inline">\(\mathbb{R}\)</span> et <span
+class="math inline">\(\left\|f_n\right\|_{\infty,\mathbb{R}} =
+\mathbb{P}(X=x_n),\)</span> terme général d’une série convergente. La
+série <span class="math inline">\(\sum f_n\)</span> converge donc
+normalement sur <span class="math inline">\(\mathbb{R},\)</span> ce qui
+assure la continuité de sa somme <span
+class="math inline">\(\varphi_X\)</span> sur <span
+class="math inline">\(\mathbb{R}.\)</span></p></li>
+<li><p>Le cas <span class="math inline">\(X(\Omega)\)</span> fini étant
+immédiat, supposons <span class="math inline">\(X(\Omega) = \left\{x_n /
+n \in \mathbb{N}\right\}\)</span> et reprenons les fonctions <span
+class="math inline">\(f_n\)</span> précédentes. Chaque <span
+class="math inline">\(f_n\)</span> est de classe <span
+class="math inline">\(\mathscr{C}^1\)</span> sur <span
+class="math inline">\(\mathbb{R}\)</span> avec <span
+class="math inline">\(f_n&#39;(t) =
+ix_n\mathbb{P}(X=x_n)e^{itx_n},\)</span> d’où <span
+class="math inline">\(\left\|f_n&#39;\right\|_{\infty,\mathbb{R}} =
+\left|x_n\right|\mathbb{P}(X=x_n).\)</span> Comme <span
+class="math inline">\(X\)</span> est d’espérance finie, <span
+class="math inline">\(\sum_{n \geq 0}
+\left|x_n\right|\mathbb{P}(X=x_n)\)</span> converge, donc <span
+class="math inline">\(\sum f_n&#39;\)</span> converge normalement sur
+<span class="math inline">\(\mathbb{R}.\)</span> Par le théorème de
+dérivation terme à terme des séries de fonctions, <span
+class="math inline">\(\varphi_X\)</span> est de classe <span
+class="math inline">\(\mathscr{C}^1\)</span> sur <span
+class="math inline">\(\mathbb{R}\)</span> avec <span
+class="math display">\[\forall t \in \mathbb{R}, \quad \varphi_X&#39;(t)
+= \sum_{n=0}^{+\infty} ix_n\mathbb{P}(X=x_n)e^{itx_n} =
+i\mathbb{E}(Xe^{itX}),\]</span> et en particulier <span
+class="math inline">\(\varphi_X&#39;(0) =
+i\mathbb{E}(X).\)</span></p></li>
+<li><p>Soit <span class="math inline">\(t \in \mathbb{R}.\)</span> Comme
+<span class="math inline">\(X\)</span> et <span
+class="math inline">\(Y\)</span> sont indépendantes, les variables <span
+class="math inline">\(\cos(tX), \sin(tX)\)</span> sont indépendantes de
+<span class="math inline">\(\cos(tY), \sin(tY).\)</span> Par linéarité
+de l’espérance et propriété du produit de deux variables indépendantes,
+on obtient <span class="math inline">\(\mathbb{E}(e^{it(X+Y)}) =
+\mathbb{E}(e^{itX}e^{itY}) =
+\mathbb{E}(e^{itX})\mathbb{E}(e^{itY}),\)</span> soit <span
+class="math inline">\(\varphi_{X+Y}(t) =
+\varphi_X(t)\varphi_Y(t).\)</span></p></li>
+<li><ol>
+<li><p>Soit <span class="math inline">\(k \in \mathbb{N}.\)</span> Pour
+tout <span class="math inline">\(t \in \left[0,2\pi\right],\)</span> on
+a <span class="math inline">\(e^{-ikt}\varphi_X(t) =
+\sum_{n=0}^{+\infty} \mathbb{P}(X=n)e^{i(n-k)t}.\)</span> Or <span
+class="math inline">\(\left\|t \mapsto
+\mathbb{P}(X=n)e^{i(n-k)t}\right\|_{\infty,\left[0,2\pi\right]} =
+\mathbb{P}(X=n),\)</span> qui est sommable. La série converge donc
+normalement (donc uniformément) sur le segment <span
+class="math inline">\(\left[0,2\pi\right],\)</span> ce qui autorise
+l’interversion série-intégrale <span
+class="math display">\[\frac{1}{2\pi}\int_0^{2\pi}
+e^{-ikt}\varphi_X(t)\,dt = \sum_{n=0}^{+\infty}
+\mathbb{P}(X=n)\Big(\frac{1}{2\pi}\int_0^{2\pi} e^{i(n-k)t}\,dt\Big) =
+\mathbb{P}(X=k),\]</span> car <span class="math inline">\(\int_0^{2\pi}
+e^{i(n-k)t}\,dt\)</span> vaut <span class="math inline">\(2\pi\)</span>
+si <span class="math inline">\(n=k\)</span> et <span
+class="math inline">\(\left[\frac{e^{i(n-k)t}}{i(n-k)}\right]_0^{2\pi} =
+0\)</span> sinon.</p></li>
+<li><p>Soient <span class="math inline">\(a \in \mathbb{R}\)</span> et
+<span class="math inline">\(T &gt; 0.\)</span> Le cas <span
+class="math inline">\(X(\Omega)\)</span> fini se traitant de la même
+manière sans passer par une série, supposons <span
+class="math inline">\(X(\Omega) = \left\{x_n / n \in
+\mathbb{N}\right\}.\)</span> Pour tout <span class="math inline">\(t \in
+\left[-T,T\right],\)</span> la série <span class="math inline">\(\sum_{n
+\geq 0} \mathbb{P}(X=x_n)e^{i(x_n-a)t}\)</span> converge normalement sur
+<span class="math inline">\(\left[-T,T\right]\)</span> (son terme
+général est majoré par <span
+class="math inline">\(\mathbb{P}(X=x_n)\)</span>). Par interversion
+série-intégrale sur le segment <span
+class="math inline">\(\left[-T,T\right],\)</span> <span
+class="math display">\[\frac{1}{2T}\int_{-T}^{T}
+e^{-iat}\varphi_X(t)\,dt = \sum_{n=0}^{+\infty} \mathbb{P}(X=x_n) u_n(T)
+\text{ avec }u_n(T) = \frac{1}{2T}\int_{-T}^{T}
+e^{i(x_n-a)t}\,dt.\]</span> Pour chaque <span class="math inline">\(n
+\in \mathbb{N},\)</span> on a <span class="math inline">\(u_n(T) =
+1\)</span> si <span class="math inline">\(x_n = a,\)</span> et sinon
+<span class="math inline">\(u_n(T) = \frac{\sin((x_n-a)T)}{(x_n-a)T}
+\xrightarrow[T \to +\infty]{} 0.\)</span> De plus, <span
+class="math inline">\(\left|\mathbb{P}(X=x_n)u_n(T)\right| \leq
+\mathbb{P}(X=x_n)\)</span> pour tout <span class="math inline">\(T &gt;
+0,\)</span> avec <span class="math inline">\(\sum_{n \geq 0}
+\mathbb{P}(X=x_n) = 1 &lt; +\infty.\)</span> Par le théorème de
+convergence dominée pour les séries, on peut passer à la limite terme à
+terme quand <span class="math inline">\(T \to +\infty,\)</span> ce qui
+donne <span class="math display">\[\underset{T \to +\infty}{\lim}\text{
+} \frac{1}{2T}\int_{-T}^{T} e^{-iat}\varphi_X(t)\,dt =
+\sum_{n=0}^{+\infty} \mathbb{P}(X=x_n)\underset{T \to
++\infty}{\lim}\text{ } u_n(T) = \mathbb{P}(X=a).\]</span></p></li>
+<li><p>Si <span class="math inline">\(X \sim Y,\)</span> alors pour tout
+<span class="math inline">\(t \in \mathbb{R},\)</span> <span
+class="math inline">\(\cos(tX) \sim \cos(tY)\)</span> et <span
+class="math inline">\(\sin(tX) \sim \sin(tY),\)</span> donc <span
+class="math inline">\(\varphi_X(t) = \varphi_Y(t).\)</span>
+Réciproquement, si <span class="math inline">\(\varphi_X =
+\varphi_Y,\)</span> la formule de la question précédente donne <span
+class="math inline">\(\mathbb{P}(X=a) = \mathbb{P}(Y=a)\)</span> pour
+tout <span class="math inline">\(a \in \mathbb{R},\)</span> d’où <span
+class="math inline">\(X \sim Y.\)</span></p></li>
+</ol></li>
+</ol>
+</details>
+</div>
+<div class="wexoc">
+<p><strong>(Convergence en loi sur <span
+class="math inline">\(\mathbb{N},\)</span> fonctions génératrices et
+caractéristiques)</strong> Soient <span
+class="math inline">\((\Omega,\mathcal{T},\mathbb{P})\)</span> un espace
+probabilisé, <span class="math inline">\(\left(X_n\right)_{n \geq
+0}\)</span> une suite de variables aléatoires discrètes à valeurs dans
+<span class="math inline">\(\mathbb{N}\)</span> et <span
+class="math inline">\(X\)</span> une variable aléatoire discrète à
+valeurs dans <span class="math inline">\(\mathbb{N}.\)</span> On renvoie
+à l’exercice <a href="#exoc:fonction_caracteristique"
+data-reference-type="ref"
+data-reference="exoc:fonction_caracteristique">[exoc:fonction_caracteristique]</a>
+pour la définition de la fonction caractéristique <span
+class="math inline">\(\varphi_X.\)</span></p>
+<p>Montrer l’équivalence des quatre propriétés suivantes.</p>
+<ul>
+<li><p>(i) Pour tout <span class="math inline">\(k \in
+\mathbb{N},\)</span> <span class="math inline">\(\mathbb{P}(X_n = k)
+\xrightarrow[n \to +\infty]{} \mathbb{P}(X=k).\)</span></p></li>
+<li><p>(ii) <span class="math inline">\(\sum_{k=0}^{+\infty}
+\left|\mathbb{P}(X_n=k) - \mathbb{P}(X=k)\right| \xrightarrow[n \to
++\infty]{} 0.\)</span></p></li>
+<li><p>(iii) La suite <span
+class="math inline">\(\left(G_{X_n}\right)_{n \geq 0}\)</span> converge
+uniformément vers <span class="math inline">\(G_X\)</span> sur <span
+class="math inline">\(\left[-1,1\right].\)</span></p></li>
+<li><p>(iv) La suite <span
+class="math inline">\(\left(\varphi_{X_n}\right)_{n \geq 0}\)</span>
+converge uniformément vers <span
+class="math inline">\(\varphi_X\)</span> sur <span
+class="math inline">\(\mathbb{R}.\)</span></p></li>
+</ul>
+<details><summary>Corrigé</summary>
+<p>On procède en montrant (i) <span class="math inline">\(\iff\)</span>
+(ii), puis (ii) <span class="math inline">\(\implies\)</span> (iii)
+<span class="math inline">\(\implies\)</span> (i), et enfin (ii) <span
+class="math inline">\(\implies\)</span> (iv) <span
+class="math inline">\(\implies\)</span> (i).</p>
+<ul>
+<li><p><u>(ii) <span class="math inline">\(\implies\)</span> (i).</u>
+Pour tout <span class="math inline">\(k \in \mathbb{N},\)</span> <span
+class="math inline">\(0 \leq \left|\mathbb{P}(X_n=k) -
+\mathbb{P}(X=k)\right| \leq \sum_{j=0}^{+\infty} \left|\mathbb{P}(X_n=j)
+- \mathbb{P}(X=j)\right| \xrightarrow[n \to +\infty]{}
+0.\)</span></p></li>
+<li><p><u>(i) <span class="math inline">\(\implies\)</span> (ii).</u>
+Soit <span class="math inline">\(\varepsilon &gt; 0.\)</span> Comme
+<span class="math inline">\(\sum_{k \geq 0} \mathbb{P}(X=k) = 1\)</span>
+converge, il existe <span class="math inline">\(K \in
+\mathbb{N}\)</span> tel que <span
+class="math inline">\(\sum_{k=K+1}^{+\infty} \mathbb{P}(X=k) \leq
+\varepsilon.\)</span> Pour tout <span class="math inline">\(n \in
+\mathbb{N},\)</span> on a <span
+class="math display">\[\sum_{k=K+1}^{+\infty} \mathbb{P}(X_n=k) = 1 -
+\sum_{k=0}^{K} \mathbb{P}(X_n=k) = \sum_{k=K+1}^{+\infty}
+\mathbb{P}(X=k) + \sum_{k=0}^{K} \left(\mathbb{P}(X=k) -
+\mathbb{P}(X_n=k)\right).\]</span> En découpant la somme en <span
+class="math inline">\(K\)</span> et en utilisant l’inégalité
+triangulaire, on obtient <span class="math display">\[\begin{aligned}
+                    \sum_{k=0}^{+\infty} \left|\mathbb{P}(X_n=k) -
+\mathbb{P}(X=k)\right|
+                    &amp; \leq \sum_{k=0}^{K} \left|\mathbb{P}(X_n=k) -
+\mathbb{P}(X=k)\right| + \sum_{k=K+1}^{+\infty} \mathbb{P}(X_n=k) +
+\sum_{k=K+1}^{+\infty} \mathbb{P}(X=k) \\
+                    &amp; \leq 2\sum_{k=0}^{K} \left|\mathbb{P}(X_n=k) -
+\mathbb{P}(X=k)\right| + 2\sum_{k=K+1}^{+\infty} \mathbb{P}(X=k).
+                \end{aligned}\]</span> Le second terme est majoré par
+<span class="math inline">\(2\varepsilon\)</span> et le premier est une
+somme finie de termes qui tendent vers <span
+class="math inline">\(0\)</span> d’après (i), donc majoré par <span
+class="math inline">\(2\varepsilon\)</span> à partir d’un certain rang.
+Ainsi <span class="math inline">\(\sum_{k=0}^{+\infty}
+\left|\mathbb{P}(X_n=k) - \mathbb{P}(X=k)\right| \leq
+4\varepsilon\)</span> pour <span class="math inline">\(n\)</span> assez
+grand, ce qui prouve (ii).</p></li>
+<li><p><u>(ii) <span class="math inline">\(\implies\)</span> (iii).</u>
+Pour tout <span class="math inline">\(t \in \left[-1,1\right],\)</span>
+<span class="math inline">\(\left|t\right|^k \leq 1\)</span> pour tout
+<span class="math inline">\(k \in \mathbb{N},\)</span> donc <span
+class="math display">\[\left|G_{X_n}(t) - G_X(t)\right| =
+\left|\sum_{k=0}^{+\infty} \left(\mathbb{P}(X_n=k) -
+\mathbb{P}(X=k)\right) t^k\right| \leq \sum_{k=0}^{+\infty}
+\left|\mathbb{P}(X_n=k) - \mathbb{P}(X=k)\right|.\]</span> En passant au
+supremum sur <span class="math inline">\(t \in
+\left[-1,1\right],\)</span> on obtient <span
+class="math inline">\(\left\|G_{X_n} -
+G_X\right\|_{\infty,\left[-1,1\right]} \leq \sum_{k=0}^{+\infty}
+\left|\mathbb{P}(X_n=k) - \mathbb{P}(X=k)\right| \xrightarrow[n \to
++\infty]{} 0.\)</span></p></li>
+<li><p><u>(iii) <span class="math inline">\(\implies\)</span> (i).</u>
+On montre par récurrence forte sur <span class="math inline">\(k \in
+\mathbb{N}\)</span> que <span class="math inline">\(\mathbb{P}(X_n=k)
+\xrightarrow[n \to +\infty]{} \mathbb{P}(X=k)\)</span> (seule la
+convergence simple de <span class="math inline">\(G_{X_n}\)</span> vers
+<span class="math inline">\(G_X\)</span> sur <span
+class="math inline">\(\left[0,1\right]\)</span> est d’ailleurs
+utilisée).</p>
+<ul>
+<li><p><u>Initialisation.</u> Pour <span
+class="math inline">\(k=0,\)</span> <span
+class="math inline">\(\mathbb{P}(X_n=0) = G_{X_n}(0) \xrightarrow[n \to
++\infty]{} G_X(0) = \mathbb{P}(X=0).\)</span></p></li>
+<li><p><u>Hérédité.</u> Supposons la convergence acquise pour tout <span
+class="math inline">\(j \in [\![ 0, k-1 ]\!]\)</span> avec <span
+class="math inline">\(k \geq 1.\)</span> Pour tout <span
+class="math inline">\(t \in \left]0,1\right[,\)</span> on isole le terme
+d’indice <span class="math inline">\(k\)</span> en écrivant <span
+class="math display">\[\mathbb{P}(X_n=k) = \frac{G_{X_n}(t) -
+\sum_{j=0}^{k-1} \mathbb{P}(X_n=j)t^j}{t^k} - R_{n,k}(t), \quad \text{où
+} R_{n,k}(t) = \sum_{j=k+1}^{+\infty} \mathbb{P}(X_n=j)t^{j-k}.\]</span>
+De même pour <span class="math inline">\(X\)</span> avec <span
+class="math inline">\(R_k(t) = \sum_{j=k+1}^{+\infty}
+\mathbb{P}(X=j)t^{j-k}.\)</span> L’intérêt est que <span
+class="math inline">\(0 \leq R_{n,k}(t) \leq t\sum_{j=k+1}^{+\infty}
+\mathbb{P}(X_n=j) \leq t\)</span> et de même <span
+class="math inline">\(0 \leq R_k(t) \leq t,\)</span> donc <span
+class="math inline">\(\left|R_{n,k}(t) - R_k(t)\right| \leq t\)</span>
+indépendamment de <span class="math inline">\(n.\)</span> Soit <span
+class="math inline">\(\varepsilon &gt; 0\)</span> et fixons <span
+class="math inline">\(t \in \left]0,1\right[\)</span> tel que <span
+class="math inline">\(t \leq \varepsilon.\)</span> Pour tout <span
+class="math inline">\(n \in \mathbb{N},\)</span> <span
+class="math display">\[\left|\mathbb{P}(X_n=k) - \mathbb{P}(X=k)\right|
+\leq \frac{\left|G_{X_n}(t) - G_X(t)\right|}{t^k} + \sum_{j=0}^{k-1}
+\left|\mathbb{P}(X_n=j) - \mathbb{P}(X=j)\right| t^{j-k} +
+\varepsilon.\]</span> À <span class="math inline">\(t\)</span> fixé, les
+deux premiers termes tendent vers <span class="math inline">\(0\)</span>
+quand <span class="math inline">\(n \to +\infty\)</span> par hypothèse
+et récurrence, donc <span class="math inline">\(\left|\mathbb{P}(X_n=k)
+- \mathbb{P}(X=k)\right| \leq 2\varepsilon\)</span> pour <span
+class="math inline">\(n\)</span> assez grand, ce qui achève la
+récurrence.</p></li>
+</ul></li>
+<li><p><u>(ii) <span class="math inline">\(\implies\)</span> (iv).</u>
+Pour tout <span class="math inline">\(t \in \mathbb{R},\)</span> <span
+class="math inline">\(\left|e^{ikt}\right| = 1,\)</span> donc <span
+class="math inline">\(\left|\varphi_{X_n}(t) - \varphi_X(t)\right| \leq
+\sum_{k=0}^{+\infty} \left|\mathbb{P}(X_n=k) -
+\mathbb{P}(X=k)\right|.\)</span> En passant au supremum sur <span
+class="math inline">\(\mathbb{R},\)</span> on obtient <span
+class="math inline">\(\left\|\varphi_{X_n} -
+\varphi_X\right\|_{\infty,\mathbb{R}} \xrightarrow[n \to +\infty]{}
+0.\)</span></p></li>
+<li><p><u>(iv) <span class="math inline">\(\implies\)</span> (i).</u>
+D’après la formule d’inversion de l’exercice <a
+href="#exoc:fonction_caracteristique" data-reference-type="ref"
+data-reference="exoc:fonction_caracteristique">[exoc:fonction_caracteristique]</a>
+(question 5(a)), pour tout <span class="math inline">\(k \in
+\mathbb{N},\)</span> <span
+class="math display">\[\left|\mathbb{P}(X_n=k) - \mathbb{P}(X=k)\right|
+= \left|\frac{1}{2\pi}\int_0^{2\pi} e^{-ikt}\left(\varphi_{X_n}(t) -
+\varphi_X(t)\right)\,dt\right| \leq \left\|\varphi_{X_n} -
+\varphi_X\right\|_{\infty,\mathbb{R}} \xrightarrow[n \to +\infty]{}
+0.\]</span></p></li>
+</ul>
+<div class="wrem">
+<p>On a en fait montré que la convergence simple de <span
+class="math inline">\(\left(G_{X_n}\right)\)</span> sur <span
+class="math inline">\(\left[0,1\right]\)</span> (ou celle de <span
+class="math inline">\(\left(\varphi_{X_n}\right)\)</span> sur <span
+class="math inline">\(\left[0,2\pi\right],\)</span> en remplaçant la
+majoration uniforme dans (iv) <span
+class="math inline">\(\implies\)</span> (i) par le théorème de
+convergence dominée car <span
+class="math inline">\(\left|\varphi_{X_n}\right| \leq 1\)</span>) suffit
+déjà à entraîner la convergence uniforme.</p>
 </div>
 </details>
 </div>
