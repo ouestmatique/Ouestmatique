@@ -200,6 +200,193 @@ class="math display">\[\begin{aligned}
 </details>
 </div>
 <div class="wexoc">
+<p>Soit <span class="math inline">\(\mathbb{P}\)</span> une probabilité
+sur <span
+class="math inline">\(\left(\mathbb{N},\mathscr{P}(\mathbb{N})\right)\)</span>.</p>
+<ol>
+<li><p>Que dire de <span
+class="math inline">\(\mathbb{P}\left(\left\{n\right\}\right)\)</span>
+?</p></li>
+<li><p>Existe-t-il une telle probabilité telle que <span
+class="math inline">\(\mathbb{P}(2\mathbb{N}) = \frac{1}{2},
+\mathbb{P}(3\mathbb{N}) = \frac{1}{3}\)</span> et <span
+class="math inline">\(\mathbb{P}(6\mathbb{N}) = \frac{1}{6}\)</span>
+?</p></li>
+<li><p>Existe-t-il une telle probabilité telle que <span
+class="math inline">\(\mathbb{P}(n\mathbb{N}) = \frac{1}{n}\)</span>
+pour tout <span class="math inline">\(n \in \mathbb{N}^{\star}\)</span>
+?</p></li>
+<li><p>Soit <span class="math inline">\(\alpha &gt; 1.\)</span>
+Existe-t-il une telle probabilité telle que <span
+class="math inline">\(\mathbb{P}(n\mathbb{N}) =
+\frac{1}{n^\alpha}\)</span> pour tout <span class="math inline">\(n \in
+\mathbb{N}^{\star}\)</span> ?</p></li>
+<li><p>On note <span class="math inline">\(\mathscr{P}= \left\{p_n / n
+\in \mathbb{N}^{\star}\right\}\)</span> l’ensemble des nombres premiers.
+Montrer que <span class="math display">\[\frac{1}{\zeta(\alpha)} =
+\underset{n \to +\infty}{\lim}\text{ } \prod_{j=1}^n
+\left(1-\frac{1}{p_i^\alpha}\right)\]</span></p></li>
+</ol>
+<details><summary>Corrigé</summary>
+<ol>
+<li><p><span
+class="math inline">\(\left(\mathbb{P}\left(\left\{n\right\}\right)\right)_{n
+\geq 0}\)</span> est le terme d’une série convergente de somme <span
+class="math inline">\(\sum_{n=0}^{+\infty}
+\mathbb{P}\left(\left\{n\right\}\right) = 1\)</span> (car <span
+class="math inline">\(\mathbb{P}\)</span> est une probabilité) donc
+<span class="math inline">\(\mathbb{P}\left(\left\{n\right\}\right)
+\xrightarrow[n \to +\infty]{} 0.\)</span></p></li>
+<li><p>Oui. On choisit <span class="math inline">\(\mathbb{P}\)</span>
+telle que <span class="math display">\[\left\{
+            \begin{array}{ll}
+            \mathbb{P}\left(\left\{1\right\}\right) &amp; = \tfrac{1}{3}
+\\
+            \mathbb{P}\left(\left\{2\right\}\right) &amp; = \tfrac{1}{3}
+\\    
+            \mathbb{P}\left(\left\{3\right\}\right) &amp; = \tfrac{1}{6}
+\\        
+            \mathbb{P}\left(\left\{6\right\}\right) &amp; = \tfrac{1}{6}
+\\
+            \mathbb{P}\left(\left\{k\right\}\right) &amp; = 0 \mbox{ si
+$k \notin \left\{1,2,3,6\right\}.$} \\  
+            \end{array}
+            \right.\]</span> On peut bien considérer une telle
+probabilité car la somme de chacune de ces valeurs fait bien <span
+class="math inline">\(1\)</span>.</p></li>
+<li><p>Non. Supposons par l’absurde qu’une telle probabilité <span
+class="math inline">\(\mathbb{P}\)</span> existe.</p>
+<p>D’abord, comme <span class="math inline">\(0 \in n\mathbb{N}\)</span>
+pour tout <span class="math inline">\(n \in \mathbb{N}^{\star}\)</span>,
+on a <span class="math inline">\(\mathbb{P}\left(\left\{0\right\}\right)
+\leq \mathbb{P}(n\mathbb{N}) = \frac{1}{n}\)</span> pour tout <span
+class="math inline">\(n \in \mathbb{N}^{\star}\)</span>, d’où <span
+class="math inline">\(\mathbb{P}\left(\left\{0\right\}\right) =
+0\)</span>.</p>
+<p>Notons <span class="math inline">\(\mathscr{P}= \left\{p_j / j \in
+\mathbb{N}^{\star}\right\}\)</span> l’ensemble des nombres premiers et
+montrons que les événements <span
+class="math inline">\(\left(p_j\mathbb{N}\right)_{j \in
+\mathbb{N}^{\star}}\)</span> sont mutuellement indépendants. Pour toute
+partie finie <span class="math inline">\(J \subset
+\mathbb{N}^{\star}\)</span>, les entiers <span
+class="math inline">\(\left(p_j\right)_{j \in J}\)</span> étant premiers
+distincts (donc premiers entre eux deux à deux), on a : <span
+class="math display">\[\begin{aligned}
+\mathbb{P}\Big(\bigcap_{j \in J} p_j \mathbb{N}\Big)
+&amp; = \mathbb{P}\Big(\Big(\ppcm_{j \in J} p_j\Big) \mathbb{N}\Big) \\
+&amp; = \mathbb{P}\Big(\Big(\prod_{j \in J} p_j\Big) \mathbb{N}\Big) \\
+&amp; = \frac{1}{\prod_{j \in J} p_j} = \prod_{j \in J} \mathbb{P}(p_j
+\mathbb{N}).
+\end{aligned}\]</span> Les événements <span
+class="math inline">\(\left(p_j\mathbb{N}\right)_{j \in
+\mathbb{N}^{\star}}\)</span> sont donc mutuellement indépendants, et il
+en est de même de leurs complémentaires <span
+class="math inline">\(\left(\overline{p_j\mathbb{N}}\right)_{j \in
+\mathbb{N}^{\star}}\)</span>.</p>
+<p>Or, le seul entier naturel qui n’est divisible par aucun nombre
+premier est <span class="math inline">\(1\)</span>, donc <span
+class="math inline">\(\bigcap_{j=1}^{+\infty} \overline{p_j \mathbb{N}}
+= \left\{1\right\}\)</span>. Par continuité décroissante de <span
+class="math inline">\(\mathbb{P}\)</span> : <span
+class="math display">\[\mathbb{P}\left(\left\{1\right\}\right) =
+\underset{n \to +\infty}{\lim}\text{ } \mathbb{P}\Big(\bigcap_{j=1}^n
+\overline{p_j \mathbb{N}}\Big) = \underset{n \to +\infty}{\lim}\text{ }
+\prod_{j=1}^n \left(1 - \frac{1}{p_j}\right).\]</span> De plus, pour
+tout <span class="math inline">\(n \in \mathbb{N}^{\star}\)</span>, tout
+entier <span class="math inline">\(k \in [\![ 1, p_n ]\!]\)</span> ne
+possède que des facteurs premiers parmi <span class="math inline">\(p_1,
+\dots, p_n\)</span>, donc : <span class="math display">\[\prod_{j=1}^n
+\frac{1}{1 - \frac{1}{p_j}} = \prod_{j=1}^n \sum_{r=0}^{+\infty}
+\frac{1}{p_j^r} \geq \sum_{k=1}^{p_n} \frac{1}{k} \xrightarrow[n \to
++\infty]{} +\infty.\]</span> En passant à l’inverse, on obtient <span
+class="math inline">\(\mathbb{P}\left(\left\{1\right\}\right) =
+0\)</span>.</p>
+<p>Enfin, soit <span class="math inline">\(m \in
+\mathbb{N}^{\star}\)</span>. Comme il n’y a qu’un nombre fini de nombres
+premiers inférieurs ou égaux à <span class="math inline">\(m\)</span>,
+il existe <span class="math inline">\(N \in \mathbb{N}^{\star}\)</span>
+tel que <span class="math inline">\(p_j &gt; m\)</span> pour tout <span
+class="math inline">\(j &gt; N\)</span>. Aucun de ces <span
+class="math inline">\(p_j\)</span> ne divise <span
+class="math inline">\(m\)</span>, donc <span
+class="math inline">\(\left\{m\right\} \subset \bigcap_{j=N+1}^n
+\overline{p_j\mathbb{N}}\)</span> pour tout <span
+class="math inline">\(n &gt; N\)</span>. Par indépendance mutuelle, on a
+alors <span class="math display">\[0 \leq
+\mathbb{P}\left(\left\{m\right\}\right) \leq
+\mathbb{P}\Big(\bigcap_{j=N+1}^n \overline{p_j\mathbb{N}}\Big) =
+\prod_{j=N+1}^n \left(1 - \frac{1}{p_j}\right) = \frac{\prod_{j=1}^n
+\left(1 - \frac{1}{p_j}\right)}{\prod_{j=1}^N \left(1 -
+\frac{1}{p_j}\right)}.\]</span> Le numérateur tend vers <span
+class="math inline">\(0\)</span> lorsque <span class="math inline">\(n
+\to +\infty\)</span> et le dénominateur est une constante strictement
+positive, donc <span
+class="math inline">\(\mathbb{P}\left(\left\{m\right\}\right) =
+0\)</span>. Ainsi, <span
+class="math inline">\(\mathbb{P}\left(\left\{m\right\}\right) =
+0\)</span> pour tout <span class="math inline">\(m \in
+\mathbb{N}\)</span>, ce qui contredit <span
+class="math inline">\(\sum_{m=0}^{+\infty}
+\mathbb{P}\left(\left\{m\right\}\right) = 1\)</span>.</p></li>
+<li><p>Oui. Comme <span class="math inline">\(\alpha &gt; 1\)</span>, la
+série de Riemann <span class="math inline">\(\sum_{k \geq 1}
+\frac{1}{k^\alpha}\)</span> converge et on note <span
+class="math inline">\(\zeta(\alpha) = \sum_{k=1}^{+\infty}
+\frac{1}{k^\alpha}\)</span> sa somme. On définit <span
+class="math inline">\(\mathbb{P}\)</span> sur <span
+class="math inline">\(\left(\mathbb{N},
+\mathscr{P}(\mathbb{N})\right)\)</span> en posant <span
+class="math inline">\(\mathbb{P}\left(\left\{0\right\}\right) =
+0\)</span> et <span
+class="math inline">\(\mathbb{P}\left(\left\{k\right\}\right) =
+\frac{1}{\zeta(\alpha)\, k^\alpha}\)</span> pour tout <span
+class="math inline">\(k \in \mathbb{N}^{\star}\)</span>.</p>
+<p>Ces réels sont positifs et de somme <span
+class="math inline">\(\sum_{k=0}^{+\infty}
+\mathbb{P}\left(\left\{k\right\}\right) = \frac{1}{\zeta(\alpha)}
+\sum_{k=1}^{+\infty} \frac{1}{k^\alpha} = 1\)</span>, donc <span
+class="math inline">\(\mathbb{P}\)</span> est bien une probabilité sur
+<span class="math inline">\(\left(\mathbb{N},
+\mathscr{P}(\mathbb{N})\right)\)</span>. De plus, pour tout <span
+class="math inline">\(n \in \mathbb{N}^{\star}\)</span>, les éléments
+non nuls de <span class="math inline">\(n\mathbb{N}\)</span> sont les
+<span class="math inline">\(kn\)</span> pour <span
+class="math inline">\(k \in \mathbb{N}^{\star}\)</span>, d’où <span
+class="math display">\[\mathbb{P}(n\mathbb{N}) =
+\mathbb{P}\left(\left\{0\right\}\right) + \sum_{k=1}^{+\infty}
+\mathbb{P}\left(\left\{kn\right\}\right) = \frac{1}{\zeta(\alpha)\,
+n^\alpha} \sum_{k=1}^{+\infty} \frac{1}{k^\alpha} =
+\frac{1}{n^\alpha}.\]</span></p></li>
+<li><p>On reprend la probabilité <span
+class="math inline">\(\mathbb{P}\)</span> construite à la question
+précédente. Pour toute partie finie <span class="math inline">\(J
+\subset \mathbb{N}^{\star}\)</span>, les entiers <span
+class="math inline">\(\left(p_j\right)_{j \in J}\)</span> étant premiers
+distincts, on a <span class="math inline">\(\bigcap_{j \in J}
+p_j\mathbb{N}= \Big(\prod_{j \in J} p_j\Big)\mathbb{N}\)</span>, puis
+<span class="math inline">\(\mathbb{P}\Big(\bigcap_{j \in J}
+p_j\mathbb{N}\Big) = \frac{1}{\left(\prod_{j \in J} p_j\right)^\alpha} =
+\prod_{j \in J} \frac{1}{p_j^\alpha} = \prod_{j \in J}
+\mathbb{P}(p_j\mathbb{N})\)</span>.</p>
+<p>Les événements <span
+class="math inline">\(\left(p_j\mathbb{N}\right)_{j \in
+\mathbb{N}^{\star}}\)</span> sont donc mutuellement indépendants, et
+leurs complémentaires <span
+class="math inline">\(\left(\overline{p_j\mathbb{N}}\right)_{j \in
+\mathbb{N}^{\star}}\)</span> le sont aussi. Comme <span
+class="math inline">\(\bigcap_{j=1}^{+\infty} \overline{p_j\mathbb{N}} =
+\left\{1\right\}\)</span>, la continuité décroissante de <span
+class="math inline">\(\mathbb{P}\)</span> donne <span
+class="math display">\[\frac{1}{\zeta(\alpha)} =
+\mathbb{P}\left(\left\{1\right\}\right) = \underset{n \to
++\infty}{\lim}\text{ } \mathbb{P}\Big(\bigcap_{j=1}^n
+\overline{p_j\mathbb{N}}\Big) = \underset{n \to +\infty}{\lim}\text{ }
+\prod_{j=1}^n \left(1 - \frac{1}{p_j^\alpha}\right).\]</span></p></li>
+</ol>
+</details>
+</div>
+<div class="wexoc">
 <p>On dispose d’une urne contenant des boules blanches et des boules
 noires, indiscernables au toucher. On effectue une suite de tirages
 successifs d’une boule : dès qu’une boule blanche est tirée, le jeu
@@ -799,18 +986,21 @@ class="math inline">\(\omega \in \Omega\)</span> : <span
 class="math display">\[X_n(\omega) \xrightarrow[n \to +\infty]{}
 X(\omega)
         \iff \forall \varepsilon &gt; 0,\ \exists N \in \mathbb{N},\
-\forall n \geq N,\ |X_n(\omega) - X(\omega)| \leq \varepsilon.\]</span>
-Pour se ramener à des opérations dénombrables (et ainsi utiliser la
-stabilité d’une tribu), on remplace le quantificateur sur <span
-class="math inline">\(\varepsilon &gt; 0\)</span> par un quantificateur
-sur <span class="math inline">\(k \in \mathbb{N}^*\)</span> avec <span
-class="math inline">\(\varepsilon = \frac{1}{k}\)</span> (ce qui est
-équivalent par caractère archimédien de <span
-class="math inline">\(\mathbb{R}\)</span>). On obtient : <span
-class="math display">\[A = \bigcap_{k \geq 1} \bigcup_{N \geq 0}
-\bigcap_{n \geq N} \left\{|X_n - X| \leq \frac{1}{k}\right\}.\]</span>
-Pour tout <span class="math inline">\(n \in \mathbb{N}\)</span>, les
-variables aléatoires <span class="math inline">\(X_n\)</span> et <span
+\forall n \geq N,\ |X_n(\omega) - X(\omega)| \leq \varepsilon\]</span>
+donc <span class="math display">\[A = \bigcap_{\varepsilon &gt; 0}
+\bigcup_{N \geq 0} \bigcap_{n \geq N} \left(\left|X_n-X\right| \leq
+\varepsilon\right).\]</span> Seulement, la première intersection est
+prise sur <span class="math inline">\(\mathbb{R}^{+\star}\)</span> qui
+n’est pas dénombrable ! Pour se ramener à des opérations dénombrables
+(et ainsi utiliser la stabilité d’une tribu), on remplace le
+quantificateur sur <span class="math inline">\(\varepsilon &gt;
+0\)</span> par un quantificateur sur <span class="math inline">\(k \in
+\mathbb{N}^*\)</span> avec <span class="math inline">\(\varepsilon =
+\frac{1}{k}\)</span>. On obtient : <span class="math display">\[A =
+\bigcap_{k \geq 1} \bigcup_{N \geq 0} \bigcap_{n \geq N} \left\{|X_n -
+X| \leq \frac{1}{k}\right\}.\]</span> Pour tout <span
+class="math inline">\(n \in \mathbb{N}\)</span>, les variables
+aléatoires <span class="math inline">\(X_n\)</span> et <span
 class="math inline">\(X\)</span> étant discrètes, la variable aléatoire
 <span class="math inline">\(Z_n = X_n - X\)</span> est également
 discrète. Son image <span class="math inline">\(Z_n(\Omega)\)</span> est
@@ -840,24 +1030,24 @@ class="math inline">\(\omega \in A \cap B\)</span>, on a <span
 class="math inline">\(\lambda X_n(\omega) + \mu Y_n(\omega)
 \xrightarrow[n \to +\infty]{} \lambda X(\omega) + \mu
 Y(\omega)\)</span>, autrement dit : <span class="math display">\[A \cap
-B \subset C.\]</span> Or, par passage au complémentaire et
-sous-additivité : <span class="math display">\[0 \leq
-\mathbb{P}(\overline{A \cap B}) = \mathbb{P}(\overline{A} \cup
-\overline{B}) \leq \mathbb{P}(\overline{A}) + \mathbb{P}(\overline{B}) =
-0 + 0 = 0,\]</span> donc <span class="math inline">\(\mathbb{P}(A \cap
-B) = 1\)</span>. Par croissance de la probabilité, on obtient : <span
-class="math display">\[1 = \mathbb{P}(A \cap B) \leq \mathbb{P}(C) \leq
-1,\]</span> d’où <span class="math inline">\(\mathbb{P}(C) = 1\)</span>.
-Ainsi, <span class="math inline">\(\lambda X_n + \mu Y_n\)</span>
-converge presque sûrement vers <span class="math inline">\(\lambda X +
-\mu Y\)</span>.</p></li>
+B \subset C.\]</span> Or, par passage au complémentaire, <span
+class="math display">\[0 \leq \mathbb{P}(\overline{A \cap B}) =
+\mathbb{P}(\overline{A} \cup \overline{B}) \leq \mathbb{P}(\overline{A})
++ \mathbb{P}(\overline{B}) = 0 + 0 = 0,\]</span> donc <span
+class="math inline">\(\mathbb{P}(A \cap B) = 1\)</span>. Par croissance
+de la probabilité, on obtient : <span class="math display">\[1 =
+\mathbb{P}(A \cap B) \leq \mathbb{P}(C) \leq 1,\]</span> d’où <span
+class="math inline">\(\mathbb{P}(C) = 1\)</span>. Ainsi, <span
+class="math inline">\(\lambda X_n + \mu Y_n\)</span> converge presque
+sûrement vers <span class="math inline">\(\lambda X + \mu
+Y\)</span>.</p></li>
 <li><p>Pour tout <span class="math inline">\(\omega \in \Omega\)</span>,
 la suite <span class="math inline">\(\left(M_n(\omega)\right)_{n \geq
 1}\)</span> est croissante et à valeurs dans l’ensemble fini <span
-class="math inline">\([\![racket 1, 6 ]\!]racket\)</span>. Elle converge
-donc vers <span class="math inline">\(6\)</span> si et seulement si elle
-atteint la valeur <span class="math inline">\(6\)</span> à partir d’un
-certain rang, c’est-à-dire s’il existe un lancer qui donne <span
+class="math inline">\([\![ 1, 6 ]\!]\)</span>. Elle converge donc vers
+<span class="math inline">\(6\)</span> si et seulement si elle atteint
+la valeur <span class="math inline">\(6\)</span> à partir d’un certain
+rang, c’est-à-dire s’il existe un lancer qui donne <span
 class="math inline">\(6\)</span> : <span class="math display">\[A =
 \left\{M_n \xrightarrow[n \to +\infty]{} 6\right\} =
 \bigcup_{k=1}^{+\infty} \left\{U_k = 6\right\}.\]</span> Passons au
@@ -867,18 +1057,16 @@ complémentaire : <span class="math display">\[\overline{A} =
 \left\{U_k \neq 6\right\}.\]</span> La suite d’événements <span
 class="math inline">\(\left(B_n\right)_{n \geq 1}\)</span> est
 décroissante (pour tout <span class="math inline">\(n \geq 1\)</span>,
-<span class="math inline">\(B_{n+1} \subset B_n\)</span>). Par
-continuité décroissante de <span
-class="math inline">\(\mathbb{P}\)</span> puis par indépendance des
-variables aléatoires <span class="math inline">\(\left(U_k\right)_{k
-\geq 1}\)</span> : <span class="math display">\[\mathbb{P}(\overline{A})
-= \lim_{n \to +\infty} \mathbb{P}(B_n) = \lim_{n \to +\infty}
-\prod_{k=1}^{n} \mathbb{P}(U_k \neq 6) = \lim_{n \to +\infty}
-\left(\frac{5}{6}\right)^n = 0.\]</span> On conclut que <span
-class="math inline">\(\mathbb{P}(A) = 1 - \mathbb{P}(\overline{A}) =
-1\)</span>, donc <span class="math inline">\(\left(M_n\right)_{n \geq
-1}\)</span> converge presque sûrement vers <span
-class="math inline">\(6\)</span>.</p>
+<span class="math inline">\(B_{n+1} \subset B_n\)</span>). Donc par
+indépendance des variables aléatoires <span
+class="math inline">\(\left(U_k\right)_{k \geq 1}\)</span>, <span
+class="math display">\[\mathbb{P}(\overline{A}) = \lim_{n \to +\infty}
+\mathbb{P}(B_n) = \lim_{n \to +\infty} \prod_{k=1}^{n} \mathbb{P}(U_k
+\neq 6) = \lim_{n \to +\infty} \left(\frac{5}{6}\right)^n = 0.\]</span>
+On conclut que <span class="math inline">\(\mathbb{P}(A) = 1 -
+\mathbb{P}(\overline{A}) = 1\)</span>, donc <span
+class="math inline">\(\left(M_n\right)_{n \geq 1}\)</span> converge
+presque sûrement vers <span class="math inline">\(6\)</span>.</p>
 <div class="wrem">
 <p>Cet exemple illustre bien la nuance du « presque sûrement ».
 L’événement <span class="math inline">\(A\)</span> n’est pas égal à
@@ -934,6 +1122,251 @@ au moins les <span class="math inline">\(n+1\)</span> éléments distincts
 <span class="math inline">\(\omega_0, \ldots, \omega_n,\)</span> d’où
 <span class="math inline">\(\mathop{\mathrm{card}}\Omega \geq
 n+1.\)</span></p>
+</details>
+</div>
+<div class="wexoc">
+<p><strong>(Marche aléatoire sur <span
+class="math inline">\(\mathbb{Z}/n\mathbb{Z}\)</span>)</strong> On
+considère <span class="math inline">\(n \geq 3\)</span>, un espace
+probabilisé <span
+class="math inline">\((\Omega,\mathcal{T},\mathbb{P})\)</span> et une
+variable aléatoire discrète <span class="math inline">\(X : \Omega \to
+\mathbb{Z}/n\mathbb{Z}.\)</span></p>
+<p>En notant <span
+class="math inline">\({\mathrm{C}\ell}_{}\left(k\right)\)</span> la
+classe de <span class="math inline">\(k\in \mathbb{Z}\)</span> dans
+<span class="math inline">\(\mathbb{Z}/n\mathbb{Z}\)</span>, on suppose
+que <span class="math inline">\(\left\{
+    \begin{array}{ll}
+        \mathbb{P}(X={\mathrm{C}\ell}_{}\left(1\right)) &amp; =
+\tfrac{1}{2}\\
+        \mathbb{P}(X=-{\mathrm{C}\ell}_{}\left(1\right)) &amp; =
+\tfrac{1}{2}\\
+    \end{array}
+    \right..\)</span></p>
+<p>Soit <span class="math inline">\(\left(X_k\right)_{k \geq 1}\)</span>
+une suite de variables mutuellement indépendantes telle que <span
+class="math inline">\(X_k \sim X\)</span> pour tout <span
+class="math inline">\(k \geq 1\)</span>, on pose <span
+class="math inline">\(\left\{
+    \begin{array}{ll}
+        S_0 &amp; = {\mathrm{C}\ell}_{}\left(0\right) \\\
+        \text{ et }S_k &amp; = S_{k-1}+X_k\\
+    \end{array}
+    \right.\)</span> (autrement dit <span class="math inline">\(S_k =
+\sum_{\ell=1}^k X_\ell\)</span>).</p>
+<p>On introduit enfin <span class="math inline">\(C_k = \begin{pmatrix}
+        \mathbb{P}(S_k = {\mathrm{C}\ell}_{}\left(0\right)) \\
+        \vdots
+        \mathbb{P}(S_k = {\mathrm{C}\ell}_{}\left(n-1\right)) \\
+    \end{pmatrix} \in \mathbb{R}^n\)</span> pour <span
+class="math inline">\(k \in \mathbb{N}.\)</span></p>
+<ol>
+<li><p>Montrer qu’il existe <span class="math inline">\(A \in
+\mathscr{M}_{n}(\mathbb{R})\)</span> tel que <span
+class="math inline">\(C_{k+1} = AC_k\)</span> pour tout <span
+class="math inline">\(k \in \mathbb{N}\)</span>.</p></li>
+<li><p>Déterminer (si elle existe) la limite de <span
+class="math inline">\(C_k\)</span> quand <span class="math inline">\(k
+\xrightarrow{} +\infty.\)</span></p></li>
+</ol>
+<details><summary>Corrigé</summary>
+<ol>
+<li><p>Soit <span class="math inline">\(k \in
+\mathbb{N}^{\star}\)</span> et <span class="math inline">\(\ell \in [\![
+0,n-1]\!]\)</span> <span class="math display">\[\begin{aligned}
+            \mathbb{P}(S_{k} = {\mathrm{C}\ell}_{}\left(\ell\right))
+            &amp; = \mathbb{P}(S_{k-1} =
+{\mathrm{C}\ell}_{}\left(\ell-1\right),X_k =
+{\mathrm{C}\ell}_{}\left(1\right))+\mathbb{P}(S_{k-1} =
+{\mathrm{C}\ell}_{}\left(\ell+1\right),X_k =
+-{\mathrm{C}\ell}_{}\left(1\right)).
+            \end{aligned}\]</span> Or, les variables <span
+class="math inline">\(\left(X_\ell\right)_{\ell \geq 1}\)</span> sont
+mutuellement indépendantes donc <span class="math inline">\(S_{k-1} =
+f(X_1,\ldots,X_{k-1})\)</span> et <span
+class="math inline">\(X_k\)</span> aussi (avec <span
+class="math inline">\(\begin{array}{lllll}
+f &amp; : &amp; (\mathbb{Z}/n\mathbb{Z})^{k-1} &amp; \to &amp;
+\mathbb{Z}/n\mathbb{Z} \\
+   &amp;   &amp; (x_1,\ldots,x_{k-1}) &amp; \mapsto &amp;
+x_1+\ldots+x_{k-1}
+\end{array}\)</span>).</p>
+<p>On en déduit alors <span class="math display">\[\begin{aligned}
+            \mathbb{P}(S_{k} = {\mathrm{C}\ell}_{}\left(\ell\right))
+            &amp; = \mathbb{P}(S_{k-1} =
+{\mathrm{C}\ell}_{}\left(\ell-1\right))\mathbb{P}(X_k =
+{\mathrm{C}\ell}_{}\left(1\right))+\mathbb{P}(S_{k-1} =
+{\mathrm{C}\ell}_{}\left(\ell+1\right))\mathbb{P}(X_k =
+-{\mathrm{C}\ell}_{}\left(1\right)) \\
+            &amp; = \mathbb{P}(S_{k-1} =
+{\mathrm{C}\ell}_{}\left(\ell-1\right))\mathbb{P}(X =
+{\mathrm{C}\ell}_{}\left(1\right))+\mathbb{P}(S_{k-1} =
+{\mathrm{C}\ell}_{}\left(\ell+1\right))\mathbb{P}(X =
+-{\mathrm{C}\ell}_{}\left(1\right)) \\
+            &amp; = \frac{1}{2}\mathbb{P}(S_{k-1} =
+{\mathrm{C}\ell}_{}\left(\ell-1\right)) +\frac{1}{2}\mathbb{P}(S_{k-1} =
+{\mathrm{C}\ell}_{}\left(\ell+1\right)).
+            \end{aligned}\]</span> A noter que pour <span
+class="math inline">\(\ell = 0\)</span>, <span
+class="math inline">\({\mathrm{C}\ell}_{}\left(\ell-1\right) =
+n-1\)</span> et pour <span class="math inline">\(\ell = n-1\)</span>,
+<span class="math inline">\({\mathrm{C}\ell}_{}\left(\ell+1\right) =
+0\)</span> donc <span class="math inline">\(C_{k}=AC_{k-1}\)</span> avec
+<span class="math display">\[A = \frac{1}{2}\begin{pmatrix}
+                0      &amp; 1      &amp; 0      &amp; \cdots &amp;
+0      &amp; 1      \\
+                1      &amp; 0      &amp; 1      &amp; \ddots
+&amp;        &amp; 0      \\
+                0      &amp; 1      &amp; \ddots &amp; \ddots &amp;
+\ddots &amp; \vdots \\
+                \vdots &amp; \ddots &amp; \ddots &amp; \ddots &amp;
+1      &amp; 0      \\
+                0      &amp;        &amp; \ddots &amp; 1      &amp;
+0      &amp; 1      \\
+                1      &amp; 0      &amp; \cdots &amp; 0      &amp;
+1      &amp; 0
+            \end{pmatrix}.\]</span></p></li>
+<li><p>On a donc pour tout <span class="math inline">\(k \in
+\mathbb{N}\)</span>, <span class="math inline">\(C_k = A^k C_0\)</span>
+avec <span class="math inline">\(C_0 = \begin{pmatrix}
+    1 \\ 0 \\ \vdots \\0
+\end{pmatrix}.\)</span></p>
+<p><span class="math inline">\(A\)</span> est symétrique réelle donc par
+théorème spectral, il existe une base orthonormée <span
+class="math inline">\((e_1,\ldots,e_n)\)</span> de <span
+class="math inline">\(\mathbb{R}^n\)</span> de vecteurs propres de <span
+class="math inline">\(A\)</span> et <span
+class="math inline">\(\lambda_1,\ldots, \lambda_n \in
+\mathbb{R}\)</span> (pas forcément distincts) tels que <span
+class="math inline">\(A e_j = \lambda_j e_j\)</span> pour <span
+class="math inline">\(1 \leq j \leq n\)</span>.</p>
+<p>Déterminons le spectre de <span class="math inline">\(A\)</span> pour
+identifier les <span class="math inline">\(\lambda_j.\)</span></p>
+<p>D’abord, <span class="math inline">\(A \begin{pmatrix}
+    1 \\ \vdots \\ 1
+\end{pmatrix} = \begin{pmatrix}
+    1 \\ \vdots \\ 1
+\end{pmatrix}\)</span> donc <span class="math inline">\(1 \in
+\mathop{\mathrm{Sp}}(A).\)</span></p>
+<p>Ensuite, remarquons que <span class="math inline">\(A =
+\frac{1}{2}\left(J+J^T\right)\)</span> avec <span
+class="math inline">\(J = \begin{pmatrix}
+    0      &amp; 0      &amp; 0      &amp; \cdots &amp; 0      &amp;
+1      \\
+    1      &amp; 0      &amp; 0      &amp; \ddots &amp;        &amp;
+0      \\
+    0      &amp; 1      &amp; \ddots &amp; \ddots &amp; \ddots &amp;
+\vdots \\
+    \vdots &amp; \ddots &amp; \ddots &amp; \ddots &amp; 0      &amp;
+0      \\
+    0      &amp;        &amp; \ddots &amp; 1      &amp; 0      &amp;
+0      \\
+    0      &amp; 0      &amp; \cdots &amp; 0      &amp; 1      &amp; 0
+\end{pmatrix}.\)</span></p>
+<p>Les colonnes de <span class="math inline">\(J\)</span> sont
+clairement une base orthonormée de <span
+class="math inline">\(\mathbb{R}^n\)</span> donc <span
+class="math inline">\(J^T = J^{-1}\)</span>.</p>
+<p>De plus, en développant par rapport à la première ligne, <span
+class="math display">\[\begin{aligned}
+    \chi_J
+    &amp;=\begin{vmatrix}
+    X      &amp; 0      &amp; 0      &amp; \cdots &amp; 0      &amp;
+-1      \\
+    -1      &amp; X      &amp; 0      &amp; \ddots &amp;        &amp;
+0      \\
+    0      &amp; -1      &amp; \ddots &amp; \ddots &amp; \ddots &amp;
+\vdots \\
+    \vdots &amp; \ddots &amp; \ddots &amp; \ddots &amp; 0      &amp;
+0      \\
+    0      &amp;        &amp; \ddots &amp; -1      &amp; X      &amp;
+0      \\
+    0      &amp; 0      &amp; \cdots &amp; 0      &amp; -1      &amp; X
+\end{vmatrix} \\
+&amp; =X\begin{vmatrix}
+           X      &amp; 0      &amp; \ddots &amp;        &amp; 0      \\
+    -1      &amp; \ddots &amp; \ddots &amp; \ddots &amp; \vdots \\
+     \ddots &amp; \ddots &amp; \ddots &amp; 0      &amp; 0      \\
+            &amp; \ddots &amp; -1      &amp; X      &amp; 0      \\
+     0      &amp; \cdots &amp; 0      &amp; -1      &amp; X
+\end{vmatrix} + (-1)(-1)^{n+1}\begin{vmatrix}
+    -1      &amp; X      &amp; 0      &amp; \ddots &amp;           \\
+    0      &amp; -1      &amp; \ddots &amp; \ddots &amp; \ddots \\
+    \vdots &amp; \ddots &amp; \ddots &amp; \ddots &amp; 0          \\
+    0      &amp;        &amp; \ddots &amp; -1      &amp; X           \\
+    0      &amp; 0      &amp; \cdots &amp; 0      &amp; -1      
+\end{vmatrix} \\
+&amp; = X^n + (-1)(-1)^{n+1}(-1)^{n-1} \\
+&amp; = X^n-1
+\end{aligned}\]</span></p>
+<p>On a donc <span
+class="math inline">\(\mathop{\mathrm{Sp}}_\mathbb{C}(J) = \mathbb{U}_n
+= \left\{e^{\frac{2ik\pi}{n}}/ 0 \leq k \leq n-1\right\}\)</span> et de
+plus <span class="math inline">\(J^{-1} = J^{n-1}\)</span> donc <span
+class="math inline">\(A = \frac{J+J^{n-1}}{2}\)</span>.</p>
+<p>Cela donne <span class="math display">\[\begin{aligned}
+\mathop{\mathrm{Sp}}(A)
+&amp; = \left\{\frac{\lambda+\lambda^{n-1}}{2}/\lambda \in
+\mathop{\mathrm{Sp}}(J)\right\} \\
+&amp; = \left\{\frac{e^{\frac{2ik\pi}{n}}+e^{\frac{2ik(n-1)\pi}{n}}}{2}/
+0 \leq k \leq n-1\right\} \\
+&amp; =  \left\{\frac{e^{\frac{2ik\pi}{n}}+e^{-\frac{2ik\pi}{n}}}{2}/ 0
+\leq k \leq n-1\right\} \\
+&amp; = \left\{\cos\left(\frac{2k\pi}{n}\right)/ 0 \leq k \leq
+n-1\right\}.
+\end{aligned}\]</span></p>
+<p>Donc en prenant <span class="math inline">\(\lambda_j =
+\cos\left(\frac{2(j-1)\pi}{n}\right)\)</span> pour <span
+class="math inline">\(1 \leq j \leq n\)</span> et en écrivant <span
+class="math inline">\(C_0 = \sum_{j=1}^n \alpha_j e_j\)</span>, on a
+<span class="math inline">\(C_k = A^k C_0 = \sum_{j=1}^n \alpha_j
+\lambda_j^k e_j\)</span>. Pour conclure, il faut savoir si <span
+class="math inline">\(-1 \in \mathop{\mathrm{Sp}}(A)\)</span>, ce qui
+amène à distinguer selon la parité de <span
+class="math inline">\(n\)</span>.</p>
+<p><u>Cas <span class="math inline">\(n\)</span> impair.</u> Pour tout
+<span class="math inline">\(j \in [\![ 2, n ]\!]\)</span>, <span
+class="math inline">\(\frac{2(j-1)\pi}{n} \neq \pi\)</span> donc <span
+class="math inline">\(\left|\lambda_j\right| &lt; 1\)</span>, d’où <span
+class="math display">\[\begin{aligned}
+    C_k
+    &amp; = \underbrace{\cos\left(\frac{2\times 0 \times
+\pi}{n}\right)}_{=1}\alpha_1 e_1 +  \sum_{j=2}^n \alpha_j
+\underbrace{\left(
+\cos\left(\frac{2(j-1)\pi}{n}\right)\right)^k}_{\left|\cdot\right| &lt;
+1}e_j \\
+    &amp; \xrightarrow[k \to +\infty]{} \alpha_1e_1.
+\end{aligned}\]</span> Enfin, on peut prendre <span
+class="math inline">\(e_1 = \frac{1}{\sqrt{n}} \begin{pmatrix}
+    1 \\ \vdots \\ 1
+\end{pmatrix}\)</span> (en le normalisant) et alors comme <span
+class="math inline">\((e_1,\ldots,e_n)\)</span> est orthonormée, <span
+class="math inline">\(\alpha_1 = \langle C_0 , e_1\rangle  =
+\frac{1}{\sqrt{n}}\)</span> donc <span
+class="math display">\[C_k\xrightarrow[k \to +\infty]{}
+\frac{1}{\sqrt{n}} e_1 = \frac{1}{n}\begin{pmatrix}
+    1 \\ \vdots \\ 1
+\end{pmatrix}.\]</span></p>
+<p><u>Cas <span class="math inline">\(n\)</span> pair.</u> On pose <span
+class="math inline">\(n = 2p\)</span>. Alors pour <span
+class="math inline">\(j = p+1\)</span>, <span
+class="math inline">\(\lambda_{p+1} = \cos(\pi) = -1\)</span>, tandis
+que <span class="math inline">\(\left|\lambda_j\right| &lt; 1\)</span>
+pour tout <span class="math inline">\(j \notin \left\{1,
+p+1\right\}\)</span>. On en déduit <span class="math display">\[C_k =
+\alpha_1 e_1 + (-1)^k \alpha_{p+1} e_{p+1} + o(1).\]</span> Or <span
+class="math inline">\(A \begin{pmatrix} 1 \\ -1 \\ \vdots \\ -1
+\end{pmatrix} = -\begin{pmatrix} 1 \\ -1 \\ \vdots \\ -1
+\end{pmatrix}\)</span>, donc on peut prendre <span
+class="math inline">\(e_{p+1} = \frac{1}{\sqrt{n}} \begin{pmatrix} 1 \\
+-1 \\ \vdots \\ -1 \end{pmatrix}\)</span> et alors <span
+class="math inline">\(\alpha_{p+1} = \langle C_0 , e_{p+1}\rangle  =
+\frac{1}{\sqrt{n}} \neq 0\)</span>. Le terme <span
+class="math inline">\((-1)^k \alpha_{p+1} e_{p+1}\)</span> oscille donc
+sans converger, et la suite <span class="math inline">\((C_k)\)</span>
+n’admet pas de limite.</p></li>
+</ol>
 </details>
 </div>
 <div class="wexoc">
@@ -1149,6 +1582,94 @@ class="math display">\[\sum_{n=1}^{+\infty} (1-p)^{n-1}
 </ul>
 </div></li>
 </ul>
+</details>
+</div>
+<div class="wexoc">
+<p><strong>(Inégalité de Jensen)</strong> Soient <span
+class="math inline">\((\Omega,\mathcal{T},\mathbb{P})\)</span> un espace
+probabilisé et <span class="math inline">\(X : \Omega \to
+\mathbb{R}\)</span> une variable aléatoire discrète.</p>
+<p>On suppose qu’il existe un intervalle <span
+class="math inline">\(I\)</span> de <span
+class="math inline">\(\mathbb{R}\)</span> tel que <span
+class="math inline">\(X(\Omega) \subset I\)</span> et on considère une
+fonction <span class="math inline">\(\varphi : I \to \mathbb{R}\)</span>
+convexe.</p>
+<p>On suppose enfin que <span class="math inline">\(X\)</span> et <span
+class="math inline">\(\varphi(X)\)</span> sont d’espérance finie.</p>
+<ol>
+<li><p>Montrer que <span class="math inline">\(\mathbb{E}(X) \in
+I\)</span>.</p></li>
+<li><p>Montrer que <span class="math inline">\(\varphi(\mathbb{E}(X))
+\leq \mathbb{E}\left(\varphi(X)\right).\)</span></p></li>
+</ol>
+<details><summary>Corrigé</summary>
+<ol>
+<li><ul>
+<li><p>Si <span class="math inline">\(I\)</span> est de la forme <span
+class="math inline">\(\left[a,b\right],\)</span> alors <span
+class="math inline">\(a \leq X \leq b\)</span> donc par croissance de
+l’espérance, <span class="math inline">\(a = \mathbb{E}(a) \leq
+\mathbb{E}(X) \leq \mathbb{E}(b) = b\)</span> donc <span
+class="math inline">\(X \in I\)</span>.</p></li>
+<li><p>Si <span class="math inline">\(I\)</span> est de la forme <span
+class="math inline">\(\left[a,b\right[,\)</span> alors comme
+précédemment, <span class="math inline">\(a \leq \mathbb{E}(X) \leq
+b\)</span>. Il reste à vérifier si <span
+class="math inline">\(\mathbb{E}(X) &lt; b\)</span>.</p>
+<p>Or, <span class="math inline">\(\mathbb{E}(X) = b \iff
+\mathbb{E}(b-X) = 0\)</span> avec <span class="math inline">\(b-X \geq
+0\)</span> donc <span class="math inline">\(X=b\)</span> presque
+sûrement, ce qui est absurde car <span class="math inline">\(X(\Omega)
+\subset I = \left[a,b\right[.\)</span></p></li>
+<li><p>De même pour <span class="math inline">\(I\)</span> de la forme
+<span class="math inline">\(\left]a,b\right]\)</span> ou <span
+class="math inline">\(\left]a,b\right[\)</span>.</p></li>
+</ul></li>
+<li><p><span class="math inline">\(X\)</span> est une variable aléatoire
+discrète donc <span class="math inline">\(X(\Omega)\)</span> est
+dénombrable et on peut l’écrire sous la forme <span
+class="math inline">\(X(\Omega) = \left\{x_n / n \in
+\mathbb{N}\right\}.\)</span></p>
+<p>On sait alors que <span
+class="math inline">\(\left(\mathbb{P}(X=x_n)\right)_{n \geq 0}\)</span>
+est le terme d’une série convergente positive de somme égale à <span
+class="math inline">\(1\)</span>.</p>
+<p>En particulier, pour <span class="math inline">\(n \in
+\mathbb{N}\)</span>, <span class="math inline">\(\mathbb{P}(X=x_n) \in
+\left[0,1\right]\)</span> et pour <span class="math inline">\(N \in
+\mathbb{N},\)</span> <span class="math inline">\(\sum_{n=0}^N
+\mathbb{P}(X=x_n) \in \left[0,1\right].\)</span></p>
+<p>Comme <span class="math inline">\(\varphi\)</span> est convexe, soit
+<span class="math inline">\(y \in I\)</span>, <span
+class="math display">\[\varphi\Big(\sum_{n=0}^N \mathbb{P}(X=x_n) x_n +
+\left(1-\sum_{n=0}^N \mathbb{P}(X=x_n)\right)y\Big) \leq \sum_{n=0}^N
+\mathbb{P}(X=x_n)\varphi(x_n) +  \left(1-\sum_{n=0}^N
+\mathbb{P}(X=x_n)\right)\varphi(y).\]</span> On a alors une inégalité
+intéressante car <span class="math display">\[\sum_{n=0}^N
+\mathbb{P}(X=x_n)\varphi(x_n) +  \left(1-\sum_{n=0}^N
+\mathbb{P}(X=x_n)\right)\varphi(y)\xrightarrow[N \to
++\infty]{}  \mathbb{E}\left(\varphi(X)\right)\]</span></p>
+<p>Enfin, rappelons qu’une fonction convexe sur un intervalle est
+continue sur son intérieur (car dérivable à droite et à gauche) donc</p>
+<ul>
+<li><p>Si <span class="math inline">\(\mathbb{E}(X) \in
+\mathring{I},\)</span></p>
+<p><span class="math display">\[\varphi\Big(\sum_{n=0}^N
+\mathbb{P}(X=x_n) x_n + \left(1-\sum_{n=0}^N
+\mathbb{P}(X=x_n)\right)y\Big) \xrightarrow[N \to +\infty]{}
+\varphi(\mathbb{E}(X))\]</span> donc par passage à la limite quand <span
+class="math inline">\(N \xrightarrow{} +\infty\)</span> dans l’inégalité
+précédente, <span class="math inline">\(\varphi(\mathbb{E}(X)) \leq
+\mathbb{E}\left(\varphi(X)\right).\)</span></p></li>
+<li><p>Si <span class="math inline">\(\mathbb{E}(X) \notin I\)</span>,
+c’est une borne <span class="math inline">\(c\)</span> de <span
+class="math inline">\(I\)</span> et comme vu dans la question
+précédente, dans ce cas <span class="math inline">\(X = c\)</span>
+presque sûrement donc <span class="math inline">\(\varphi(\mathbb{E}(X))
+= \mathbb{E}(\varphi(X)) = \varphi(c).\)</span></p></li>
+</ul></li>
+</ol>
 </details>
 </div>
 <div class="wexoc">
