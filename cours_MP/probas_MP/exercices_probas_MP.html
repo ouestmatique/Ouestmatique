@@ -1798,6 +1798,205 @@ class="math display">\[\begin{aligned}
 </details>
 </div>
 <div class="wexoc">
+<p>Soit <span class="math inline">\(n \geq 2\)</span>.</p>
+<p>Soient <span class="math inline">\(1 \leq i &lt;j \leq n\)</span>, on
+dit que <span class="math inline">\((i,j)\)</span> est une inversion
+pour <span class="math inline">\(\sigma \in \mathcal{S}_n\)</span> si
+<span class="math inline">\(\sigma(i) &lt; sigma(j).\)</span></p>
+<p>On tire au hasard une permutation <span class="math inline">\(\sigma
+\in \mathcal{S}_n\)</span> et on note <span
+class="math inline">\(X\)</span> la variable aléatoire qui à <span
+class="math inline">\(\sigma\)</span> associe le nombre
+d’inversions.</p>
+<ol>
+<li><p>Calculer <span
+class="math inline">\(\mathbb{E}(X).\)</span></p></li>
+<li><p>Calculer <span
+class="math inline">\(\mathop{\mathrm{V}}(X).\)</span></p></li>
+</ol>
+<details><summary>Corrigé</summary>
+<p>Pour formaliser un peu l’exercice, on considère <span
+class="math inline">\(\mathbb{P}\)</span> la probabilité uniforme sur
+<span class="math inline">\(\mathcal{S}_n\)</span> muni la tribu de
+<span class="math inline">\(\mathscr{P}(\mathcal{S}_n)\)</span> telle
+que pour tout <span class="math inline">\(A \in
+\mathscr{P}(\mathcal{S}_n)\)</span>, <span
+class="math display">\[\mathbb{P}(A) =
+\frac{\mathop{\mathrm{card}}A}{\mathop{\mathrm{card}}\mathcal{S}_n} =
+\frac{\mathop{\mathrm{card}}A}{n!}.\]</span></p>
+<ol>
+<li><p>On note pour tout <span class="math inline">\(1 \leq i &lt;j \leq
+n\)</span>, la variable aléatoire <span
+class="math inline">\(X_{i,j}\)</span> telle que <span
+class="math display">\[\begin{array}{lllll}
+X_{i,j} &amp; : &amp; \mathcal{S}_n &amp; \to &amp; \mathbb{R} \\
+   &amp;   &amp; \sigma &amp; \mapsto &amp; \left\{
+            \begin{array}{ll}
+                1 &amp; \mbox{ si $(i,j)$ est une inversion pour
+$\sigma$} \\
+                0 &amp; \mbox{sinon.}
+            \end{array}
+            \right.
+\end{array}\]</span></p>
+<p>On a alors <span class="math inline">\(X = \sum_{1 \leq i &lt; j \leq
+n} X_{i,j}\)</span> puis <span class="math inline">\(\mathbb{E}(X) =
+\sum_{1 \leq i &lt; j \leq n}\mathbb{E}(X_{i,j}).\)</span></p>
+<p>Enfin, <span class="math inline">\(X_{i,j}\)</span> est une loi de
+Bernoulli dont il reste à déterminer la probabilité du succès.</p>
+<p>On a <span class="math display">\[\mathbb{P}(X_{i,j} = 1) =
+\frac{\mathop{\mathrm{card}}\left\{\sigma \in \mathcal{S}_n / \sigma(i)
+&gt; \sigma(j)\right\}}{\mathop{\mathrm{card}}\mathcal{S}_n}.\]</span>
+Or, construire <span class="math inline">\(\sigma \in
+\mathcal{S}_n\)</span> telle que <span class="math inline">\(\sigma(i)
+&gt; \sigma(j)\)</span> revient à choisir deux éléments distincts de
+<span class="math inline">\([\![ 1,n ]\!]\)</span>, de les fixer aux
+images de <span class="math inline">\(i\)</span> et <span
+class="math inline">\(j\)</span> (en les mettant dans l’ordre croissant)
+puis construire une bijection entre <span
+class="math inline">\(n-2\)</span> éléments ensuite donc <span
+class="math display">\[\mathbb{P}(X_{i,j} = 1)  =
+\frac{\binom{n}{2}(n-2)!}{n!} = \frac{n(n-1)}{2}\frac{1}{n(n-1)} =
+\frac{1}{2}.\]</span></p>
+<p>Donc <span class="math inline">\(\mathbb{E}(X_{i,j}) =
+\frac{1}{2}\)</span> puis <span class="math inline">\(\mathbb{E}(X) =
+\frac{n(n-1)}{2}\times \frac{1}{2} = \frac{n(n-1)}{4}.\)</span></p></li>
+<li><p>Comme <span class="math inline">\(\mathop{\mathrm{V}}(X) =
+\mathbb{E}(X^2)-\mathbb{E}(X)^2\)</span>, il suffit de calculer <span
+class="math inline">\(\mathbb{E}(X^2).\)</span> Or, en reprenant les
+notations introduites dans la réponse précédente, <span
+class="math display">\[\begin{aligned}
+                \mathbb{E}(X^2)
+                &amp; = \mathbb{E}\Big(\left(\sum_{1 \leq i &lt; j \leq
+n} X_{i,j}\right)\left(\sum_{1 \leq i &lt; j \leq n} X_{i,j}\right)\Big)
+\\
+                &amp; = \sum_{\substack{1 \leq i &lt; j \leq n \\ 1 \leq
+k &lt; \ell \leq n}}\mathbb{E}(X_{i,j}X_{k,\ell}).
+            \end{aligned}\]</span></p>
+<p>Or, les variables <span
+class="math inline">\(X_{i,j}X_{k,\ell}\)</span> sont encore des
+variables de Bernoulli.</p>
+<ul>
+<li><p>Pour <span class="math inline">\((i,j) = (k,\ell)\)</span>, <span
+class="math inline">\(X_{i,j}X_{k,\ell} = X_{i,j}^2 = X_{i,j}\)</span>
+donc <span class="math inline">\(\mathbb{E}(X_{i,j}X_{k,\ell}) =
+\frac{1}{2}.\)</span></p></li>
+<li><p>Si <span class="math inline">\(\left\{i,j\right\} \cap
+\left\{k,\ell\right\} = \emptyset\)</span>, construire <span
+class="math inline">\(\sigma \in \mathcal{S}_n\)</span> telle que <span
+class="math inline">\(\sigma(i) &gt; \sigma(j)\)</span> et <span
+class="math inline">\(\sigma(k) &gt; \sigma(\ell)\)</span> revient à
+choisir deux éléments distincts de <span class="math inline">\([\![ 1,n
+]\!]\)</span> pour les images de <span class="math inline">\(i\)</span>
+et <span class="math inline">\(j\)</span> (dans l’ordre décroissant),
+puis deux éléments parmi les <span class="math inline">\(n-2\)</span>
+restants pour <span class="math inline">\(k\)</span> et <span
+class="math inline">\(\ell\)</span> (dans l’ordre décroissant), et enfin
+une bijection entre les <span class="math inline">\(n-4\)</span>
+éléments restants. Ainsi <span
+class="math display">\[\mathbb{E}(X_{i,j}X_{k,\ell}) =
+\mathbb{P}(X_{i,j}X_{k,\ell} = 1) =
+\frac{\binom{n}{2}\binom{n-2}{2}(n-4)!}{n!} =
+\frac{1}{4}.\]</span></p></li>
+<li><p>Si <span class="math inline">\(i=k\)</span> et <span
+class="math inline">\(j \neq \ell\)</span>, construire <span
+class="math inline">\(\sigma \in \mathcal{S}_n\)</span> telle que <span
+class="math inline">\(\sigma(i) &gt; \sigma(j)\)</span> et <span
+class="math inline">\(\sigma(i) &gt; \sigma(\ell)\)</span> revient à
+choisir trois éléments distincts de <span class="math inline">\([\![ 1,n
+]\!]\)</span>, fixer le plus grand à <span
+class="math inline">\(\sigma(i)\)</span>, attribuer les deux autres à
+<span class="math inline">\(\sigma(j)\)</span> et <span
+class="math inline">\(\sigma(\ell)\)</span> (<span
+class="math inline">\(2\)</span> choix possibles), puis construire une
+bijection entre les <span class="math inline">\(n-3\)</span> éléments
+restants. Donc <span
+class="math display">\[\mathbb{E}(X_{i,j}X_{k,\ell}) =
+\frac{\binom{n}{3}\times 2 \times (n-3)!}{n!} =
+\frac{1}{3}.\]</span></p></li>
+<li><p>Si <span class="math inline">\(j=\ell\)</span> et <span
+class="math inline">\(i \neq k\)</span>, par le même raisonnement (on
+fixe le plus petit des trois éléments à <span
+class="math inline">\(\sigma(j)\)</span> et il reste <span
+class="math inline">\(2\)</span> choix pour <span
+class="math inline">\(\sigma(i)\)</span> et <span
+class="math inline">\(\sigma(k)\)</span>), on obtient <span
+class="math inline">\(\mathbb{E}(X_{i,j}X_{k,\ell}) =
+\frac{1}{3}.\)</span></p></li>
+<li><p>Si <span class="math inline">\(j=k\)</span> (ou <span
+class="math inline">\(i=\ell\)</span>), il s’agit de choisir trois
+éléments distincts de <span class="math inline">\([\![ 1,n
+]\!]\)</span>, de les fixer dans l’ordre décroissant aux trois indices
+concernés (<span class="math inline">\(1\)</span> seul choix), puis de
+construire une bijection entre les <span
+class="math inline">\(n-3\)</span> éléments restants. Donc <span
+class="math display">\[\mathbb{E}(X_{i,j}X_{k,\ell}) =
+\frac{\binom{n}{3}(n-3)!}{n!} = \frac{1}{6}.\]</span></p></li>
+</ul>
+<p>On regroupe maintenant les termes de <span
+class="math inline">\(\mathbb{E}(X^2) = \sum_{\substack{1 \leq i &lt; j
+\leq n \\ 1 \leq k &lt; \ell \leq n}}
+\mathbb{E}(X_{i,j}X_{k,\ell})\)</span> en comptant le nombre de
+quadruplets <span class="math inline">\((i,j,k,\ell)\)</span> dans
+chaque cas.</p>
+<ul>
+<li><p>Pour <span class="math inline">\((i,j) = (k,\ell)\)</span>, il
+suffit de choisir <span class="math inline">\(i &lt; j\)</span> dans
+<span class="math inline">\([\![ 1,n ]\!]\)</span>, ce qui donne <span
+class="math inline">\(\binom{n}{2}\)</span> termes.</p></li>
+<li><p>Pour <span class="math inline">\(\left\{i,j\right\} \cap
+\left\{k,\ell\right\} = \emptyset\)</span>, on choisit <span
+class="math inline">\(i &lt; j\)</span> dans <span
+class="math inline">\([\![ 1,n ]\!]\)</span> puis <span
+class="math inline">\(k &lt; \ell\)</span> parmi les <span
+class="math inline">\(n-2\)</span> éléments restants, ce qui donne <span
+class="math inline">\(\binom{n}{2}\binom{n-2}{2}\)</span>
+termes.</p></li>
+<li><p>Pour <span class="math inline">\(i=k\)</span> et <span
+class="math inline">\(j \neq \ell\)</span>, on choisit <span
+class="math inline">\(3\)</span> éléments dans <span
+class="math inline">\([\![ 1,n ]\!]\)</span> (le plus petit vaut <span
+class="math inline">\(i=k\)</span>, puis <span
+class="math inline">\(2\)</span> choix pour attribuer <span
+class="math inline">\(j\)</span> et <span
+class="math inline">\(\ell\)</span>), ce qui donne <span
+class="math inline">\(2\binom{n}{3}\)</span> termes.</p></li>
+<li><p>Pour <span class="math inline">\(j=\ell\)</span> et <span
+class="math inline">\(i \neq k\)</span>, par symétrie (le plus grand
+vaut <span class="math inline">\(j=\ell\)</span>), on a aussi <span
+class="math inline">\(2\binom{n}{3}\)</span> termes.</p></li>
+<li><p>Pour <span class="math inline">\(j=k\)</span> ou <span
+class="math inline">\(i=\ell\)</span>, on choisit <span
+class="math inline">\(3\)</span> éléments dans <span
+class="math inline">\([\![ 1,n ]\!]\)</span> (celui du milieu est
+l’indice commun, puis <span class="math inline">\(2\)</span> choix selon
+que <span class="math inline">\(j=k\)</span> ou <span
+class="math inline">\(i=\ell\)</span>), ce qui donne <span
+class="math inline">\(2\binom{n}{3}\)</span> termes.</p></li>
+</ul>
+<p>On en déduit alors <span class="math display">\[\begin{aligned}
+                \mathbb{E}(X^2)
+                &amp;= \frac{1}{2}\binom{n}{2} +
+\frac{1}{4}\binom{n}{2}\binom{n-2}{2} + \frac{1}{3}\times 2\binom{n}{3}
++ \frac{1}{3}\times 2\binom{n}{3} + \frac{1}{6}\times 2\binom{n}{3} \\
+                &amp;= \frac{1}{2}\binom{n}{2} + \frac{5}{3}\binom{n}{3}
++ \frac{1}{4}\binom{n}{2}\binom{n-2}{2}.
+            \end{aligned}\]</span> Or le nombre total de termes dans la
+somme vaut <span class="math inline">\(\binom{n}{2}^2 = \binom{n}{2} +
+6\binom{n}{3} + \binom{n}{2}\binom{n-2}{2}\)</span>, et comme <span
+class="math inline">\(\mathbb{E}(X)^2 =
+\frac{1}{4}\binom{n}{2}^2\)</span>, les termes en <span
+class="math inline">\(\binom{n}{2}\binom{n-2}{2}\)</span> se simplifient
+dans <span class="math inline">\(\mathop{\mathrm{V}}(X) =
+\mathbb{E}(X^2) - \mathbb{E}(X)^2\)</span>. Il reste <span
+class="math display">\[\mathop{\mathrm{V}}(X) =
+\left(\frac{1}{2}-\frac{1}{4}\right)\binom{n}{2} +
+\left(\frac{5}{3}-\frac{6}{4}\right)\binom{n}{3} =
+\frac{1}{4}\binom{n}{2} + \frac{1}{6}\binom{n}{3} =
+\frac{n(n-1)(2n+5)}{72}.\]</span></p></li>
+</ol>
+</details>
+</div>
+<div class="wexoc">
 <p>Soit <span class="math inline">\(\left(X_n\right)_{n \geq 1}\)</span>
 une suite de variables aléatoires mutuellement indépendantes telles que
 <span class="math inline">\(X_n \sim \mathscr{B}(p)\)</span> pour tout
