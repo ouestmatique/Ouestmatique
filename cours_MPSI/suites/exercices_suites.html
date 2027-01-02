@@ -139,6 +139,34 @@ convergence de <span class="math inline">\((u_n)\)</span>.</p>
 </details>
 </div>
 <div class="wexoc">
+<p>Soit <span class="math inline">\(n\in\mathbb{N}^\star\)</span>.</p>
+<ol>
+<li><p>Montrer <span class="math inline">\(\sum_{k=1}^n 1/k! \leq
+2\)</span> (Minorer <span class="math inline">\(k!\)</span> par une
+puissance de <span class="math inline">\(2\)</span>)</p></li>
+<li><p>En déduire <span
+class="math inline">\(\left(1+\frac{1}{n}\right)^n \leq
+3\)</span></p></li>
+</ol>
+<details><summary>Corrigé</summary>
+<ol>
+<li><p>Pour <span class="math inline">\(k\geq 1\)</span>, <span
+class="math inline">\(k! \geq 2^{k-1}\)</span> Donc <span
+class="math display">\[\sum_{k=1}^n 1/k! \leq \sum_{k=1}^n 1/2^{k-1}
+=  \sum_{k=0}^{n-1} 1/2^{k} = \frac{1-\frac{1}{2^n}}{1/2} =
+2(1-\frac{1}{2^n}) \leq 2\]</span></p></li>
+<li><p>On en déduit, <span class="math display">\[\begin{aligned}
+            \left(1+\frac{1}{n}\right)^n
+            &amp; = \sum_{k=0}^n \frac{1}{n^k}\binom{n}{k} \\
+&amp; = \sum_{k=0}^n \frac{1}{n^k}\frac{n!(n-k)!}{k!} \\
+&amp; = 1 + \sum_{k=1}^n \frac{n(n-1)\ldots(n-k+1)}{n^k}\frac{1}{k!} \\
+&amp; = 1 + \sum_{k=1}^n \frac{1}{k!} \\
+&amp; \leq 3
+\end{aligned}\]</span></p></li>
+</ol>
+</details>
+</div>
+<div class="wexoc">
 <p>Soit <span class="math inline">\((u_n) \in
 \mathscr{F}(\mathbb{N},\mathbb{R})\)</span> définie pour <span
 class="math inline">\(n \geq 0\)</span> par <span
@@ -213,6 +241,330 @@ class="math display">\[u_{2n}-u_n =
 <p>On a donc un exemple tel que <span class="math inline">\(u_{n+1}-u_n
 \longrightarrow 0\)</span> mais <span
 class="math inline">\((u_n)\)</span> ne converge pas.</p>
+</details>
+</div>
+<div class="wexoc">
+<p>Soit <span class="math inline">\(A\)</span> une partie de <span
+class="math inline">\(\mathbb{R}\)</span> non vide et majorée. On pose
+<span class="math inline">\(M = \sup A\)</span>.</p>
+<ol>
+<li><p>On suppose <span class="math inline">\(M \notin A\)</span>.
+Existe-t-il <span class="math inline">\(r \in
+\mathbb{R}^{+\star}\)</span> tel que <span class="math inline">\([M-r,M[
+\subset A\)</span> ?</p></li>
+<li><p>Montrer qu’il existe une suite <span
+class="math inline">\((a_n)\)</span> de <span
+class="math inline">\(A\)</span> telle que <span
+class="math inline">\(a_n \rightarrow M\)</span>.</p></li>
+</ol>
+<details><summary>Corrigé</summary>
+<ol>
+<li><p>Non. Par exemple si <span class="math inline">\(A = \{1-1/n : n
+\in \mathbb{N}^\star\}\)</span>, <span class="math inline">\(M =
+1\)</span> pour tout <span class="math inline">\(n \in \mathbb{N}^\star,
+\geq 3, 1-2/n \notin A\)</span>.</p></li>
+<li><p>Par caractérisation de la borne supérieure,</p>
+<ul>
+<li><p>il existe <span class="math inline">\(a_n \in A\)</span> tel que
+<span class="math inline">\(M-\frac{1}{2^n}\geq a_n &lt;
+M\)</span></p></li>
+</ul>
+<p>On a donc <span class="math inline">\(\forall n \in \mathbb{N},
+M-\frac{1}{2^n}\geq a_n &lt; M\)</span></p>
+<p>Donc par théorème des gendarmes, <span class="math inline">\(a_n
+\rightarrow M\)</span>.</p></li>
+</ol>
+</details>
+</div>
+<div class="wexoc">
+<p><strong>(Existence de <span class="math inline">\(sqrt{a}\)</span>
+pour <span class="math inline">\(a &gt; 0\)</span>)</strong> Soit <span
+class="math inline">\(a &gt; 0\)</span> et <span class="math inline">\(A
+= \{ x &gt; 0 : x^2 \leq a\}\)</span></p>
+<ol>
+<li><p>Vérifier que <span class="math inline">\(A\)</span> est une
+partie non vide et majorée. On note <span
+class="math inline">\(b\)</span> la borne supérieure de <span
+class="math inline">\(A\)</span>.</p></li>
+<li><p>Montrer <span class="math inline">\(b^2 \leq a\)</span> (en
+utilisant l’exercice précédent)</p></li>
+<li><p>Montrer <span class="math inline">\(b^2 = a\)</span>. Qu’a-t-on
+montrer ?</p></li>
+</ol>
+<details><summary>Corrigé</summary>
+<ol>
+<li><p><span class="math inline">\(0 \in A\)</span>. Par l’absurde, si
+<span class="math inline">\(A\)</span> est non majorée, il existe <span
+class="math inline">\((a_n)\)</span> suite de <span
+class="math inline">\(A\)</span> telle que <span
+class="math inline">\(a_n \rightarrow +\infty\)</span> donc <span
+class="math inline">\(a^2_n \rightarrow +\infty\)</span>, ce qui
+contredit <span class="math inline">\(a_n^2 \leq a\)</span>.</p></li>
+<li><p>D’après l’exercice précédent, il existe <span
+class="math inline">\((a_n)\)</span> suite de <span
+class="math inline">\(A\)</span> telle que <span
+class="math inline">\(a_n \rightarrow b\)</span>.</p>
+<p>Donc <span class="math inline">\(a_n^2 \rightarrow b^2\)</span></p>
+<p>et comme <span class="math inline">\(\forall n \geq 0, a_n^2 \leq
+a\)</span>, on a <span class="math inline">\(b^2 \leq
+a\)</span>.</p></li>
+<li><p>De plus, <span class="math inline">\(b^2 \geq a\)</span> car
+sinon il existe <span class="math inline">\(c\)</span> tel que <span
+class="math inline">\(b^2 &lt; c^2 &lt; a\)</span> et donc <span
+class="math inline">\(c &gt; b\)</span> avec <span
+class="math inline">\(c \in A\)</span>. On a montré l’existence de la
+racine carrée.</p></li>
+</ol>
+</details>
+</div>
+<div class="wexoc">
+<p>Soit <span class="math inline">\((u_n)\)</span> une suite de réels
+positifs, convergeant vers <span class="math inline">\(\ell\)</span>.
+Montrer que <span class="math inline">\((\sqrt{u_n})\)</span> converge
+vers <span class="math inline">\(\sqrt{\ell}\)</span>.</p>
+<details><summary>Corrigé</summary>
+<p><strong>Cas 1 : <span class="math inline">\(\ell &gt;
+0\)</span></strong></p>
+<p>Donc il existe <span class="math inline">\(m \in
+\mathbb{R}^{+\star}\)</span> tel que: <span
+class="math display">\[\forall n \geq 0, \left|u_n\right|
+\geq  m\]</span> (par exemple <span class="math inline">\(m = \ell
+-\ell/2 = \ell/2\)</span>) Soit <span class="math inline">\(\varepsilon
+&gt; 0\)</span>, il existe <span class="math inline">\(N \geq 0\)</span>
+tel que: <span class="math display">\[\forall n \geq N, |u_n-\ell| \leq
+\varepsilon\]</span></p>
+<p>on a donc pour <span class="math inline">\(n \geq N\)</span>, <span
+class="math display">\[\begin{aligned}
+        \left|\sqrt{u_n}-\sqrt{\ell}\right|
+        &amp; =
+\left|\frac{(\sqrt{u_n}-\sqrt{\ell})(\sqrt{u_n}+\sqrt{\ell})}{\sqrt{u_n}+\sqrt{\ell}}\right|
+\\
+        &amp; =
+\left|\frac{\sqrt{u_n}^2-\sqrt{\ell}^2}{\sqrt{u_n}+\sqrt{\ell}}\right|
+\\
+        &amp; = \left|\frac{u_n-\ell}{\sqrt{u_n}+\sqrt{\ell}}\right| \\
+        &amp; = \frac{\varepsilon}{\sqrt{m}+\sqrt{\ell}} \\
+    \end{aligned}\]</span></p>
+<p><strong>Cas 2 : <span class="math inline">\(\ell =
+0\)</span></strong> Soit <span class="math inline">\(\varepsilon &gt;
+0\)</span>, il existe <span class="math inline">\(N \geq 0\)</span> tel
+que: <span class="math display">\[\forall n \geq N, |u_n| \leq
+\varepsilon^2\]</span></p>
+<p>on a donc pour <span class="math inline">\(n \geq N\)</span>, <span
+class="math display">\[\begin{aligned}
+        \left|\sqrt{u_n}\right|
+        &amp; = \sqrt{\left|u_n\right|} \\
+        &amp; \leq \varepsilon^2
+    \end{aligned}\]</span></p>
+</details>
+</div>
+<div class="wexoc">
+<p>Soit <span class="math inline">\((u_n)\)</span> la suite de
+rationnels définie par</p>
+<p><span class="math inline">\(u_0 = 1\)</span> et <span
+class="math inline">\(\forall n \geq 0, u_{n+1} =
+\frac{1}{1+u_n}\)</span></p>
+<ol>
+<li><p>Justifier le fait que <span class="math inline">\((u_n)\)</span>
+est bien définie.</p></li>
+<li><p>Existe-t-il <span class="math inline">\(N \in \mathbb{N}\)</span>
+tel que <span class="math inline">\((u_n)_{n \geq N}\)</span> soit
+monotone ?</p></li>
+<li><p>Si <span class="math inline">\((u_n)\)</span> converge vers <span
+class="math inline">\(\ell\)</span>, quelles sont les valeurs possibles
+de <span class="math inline">\(\ell\)</span> ? Montrer que <span
+class="math inline">\((u_n)\)</span> est convergente.</p></li>
+<li><p>Soient <span class="math inline">\((p_n),(q_n)\)</span> les
+suites d’entiers définies par <span class="math inline">\(p_0 = 1, q_0 =
+1, \forall n \geq 0, p_{n+1} = q_n, q_{n+1} = p_n + q_n\)</span>.
+Convergence de <span
+class="math inline">\(\left(\frac{p_n}{q_n}\right)\)</span> ?</p></li>
+</ol>
+<details><summary>Corrigé</summary>
+<p>Soit <span class="math inline">\((u_n)\)</span> la suite de
+rationnels définie par</p>
+<p><span class="math inline">\(u_0 = 1\)</span> et <span
+class="math inline">\(\forall n \geq 0, u_{n+1} =
+\frac{1}{1+u_n}\)</span></p>
+<ol>
+<li><p>On peut montrer par récurrence que <span
+class="math inline">\((u_n)\)</span> est positive.</p></li>
+<li><ul>
+<li><p><span class="math inline">\(u_0 = 1\)</span></p></li>
+<li><p><span class="math inline">\(u_1 = 1/2\)</span></p></li>
+<li><p><span class="math inline">\(u_2 = 2/3\)</span></p></li>
+<li><p><span class="math inline">\(u_3 = 3/5\)</span></p></li>
+<li><p><span class="math inline">\(u_4 = 5/8\)</span></p></li>
+</ul>
+<p><span class="math inline">\(u_{n+2} = \frac{1}{1+u_{n+1}} =
+\frac{1}{1+\frac{1}{1+u_n}} = \frac{1+u_n}{2+u_n}\)</span></p>
+<p>Etudions <span class="math inline">\(f : x \in \mathbb{R}^+ \mapsto
+\frac{1+x}{2+x}-x =\frac{1+x-2x-x^2}{2+x} =\frac{1-x-x^2}{2+x} =
+-\frac{(x-x_{-})(x-x_+)}{2+x}\)</span> avec <span
+class="math inline">\(x_{\pm} = \frac{-1\pm \sqrt{5}}{2}\)</span>.</p>
+<div class="center">
+<pre><code>\begin{tikzpicture}
+           \tkzTabInit{$x$ / 1 , $f(x)$ / 1}{$0$, $x_+$, $+\infty$}
+           \tkzTabLine{, +, z, -, }
+        \end{tikzpicture}</code></pre>
+</div>
+<p>Remarquons aussi que <span class="math inline">\(h : x \geq 0\mapsto
+\frac{1+x}{2+x}\)</span> est croissante car de dérivée <span
+class="math inline">\(h&#39;: x \mapsto \frac{1}{(2+x)^2}\)</span>.</p>
+<p>Or, <span class="math inline">\(u_0 = 1 \geq x_+\)</span> donc <span
+class="math inline">\(u_0 \geq f(u_0) = u_2\)</span> et <span
+class="math inline">\(f(u_0) = u_2 \geq f(x_+) = x_+\)</span> donc on
+peut montrer par récurrence que <span
+class="math inline">\(u_{2n}\)</span> est décroissante et <span
+class="math inline">\(u_{2n}\geq x_+\)</span>.</p>
+<p>De même, <span class="math inline">\(u_{2n}\)</span> est croissante
+et <span class="math inline">\(u_{2n+1}\leq x_+\)</span>.</p></li>
+<li><p><span class="math inline">\(\ell\)</span> vérifie <span
+class="math inline">\(\ell = \frac{1}{1+\ell}\)</span> donc <span
+class="math inline">\(\ell^2 + \ell - 1 = 0\)</span> donc <span
+class="math inline">\(\ell = \frac{- 1\pm\sqrt{5}}{2}\)</span>.</p>
+<p>Comme <span class="math inline">\(u_n \geq 0\)</span>, on en déduit
+que cela impoose <span class="math inline">\(\ell
+=  \frac{-1+\sqrt{5}}{2}\)</span>.</p>
+<p><span class="math inline">\(u_{2n}\)</span> et <span
+class="math inline">\(u_{2n+1}\)</span> admettent donc cette même limite
+<span class="math inline">\(\ell\)</span> et sont adjacentes donc <span
+class="math inline">\(u_n \rightarrow \ell\)</span>.</p></li>
+<li><p>En posant <span class="math inline">\(u_n =
+\frac{p_n}{q_n}\)</span>, <span class="math inline">\(u_0 = 1\)</span>
+et <span class="math inline">\(u_{n+1} = \frac{q_n}{p_n + q_n} =
+\frac{1}{1+u_n}\)</span> donc <span
+class="math inline">\(\frac{p_n}{q_n} \rightarrow
+\ell\)</span>.</p></li>
+</ol>
+</details>
+</div>
+<div class="wexoc">
+<p><strong>(Théorème de Césaro)</strong> Soit <span
+class="math inline">\((u_n)\)</span> une suite convergeant vers <span
+class="math inline">\(0\)</span>. Pour <span class="math inline">\(n
+&gt; 0\)</span>, on considère <span class="math inline">\(v_n =
+\frac{u_1+u_2+\ldots +u_n}{n}\)</span>. Montrer que <span
+class="math inline">\((v_n)\)</span> converge vers <span
+class="math inline">\(0\)</span>. Etendre ce résultat pur <span
+class="math inline">\((u_n)\)</span> qui admet une limite <span
+class="math inline">\(\ell\)</span> finie quelconque. La réciproque
+est-elle vraie ?</p>
+<details><summary>Corrigé</summary>
+<p>Soit <span class="math inline">\(\varepsilon &gt; 0\)</span>, il
+existe <span class="math inline">\(N \geq 0\)</span> tel que: <span
+class="math display">\[\forall n\geq N, |u_n| \leq
+\varepsilon/2\]</span></p>
+<p>il existe <span class="math inline">\(N&#39; \geq N\)</span> tel que:
+<span class="math display">\[\forall n\geq N&#39;, 1/n \leq
+\frac{\varepsilon/2}{\sum_{k=0}^{N-1} |u_k|}\]</span> On a donc pour
+<span class="math inline">\(n\geq N&#39;\)</span>, <span
+class="math display">\[\begin{aligned}
+        |v_n|
+        &amp; \leq \frac{1}{n}\sum_{k=0}^{N-1} |u_k| +
+\frac{1}{n}\sum_{k=N}^{n} |u_k|\\
+        &amp; \leq \frac{\varepsilon/2}{\sum_{k=0}^{N-1}
+|u_k|}\sum_{k=1}^{N-1} |u_k| + \frac{(N-n)}{n}\varepsilon/2\\
+        &amp; \leq \varepsilon/2 + \varepsilon/2\\
+        &amp; \leq \varepsilon
+    \end{aligned}\]</span></p>
+<p>Pour <span class="math inline">\(\ell\)</span> quelconque, on fait de
+même avec <span class="math inline">\(v_n - \ell =
+\frac{1}{n}\sum_{k=1}^n (u_k-\ell)\)</span>.</p>
+<p>La réciproque est fausse comme on peut le voir avec <span
+class="math inline">\(u_n = (-1)^n\)</span>.</p>
+</details>
+</div>
+<div class="wexoc">
+<p><strong>(Convergence d’une suite de complexes)</strong> Soit <span
+class="math inline">\((z_n)\)</span> une suite de complexes et <span
+class="math inline">\(\ell \in \mathbb{C}\)</span>. On dit que <span
+class="math inline">\((z_n)\)</span> converge vers <span
+class="math inline">\(\ell\)</span> si : <span
+class="math inline">\(\forall \varepsilon &gt;0, \exists N_\varepsilon /
+n \geq N_\varepsilon \Rightarrow \left|z_n-\ell\right|\leq
+\varepsilon\)</span>.</p>
+<ol>
+<li><p>Justifier géométriquement cette définition.</p></li>
+<li><p>Montrer que <span class="math inline">\((z_n)\)</span> converge
+dans <span class="math inline">\(\mathbb{C}\)</span> ssi les deux suites
+réelles <span class="math inline">\((\text{Re}(z_n))\)</span> et <span
+class="math inline">\((\text{Im}(z_n))\)</span> convergent dans <span
+class="math inline">\(\mathbb{R}\)</span>.</p></li>
+<li><p>Exemple : Etudier la convergence de <span
+class="math inline">\((z_n)_{n \geq 1}\)</span> définie par : <span
+class="math inline">\(\forall n \in \mathbb{N}^\star, z_n =
+\left(1+\frac{i}{n}\right)^n\)</span>. Le résultat était-il prévisible
+?</p></li>
+</ol>
+<details><summary>Corrigé</summary>
+<ol>
+<li><p><span class="math inline">\(\left|z_n-\ell\right|\leq
+\varepsilon\)</span> correspond à un cercle.</p></li>
+<li><p>Soit <span class="math inline">\(\varepsilon &gt; 0\)</span>, il
+existe <span class="math inline">\(N \in \mathbb{N}\)</span> tel que :
+<span class="math inline">\(\forall n \geq N, |z_n-\ell| =
+\sqrt{\text{Re}(z_n-\ell)^2 + \text{Im}(z_n-\ell)} \leq
+\varepsilon\)</span>.</p>
+<p>On en déduit :</p>
+<p><span class="math display">\[\begin{aligned}
+           \left|\text{Re}(z_n)-\text{Re}(\ell)\right|
+           &amp; = \left|\text{Re}(z_n-\ell)\right| \\
+           &amp; \leq |z_n-\ell| \\
+           &amp; \leq \varepsilon
+       \end{aligned}\]</span></p>
+<p>et de même pour <span
+class="math inline">\((\text{Im}(z_n))\)</span>.</p>
+<p>Soit <span class="math inline">\(\varepsilon\)</span>, il existe
+<span class="math inline">\(N_1,N_2 \in \mathbb{N}\)</span>, <span
+class="math inline">\(\ell_1,\ell_2 \in \mathbb{R}\)</span> tels que:
+<span class="math display">\[\forall n \geq N_1,
+|\text{Re}(z_n)-\ell_1|\]</span> <span class="math display">\[\forall n
+\geq N_1, |\text{Im}(z_n)-\ell_2|\]</span></p>
+<p>En posant <span class="math inline">\(N = \max(N_1,N_2)\)</span>, on
+en déduit que pour <span class="math inline">\(n\geq N\)</span>,</p>
+<p><span class="math display">\[\begin{aligned}
+               \left|z_n-(\ell_1+i\ell_2)\right|
+               &amp; = \sqrt{(\text{Re}(z_n)-\ell_1)^2 +
+(\text{Im}(z_n)-\ell_2)^2} \\
+               &amp; \leq  \sqrt{\varepsilon^2 + \varepsilon^2} \\
+               &amp; \leq \sqrt{2}\varepsilon
+           \end{aligned}\]</span></p></li>
+<li><p><span class="math inline">\(\left|1+\frac{i}{n}\right| =
+\sqrt{1+\frac{1}{n^2}}\)</span>. De plus, <span
+class="math inline">\(\text{Re}\left(1+\frac{i}{n}\right) = 1 &gt;
+0\)</span> donc son argument est dans <span
+class="math inline">\(]-\pi/2,\pi/2[\)</span> et c’est donc <span
+class="math inline">\(\mathop{\mathrm{Arctan}}\left(\frac{1}{n}\right)\)</span>.</p>
+<p>On en déduit <span class="math display">\[z_n =
+\left(\sqrt{1+\frac{1}{n^2}}\right)^n
+\exp\left(in\mathop{\mathrm{Arctan}}\left(\frac{1}{n}\right)\right)\]</span></p>
+<p>En particulier,</p>
+<p><span class="math display">\[\begin{aligned}
+             \text{Re}(z_n)
+             &amp; = \left(\sqrt{1+\frac{1}{n^2}}\right)^n
+\cos\left(n\mathop{\mathrm{Arctan}}\left(\frac{1}{n}\right)\right) \\
+             &amp; = \exp(\frac{n}{2} \ln \left(1+\frac{1}{n^2}\right))
+\cos\left(n\mathop{\mathrm{Arctan}}\left(\frac{1}{n}\right)\right)
+         \end{aligned}\]</span></p>
+<p>Or, <span
+class="math display">\[n\mathop{\mathrm{Arctan}}\left(\frac{1}{n}\right)
+=
+\frac{\mathop{\mathrm{Arctan}}\left(\frac{1}{n}\right)-\mathop{\mathrm{Arctan}}\left(0\right)}{1/n}
+\rightarrow \mathop{\mathrm{Arctan}}&#39;(0) = 1\]</span></p>
+<p><span class="math display">\[\frac{n}{2} \ln
+\left(1+\frac{1}{n^2}\right) = \frac{1}{2n} \frac{\ln
+\left(1+\frac{1}{n^2}\right)-\ln(1)}{1/n^2} \rightarrow 0 \times
+\ln&#39;(1) = 0\]</span></p>
+<p>Donc <span class="math inline">\(\text{Re}(z_n) \rightarrow
+\cos(1)\)</span>.</p>
+<p>De même, <span class="math inline">\(\text{Im}(z_n) \rightarrow
+\sin(1)\)</span>.</p>
+<p>Donc <span class="math inline">\(z_n \rightarrow e^{i}\)</span>. Ceci
+était prévisible en pensant à la limite de <span
+class="math inline">\(\left(1+\frac{x}{n}\right)^n\)</span> pour <span
+class="math inline">\(x\in \mathbb{R}\)</span>.</p></li>
+</ol>
 </details>
 </div>
 </body>

@@ -486,6 +486,507 @@ class="math inline">\(y=x+1\)</span> et s’y trouve en dessous pour <span
 class="math inline">\(x\)</span> assez grand.</p>
 </details>
 </div>
+<div class="wexoc">
+<ol>
+<li><p>Soit <span class="math inline">\(\begin{array}{ccccc}
+f &amp; : &amp; \mathbb{R}&amp; \to &amp; \mathbb{R}\\
+&amp; &amp; x  &amp; \mapsto &amp; x^2 \sin\left(\frac{1}{x}\right) \\
+  &amp; &amp; 0  &amp; \mapsto &amp; 0 \\
+\end{array}\)</span>, <span class="math inline">\(f\)</span> est-elle
+dérivable en <span class="math inline">\(0\)</span> ?</p>
+<p>Soient <span class="math inline">\((a_n)\)</span>, <span
+class="math inline">\((b_n)\)</span> les suites définies par : <span
+class="math inline">\(\forall n\geq 1, a_n = \frac{1}{2n\pi},b_n =
+\frac{2}{(4n+1)\pi}\)</span>. La suite <span
+class="math inline">\(\left(\frac{f(b_n)-f(a_n)}{b_n-a_n}\right)\)</span>
+tend-elle vers <span class="math inline">\(f&#39;(0)\)</span> ?</p></li>
+<li><p>Soit <span class="math inline">\(f : \mathbb{R}\mapsto
+\mathbb{R}\)</span>, dérivable en <span
+class="math inline">\(0\)</span>. Soient <span
+class="math inline">\((a_n),(b_n)\)</span> deux suites de réels tels que
+<span class="math inline">\(\forall n \in \mathbb{N}, a_n &lt; 0, b_n
+&gt;0\)</span> et convergeant vers <span
+class="math inline">\(0\)</span>. Etudier <span
+class="math inline">\((u_n)\)</span> avec <span
+class="math inline">\(u_n = \frac{f(b_n)-f(a_n)}{b_n-a_n}\)</span>. Que
+dire en pensant à 1) ?</p></li>
+<li><p>Même question que 2) en supposant <span
+class="math inline">\(f\)</span> dérivable au voisinage de <span
+class="math inline">\(0\)</span>, <span
+class="math inline">\(f&#39;\)</span> continue en <span
+class="math inline">\(0\)</span> et <span
+class="math inline">\((a_n),(b_n)\)</span> convergeant vers <span
+class="math inline">\(0\)</span> seulement.</p></li>
+</ol>
+<details><summary>Corrigé</summary>
+<ol>
+<li><p><span class="math display">\[\frac{f(x)-f(0)}{x - 0} =
+x\sin\left(\frac{1}{x}\right) \underset{x \rightarrow 0}{\rightarrow}
+0\]</span> <span class="math inline">\(f&#39;\)</span> est dérivable en
+<span class="math inline">\(0\)</span>, de dérivée <span
+class="math inline">\(0\)</span>.</p>
+<p><span class="math display">\[\begin{aligned}
+            f(a_n) &amp; = \frac{1}{4n^2\pi^2}\sin(2n\pi) = 0 \\
+            f(b_n) &amp; = \frac{4}{(4n+1)^2\pi^2}\sin(2n\pi + \pi/2) \\
+            &amp; = \frac{4}{(4n+1)^2\pi^2} \\
+            b_n-a_n &amp; = \frac{1}{(4n+1)\pi} - \frac{1}{2n\pi} \\
+            &amp; = -\frac{2n+1}{2n(4n+1)\pi} \\
+            \frac{f(b_n)-f(a_n)}{b_n-a_n}
+            &amp; = \frac{4}{(4n+1)^2\pi^2} \frac{2n(4n+1)\pi}{(2n+1)}
+\\
+            &amp; = \frac{8n}{(4n+1)\pi(2n+1)} \\
+            &amp; \sim \frac{8n}{8\pi n} \\
+            &amp; \rightarrow \frac{1}{\pi}
+        \end{aligned}\]</span></p>
+<p>Donc, non !</p></li>
+<li><p>D’abord, en supposant <span class="math inline">\(f&#39;(0) =
+0\)</span>, on a : <span class="math display">\[\begin{aligned}
+            \frac{b_n}{b_n-a_n} &amp; &lt; 1 \\
+            \left|\frac{a_n}{b_n-a_n}\right| &amp; &lt; 1 \\
+            \frac{f(b_n)-f(a_n)}{b_n-a_n}
+            &amp; = \frac{f(b_n)-f(0)}{b_n-a_n} +
+\frac{f(0)-f(a_n)}{b_n-a_n} \\
+            &amp; = \frac{f(b_n)-f(0)}{b_n} \frac{b_n}{b_n-a_n} +
+\frac{f(0)-f(a_n)}{a_n}\frac{a_n}{b_n-a_n} \\
+        \end{aligned}\]</span></p>
+<p>Donc <span class="math display">\[\begin{aligned}
+            \left|\frac{f(b_n)-f(a_n)}{b_n-a_n}\right|
+            &amp; \leq
+\left|\frac{f(b_n)-f(0)}{b_n}\right|\frac{b_n}{b_n-a_n} +
+\left|\frac{f(0)-f(a_n)}{a_n}\right|\left|\frac{a_n}{b_n-a_n}\right| \\
+            &amp; \leq
+\underbrace{\left|\frac{f(b_n)-f(0)}{b_n}\right|}_{\rightarrow f&#39;(0)
+= 0} + \underbrace{\left|\frac{f(0)-f(a_n)}{a_n}\right|}_{\rightarrow
+f&#39;(0) = 0}
+        \end{aligned}\]</span></p>
+<p>Maintenant, en considérant <span class="math inline">\(g : x \mapsto
+f(x) - f&#39;(0)x\)</span>, <span class="math inline">\(g\)</span> est
+dérivable en <span class="math inline">\(0\)</span> de dérivée <span
+class="math inline">\(g&#39;(0) = 0\)</span>. Donc d’après ce qui
+précède, <span class="math inline">\(\frac{g(b_n)-g(a_n)}{b_n-a_n}
+\rightarrow 0\)</span>.</p>
+<p>De plus,</p>
+<p><span class="math display">\[\begin{aligned}
+        \frac{g(b_n)-g(a_n)}{b_n-a_n}
+        &amp; = \frac{f(b_n)- f&#39;(0)b_n - f(a_n)+ f&#39;(0)a_n
+}{b_n-a_n} \\
+        &amp; = \frac{f(b_n)- f(a_n)}{b_n-a_n} - f&#39;(0)
+        \end{aligned}\]</span></p>
+<p>On a donc bien <span class="math inline">\(\frac{f(b_n)-
+f(a_n)}{b_n-a_n} \rightarrow f&#39;(0)\)</span>.</p></li>
+<li><p>Par théorème des accroissement finis, pour <span
+class="math inline">\(a_n,b_n\)</span> suffisamment proches de <span
+class="math inline">\(0\)</span> de telle sorte que <span
+class="math inline">\(f\)</span> soit dérivable sur <span
+class="math inline">\([a_n,b_n]\)</span>, il existe <span
+class="math inline">\(c_n \in ]a_n,b_n[\)</span> tel que <span
+class="math inline">\(f&#39;(c_n) = \frac{f(b_n)-
+f(a_n)}{b_n-a_n}\)</span>.</p>
+<p>De plus, quand <span class="math inline">\(n \rightarrow
++\infty\)</span>, <span class="math inline">\(c_n \rightarrow 0\)</span>
+donc par continuité de <span class="math inline">\(f&#39;\)</span> en
+<span class="math inline">\(0\)</span>, <span
+class="math inline">\(f&#39;(c_n) = \frac{f(b_n)- f(a_n)}{b_n-a_n}
+\rightarrow 0\)</span>.</p></li>
+</ol>
+</details>
+</div>
+<div class="wexoc">
+<p>Soit <span class="math inline">\(f : [a,b] \mapsto
+\mathbb{R}\)</span>, dérivable sur <span
+class="math inline">\([a,b]\)</span>.</p>
+<ol>
+<li><p>On suppose <span class="math inline">\(f&#39;(a) &gt; 0\)</span>
+et <span class="math inline">\(f&#39;(b) &lt; 0\)</span>. Existence de
+<span class="math inline">\(c \in ]a,b[\)</span> tel que <span
+class="math inline">\(f&#39;(c) = 0\)</span> ?</p></li>
+<li><p>On suppose <span class="math inline">\(f&#39;(a) \leq
+f&#39;(b)\)</span> et on considère <span class="math inline">\(\gamma
+\in [f&#39;(a),f&#39;(b)]\)</span>. Montrer qu’il existe <span
+class="math inline">\(c \in [a,b]\)</span> tel que <span
+class="math inline">\(f&#39;(c) = \gamma\)</span>.</p></li>
+</ol>
+<details><summary>Corrigé</summary>
+<ol>
+<li><p><span class="math inline">\(f\)</span> n’est pas strictement
+monotone donc non injective sur <span
+class="math inline">\([a,b]\)</span>. On conclut ensuite avec le
+théorème de Rolle.</p></li>
+<li><p>Soit <span class="math inline">\(\gamma = f&#39;(a)\)</span> ou
+<span class="math inline">\(\gamma = f&#39;(b)\)</span>.</p>
+<p>Soit <span class="math inline">\(\gamma \in
+]f&#39;(a),f&#39;(b)[\)</span> et on peut appliquer ce qui précède à
+<span class="math inline">\(f : x \mapsto f(x) - \gamma
+x\)</span>.</p></li>
+</ol>
+</details>
+</div>
+<div class="wexoc">
+<p>Soit <span class="math inline">\(f = [0,1] \mapsto
+\mathbb{R}\)</span>, dérivable en <span
+class="math inline">\(0\)</span>.</p>
+<p>Pour <span class="math inline">\(n \geq 1\)</span>, on pose <span
+class="math inline">\(u_n =
+\sum_{k=1}^nf\left(\frac{1}{n+k}\right)\)</span> et <span
+class="math inline">\(s_n = \sum_{k=1}^n\frac{1}{n+k}\)</span></p>
+<ol>
+<li><p>Montrer que si <span class="math inline">\((s_n)\)</span>
+converge alors <span class="math inline">\((u_n)\)</span>
+converge.</p></li>
+<li><p>En utilisant <span class="math inline">\(g : x \mapsto
+\ln(1+x)\)</span> montrer que <span class="math inline">\((s_n)\)</span>
+converge. Conclusion ?</p></li>
+</ol>
+<details><summary>Corrigé</summary>
+<ol>
+<li><p><span class="math inline">\(\frac{f(x)}{x} \underset{x\rightarrow
+0}{\rightarrow} f&#39;(0)\)</span> donc pour <span
+class="math inline">\(\varepsilon &gt; 0\)</span>, il existe <span
+class="math inline">\(\eta &gt; 0\)</span> tel que :</p>
+<p><span class="math display">\[|x| \leq \eta \Rightarrow
+|f(x)-f&#39;(0)x| \leq \varepsilon |x|\]</span></p>
+<p>Soit <span class="math inline">\(N \in \mathbb{N}^\star\)</span> tel
+que <span class="math inline">\(\frac{1}{N} \leq \eta\)</span>. On a
+alors pour tout <span class="math inline">\(n \geq N, k \leq 1\)</span>,
+<span class="math inline">\(\frac{1}{n+k} \leq \frac{1}{N} \leq
+\eta\)</span>.</p>
+<p>Donc pour <span class="math inline">\(n \geq N\)</span>,</p>
+<p><span class="math display">\[\begin{aligned}
+            \left|u_n - f&#39;(0)s_n\right|
+            &amp; =
+\left|\sum_{k=1}^n\left[f\left(\frac{1}{n+k}\right)-\frac{f&#39;(0)}{n+k}\right]\right|
+\\
+            &amp;
+\leq  \sum_{k=1}^n\left|f\left(\frac{1}{n+k}\right)-\frac{f&#39;(0)}{n+k}\right|
+\\
+            &amp; \leq  \sum_{k=1}^n\frac{\varepsilon}{n+k} \\
+            &amp; \leq \varepsilon s_n
+        \end{aligned}\]</span></p>
+<p>Donc pour <span class="math inline">\(n \geq N\)</span>,</p>
+<p><span class="math display">\[\left|\frac{u_n}{s_n} - f&#39;(0)\right|
+\leq \varepsilon\]</span></p>
+<p>On en déduit que <span class="math inline">\(\frac{u_n}{s_n}
+\rightarrow f&#39;(0)\)</span> et <span
+class="math inline">\(s_n\)</span> admet une limite <span
+class="math inline">\(s\)</span>, <span class="math inline">\(u_n
+\rightarrow s f&#39;(0)\)</span></p></li>
+<li><p><span class="math display">\[\begin{aligned}
+            s_n
+            &amp; = \sum_{k=1}^n\frac{1}{n+k} \\
+             &amp; = \frac{1}{n}\sum_{k=1}^n\frac{1}{1+\frac{k}{n}} \\
+             &amp; \rightarrow \int_0^1 \frac{1}{1+x}dx \\
+             &amp; \rightarrow [\ln(1+x)]_0^1 \\
+             &amp; \rightarrow \ln(2)
+        \end{aligned}\]</span></p>
+<p>On en déduit que pour toute fonction <span
+class="math inline">\(f\)</span> de ce type, <span
+class="math inline">\(u_n \rightarrow \ln(2)f&#39;(0)\)</span>.</p></li>
+</ol>
+</details>
+</div>
+<div class="wexoc">
+<p>Soit <span class="math inline">\(f : \mathbb{R}^+ \mapsto
+\mathbb{R}\)</span>, deux fois dérivable sur <span
+class="math inline">\(\mathbb{R}^+\)</span> avec <span
+class="math inline">\(f&#39;(0) = 0\)</span>. Montrer qu’il existe <span
+class="math inline">\(g : \mathbb{R}^+ \mapsto \mathbb{R}\)</span> de
+classe <span class="math inline">\(\mathscr{C}^1\)</span> telle que :
+<span class="math inline">\(\forall x \geq 0, f(x) = g(x^2)\)</span></p>
+<p>A-t-on <span class="math inline">\(g\)</span> deux fois dérivables
+sur <span class="math inline">\(\mathbb{R}^+\)</span> ?</p>
+<p>Réciproque ?</p>
+<details><summary>Corrigé</summary>
+<p><strong>Analyse :</strong> Si <span class="math inline">\(g\)</span>
+existe, <span class="math inline">\(g : x \mapsto
+f(\sqrt{x})\)</span>.</p>
+<p><strong>Synthèse :</strong> Posons <span
+class="math inline">\(g\)</span> tel que <span
+class="math inline">\(g(x) =  f(\sqrt{x})\)</span>. <span
+class="math inline">\(g\)</span> est dérivable sur <span
+class="math inline">\(\mathbb{R}^{+\star}\)</span> telle que:</p>
+<p><span class="math display">\[\forall x &gt;0, g&#39;(x) =
+\frac{f&#39;(\sqrt{x})}{2\sqrt{x}}\]</span></p>
+<p>De plus, <span
+class="math inline">\(\frac{f&#39;(\sqrt{x})}{2\sqrt{x}} =
+\frac{f&#39;(\sqrt{x})-f&#39;(0)}{2\sqrt{x}} \rightarrow
+\frac{f&#39;(0)}{2}\)</span></p>
+<p>Donc, comme conséquence des accroissements finis, <span
+class="math inline">\(g\)</span> est <span
+class="math inline">\(\mathscr{C}^1\)</span> sur <span
+class="math inline">\(\mathbb{R}^+\)</span>.</p>
+<p>Ensuite, <span class="math inline">\(g\)</span> est <span
+class="math inline">\(\mathscr{C}^2\)</span> sur <span
+class="math inline">\(\mathbb{R}^{+\star}\)</span> mais pas forcément
+deux fois dérivable en <span class="math inline">\(0\)</span>. Par
+exemple, si <span class="math inline">\(f : x \in \mathbb{R}^+ \mapsto
+x^3\)</span> tel que <span class="math inline">\(f&#39;(0) = 3 \times
+0^2 = 0\)</span> alors <span class="math inline">\(g(x) =
+x^{3/2}\)</span> et: <span class="math inline">\(\forall x &gt; 0,
+g&#39;(x) = \frac{3}{2}\sqrt{x}\)</span> de telle sorte que <span
+class="math inline">\(g\)</span> ne soit pas dérivable en <span
+class="math inline">\(0\)</span>.</p>
+<p>La réciproque est vraie. Supposons qu’un tel <span
+class="math inline">\(g\)</span> existe alors <span
+class="math inline">\(g(x) = g(0) + g&#39;(0)x + o(x)\)</span> et donc
+<span class="math inline">\(f(x) = g(0) + g&#39;(0)x^2 + o(x^2)\)</span>
+de telle sorte que <span class="math inline">\(f&#39;(0)=0\)</span>.</p>
+</details>
+</div>
+<div class="wexoc">
+<ol>
+<li><p>Soit <span class="math inline">\(n\in\mathbb{N}, \geq 2\)</span>,
+<span class="math inline">\(J\)</span> un intervalle ouvert de <span
+class="math inline">\(\mathbb{R}\)</span>. Soit <span
+class="math inline">\(x_0 \in J\)</span> tel que <span
+class="math inline">\(\forall k \in  [\![ 0,n-1 ]\!], f^{(k)}(x_0) =
+0\)</span> et <span class="math inline">\(f^{(n)}(x_0) \neq
+0\)</span>.</p>
+<p>On dit que <span class="math inline">\(f\)</span> présente en <span
+class="math inline">\(x_0\)</span> un maximum (resp. minimum) local
+strict si pour tout <span class="math inline">\(x\)</span> voisin de
+<span class="math inline">\(x_0\)</span> et <span
+class="math inline">\(\neq x_0, f(x) &lt; f(x_0)\)</span> (resp. <span
+class="math inline">\(f(x)&gt;f(x_0))\)</span>.</p>
+<p>Si <span class="math inline">\(n\)</span> est impair, <span
+class="math inline">\(f\)</span> présente-t-elle en <span
+class="math inline">\(x_0\)</span> un maximum ou un minimum local strict
+? Que dire si <span class="math inline">\(n\)</span> pair ?</p></li>
+<li><p>Soit <span class="math inline">\(\varphi\)</span> de <span
+class="math inline">\(\mathbb{R}\)</span> dans <span
+class="math inline">\(\mathbb{R}\)</span> définie par : <span
+class="math inline">\(\forall x\neq 0, \varphi(x) = e^{-1/x^2}\)</span>
+et <span class="math inline">\(\varphi(0) = 0\)</span></p>
+<ol>
+<li><p>Soit <span class="math inline">\(k\in \mathbb{N}\)</span>.
+Montrer qu’il existe une fonction polynôme <span
+class="math inline">\(p_k\)</span> telle que : <span
+class="math display">\[\forall k \neq 0, \varphi^{(k)}(x) =
+p_k\left(\frac{1}{x}\right)\varphi(x)\]</span></p></li>
+<li><p>Montrer que <span class="math inline">\(\varphi\)</span> est de
+classe <span class="math inline">\(\mathscr{C}^\infty\)</span> sur <span
+class="math inline">\(\mathbb{R}\)</span>.</p></li>
+</ol></li>
+<li><p>Soit <span class="math inline">\(f\)</span> une fonction de <span
+class="math inline">\(\mathbb{R}\)</span> dans <span
+class="math inline">\(\mathbb{R}\)</span> de classe <span
+class="math inline">\(\mathscr{C}^\infty\)</span>.</p>
+<p>Est-il nécessaire pour que <span class="math inline">\(f\)</span>
+présente en <span class="math inline">\(x_0\)</span> un maximum ou un
+minimum local strict qu’il existe <span class="math inline">\(n \in
+\mathbb{N}^\star\)</span> tel que <span
+class="math inline">\(f^{(n)}(x_0) \neq 0\)</span>.</p></li>
+</ol>
+<details><summary>Corrigé</summary>
+<ol>
+<li><p>Par développement de Taylor, <span class="math display">\[f(x)-
+f(x_0) = \frac{(x-x_0)^n}{n!}f^{(n)}(x_0)\]</span> <span
+class="math display">\[\frac{f(x)- f(x_0)}{x-x_0} \underset{x
+\rightarrow x_0}{\rightarrow} \frac{1}{n!}f^{(n)}(x_0)\]</span></p>
+<ul>
+<li><p>Si <span class="math inline">\(n\)</span> est impair, et <span
+class="math inline">\(f^{(n)}(x_0) &gt; 0\)</span>,</p>
+<p>Comme <span class="math inline">\((x-x_0)^n &gt; 0\)</span> pour
+<span class="math inline">\(x&lt;x_0\)</span>, on en déduit que pour
+<span class="math inline">\(x\)</span> proche de <span
+class="math inline">\(x_0\)</span>, <span class="math inline">\(&gt;
+x_0\)</span>,<span class="math inline">\(f(x) \geq f(x_0)\)</span></p>
+<p>Comme <span class="math inline">\((x-x_0)^n &lt; 0\)</span> pour
+<span class="math inline">\(x&gt;x_0\)</span>, on en déduit que pour
+<span class="math inline">\(x\)</span> proche de <span
+class="math inline">\(x_0\)</span>, <span class="math inline">\(&lt;
+x_0\)</span>,<span class="math inline">\(f(x) \leq f(x_0)\)</span></p>
+<p>Donc <span class="math inline">\(x_0\)</span> n’est ni maximum, ni
+minimum local. Et de même si <span class="math inline">\(f^{(n)}(x_0)
+&lt; 0\)</span>.</p></li>
+<li><p>Si <span class="math inline">\(n\)</span> est pair, de la même
+façon, <span class="math inline">\(f(x) - f(x_0)\)</span> est du signe
+de <span class="math inline">\(f^{(n)}(x_0)\)</span> pour <span
+class="math inline">\(x\)</span> proche de <span
+class="math inline">\(x_0\)</span>. Donc si <span
+class="math inline">\(f^{(n)}(x_0) &gt; 0\)</span>, c’est un minimum
+strict et <span class="math inline">\(f^{(n)}(x_0) &lt; 0\)</span>,
+c’est un maximum strict.</p></li>
+</ul></li>
+<li><p>Montrons l’existence de tels polynômes par récurrence sur <span
+class="math inline">\(k\)</span>.</p>
+<ol>
+<li><ul>
+<li><p>Pour <span class="math inline">\(k = 0\)</span>, <span
+class="math inline">\(p_0 = 1\)</span> convient.</p></li>
+<li><p>Soit <span class="math inline">\(k\geq 0\)</span>, supposons
+l’existence de <span class="math inline">\(p_k\)</span>.</p>
+<p>On a donc <span class="math inline">\(\varphi^{(k)}\)</span>
+dérivable sur <span class="math inline">\(\mathbb{R}^{\star}\)</span>
+et</p>
+<p><span class="math display">\[\begin{aligned}
+            \forall x &gt; 0, \varphi^{(k+1)}(x)
+            &amp; = -\frac{1}{x^2}p_k\left(\frac{1}{x}\right)\varphi(x)
++ \frac{2}{x^3}\varphi(x) \\
+            &amp; = p_{k+1}(x)\varphi(x)
+        \end{aligned}\]</span></p>
+<p>Donc <span class="math inline">\(p_{k+1}(x) = -x^2p_k(x) + 2x^3
+p_k(x)\)</span> convient.</p></li>
+</ul></li>
+<li><p><span class="math inline">\(\varphi\)</span> est <span
+class="math inline">\(\mathscr{C}^\infty\)</span> sur <span
+class="math inline">\(\mathbb{R}^{\star}\)</span> et <span
+class="math inline">\(\forall k, \varphi^{(k)}(x) \rightarrow 0\)</span>
+donc <span class="math inline">\(\varphi\)</span> est <span
+class="math inline">\(\mathscr{C}^\infty\)</span> sur <span
+class="math inline">\(\mathbb{R}\)</span>.</p></li>
+</ol></li>
+<li><p><span class="math inline">\(\varphi\)</span> admet <span
+class="math inline">\(0\)</span> comme minimum local strict et pourtant
+<span class="math inline">\(\forall n \geq 0, \varphi^{(n)}(0) =
+0\)</span>.</p></li>
+</ol>
+</details>
+</div>
+<div class="wexoc">
+<p>Pour <span class="math inline">\(n\in \mathbb{N}^\star\)</span>, on
+note <span class="math inline">\((e_n)\)</span> l’équation <span
+class="math inline">\(x^n+x-1 = 0\)</span>.</p>
+<ol>
+<li><p>Montrer que <span class="math inline">\((e_n)\)</span> possède
+une unique solution <span class="math inline">\(u_n\)</span> dans <span
+class="math inline">\(\mathbb{R}^{+\star}\)</span></p></li>
+<li><p>Montrer que <span class="math inline">\((u_n)\)</span> est
+croissante et converge vers <span
+class="math inline">\(1\)</span>.</p></li>
+<li><p>On écrit <span class="math inline">\(u_n = 1-\alpha_n\)</span>.
+Montrer <span class="math inline">\(\ln \alpha_n \sim
+-n\alpha_n\)</span> puis <span class="math inline">\(\ln(\alpha_n) \sim
+\ln(n)\)</span>. En déduire <span class="math display">\[u_n =
+1-\frac{\ln n}{n} + o\left(\frac{\ln(n)}{n}\right)\]</span></p></li>
+</ol>
+<details><summary>Corrigé</summary>
+<ol>
+<li><p>Notons <span class="math inline">\(f_n: x \mapsto
+x^n+x-1\)</span>, <span class="math inline">\(f_n\)</span> est dérivable
+avec pour <span class="math inline">\(x \in \mathbb{R}, f&#39;_n(x) =
+nx^{n-1}+1\)</span>.</p>
+<p>De plus, <span class="math inline">\(f&#39;_n(x) &gt; 0 \iff x &gt;
+-\frac{1}{n^{1/{n-1}}}\)</span></p>
+<p>On en déduit:</p>
+<div class="center">
+<pre><code>\begin{tikzpicture}
+   \tkzTabInit{$x$ / 1 , $f_n&#39;(x)$ / 1, $f_n(x)$ / 1.5}{$0$, $+\infty$}
+   \tkzTabLine{, + }
+   \tkzTabVar{-/ $-1$, +/ $+\infty$}
+\end{tikzpicture}</code></pre>
+</div></li>
+<li><p><span class="math inline">\(f_n(1) = 1\)</span> donc <span
+class="math inline">\(u_n &lt; 1\)</span>. On en déduit,</p>
+<p><span class="math inline">\(f_{n+1}(u_n) = u_n^{n+1}+u_n-1 &lt;
+u_n^{n}+u_n-1 = 0 = f_{n+1}(u_{n+1})\)</span></p>
+<p>Donc <span class="math inline">\(u_n &lt; u_{n+1}\)</span>.</p>
+<p><span class="math inline">\((u_n)\)</span>, croissante et majorée,
+converge vers une limite <span class="math inline">\(\ell \in
+\mathbb{R}\)</span>. Par l’absurde, si <span class="math inline">\(\ell
+\neq 1\)</span>, en écrivant <span class="math inline">\(u_n =
+(1-u_n)^{1/n} = e^{\frac{1}{n}\ln(1-u_n)}\)</span> donc en faisant <span
+class="math inline">\(n \rightarrow +\infty\)</span>, <span
+class="math inline">\(\ell = 1\)</span>.</p></li>
+<li><p><span class="math inline">\((1-\alpha_n)^n =
+\alpha_n\)</span>.</p>
+<p>Donc <span class="math inline">\(\ln(\alpha_n) = n\ln(1-\alpha_n) =
+-n\alpha_n + o(n\alpha_n) \sim -n\alpha_n\)</span>.</p>
+<p>On en déduit que <span class="math inline">\(\ln(\alpha_n) =
+-n\alpha_n(1+\varepsilon_n)\)</span> avec <span
+class="math inline">\(\varepsilon \rightarrow 0\)</span>.</p>
+<p>Donc <span class="math inline">\(\ln(-\ln(\alpha_n)) = \ln(n) +
+\ln(\alpha_n) + o(1)\)</span></p>
+<p>Puis <span
+class="math inline">\(\frac{\ln(-\ln(\alpha_n))}{\ln(\alpha_n)} =
+\frac{\ln(n)}{\ln(\alpha_n)} + 1+ o(1)\)</span></p>
+<p>Or, <span
+class="math inline">\(\frac{\ln(-\ln(\alpha_n))}{\ln(\alpha_n)}  \rightarrow
+0\)</span></p>
+<p>donc <span class="math inline">\(\frac{\ln(n)}{\ln(\alpha_n)}
+\rightarrow 1\)</span>.</p>
+<p>Donc <span class="math inline">\(\ln(\alpha_n) \sim
+\ln(n)\)</span>.</p>
+<p>On en déduit aussi <span class="math inline">\(\alpha_n \sim
+-\frac{\ln(n)}{n}\)</span>,</p>
+<p>donc <span class="math inline">\(u_n = 1-\alpha_n =
+1-\frac{\ln(n)}{n}+o\left(\frac{\ln(n)}{n}\right)\)</span></p></li>
+</ol>
+</details>
+</div>
+<div class="wexoc">
+<p>Soit <span class="math inline">\(f : x \mapsto \left(1+\sin
+x\right)^{1/x}\)</span>.</p>
+<ol>
+<li><p>Montrer que <span class="math inline">\(f\)</span> est
+prolongeable en une fonction dérivable en <span
+class="math inline">\(0\)</span>.</p></li>
+<li><p>Etudier la position de la courbe de <span
+class="math inline">\(f\)</span> par rapport à la tangente en <span
+class="math inline">\(M(0,f(0))\)</span>.</p></li>
+</ol>
+<details><summary>Corrigé</summary>
+<ol>
+<li><p><span class="math inline">\(f(x) =
+\exp\left(\frac{1}{x}\ln(1+\sin(x))\right)\)</span></p>
+<p>Or <span class="math inline">\(\frac{1}{x}\ln(1+\sin(x)) \sim
+\frac{\sin(x)}{x} \sim 1\)</span> en <span
+class="math inline">\(0\)</span>,</p>
+<p>Donc <span class="math inline">\(f\)</span> est prolongeable en <span
+class="math inline">\(0\)</span> en une fonction continue avec <span
+class="math inline">\(f(0) = e\)</span>.</p>
+<p>De plus, on a : <span class="math display">\[\begin{aligned}
+            \frac{f(x)-f(0)}{x}
+            &amp; = \frac{\exp\left(\frac{1}{x}\ln(1+\sin(x))\right) -
+e}{x}
+        \end{aligned}\]</span></p>
+<p>Or, <span class="math display">\[\begin{aligned}
+            \sin(x)
+            &amp; = x + o(x^2) \\
+            \ln(1+\sin(x))
+            &amp;  = \ln(1+x + o(x^2)) \\
+            &amp; = x - \frac{1}{2}\left(x + o(x^2)\right)^2 +o(x^2) \\
+            &amp; = x - \frac{x^2}{2} +o(x^2) \\
+            \frac{1}{x}\ln(1+\sin(x))
+            &amp; = 1- \frac{x}{2}+o(x)\\
+            \exp\left( \frac{1}{x}\ln(1+\sin(x))\right)
+            &amp; = e\left(1-\frac{x}{2} +o(x)\right) \\
+            \frac{f(x)-f(0)}{x}
+            &amp; = -\frac{e}{2} +o(1)
+        \end{aligned}\]</span></p>
+<p>Donc on <span class="math inline">\(f\)</span> est dérivable avec
+<span class="math inline">\(f&#39;(0) = -\frac{e}{2}\)</span>.</p></li>
+<li><p>La tangente en <span class="math inline">\(0\)</span> a pour
+équation <span class="math inline">\(y = f&#39;(0)x + f(0) =
+-\frac{e}{2}x + e\)</span>.</p>
+<p>Il faut pousser le DL !</p>
+<p><span class="math display">\[\begin{aligned}
+            \sin(x)
+            &amp; = x -\frac{x^3}{6} + o(x^3) \\
+            \ln(1+\sin(x))
+            &amp;  = \ln(1+x-\frac{x^3}{6} + o(x^3)) \\
+            &amp; = x-\frac{x^3}{6} - \frac{1}{2}\left(x -\frac{x^3}{6}
++ o(x^3)\right)^2+ \frac{1}{3}\left(x -\frac{x^3}{6} + o(x^3)\right)^3
++o(x^3) \\
+            &amp; = x-\frac{x^3}{6} - \frac{1}{2}x^2 + \frac{x^3}{3} +
+o(x^3) \\
+            &amp; = x - \frac{x^2}{2}+ \frac{x^3}{6} +o(x^3) \\
+            \frac{1}{x}\ln(1+\sin(x))
+            &amp; = 1- \frac{x}{2}+ \frac{x^2}{6} +o(x^2)\\
+            \exp\left( \frac{1}{x}\ln(1+\sin(x))\right)
+            &amp; = e\left(1-\frac{x}{2} + \frac{x^2}{6} +
+\frac{1}{2}\left(-\frac{x}{2} + \frac{x^2}{6} \right)^2+o(x^2)\right) \\
+            &amp; = e\left(1-\frac{x}{2} + \frac{x^2}{6} +
+\frac{x^2}{8}+o(x^2)\right) \\
+            &amp; = e\left(1-\frac{x}{2} + \frac{7x^2}{24}
++o(x^2)\right) \\
+            f(x)-f(0)-f&#39;(0)x
+            &amp; =  \frac{7 e x^2}{24} +o(x^2)
+        \end{aligned}\]</span></p>
+<p>Donc <span class="math inline">\(f\)</span> est localement au-dessus
+de sa tangente en <span class="math inline">\(0\)</span>.</p></li>
+</ol>
+</details>
+</div>
 </body>
 </html>
 

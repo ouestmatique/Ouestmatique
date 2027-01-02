@@ -333,6 +333,166 @@ class="math inline">\(f(x) \xrightarrow[x \to 0]{} 1\)</span>.</p>
 </div>
 </details>
 </div>
+<div class="wexoc">
+<p>Soit <span class="math inline">\(f : \mathbb{R}\mapsto
+\mathbb{R}\)</span>, continue. Montrer que <span
+class="math inline">\(f\)</span> n’a pas de point fixe alors <span
+class="math inline">\(f \circ f\)</span> n’a pas de point fixe.</p>
+<details><summary>Corrigé</summary>
+<p>Montrons que si <span class="math inline">\(f\circ f\)</span> a un
+point fixe alors <span class="math inline">\(f\)</span> a un point fixe.
+Trouver un point fixe à <span class="math inline">\(f\)</span> revient à
+trouver un point d’annulation à <span class="math inline">\(g : x
+\mapsto f(x) - x\)</span> qui est continue. Notons <span
+class="math inline">\(\ell\)</span> le point fixe de <span
+class="math inline">\(f \circ f\)</span>.</p>
+<ul>
+<li><p><strong>Cas 1 :</strong> <span class="math inline">\(l =
+f(\ell)\)</span> donc <span class="math inline">\(f\)</span> admet <span
+class="math inline">\(f\)</span> comme point fixe.</p></li>
+<li><p><strong>Cas 2 :</strong><span class="math inline">\(l &lt;
+f(\ell)\)</span> donc <span class="math inline">\(g(\ell) = f(\ell)-\ell
+&gt;0\)</span> et <span class="math inline">\(g(f(\ell)) = f(f\ell)) -
+f(\ell) = \ell - f(\ell) &lt; 0\)</span> donc par théorème des valeurs
+intermédiaires <span class="math inline">\(g\)</span> s’annule.</p></li>
+<li><p><strong>Cas 2 :</strong><span class="math inline">\(l &gt;
+f(\ell)\)</span> donc <span class="math inline">\(g(\ell) = f(\ell)-\ell
+&lt;0\)</span> et <span class="math inline">\(g(f(\ell)) = f(f\ell)) -
+f(\ell) = \ell - f(\ell) &gt; 0\)</span> donc par théorème des valeurs
+intermédiaires <span class="math inline">\(g\)</span> s’annule.</p></li>
+</ul>
+</details>
+</div>
+<div class="wexoc">
+<p>Soit <span class="math inline">\(f : [0,1] \mapsto
+\mathbb{R}\)</span> continue telle que <span class="math inline">\(f(0)
+= f(1)\)</span>.</p>
+<ol>
+<li><p>Existence de <span class="math inline">\(a \in [0,1/2]\)</span>
+tel que <span class="math inline">\(f(a+1/2) = f(a)\)</span> ?</p></li>
+<li><p>Soit <span class="math inline">\(n \in \mathbb{N}^\star\)</span>.
+Existence de <span class="math inline">\(a_n \in [0,1-1/n]\)</span> tel
+que <span class="math inline">\(f(a_n+1/n) = f(a_n)\)</span> ? (On
+pourra utiliser <span class="math inline">\(g_n : x \mapsto f\left(x
++\frac{1}{n}\right)-f(x)\)</span> et les nombres <span
+class="math inline">\(g_n\left(\frac{k}{n}\right)\)</span>).</p></li>
+</ol>
+<details><summary>Corrigé</summary>
+<ol>
+<li><p><span class="math inline">\(g : x \in [0,1/2] \mapsto
+f\left(x+\frac{1}{2}\right)-f(x)\)</span> est continue est <span
+class="math inline">\(g(0) = f\left(\frac{1}{2}\right)-f(0)\)</span> et
+<span class="math inline">\(g\left(\frac{1}{2}\right) =
+f(1)-f\left(\frac{1}{2}\right) = f(0) - f\left(\frac{1}{2}\right) =
+-g(0)\)</span> donc elle admet un point d’annulation par théorème des
+valeurs intermédiaires.</p></li>
+<li><p><span class="math inline">\(\sum_{k=0}^{n-1}
+g_n\left(\frac{k}{n}\right) = \sum_{k=0}^{n-1}
+f\left(\frac{k+1}{n}\right)-f\left(\frac{k}{n}\right) =
+f\left(\frac{n}{n}\right)-f\left(\frac{0}{n}\right) = f(1) - f(0) =
+0\)</span> Donc il existe <span
+class="math inline">\(g_n\left(\frac{k}{n}\right)\)</span> et <span
+class="math inline">\(g_n\left(\frac{k&#39;}{n}\right)\)</span> de signe
+contraire. Donc <span class="math inline">\(g_n\)</span> qui est
+continue s’annule sur <span
+class="math inline">\([0,1-\frac{1}{n}]\)</span>.</p></li>
+</ol>
+</details>
+</div>
+<div class="wexoc">
+<p>Soit <span class="math inline">\(I\)</span> un intervalle de <span
+class="math inline">\(\mathbb{R}\)</span> et <span
+class="math inline">\(\mathscr{L}(I,\mathbb{R})\)</span> l’ensembles des
+fonctions de <span class="math inline">\(I\)</span> dans <span
+class="math inline">\(\mathbb{R}\)</span>, lipschitziennes sur <span
+class="math inline">\(I\)</span>.</p>
+<ol>
+<li><p>Soient <span class="math inline">\(f,g \in
+\mathscr{L}(I,\mathbb{R})\)</span>. <span
+class="math inline">\(f+g\)</span> est-elle dans <span
+class="math inline">\(\mathscr{L}(I,\mathbb{R})\)</span> ? <span
+class="math inline">\(fg\)</span> est-il dans <span
+class="math inline">\(\mathscr{L}(I,\mathbb{R})\)</span> ?</p></li>
+<li><p>On suppose <span class="math inline">\(I\)</span> borné. Montrer
+que <span class="math inline">\(f \in \mathscr{L}(I,\mathbb{R})\)</span>
+est bornée. Pour <span class="math inline">\(f,g \in
+\mathscr{L}(I,\mathbb{R})\)</span>, <span
+class="math inline">\(fg\)</span> est-il dans <span
+class="math inline">\(\mathscr{L}(I,\mathbb{R})\)</span> ?</p></li>
+<li><p>Soit <span
+class="math inline">\(f\in\mathscr{L}(I,\mathbb{R})\)</span> ne
+s’annulant pas. <span class="math inline">\(\frac{1}{f}\)</span>
+est-elle dans <span
+class="math inline">\(\mathscr{L}(I,\mathbb{R})\)</span> ? Que dire s’il
+existe <span class="math inline">\(\alpha &gt; 0\)</span> tel que <span
+class="math inline">\(\forall x \in I, f(x) \geq \alpha &gt;0\)</span>
+?</p></li>
+</ol>
+<details><summary>Corrigé</summary>
+<ol>
+<li><p>Soient <span class="math inline">\(k_f,k_g \in
+\mathbb{R}\)</span> constantes de Lipschitz de <span
+class="math inline">\(f\)</span> et <span
+class="math inline">\(g\)</span>. Pour <span class="math inline">\(x,y
+\in I\)</span>, <span class="math display">\[|(f+g)(x)-(f+g)(y)| \leq
+|f(x)-f(y)| + |g(x)-g(y)| \leq (k_f+k_g)|x-y|\]</span> donc <span
+class="math inline">\(f+g \in \mathscr{L}(I,\mathbb{R})\)</span>.</p>
+<p>En prenant <span class="math inline">\(I = \mathbb{R}\)</span>, <span
+class="math inline">\(f = x \mapsto x\)</span> et <span
+class="math inline">\(g =f\)</span>. <span class="math inline">\(f,g \in
+\mathscr{L}(I,\mathbb{R})\)</span> mais <span class="math inline">\(fg :
+x \mapsto x^2 \notin \mathscr{L}(I,\mathbb{R})\)</span> (Cette fonction
+n’est même pas uniformément continue)</p></li>
+<li><p>Soit <span class="math inline">\(M\)</span> majorant de <span
+class="math inline">\(I\)</span>. Soit <span class="math inline">\(a,x
+\in I\)</span>, <span class="math display">\[|f(x)| \leq
+|f(x)-f(a)|+|f(a)| \leq k_f|x-a| + |f(a)| \leq 2Mk_f +
+|f(a)|\]</span></p>
+<p>Notons <span class="math inline">\(M_f,M_g\)</span> un majorants de
+<span class="math inline">\(f,g\)</span> et <span
+class="math inline">\(k_f,k_g\)</span> constantes de Lipschitz de <span
+class="math inline">\(f,g\)</span>. Pour <span class="math inline">\(x,y
+\in I\)</span>, <span class="math display">\[|(fg)(x)-(fg)(y)| =
+|(f)(x)(g(x)-g(y)) +g(y)(f(x)-(g)(y))| \leq (M_f k_g +M_g
+k_f)|x-y|\]</span> donc <span class="math inline">\(fg \in
+\mathscr{L}(I,\mathbb{R})\)</span>.</p></li>
+<li><p>Pour <span class="math inline">\(I =
+\mathbb{R}^{+\star}\)</span>, <span class="math inline">\(f : x \in I
+\mapsto x\)</span>, <span class="math inline">\(f
+\in\mathscr{L}(I,\mathbb{R})\)</span> mais <span
+class="math inline">\(1/f \notin \mathscr{L}(I,\mathbb{R})\)</span>.
+S’il existe <span class="math inline">\(\alpha &gt; 0\)</span> tel que
+<span class="math inline">\(\forall x \in I, f(x) \geq \alpha
+&gt;0\)</span>. Soit <span class="math inline">\(k_f\)</span> une
+constante de Lipschitz de <span class="math inline">\(f\)</span>. Pour
+<span class="math inline">\(x,y \in I\)</span>,</p>
+<p><span class="math display">\[\left|\frac{1}{f(x)} -\frac{1}{f(y)}
+\right| = \left|\frac{f(y)-f(x)}{f(x)f(y)}\right| \leq
+\frac{k_f}{\alpha^2} |x-y|\]</span></p>
+<p>donc <span class="math inline">\(1/f \in
+\mathscr{L}(I,\mathbb{R})\)</span>.</p></li>
+</ol>
+</details>
+</div>
+<div class="wexoc">
+<p>Soit <span class="math inline">\(f : [a,+\infty[ \mapsto
+\mathbb{R}\)</span> telle que <span class="math inline">\(\forall x \geq
+a, f(x) \geq f(a)\)</span>. Que dire de <span
+class="math inline">\(f\)</span> si <span class="math inline">\(g : x
+&gt; a \mapsto \frac{f(x)-f(a)}{x-a}\)</span> est croissante ?</p>
+<details><summary>Corrigé</summary>
+<p>Soient <span class="math inline">\(a \leq b &lt; x\)</span>, <span
+class="math display">\[\begin{aligned}
+        g(b) \leq g(x)
+        &amp; \iff \frac{f(b)-f(a)}{b-a} \leq \frac{f(x)-f(a)}{x-a} \\
+        &amp; \iff f(a) + (x-a)\underbrace{\frac{f(b)-f(a)}{b-a}}_{\geq
+0} \leq f(x)
+    \end{aligned}\]</span></p>
+<p>Donc <span class="math inline">\(f\)</span> majorée implique <span
+class="math inline">\(f(b) = f(a)\)</span>. Donc <span
+class="math inline">\(f\)</span> est constante.</p>
+</details>
+</div>
 </body>
 </html>
 
