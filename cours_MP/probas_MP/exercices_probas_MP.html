@@ -1874,22 +1874,63 @@ k &lt; \ell \leq n}}\mathbb{E}(X_{i,j}X_{k,\ell}).
             \end{aligned}\]</span></p>
 <p>Or, les variables <span
 class="math inline">\(X_{i,j}X_{k,\ell}\)</span> sont encore des
-variables de Bernoulli.</p>
+variables de Bernoulli. Pour calculer <span
+class="math inline">\(\mathbb{E}(X^2) = \sum_{\substack{1 \leq i &lt; j
+\leq n \\ 1 \leq k &lt; \ell \leq n}}
+\mathbb{E}(X_{i,j}X_{k,\ell})\)</span>, on partitionne l’ensemble des
+quadruplets <span class="math inline">\((i,j,k,\ell)\)</span> selon les
+éventuels indices communs entre les paires <span
+class="math inline">\((i,j)\)</span> et <span
+class="math inline">\((k,\ell)\)</span>. Comme l’illustre la grille
+ci-dessous dans le cas <span class="math inline">\(n=4\)</span>, tous
+les termes de la somme se répartissent exactement en <span
+class="math inline">\(5\)</span> cas disjoints.</p>
+<div class="center">
+<p><img src="partition_quadruplets_grille.png" alt="image" /></p>
+</div>
+<p>On détermine alors, pour chacun de ces <span
+class="math inline">\(5\)</span> cas, le nombre de quadruplets concernés
+ainsi que la valeur de <span
+class="math inline">\(\mathbb{E}(X_{i,j}X_{k,\ell})\)</span> :</p>
 <ul>
-<li><p>Pour <span class="math inline">\((i,j) = (k,\ell)\)</span>, <span
+<li><p><strong>Cas 1 : <span class="math inline">\((i,j) =
+(k,\ell)\)</span>.</strong></p>
+<div class="webtextfigure">
+<div class="webtext">
+<p>Il suffit de choisir <span class="math inline">\(i &lt; j\)</span>
+dans <span class="math inline">\([\![ 1,n ]\!]\)</span>, ce qui donne
+<span class="math inline">\(\binom{n}{2}\)</span> termes. De plus, <span
 class="math inline">\(X_{i,j}X_{k,\ell} = X_{i,j}^2 = X_{i,j}\)</span>
-donc <span class="math inline">\(\mathbb{E}(X_{i,j}X_{k,\ell}) =
-\frac{1}{2}.\)</span></p></li>
-<li><p>Si <span class="math inline">\(\left\{i,j\right\} \cap
-\left\{k,\ell\right\} = \emptyset\)</span>, construire <span
-class="math inline">\(\sigma \in \mathcal{S}_n\)</span> telle que <span
-class="math inline">\(\sigma(i) &gt; \sigma(j)\)</span> et <span
-class="math inline">\(\sigma(k) &gt; \sigma(\ell)\)</span> revient à
-choisir deux éléments distincts de <span class="math inline">\([\![ 1,n
-]\!]\)</span> pour les images de <span class="math inline">\(i\)</span>
-et <span class="math inline">\(j\)</span> (dans l’ordre décroissant),
-puis deux éléments parmi les <span class="math inline">\(n-2\)</span>
-restants pour <span class="math inline">\(k\)</span> et <span
+donc <span class="math display">\[\mathbb{E}(X_{i,j}X_{k,\ell}) =
+\frac{1}{2}.\]</span></p>
+</div>
+<div class="webimg">
+<p><img src="cas_1_egalite.png" alt="image" /></p>
+</div>
+</div></li>
+<li><p><strong>Cas 2 : <span class="math inline">\(\left\{i,j\right\}
+\cap \left\{k,\ell\right\} = \emptyset\)</span>.</strong></p>
+<div class="webtextfigure">
+<div class="webtext">
+<p>On choisit <span class="math inline">\(i &lt; j\)</span> dans <span
+class="math inline">\([\![ 1,n ]\!]\)</span> puis <span
+class="math inline">\(k &lt; \ell\)</span> parmi les <span
+class="math inline">\(n-2\)</span> éléments restants, ce qui donne <span
+class="math inline">\(\binom{n}{2}\binom{n-2}{2}\)</span> termes.
+Construire <span class="math inline">\(\sigma \in \mathcal{S}_n\)</span>
+telle que <span class="math inline">\(\sigma(i) &gt; \sigma(j)\)</span>
+et <span class="math inline">\(\sigma(k) &gt; \sigma(\ell)\)</span></p>
+</div>
+<div class="webimg">
+<p><img src="cas_2_disjoints.png" alt="image" /></p>
+</div>
+</div>
+<p>revient à choisir deux éléments distincts de <span
+class="math inline">\([\![ 1,n ]\!]\)</span> pour les images de <span
+class="math inline">\(i\)</span> et <span
+class="math inline">\(j\)</span> (dans l’ordre décroissant), puis deux
+éléments parmi les <span class="math inline">\(n-2\)</span> restants
+pour <span class="math inline">\(k\)</span> et <span
 class="math inline">\(\ell\)</span> (dans l’ordre décroissant), et enfin
 une bijection entre les <span class="math inline">\(n-4\)</span>
 éléments restants. Ainsi <span
@@ -1897,15 +1938,29 @@ class="math display">\[\mathbb{E}(X_{i,j}X_{k,\ell}) =
 \mathbb{P}(X_{i,j}X_{k,\ell} = 1) =
 \frac{\binom{n}{2}\binom{n-2}{2}(n-4)!}{n!} =
 \frac{1}{4}.\]</span></p></li>
-<li><p>Si <span class="math inline">\(i=k\)</span> et <span
-class="math inline">\(j \neq \ell\)</span>, construire <span
+<li><p><strong>Cas 3 : <span class="math inline">\(i=k\)</span> et <span
+class="math inline">\(j \neq \ell\)</span>.</strong></p>
+<div class="webtextfigure">
+<div class="webtext">
+<p>On choisit <span class="math inline">\(3\)</span> éléments dans <span
+class="math inline">\([\![ 1,n ]\!]\)</span> (le plus petit vaut <span
+class="math inline">\(i=k\)</span>, puis <span
+class="math inline">\(2\)</span> choix pour attribuer <span
+class="math inline">\(j\)</span> et <span
+class="math inline">\(\ell\)</span>), ce qui donne <span
+class="math inline">\(2\binom{n}{3}\)</span> termes. Construire <span
 class="math inline">\(\sigma \in \mathcal{S}_n\)</span> telle que <span
 class="math inline">\(\sigma(i) &gt; \sigma(j)\)</span> et <span
-class="math inline">\(\sigma(i) &gt; \sigma(\ell)\)</span> revient à
-choisir trois éléments distincts de <span class="math inline">\([\![ 1,n
-]\!]\)</span>, fixer le plus grand à <span
-class="math inline">\(\sigma(i)\)</span>, attribuer les deux autres à
-<span class="math inline">\(\sigma(j)\)</span> et <span
+class="math inline">\(\sigma(i) &gt; \sigma(\ell)\)</span></p>
+</div>
+<div class="webimg">
+<p><img src="cas_3_i_egal_k.png" alt="image" /></p>
+</div>
+</div>
+<p>revient à choisir trois éléments distincts de <span
+class="math inline">\([\![ 1,n ]\!]\)</span>, fixer le plus grand à
+<span class="math inline">\(\sigma(i)\)</span>, attribuer les deux
+autres à <span class="math inline">\(\sigma(j)\)</span> et <span
 class="math inline">\(\sigma(\ell)\)</span> (<span
 class="math inline">\(2\)</span> choix possibles), puis construire une
 bijection entre les <span class="math inline">\(n-3\)</span> éléments
@@ -1913,65 +1968,48 @@ restants. Donc <span
 class="math display">\[\mathbb{E}(X_{i,j}X_{k,\ell}) =
 \frac{\binom{n}{3}\times 2 \times (n-3)!}{n!} =
 \frac{1}{3}.\]</span></p></li>
-<li><p>Si <span class="math inline">\(j=\ell\)</span> et <span
-class="math inline">\(i \neq k\)</span>, par le même raisonnement (on
-fixe le plus petit des trois éléments à <span
-class="math inline">\(\sigma(j)\)</span> et il reste <span
-class="math inline">\(2\)</span> choix pour <span
+<li><p><strong>Cas 4 : <span class="math inline">\(j=\ell\)</span> et
+<span class="math inline">\(i \neq k\)</span>.</strong></p>
+<div class="webtextfigure">
+<div class="webtext">
+<p>Par symétrie (le plus grand vaut <span
+class="math inline">\(j=\ell\)</span>), on a aussi <span
+class="math inline">\(2\binom{n}{3}\)</span> termes. Par le même
+raisonnement que dans le cas précédent (on fixe le plus petit des trois
+éléments à <span class="math inline">\(\sigma(j)\)</span> et il reste
+<span class="math inline">\(2\)</span> choix pour <span
 class="math inline">\(\sigma(i)\)</span> et <span
 class="math inline">\(\sigma(k)\)</span>), on obtient <span
-class="math inline">\(\mathbb{E}(X_{i,j}X_{k,\ell}) =
-\frac{1}{3}.\)</span></p></li>
-<li><p>Si <span class="math inline">\(j=k\)</span> (ou <span
-class="math inline">\(i=\ell\)</span>), il s’agit de choisir trois
-éléments distincts de <span class="math inline">\([\![ 1,n
-]\!]\)</span>, de les fixer dans l’ordre décroissant aux trois indices
-concernés (<span class="math inline">\(1\)</span> seul choix), puis de
-construire une bijection entre les <span
-class="math inline">\(n-3\)</span> éléments restants. Donc <span
 class="math display">\[\mathbb{E}(X_{i,j}X_{k,\ell}) =
-\frac{\binom{n}{3}(n-3)!}{n!} = \frac{1}{6}.\]</span></p></li>
-</ul>
-<p>On regroupe maintenant les termes de <span
-class="math inline">\(\mathbb{E}(X^2) = \sum_{\substack{1 \leq i &lt; j
-\leq n \\ 1 \leq k &lt; \ell \leq n}}
-\mathbb{E}(X_{i,j}X_{k,\ell})\)</span> en comptant le nombre de
-quadruplets <span class="math inline">\((i,j,k,\ell)\)</span> dans
-chaque cas.</p>
-<ul>
-<li><p>Pour <span class="math inline">\((i,j) = (k,\ell)\)</span>, il
-suffit de choisir <span class="math inline">\(i &lt; j\)</span> dans
-<span class="math inline">\([\![ 1,n ]\!]\)</span>, ce qui donne <span
-class="math inline">\(\binom{n}{2}\)</span> termes.</p></li>
-<li><p>Pour <span class="math inline">\(\left\{i,j\right\} \cap
-\left\{k,\ell\right\} = \emptyset\)</span>, on choisit <span
-class="math inline">\(i &lt; j\)</span> dans <span
-class="math inline">\([\![ 1,n ]\!]\)</span> puis <span
-class="math inline">\(k &lt; \ell\)</span> parmi les <span
-class="math inline">\(n-2\)</span> éléments restants, ce qui donne <span
-class="math inline">\(\binom{n}{2}\binom{n-2}{2}\)</span>
-termes.</p></li>
-<li><p>Pour <span class="math inline">\(i=k\)</span> et <span
-class="math inline">\(j \neq \ell\)</span>, on choisit <span
-class="math inline">\(3\)</span> éléments dans <span
-class="math inline">\([\![ 1,n ]\!]\)</span> (le plus petit vaut <span
-class="math inline">\(i=k\)</span>, puis <span
-class="math inline">\(2\)</span> choix pour attribuer <span
-class="math inline">\(j\)</span> et <span
-class="math inline">\(\ell\)</span>), ce qui donne <span
-class="math inline">\(2\binom{n}{3}\)</span> termes.</p></li>
-<li><p>Pour <span class="math inline">\(j=\ell\)</span> et <span
-class="math inline">\(i \neq k\)</span>, par symétrie (le plus grand
-vaut <span class="math inline">\(j=\ell\)</span>), on a aussi <span
-class="math inline">\(2\binom{n}{3}\)</span> termes.</p></li>
-<li><p>Pour <span class="math inline">\(j=k\)</span> ou <span
-class="math inline">\(i=\ell\)</span>, on choisit <span
-class="math inline">\(3\)</span> éléments dans <span
+\frac{1}{3}.\]</span></p>
+</div>
+<div class="webimg">
+<p><img src="cas_4_j_egal_l.png" alt="image" /></p>
+</div>
+</div></li>
+<li><p><strong>Cas 5 : <span class="math inline">\(j=k\)</span> ou <span
+class="math inline">\(i=\ell\)</span>.</strong></p>
+<div class="webtextfigure">
+<div class="webtext">
+<p>On choisit <span class="math inline">\(3\)</span> éléments dans <span
 class="math inline">\([\![ 1,n ]\!]\)</span> (celui du milieu est
 l’indice commun, puis <span class="math inline">\(2\)</span> choix selon
 que <span class="math inline">\(j=k\)</span> ou <span
 class="math inline">\(i=\ell\)</span>), ce qui donne <span
-class="math inline">\(2\binom{n}{3}\)</span> termes.</p></li>
+class="math inline">\(2\binom{n}{3}\)</span></p>
+</div>
+<div class="webimg">
+<p><img src="cas_5_j_egal_k_ou_i_egal_l.png" alt="image" /></p>
+</div>
+</div>
+<p>termes. Il s’agit ensuite de choisir trois éléments distincts de
+<span class="math inline">\([\![ 1,n ]\!]\)</span>, de les fixer dans
+l’ordre décroissant aux trois indices concernés (<span
+class="math inline">\(1\)</span> seul choix), puis de construire une
+bijection entre les <span class="math inline">\(n-3\)</span> éléments
+restants. Donc <span
+class="math display">\[\mathbb{E}(X_{i,j}X_{k,\ell}) =
+\frac{\binom{n}{3}(n-3)!}{n!} = \frac{1}{6}.\]</span></p></li>
 </ul>
 <p>On en déduit alors <span class="math display">\[\begin{aligned}
                 \mathbb{E}(X^2)
