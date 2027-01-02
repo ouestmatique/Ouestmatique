@@ -910,6 +910,84 @@ class="math inline">\(\frac{\ln(-\ln(\alpha_n))}{\ln(\alpha_n)}  \rightarrow
 </details>
 </div>
 <div class="wexoc">
+<p>Soit <span class="math inline">\(f : x \in \mathbb{R}^{+\star}
+\mapsto \left(1+\frac{1}{x}\right)^x\)</span>.</p>
+<ol>
+<li><p><span class="math inline">\(f\)</span> admet-elle une limite en
+<span class="math inline">\(+\infty\)</span> ? en <span
+class="math inline">\(0\)</span> ? On prolonge <span
+class="math inline">\(f\)</span> en <span
+class="math inline">\(0\)</span> en posant <span
+class="math inline">\(f(0) = \ell\)</span> avec <span
+class="math inline">\(\ell\)</span> la limite de <span
+class="math inline">\(f\)</span> en <span
+class="math inline">\(0\)</span>.</p></li>
+<li><p>Etudier les variations de <span class="math inline">\(f\)</span>
+sur <span class="math inline">\(R^{+\star}\)</span>. <span
+class="math inline">\(f\)</span> est-elle dérivable en <span
+class="math inline">\(0\)</span> ?</p></li>
+<li><p>Allure de la courbe de <span
+class="math inline">\(f\)</span>.</p></li>
+</ol>
+<details><summary>Corrigé</summary>
+<ol>
+<li><p>Pour <span class="math inline">\(x &gt; 0\)</span>, <span
+class="math inline">\(f(x) = \left(1+\frac{1}{x}\right)^x =
+\exp(x\ln\left(1+\frac{1}{x}\right))\)</span></p>
+<p>Donc <span class="math inline">\(f(x) \underset{x \rightarrow
+0}{\rightarrow} 1\)</span> par croissances comparées.</p>
+<p><span class="math inline">\(x\ln\left(1+\frac{1}{x}\right) =
+\frac{\ln\left(1+h\right)-\ln(1)}{h}\)</span> avec <span
+class="math inline">\(h = \frac{1}{x}\)</span>.</p>
+<p>Donc quand <span class="math inline">\(x \rightarrow
++\infty\)</span>, <span class="math inline">\(h \rightarrow 0\)</span>
+et <span class="math inline">\(x\ln\left(1+\frac{1}{x}\right)
+\rightarrow \ln&#39;(1) = 1\)</span></p>
+<p>donc <span class="math inline">\(f(x) \underset{x \rightarrow
++\infty}{\rightarrow} e\)</span>.</p></li>
+<li><p><span class="math inline">\(f\)</span> est dérivable sur <span
+class="math inline">\(\mathbb{R}^{+\star}\)</span> et pour <span
+class="math inline">\(x&gt;0\)</span>,</p>
+<p><span class="math display">\[f&#39;(x) =
+\left[\ln\left(1+\frac{1}{x}\right) -
+\frac{x}{x^2}\frac{1}{1+\frac{1}{x}} \right]f(x)
+=  \left[\ln\left(1+\frac{1}{x}\right) - \frac{1}{x+1}
+\right]f(x)\]</span></p>
+<p>Or en posant <span class="math inline">\(g(x) =
+\ln\left(1+\frac{1}{x}\right) - \frac{1}{x+1}\)</span>,</p>
+<p><span class="math display">\[g&#39;(x) =
+-\frac{1}{x^2}\frac{1}{1+\frac{1}{x}} + \frac{1}{(x+1)^2}
+=  -\frac{1}{x(x+1)} + \frac{1}{(x+1)^2} = \frac{-x-1+x}{x(x+1)^2}  =
+\frac{-1}{x(x+1)^2} &lt; 0\]</span></p>
+<p>On en déduit:</p>
+<div class="center">
+<p><img src="tableau_variations_g_f.png" alt="image" /></p>
+</div>
+<p>Testons la dérivabilité de <span class="math inline">\(f\)</span> en
+<span class="math inline">\(0\)</span>.</p>
+<p><span class="math display">\[\begin{aligned}
+    \frac{f(x)-f(0)}{x}
+    &amp; = \frac{\exp(x\ln\left(1+\frac{1}{x}\right))-1}{x} \\
+    &amp; \sim \ln\left(1+\frac{1}{x}\right) \rightarrow +\infty
+\end{aligned}\]</span></p></li>
+<li><p>Recueillons les infos sur <span class="math inline">\(f\)</span>
+:</p>
+<ul>
+<li><p><span class="math inline">\(f(0) = 1\)</span></p></li>
+<li><p><span class="math inline">\(\lim_{x \xrightarrow{} +\infty} f(x)
+= e\)</span></p></li>
+<li><p><span class="math inline">\(f\)</span> non dérivable en <span
+class="math inline">\(0\)</span></p></li>
+<li><p><span class="math inline">\(f\)</span> croissante</p></li>
+<li><p><span class="math inline">\(f(1) = 2\)</span></p></li>
+</ul>
+<div class="center">
+<p><img src="courbe_fonction_limite_e.png" alt="image" /></p>
+</div></li>
+</ol>
+</details>
+</div>
+<div class="wexoc">
 <p>Soit <span class="math inline">\(f : x \mapsto \left(1+\sin
 x\right)^{1/x}\)</span>.</p>
 <ol>
@@ -980,80 +1058,6 @@ o(x^3) \\
         \end{aligned}\]</span></p>
 <p>Donc <span class="math inline">\(f\)</span> est localement au-dessus
 de sa tangente en <span class="math inline">\(0\)</span>.</p></li>
-</ol>
-</details>
-</div>
-<div class="wexoc">
-<p>Soit <span class="math inline">\(f : x \in \mathbb{R}^{+\star}
-\mapsto \left(1+\frac{1}{x}\right)^x\)</span>.</p>
-<ol>
-<li><p><span class="math inline">\(f\)</span> admet-elle une limite en
-<span class="math inline">\(+\infty\)</span> ? en <span
-class="math inline">\(0\)</span> ? On prolonge <span
-class="math inline">\(f\)</span> en <span
-class="math inline">\(0\)</span> en posant <span
-class="math inline">\(f(0) = \ell\)</span> avec <span
-class="math inline">\(\ell\)</span> la limite de <span
-class="math inline">\(f\)</span> en <span
-class="math inline">\(0\)</span>.</p></li>
-<li><p>Etudier les variations de <span class="math inline">\(f\)</span>
-sur <span class="math inline">\(R^{+\star}\)</span>. <span
-class="math inline">\(f\)</span> est-elle dérivable en <span
-class="math inline">\(0\)</span> ?</p></li>
-<li><p>Allure de la courbe de <span
-class="math inline">\(f\)</span>.</p></li>
-</ol>
-<details><summary>Corrigé</summary>
-<ol>
-<li><p>Pour <span class="math inline">\(x &gt; 0\)</span>, <span
-class="math inline">\(f(x) = \left(1+\frac{1}{x}\right)^x =
-\exp(x\ln\left(1+\frac{1}{x}\right))\)</span></p>
-<p>Donc <span class="math inline">\(f(x) \underset{x \rightarrow
-0}{\rightarrow} 1\)</span> par croissances comparées.</p>
-<p><span class="math inline">\(x\ln\left(1+\frac{1}{x}\right) =
-\frac{\ln\left(1+h\right)-\ln(1)}{h}\)</span> avec <span
-class="math inline">\(h = \frac{1}{x}\)</span>.</p>
-<p>Donc quand <span class="math inline">\(x \rightarrow
-+\infty\)</span>, <span class="math inline">\(h \rightarrow 0\)</span>
-et <span class="math inline">\(x\ln\left(1+\frac{1}{x}\right)
-\rightarrow \ln&#39;(1) = 1\)</span></p>
-<p>donc <span class="math inline">\(f(x) \underset{x \rightarrow
-+\infty}{\rightarrow} e\)</span>.</p></li>
-<li><p><span class="math inline">\(f\)</span> est dérivable sur <span
-class="math inline">\(\mathbb{R}^{+\star}\)</span> et pour <span
-class="math inline">\(x&gt;0\)</span>,</p>
-<p><span class="math display">\[f&#39;(x) =
-\left[\ln\left(1+\frac{1}{x}\right) -
-\frac{x}{x^2}\frac{1}{1+\frac{1}{x}} \right]f(x)
-=  \left[\ln\left(1+\frac{1}{x}\right) - \frac{1}{x+1}
-\right]f(x)\]</span></p>
-<p>Or en posant <span class="math inline">\(g(x) =
-\ln\left(1+\frac{1}{x}\right) - \frac{1}{x+1}\)</span>,</p>
-<p><span class="math display">\[g&#39;(x) =
--\frac{1}{x^2}\frac{1}{1+\frac{1}{x}} + \frac{1}{(x+1)^2}
-=  -\frac{1}{x(x+1)} + \frac{1}{(x+1)^2} = \frac{-x-1+x}{x(x+1)^2}  =
-\frac{-1}{x(x+1)^2} &lt; 0\]</span></p>
-<p>On en déduit:</p>
-<div class="center">
-<p><img src="tableau_variations_g_f.png" alt="image" /></p>
-</div>
-<p>Testons la dérivabilité de <span class="math inline">\(f\)</span> en
-<span class="math inline">\(0\)</span>.</p>
-<p><span class="math display">\[\begin{aligned}
-    \frac{f(x)-f(0)}{x}
-    &amp; = \frac{\exp(x\ln\left(1+\frac{1}{x}\right))-1}{x} \\
-    &amp; \sim \ln\left(1+\frac{1}{x}\right) \rightarrow +\infty
-\end{aligned}\]</span></p></li>
-<li><p>Recueillons les infos sur <span class="math inline">\(f\)</span>
-:</p>
-<ul>
-<li><p><span class="math inline">\(f(0) = 1\)</span></p></li>
-<li><p><span class="math inline">\(f(+\infty) = e\)</span></p></li>
-<li><p><span class="math inline">\(f\)</span> non dérivable en <span
-class="math inline">\(0\)</span></p></li>
-<li><p><span class="math inline">\(f\)</span> croissante</p></li>
-<li><p><span class="math inline">\(f(1) = 2\)</span></p></li>
-</ul></li>
 </ol>
 </details>
 </div>
