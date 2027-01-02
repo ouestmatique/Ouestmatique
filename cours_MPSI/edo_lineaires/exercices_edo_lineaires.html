@@ -477,6 +477,354 @@ e^{—\tfrac{1}{2}t}\left(K_1\cos(\frac{\sqrt{3}}{2}t)+K_2\sin(\frac{\sqrt{3}}{2
 </ol>
 </details>
 </div>
+<div class="wexoc">
+<ol>
+<li><p>Résoudre sur <span
+class="math inline">\(\mathbb{R}^{+\star}\)</span> l’équation
+différentielle <span class="math inline">\((E): t^2y&#39;(t) -y(t) =
+1\)</span>.</p></li>
+<li><p>Les solutions de <span class="math inline">\((E)\)</span>
+ont-elles des limites en <span class="math inline">\(0\)</span> ?
+Sont-elles prolongeables en des fonctions de <span
+class="math inline">\(\mathbb{R}^+\)</span> dans <span
+class="math inline">\(\mathbb{R}\)</span>, dérivable en <span
+class="math inline">\(0\)</span> ?</p></li>
+<li><p>Allure des courbes intégrales</p></li>
+</ol>
+<details><summary>Corrigé</summary>
+<ol>
+<li><p>D’abord, l’équation homogène <span class="math inline">\((H):
+t^2y&#39;(t) -y(t) = 0\)</span></p>
+<p><span class="math display">\[\begin{aligned}
+            t^2y&#39;(t) -y(t) = 0
+            &amp; \iff y&#39;(t)-\frac{1}{t^2}y(t) = 0 \\
+            &amp; \iff y&#39;(t)e^{1/t}-\frac{1}{t^2}y(t)e^{1/t} = 0 \\
+            &amp; \iff  y(t)e^{1/t} = C, C\in \mathbb{R}\\
+            &amp; \iff  y(t) = Ce^{-1/t}, C\in \mathbb{R}
+        \end{aligned}\]</span></p>
+<p>Ensuite, par variation de la constante, <span
+class="math inline">\(z(t) = C(t)e^{-1/t}\)</span> est solution ssi
+<span class="math inline">\(C&#39;(t) t^2 e^{-1/t} = 1\)</span> ie <span
+class="math inline">\(C&#39;(t) = \frac{e^{1/t}}{t^2}\)</span> ie <span
+class="math inline">\(C(t) = -e^{1/t} +C, C\in \mathbb{R}\)</span></p>
+<p>Donc <span class="math inline">\(z(t) = Ce^{-1/t} -1, C\in
+\mathbb{R}\)</span>.</p></li>
+<li><p>Les solutions <span class="math inline">\(z\)</span> tendent vers
+<span class="math inline">\(-1\)</span> en <span
+class="math inline">\(0\)</span>. De plus, <span
+class="math display">\[\frac{z(t)-z(0)}{t} = C\frac{e^{-1/t}}{t}
+\rightarrow 0\]</span> Donc elles sont dérivables en <span
+class="math inline">\(0\)</span></p></li>
+<li><p>Tangente horizontale en <span class="math inline">\(0\)</span>.
+<span class="math inline">\(z(t) \rightarrow C-1\)</span> en <span
+class="math inline">\(+\infty\)</span>.</p></li>
+</ol>
+</details>
+</div>
+<div class="wexoc">
+<p>Soit <span class="math inline">\((E)\)</span> l’équation
+différentielle : <span class="math inline">\(y&#39;(t) = -(\tan t)y(t) +
+(y(t))^2\)</span>. On se place sur <span class="math inline">\(I =
+]-\pi/2,\pi/2[\)</span>.</p>
+<ol>
+<li><p>Soit <span class="math inline">\(y : I \mapsto
+\mathbb{R}\)</span> ne s’annulant pas. CNS sur <span
+class="math inline">\(1/y\)</span> pour que <span
+class="math inline">\(y\)</span> soit solution de <span
+class="math inline">\((E)\)</span> ?</p></li>
+<li><p>Déterminer les solutions de <span
+class="math inline">\((E)\)</span> sur <span
+class="math inline">\(I\)</span>, ne s’annulant pas.</p></li>
+</ol>
+<details><summary>Corrigé</summary>
+<ol>
+<li><p><span class="math display">\[\begin{aligned}
+        y \text{ solution de $(E)$ sur $I$}
+        &amp; \iff \forall t \in I, y&#39;(t) = -(\tan t)y(t) + (y(t))^2
+\\
+        &amp; \iff \forall t \in I, \frac{y&#39;(t)}{(y(t))^2} = -(\tan
+t)\frac{1}{y(t)} + 1 \\
+        &amp; \iff \forall t \in I, \frac{-y&#39;(t)}{(y(t))^2} = (\tan
+t)\frac{1}{y(t)} - 1 \\
+        &amp; \iff \forall t \in I, \left(\frac{1}{y}\right)&#39;(t) =
+(\tan t)\left(\frac{1}{y}\right)(t) - 1
+    \end{aligned}\]</span></p></li>
+<li><p>On s’intéresse à <span class="math inline">\((H) : z&#39;(t) =
+(\tan t)z(t)\)</span>. Les solutions s’écrivent <span
+class="math inline">\(z_H(t) = C e^{-\ln(cos(t))} =
+C\frac{1}{\cos(t)},C\in\mathbb{R}\)</span> (car <span
+class="math inline">\(-\ln \circ \cos\)</span> est primitive de <span
+class="math inline">\(\tan\)</span>)</p>
+<p>Par variation de la constante, les solution <span
+class="math inline">\(z(t) = \frac{C(t)}{\cos(t)}\)</span> de <span
+class="math inline">\((E&#39;) :  z&#39;(t) = (\tan t)z(t) - 1\)</span>
+vérifient <span class="math inline">\(\frac{C&#39;(t)}{\cos(t)} =
+-1\)</span> ie <span class="math inline">\(C&#39;(t) = -
+\cos(t)\)</span> ie <span class="math inline">\(C(t) = -\sin(t) + C,
+C\in \mathbb{R}\)</span>.</p>
+<p>Donc les solutions de <span class="math inline">\((E&#39;)\)</span>
+s’écrivent <span class="math inline">\(t \mapsto -\tan(t) +
+\frac{C}{\cos(t)} = \frac{-\sin(t) +C}{\cos(t)}, C \in
+\mathbb{R}\backslash]-1,1[\)</span>.</p>
+<p>Donc les solution de <span class="math inline">\((E)\)</span>
+s’écrivent <span class="math inline">\(y(t) =  \frac{\cos(t)}{-\sin(t)
++C}, C \in \mathbb{R}\backslash]-1,1[\)</span></p></li>
+</ol>
+</details>
+</div>
+<div class="wexoc">
+<p>Soit <span class="math inline">\(\omega \in
+\mathbb{R}^{+\star}\)</span> et l’équation <span
+class="math inline">\((E_\omega) : y&#39;&#39;(t)+\omega^2y(t)=
+\sin^2(t)\)</span>. Déterminer l’unique solution de <span
+class="math inline">\((E_\omega)\)</span> tel que <span
+class="math inline">\(y(0) = y&#39;(0) = 0\)</span>.</p>
+<details><summary>Corrigé</summary>
+<p><span class="math inline">\(\sin^2(t) =
+\frac{1-\cos(2x)}{2}\)</span>, on propose de résoudre <span
+class="math inline">\((E^1_\omega) : y&#39;&#39;(t)+\omega^2y(t)=
+\frac{1}{2}\)</span> et <span class="math inline">\((E^2_\omega) :
+y&#39;&#39;(t)+\omega^2y(t)= -\frac{\cos(2x)}{2}\)</span>.</p>
+<p>L’équation caractéristique associée est <span
+class="math inline">\(r^2 + \omega^2 =
+(r-i\omega)(r+i\omega)\)</span>.</p>
+<p>Les solutions de l’équation homogène s’écrivent donc <span
+class="math inline">\(t\mapsto Ae^{i\omega t}+Be^{i\omega t}\)</span> où
+<span class="math inline">\(A,B \in \mathbb{C}\)</span>. Il reste
+maintent à trouver une solution particulière pour chacune des deux
+équations.</p>
+<p>On remarque que <span class="math inline">\(t \mapsto
+\frac{1}{2\omega^2}\)</span> est solution de <span
+class="math inline">\((E^1_\omega)\)</span> donc les solutions de <span
+class="math inline">\((E^1_\omega)\)</span> s’écrivent <span
+class="math inline">\(y_1 : t \mapsto \frac{1}{2\omega^2} + Ae^{i\omega
+t}+Be^{-i\omega t}\)</span>où <span class="math inline">\(A,B \in
+\mathbb{C}\)</span>.</p>
+<p>On cherche maintenant une solution particulière de <span
+class="math inline">\(y&#39;&#39;(t)+\omega^2y(t)=
+-\frac{\cos(2x)}{2}\)</span>. Comme dans le cours, cherchons une
+solution particulière de <span
+class="math inline">\(y&#39;&#39;(t)+\omega^2y(t)=
+-\frac{e^{i2x}}{2}\)</span>.</p>
+<p><strong>Si <span class="math inline">\(\omega \neq 2\)</span>
+:</strong> On a vu que l’on peut chercher la solution sous la forme
+<span class="math inline">\(t \mapsto k e^{i2x}\)</span>. On a donc:
+<span class="math display">\[(-4 +\omega^2)ke^{i2x} =
+-\frac{e^{i2x}}{2}\]</span></p>
+<p>ie <span class="math inline">\(k =
+-\frac{1}{2(\omega^2-4)}\)</span></p>
+<p>donc <span class="math inline">\(t : \mapsto
+-\frac{e^{i2x}}{2(\omega^2-4)}\)</span> convient. Donc les solutions de
+de <span class="math inline">\((E^2_\omega)\)</span> s’écrivent <span
+class="math inline">\(y_2 : t \mapsto -\frac{\cos(2x)}{2(\omega^2-4)} +
+A\cos(\omega t)+B\sin(\omega t)\)</span>où <span
+class="math inline">\(A,B \in \mathbb{R}\)</span>.</p>
+<p>Finalement, les solutions de <span
+class="math inline">\((E_\omega)\)</span> s’écrivent <span
+class="math inline">\(t \mapsto  -\frac{\cos(2x)}{2(\omega^2-4)}
++  \frac{1}{2\omega^2} + Ae^{i\omega t}+Be^{-i\omega t}\)</span>où <span
+class="math inline">\(A,B \in \mathbb{C}\)</span>.</p>
+<p>Si on impose, <span class="math inline">\(y(0) = y&#39;(0) =
+0\)</span>, on a: <span class="math display">\[\begin{aligned}
+        -\frac{1}{2(\omega^2-4)} +  \frac{1}{2\omega^2} + A+B &amp; = 0
+\\
+        i\omega A-i\omega B &amp; = 0
+    \end{aligned}\]</span></p>
+<p>Donc: <span class="math display">\[\begin{aligned}
+        A &amp; = B = \frac{1}{4(\omega^2-4)} -  \frac{1}{4\omega^2}=
+\frac{\omega^2 - \omega^2+4}{4(\omega^2-4)\omega^2}
+=\frac{1}{(\omega^2-4)\omega^2}
+    \end{aligned}\]</span></p>
+<p>donc <span class="math inline">\(y : t \mapsto
+-\frac{\cos(2x)}{2(\omega^2-4)} +  \frac{1}{2\omega^2}
++\frac{2}{(\omega^2-4)\omega^2}\cos(\omega t)\)</span></p>
+<p><strong>Si <span class="math inline">\(\omega = 2\)</span>
+:</strong></p>
+<p>On a vu que l’on peut chercher la solution sous la forme <span
+class="math inline">\(t \mapsto k x e^{i2x}\)</span>. On a donc: <span
+class="math display">\[(4i - 4x +\omega^2x)ke^{i2x} = 4ike^{i2x} =
+-\frac{e^{i2x}}{2}\]</span></p>
+<p>ie <span class="math inline">\(k = \frac{i}{8}\)</span></p>
+<p>donc <span class="math inline">\(t : \mapsto
+\frac{i}{8}te^{i2t}\)</span> convient. Donc les solutions de de <span
+class="math inline">\((E^2_\omega)\)</span> s’écrivent <span
+class="math inline">\(y_2 : t \mapsto -\frac{t\cos(2t)}{8} +
+A\cos(\omega t)+B\sin(\omega t)\)</span>où <span
+class="math inline">\(A,B \in \mathbb{R}\)</span>.</p>
+<p>Finalement, les solutions de <span
+class="math inline">\((E_\omega)\)</span> s’écrivent <span
+class="math inline">\(t \mapsto  -\frac{t\sin(2t)}{8}
++  \frac{1}{2\omega^2} + Ae^{2i t}+Be^{-2i t}\)</span>où <span
+class="math inline">\(A,B \in \mathbb{C}\)</span>.</p>
+<p>Si on impose, <span class="math inline">\(y(0) = y&#39;(0) =
+0\)</span>, on a: <span class="math display">\[\begin{aligned}
+     \frac{1}{8} + A+B &amp; = 0 \\
+       2i A-2i B &amp; = 0
+    \end{aligned}\]</span></p>
+<p>Donc: <span class="math display">\[\begin{aligned}
+        A &amp; = B = \frac{1}{4} \\
+    \end{aligned}\]</span></p>
+<p>donc <span class="math inline">\(y : t \mapsto -\frac{t\sin(2t)}{8}
++  \frac{1}{8} + \frac{1}{2}\cos(2t)\)</span></p>
+</details>
+</div>
+<div class="wexoc">
+<p>Soit <span class="math inline">\(f\)</span> une fonction continue de
+<span class="math inline">\([0,\pi/2]\)</span> dans <span
+class="math inline">\(\mathbb{R}\)</span>. On lui associe le fonction
+notée <span class="math inline">\(F_f\)</span> définie par : <span
+class="math display">\[F_f(x) = -\cos(x)\int_0^x f(t)\sin(t)dt - \sin(x)
+\int_{x}^{\pi/2} f(t)\cos(t)dt.\]</span> On considère le problème <span
+class="math inline">\((P)\)</span> suivant :</p>
+<p>Trouver toutes les fonctions <span class="math inline">\(y :
+[0,\pi/2] \longrightarrow \mathbb{R}\)</span>, deux fois dérivables,
+telles que <span class="math inline">\(y&#39;&#39;+y = f\)</span> et
+<span class="math inline">\(y(0) = y(\pi/2) = 0\)</span>.</p>
+<ol>
+<li><p>On prend dans cette équation <span
+class="math inline">\(f\)</span> constante à <span
+class="math inline">\(1\)</span>. Montrer que <span
+class="math inline">\(F_f\)</span> est solution de <span
+class="math inline">\((P)\)</span>. Résoudre <span
+class="math inline">\((P)\)</span>. (On pourra montrer que <span
+class="math inline">\((P)\)</span> possède une unique
+solution).</p></li>
+<li><p>On prend dans cette question <span
+class="math inline">\(f\)</span> quelconque (continue). Montrer que
+<span class="math inline">\(F_f\)</span> est deux fois dérivables et est
+solution de <span class="math inline">\((P)\)</span>. Résoudre <span
+class="math inline">\((P)\)</span>.</p></li>
+<li><p>Soit <span class="math inline">\(f\)</span> non nulle telle qu’il
+existe <span class="math inline">\(\lambda \in \mathbb{R}\)</span>
+satisfaisant <span class="math inline">\(F_f = \lambda f\)</span>.</p>
+<ol>
+<li><p>Montrer : <span class="math inline">\(\lambda \neq 0\)</span>.
+Montrer que <span class="math inline">\(f\)</span> est deux fois
+dérivable et qu’on a : <span class="math display">\[\forall x \in
+[0,\pi/2], f&#39;&#39;(x) + \left(1-\frac{1}{\lambda}\right)f(x) =
+0\]</span> avec <span class="math inline">\(f(0) = f(\pi/2) =
+0\)</span>.</p></li>
+<li><p>Montrer : <span class="math inline">\(\lambda \neq 1\)</span> et
+<span class="math inline">\(1-\frac{1}{\lambda} &gt;
+1\)</span>.</p></li>
+<li><p>On écrit <span class="math inline">\(1-\frac{1}{\lambda} =
+\omega^2\)</span>, <span class="math inline">\(\omega &gt; 0\)</span>.
+Montrer qu’il existe <span class="math inline">\(n\in
+\mathbb{N}^\star\)</span> tel que <span class="math inline">\(\omega =
+2n\)</span> (donc <span class="math inline">\(\lambda =
+\frac{1}{1-4n^2}\)</span>)</p></li>
+<li><p>Soit <span class="math inline">\(n\in \mathbb{N}^\star\)</span>
+et <span class="math inline">\(\lambda = \frac{1}{1-4n^2}\)</span>.
+Montrer qu’il existe <span class="math inline">\(f\)</span> non nulle
+telle que <span class="math inline">\(F_f = \lambda f\)</span> (On
+évitera les calculs laborieux ).</p></li>
+</ol></li>
+</ol>
+<details><summary>Corrigé</summary>
+<p><span class="math display">\[F_f(x) = -\cos(x)\int_0^x f(t)\sin(t)dt
+- \sin(x) \int_{x}^{\pi/2} f(t)\cos(t)dt.\]</span></p>
+<ol>
+<li><p><span class="math display">\[\begin{aligned}
+        F_f(x)
+        &amp; = -\cos(x)\int_0^x \sin(t)dt -
+\sin(x)\int_{x}^{\pi/2}\cos(t)dt \\
+        &amp; = \cos(x)\left[\cos(x)\right]_0^{x} -
+\sin(x)\left[\sin(x)\right]_{x}^{\pi/2} \\
+        &amp; = \cos(x)(\cos(x)-1) - \sin(x)(1-\sin(x)) \\
+        &amp; = \cos^2(x) - \cos(x) - \sin(x)+\sin^2(x) \\
+        &amp; = 1 - \cos(x) - \sin(x)
+    \end{aligned}\]</span></p>
+<p>On en déduit <span class="math inline">\(F_f(0) = F_f(\pi/2) =
+0\)</span> et <span class="math inline">\(F_f&#39;&#39;(x) =
+\cos(x)+\sin(x) = -F_f(x)+1\)</span>.</p>
+<p>Montrer que <span class="math inline">\((P)\)</span> possède une
+unique solution. Soient <span class="math inline">\(f_1,f_2\)</span>
+solutions de <span class="math inline">\((P)\)</span>,</p>
+<p><span class="math display">\[(f_1-f_2)&#39;&#39;+(f_1-f_2) =
+0\]</span></p>
+<p>Donc il existe <span class="math inline">\(a,b \in
+\mathbb{R}\)</span> tels que <span class="math inline">\((f_1-f_2)(x) =
+a\cos(x) + b\sin(x)\)</span>.</p>
+<p>De plus, <span class="math inline">\((f_1-f_2)(0) = (f_1-f_2)(\pi/2)
+= 0\)</span> donne <span class="math inline">\(a = 0\)</span> puis <span
+class="math inline">\(b = 0\)</span>.</p>
+<p>Donc il existe une unique solution de <span
+class="math inline">\((P)\)</span> et c’est <span
+class="math inline">\(F_f\)</span>.</p></li>
+<li><p><span class="math inline">\(F_f(0) = F_f(\pi/2) = 0\)</span> et
+<span class="math display">\[\begin{aligned}
+        F_f&#39;(x)
+        &amp; = \sin(x) \int_0^x f(t)\sin(t)dt - f(x)\cos(x)\sin(x) -
+\cos(x)\int_x^{\pi/2}f(t) \cos(t)dt + f(x)\cos(x)\sin(x) \\
+         &amp; = \sin(x) \int_0^x f(t)\sin(t)dt  -
+\cos(x)\int_x^{\pi/2}f(t) \cos(t)dt  \\
+         F_f&#39;&#39;(x)
+         &amp; = \cos(x) \int_0^x f(t)\sin(t)dt +
+f(x)\sin^2(x)  +\sin(x)\int_x^{\pi/2}f(t) \cos(t)dt + f(x)\cos^2(x) \\
+         &amp; = -F_f(x) + f(x) \\
+    \end{aligned}\]</span></p>
+<p>De même que précédemment, <span class="math inline">\((P)\)</span>
+admet une unique solution qui est donc <span
+class="math inline">\(F_f\)</span>.</p></li>
+<li><ol>
+<li><p>Si <span class="math inline">\(\lambda = 0\)</span>, <span
+class="math inline">\(F_f = 0\)</span> fonc <span
+class="math inline">\(f=0\)</span> d’après ce qui précède.</p>
+<p>De plus, <span class="math display">\[\begin{aligned}
+            \forall x \in [0,\pi/2], f&#39;&#39;(x)
+            &amp; = \frac{1}{\lambda}F_f&#39;&#39;(x) \\
+            &amp; = \frac{1}{\lambda}(-F_f(x)+f(x)) \\
+            &amp; = \frac{1}{\lambda}(-\lambda f(x)+f(x)) \\
+            &amp; = -\left(1-\frac{1}{\lambda}\right)f(x) \\
+        \end{aligned}\]</span> et <span class="math inline">\(f(0) =
+\frac{1}{\lambda}F_f(0)=\frac{1}{\lambda}F_f(\pi/2)= f(\pi/2) =
+0\)</span>.</p></li>
+<li><p>Si <span class="math inline">\(\lambda = 1\)</span>, <span
+class="math inline">\(f&#39;&#39;(x) = ax+b\)</span> donc <span
+class="math inline">\(f(x) = a\cos(x)+b\sin(x), a,b \in
+\mathbb{R}\)</span> et <span class="math inline">\(f(0) = f(\pi/2)
+=0\)</span> impose <span class="math inline">\(f\)</span> nulle.</p>
+<p>Si <span class="math inline">\(1-\frac{1}{\lambda} &lt; 0\)</span>,
+<span class="math inline">\(f&#39;&#39;(x) - \omega^2 f(x) = 0\)</span>
+avec <span class="math inline">\(\omega^2 =
+-\left(1-\frac{1}{\lambda}\right)\)</span> donc <span
+class="math inline">\(f(x) = ae^{\omega x}+be^{-\omega x}, a,b \in
+\mathbb{R}\)</span> et <span class="math inline">\(f(0) = 0\)</span>
+impose <span class="math inline">\(a+b = 0\)</span> donc <span
+class="math inline">\(f(x) = 2a\mathop{\mathrm{sh}}(\omega x)\)</span>
+et et <span class="math inline">\(f(\pi/2) = 0\)</span> impose <span
+class="math inline">\(a+b = 0\)</span> donc <span
+class="math inline">\(f(\pi/2) = 2a\mathop{\mathrm{sh}}(\omega \pi/2) =
+0\)</span> donc <span class="math inline">\(a = 0\)</span> donc <span
+class="math inline">\(f\)</span> nulle.</p></li>
+<li><p><span class="math inline">\(f\)</span> est solution de <span
+class="math inline">\(f&#39;&#39;(x) + \omega^2 f(x) = 0\)</span> donc
+<span class="math inline">\(f(x) = a \cos(\omega x) + b\sin(\omega
+x)\)</span>.</p>
+<p>De plus, <span class="math inline">\(f(0) = a = 0\)</span> et <span
+class="math inline">\(f(\pi/2) = b\sin(\omega \pi/2) = 0\)</span> donc
+<span class="math inline">\(\omega \pi/2 = n\pi\)</span> avec <span
+class="math inline">\(k\in \mathbb{Z}\)</span>. Comme <span
+class="math inline">\(\omega &gt; 0\)</span>, on a <span
+class="math inline">\(\omega = 2n\)</span> avec <span
+class="math inline">\(n \in \mathbb{N}^\star\)</span>.</p></li>
+<li><p>Il suffit de montrer que <span class="math inline">\(f_n : x
+\mapsto \lambda\sin(2n x)\)</span> est solution de <span
+class="math inline">\((P)\)</span> pour la fonction <span
+class="math inline">\(f : x \mapsto \sin(2n x)\)</span>.</p>
+<p>D’abord, <span class="math inline">\(f_n(0) = f_n(\pi/2) =
+0\)</span>.</p>
+<p>Ensuite,</p>
+<p><span class="math display">\[\begin{aligned}
+            f_n&#39;&#39;(x)
+            &amp; = 4n^2 f_n(x) \\
+            &amp; = -f_n(x) + (1-4n^2) f_n(x) \\
+            &amp; = -f_n(x) + f(x) \\
+        \end{aligned}\]</span></p></li>
+</ol></li>
+</ol>
+</details>
+</div>
 </body>
 </html>
 

@@ -232,6 +232,492 @@ orthonormée de <span class="math inline">\(\mathbb{R}^3\)</span>, d’où
 class="math inline">\(M^TM = I_3\)</span>.)</p>
 </details>
 </div>
+<div class="wexoc">
+<p>Soit <span class="math inline">\(E\)</span> un espace euclidien de
+dimension <span class="math inline">\(3\)</span>.</p>
+<ol>
+<li><p>Soit <span class="math inline">\(F\)</span> un sev de <span
+class="math inline">\(E\)</span> dimension <span
+class="math inline">\(2\)</span> et <span
+class="math inline">\(n\)</span> un vecteur normé de <span
+class="math inline">\(F^\perp\)</span></p>
+<ol>
+<li><p>Montrer qu’il existe des vecteurs normés <span
+class="math inline">\(u,v,w\)</span> de <span
+class="math inline">\(F\)</span> tels que <span
+class="math inline">\((u\mid v) = (u \mid w) = (v \mid w) =
+-1/2\)</span></p></li>
+<li><p>Soient <span class="math inline">\(\lambda,\mu \in
+\mathbb{R}\)</span>. On pose <span class="math inline">\(A_{\lambda,\mu}
+= \{n,\lambda u + \mu n, \lambda v + \mu n, \lambda w + \mu
+n\}\)</span>.</p>
+<p>Déterminer <span class="math inline">\(\lambda, \mu\)</span> tels que
+: tout vecteur de <span class="math inline">\(A_{\lambda,\mu}\)</span>
+est normé et <span class="math inline">\(\forall (U,V) \in
+\left(A_{\lambda,\mu}\right)^2\)</span>, avec <span
+class="math inline">\(U\neq V\)</span>, <span
+class="math inline">\((U\mid V) = -1/3\)</span></p></li>
+</ol></li>
+<li><p>Pour <span class="math inline">\(a,b\)</span> réels, on note
+<span class="math inline">\(M(a,b)\)</span> la matrice <span
+class="math inline">\(M(a,b) = \begin{pmatrix}
+                a &amp; b &amp; b \\
+                b &amp; a &amp; b \\
+                b &amp; b &amp; a
+            \end{pmatrix}\)</span></p>
+<ol>
+<li><p>Calculer sous forme factorisée, <span class="math inline">\(\det
+M(a,b)\)</span>. A quelle condition a-t-on <span
+class="math inline">\(M(a,b)\)</span> inversible ?</p></li>
+<li><p>Soient <span class="math inline">\(v_1,v_2,v_3\)</span> trois
+vecteurs de <span class="math inline">\(E\)</span>, normés tels que pour
+<span class="math inline">\(1\leq i,j \leq 3\)</span> avec <span
+class="math inline">\(i\neq j\)</span>, <span class="math inline">\((v_i
+\mid v_j) = c\)</span> où <span class="math inline">\(c\)</span> est un
+réel fixé. Soient <span class="math inline">\(\alpha, \beta, \gamma \in
+\mathbb{R}\)</span> tels que <span class="math inline">\(\alpha v_1 +
+\beta v_2 + \gamma v_3 = 0_E\)</span>.</p>
+<p>Montrer : <span class="math inline">\(M(1,c) \begin{pmatrix}
+            \alpha \\
+            \beta \\
+            \gamma
+        \end{pmatrix} = \begin{pmatrix}
+            0 \\
+            0 \\
+            0
+        \end{pmatrix}\)</span> et en déduire que si <span
+class="math inline">\(c \neq 1, -1/2\)</span>, <span
+class="math inline">\((v_1,v_2,v_3)\)</span> est libre.</p></li>
+</ol></li>
+<li><p>Soit <span class="math inline">\(A\)</span> une partie de <span
+class="math inline">\(E\)</span> de cardinal <span
+class="math inline">\(4\)</span>, <span class="math inline">\(A =
+\{v_1,v_2,v_3,v_4\}\)</span> telle que <span
+class="math inline">\(\forall 1 \leq i \leq 4, \|v_i\| = 1\)</span> et
+pour <span class="math inline">\(i \neq j, (v_i \mid v_j) =
+-1/3\)</span></p>
+<ol>
+<li><p>Montrer que <span class="math inline">\((v_1,v_2,v_3)\)</span>
+est une base de <span class="math inline">\(E\)</span> et donner les
+composantes de <span class="math inline">\(v_4\)</span> dans cette
+base.</p></li>
+<li><p>Montrer que pour tout vecteur <span
+class="math inline">\(v\)</span> de <span
+class="math inline">\(E\)</span>, il existe <span
+class="math inline">\((\alpha_1,\alpha_2,\alpha_3,\alpha_4) \in
+\mathbb{R}^4\)</span>, unique, tel que <span
+class="math inline">\(\sum_{i=1}^4\alpha_i = 1\)</span> et <span
+class="math inline">\(v = \sum_{i=1}^4 \alpha_i v_i\)</span>.</p></li>
+</ol></li>
+</ol>
+<details><summary>Corrigé</summary>
+<ol>
+<li><ol>
+<li><p>En notant <span class="math inline">\(x_i,y_i,z_i\)</span> pour
+<span class="math inline">\(1 \leq i \leq 2\)</span> les coordonnées de
+<span class="math inline">\(u,v,w\)</span> dans une base orthonormée de
+<span class="math inline">\(F\)</span>, cela implique : <span
+class="math display">\[\left\{
+    \begin{array}{ll}
+        x_1^2+x_2^2 &amp; = 1 \\
+        y_1^2+y_2^2 &amp; = 1 \\
+        z_1^2+z_2^2 &amp; = 1 \\
+        x_1y_1 +x_2y_2 &amp; = -\frac{1}{2} \\
+        x_1z_1 +x_2z_2 &amp; = -\frac{1}{2} \\
+        y_1z_1 +y_2z_2 &amp; = -\frac{1}{2} \\
+    \end{array}
+\right.\]</span> En prenant <span class="math inline">\(x_1 =
+\cos(\theta_1),y_1 = \cos(\theta_2),z_1 = \cos(\theta_3)\)</span>, on a
+donc : <span class="math display">\[\left\{
+    \begin{array}{ll}
+        \cos(\theta_1)\cos(\theta_2) +\sin(\theta_1)\sin(\theta_2) &amp;
+= -\frac{1}{2} \\
+        \cos(\theta_1)\cos(\theta_3) +\sin(\theta_1)\sin(\theta_3) &amp;
+= -\frac{1}{2} \\
+        \cos(\theta_2)\cos(\theta_3) +\sin(\theta_2)\sin(\theta_3) &amp;
+= -\frac{1}{2} \\
+    \end{array}
+\right.
+\iff
+\left\{
+    \begin{array}{ll}
+        \cos(\theta_1-\theta_2) &amp; = \cos\left(\frac{2\pi}{3}\right)
+\\
+        \cos(\theta_1-\theta_3) &amp; = \cos\left(\frac{2\pi}{3}\right)
+\\
+        \cos(\theta_2-\theta_3) &amp; = \cos\left(\frac{2\pi}{3}\right)
+\\
+    \end{array}
+\right.\]</span></p>
+<p>Donc on peut prendre : <span class="math display">\[\begin{aligned}
+    \theta_1 &amp; = 0\\
+    \theta_2 &amp; = \frac{2\pi}{3}\\
+    \theta_3 &amp; = \frac{4\pi}{3} \\
+\end{aligned}\]</span> tel que <span
+class="math display">\[\begin{aligned}
+    x_1 &amp; = 1 \\
+    x_2 &amp; = 0  \\
+    y_1 &amp; = -1/2  \\
+    y_2 &amp; =  \sqrt{3}/2\\
+    z_1 &amp; = -1/2 \\
+    z_2 &amp; = -\sqrt{3}/2 \\
+\end{aligned}\]</span></p></li>
+<li><p><span class="math display">\[\begin{aligned}
+    \|n\|^2 &amp; = 1 \\
+    \|\lambda u + \mu n\|^2 &amp; = \lambda^2 + \mu^2 \\
+     \|\lambda v + \mu n\|^2 &amp; = \lambda^2 + \mu^2 \\
+      \|\lambda w + \mu n\|^2 &amp; = \lambda^2 + \mu^2
+\end{aligned}\]</span></p>
+<p>Done cela impose <span class="math inline">\(\lambda^2 + \mu^2
+=1\)</span>.</p>
+<p><span class="math display">\[\begin{aligned}
+    \text{Pour $x \in \{u,v,w\}$}, (n\mid \lambda x + \mu n) &amp; = \mu
+\\
+    \text{Pour $x \neq y \in \{u,v,w\}$}, (\lambda x + \mu n \mid
+\lambda y + \mu n) &amp; = -\frac{1}{2}\lambda^2+\mu^2 \\
+\end{aligned}\]</span></p>
+<p>donc cela impose <span class="math inline">\(\mu =
+\frac{-1}{3}\)</span> donc <span class="math inline">\(\lambda = \pm
+\frac{2\sqrt{2}}{3}\)</span>.</p>
+<p>et <span class="math inline">\(-\frac{1}{2}\lambda^2+\mu^2 =
+-\frac{1}{2}\frac{8}{9} + \frac{1}{9} = -\frac{4}{9}+ \frac{1}{9} =
+-\frac{1}{3}\)</span>.</p>
+<p>On a donc <span class="math inline">\(\lambda =  \pm
+\frac{2\sqrt{2}}{3}\)</span> et <span class="math inline">\(\mu =
+\frac{-1}{3}\)</span>.</p></li>
+</ol></li>
+<li><ol>
+<li><p><span class="math display">\[\begin{aligned}
+            \det M(a,b)
+            &amp; =  \begin{pmatrix}
+                a &amp; b &amp; b \\
+                b &amp; a &amp; b \\
+                b &amp; b &amp; a
+            \end{pmatrix} \\
+            &amp; = \begin{pmatrix}
+                a +2b &amp; b &amp; b \\
+                a +2b &amp; a &amp; b \\
+                a +2b &amp; b &amp; a
+            \end{pmatrix}  \\
+            &amp; = (a+2b)\begin{pmatrix}
+                1 &amp; b &amp; b \\
+                1 &amp; a &amp; b \\
+                1 &amp; b &amp; a
+            \end{pmatrix} \\
+            &amp; = (a+2b)\begin{pmatrix}
+                1 &amp; b &amp; b \\
+                0 &amp; a-b &amp; 0 \\
+                0 &amp; 0 &amp; a-b
+            \end{pmatrix} \\
+            &amp; = (a+2b)(a-b)^2
+            \end{aligned}\]</span></p>
+<p><span class="math inline">\(M(a,b)\)</span> est donc inversible ssu
+<span class="math inline">\(a\neq b\)</span> et <span
+class="math inline">\(a \neq -2b\)</span>.</p></li>
+<li><p>On obtient ceci en prenant le produit scalaire contre chaque
+<span class="math inline">\(v_i\)</span> de l’égalité précédente.</p>
+<p>Pour rappel, si <span class="math inline">\(c \neq 1\)</span> et
+<span class="math inline">\(c \neq -1/2\)</span>, cette matrice est
+inversible et donc cette famille est libre.</p></li>
+</ol></li>
+<li><ol>
+<li><p>Par l’exercice précédent, c’est une famille libre donc une base
+de <span class="math inline">\(E\)</span>. Si <span
+class="math inline">\(v_4 = av_1 + bv_2 + cv_3\)</span> alors en prenant
+le produit scalaire contre chaque <span
+class="math inline">\(v_i\)</span>,</p>
+<p><span class="math display">\[\left\{
+    \begin{array}{ll}
+        a - \frac{1}{3}(b+c) &amp; = -1/3 \\
+        b - \frac{1}{3}(a+c) &amp; = -1/3 \\
+        c - \frac{1}{3}(a+b) &amp; = -1/3 \\
+    \end{array}
+\right. \iff \left\{
+    \begin{array}{ll}
+        3a - b-c &amp; = -1 \\
+        -a +3b -c &amp; = -1 \\
+        -a-b+3c &amp; = -1 \\
+    \end{array}
+\right. \iff a = b = c = -1\]</span></p></li>
+<li><ul>
+<li><p><strong>Analyse :</strong> Soit <span class="math inline">\(v \in
+E\)</span>, il existe <span class="math inline">\(x_1,x_2,x_3 \in
+\mathbb{R}\)</span> uniques tels que <span class="math inline">\(v
+=\displaystyle\sum_{i=1}^3 x_i v_i\)</span>.</p>
+<p>De plus, <span class="math inline">\(v = \sum_{i=1}^4 \alpha_i v_i =
+\sum_{i=1}^3 (\alpha_i-\alpha_4) v_i\)</span></p>
+<p>Donc <span class="math inline">\(\alpha_i = x_i - \alpha_4\)</span>
+et <span class="math inline">\(\sum_{i=1}^3\alpha_i = \sum_{i=1}^3x_i -
+3\alpha_4\)</span> donc <span class="math inline">\(\sum_{i=1}^4\alpha_i
+= \sum_{i=1}^3x_i - 2\alpha_4\)</span> donc <span
+class="math inline">\(\alpha_4 =
+\frac{1}{2}\left(\sum_{i=1}^3x_i-1\right)\)</span>.</p></li>
+<li><p><strong>Synthèse :</strong> De tels <span
+class="math inline">\(\alpha_i\)</span> conviennent.</p></li>
+</ul></li>
+</ol></li>
+</ol>
+</details>
+</div>
+<div class="wexoc">
+<p><strong>(Approximation des moindres carrées)</strong> Soit <span
+class="math inline">\(n \in \mathbb{N}, \geq 2\)</span>. On note <span
+class="math inline">\(E = \mathbb{R}_{n-1}[X]\)</span> et <span
+class="math inline">\(F = \mathbb{R}_1[X]\)</span>. Soient <span
+class="math inline">\(x_1,\ldots,x_n\)</span> <span
+class="math inline">\(n\)</span> points distincts de <span
+class="math inline">\(\mathbb{R}\)</span>.</p>
+<ol>
+<li><p>Soit <span class="math inline">\(\begin{array}{ccccc}
+\varphi &amp; : &amp; E\times E &amp; \to &amp; \mathbb{R}\\
+&amp; &amp; (P,Q)  &amp; \mapsto &amp;\displaystyle \sum_{k=1}^,
+P(x_k)Q(x_k) \\
+\end{array}\)</span></p>
+<p>Montrer que <span class="math inline">\(\varphi\)</span> est un
+produit scalaire sur <span class="math inline">\(E\)</span>.</p></li>
+<li><p>Soit <span class="math inline">\((y_1,\ldots,y_n) \in
+\mathbb{R}^n\)</span> et <span class="math inline">\(P_0 \in E\)</span>
+le polynôme d’interpolation de Lagrange relatifs aux <span
+class="math inline">\(x_i\)</span> et <span
+class="math inline">\(y_i\)</span>.</p>
+<ol>
+<li><p>Déterminer l’unique polynôme <span
+class="math inline">\(Q_0\)</span> dans <span
+class="math inline">\(F\)</span> tel que <span
+class="math inline">\(\|P_0-Q_0\| = d(P_0,F)\)</span></p></li>
+<li><p>Interprétation géométrique ?</p></li>
+</ol></li>
+</ol>
+<details><summary>Corrigé</summary>
+<ol>
+<li><p>Soit <span class="math inline">\(P,Q,R \in E, \lambda \in
+\mathbb{R}\)</span>,</p>
+<ul>
+<li><p><span class="math inline">\(\varphi(P,Q) =
+\varphi(Q,P)\)</span></p></li>
+<li><p><span class="math inline">\(\varphi(P+R,Q) =
+\varphi(P,Q)+\varphi(R,Q)\)</span></p></li>
+<li><p><span class="math inline">\(\varphi(\lambda P,Q) = \lambda
+\varphi(P,Q)\)</span></p></li>
+<li><p><span class="math inline">\(\varphi(P,P) = \displaystyle
+\sum_{k=1}^n P(x_k)^2 \geq 0\)</span></p></li>
+<li><p><span class="math inline">\(\varphi(P,P) =  0 \Rightarrow \forall
+1 \leq k \leq n, P(x_k) =0 \Rightarrow\)</span> <span
+class="math inline">\(P\)</span> a <span
+class="math inline">\(n\)</span> racines <span
+class="math inline">\(\Rightarrow\)</span> <span class="math inline">\(P
+= 0\)</span>.</p></li>
+</ul></li>
+<li><ol>
+<li><p>Par théorème de Pythagore; <span class="math inline">\(Q_0 =
+P_F(P_0)\)</span>. Or, <span class="math inline">\(P_F(P_0) = \alpha +
+\beta X\)</span> et <span class="math inline">\(\varphi( P_0 -
+P_F(P_0),1) = 0\)</span> et <span class="math inline">\(\varphi( P_0 -
+P_F(P_0),X) = 0\)</span></p>
+<p>Avec <span class="math display">\[\begin{aligned}
+            \varphi( P_0 - P_F(P_0),1) &amp; = \varphi(P_0,1) - \alpha
+\varphi(1,1) - \beta \varphi(X,1) \\
+            \varphi( P_0 - P_F(P_0),X) &amp; = \varphi(P_0,X) - \alpha
+\varphi(1,X) - \beta \varphi(X,X) \\
+        \end{aligned}\]</span></p>
+<p>et</p>
+<p><span class="math display">\[\begin{aligned}
+            \varphi(P_0,1) &amp; = \sum_{k=1}^n y_k  \\
+            \varphi(P_0,X) &amp; = \sum_{k=1}^n x_k y_k  \\
+            \varphi(1,1) &amp; = n \\
+            \varphi(1,X) &amp; = \sum_{k=1}^n x_k  \\
+            \varphi(X,X) &amp; = \sum_{k=1}^n x^2_k  \\
+        \end{aligned}\]</span></p>
+<p>Donc cela donne : <span class="math display">\[\begin{aligned}
+            n\alpha + \beta \langle x,\mathbf{1}\rangle &amp; = \langle
+y,\mathbf{1}\rangle \\
+            \alpha\langle x,\mathbf{1}\rangle + \beta \|x\|^2 &amp; =
+\langle x,y\rangle \\
+        \end{aligned}\]</span></p>
+<p>Donc <span class="math display">\[\begin{aligned}
+            \alpha &amp; = \frac{ \langle y,\mathbf{1}\rangle \|x\|^2
+-  \langle x,\mathbf{1}\rangle \langle x,y\rangle}{n\|x\|^2 - \langle
+x,\mathbf{1}\rangle^2} \\
+            \beta &amp; = \frac{n \langle x,y\rangle -\langle
+y,\mathbf{1}\rangle \langle x,\mathbf{1}\rangle  }{n\|x\|^2 - \langle
+x,\mathbf{1}\rangle^2} \\
+        \end{aligned}\]</span></p>
+<p>Notons que : <span class="math display">\[\begin{aligned}
+    n\|x\|^2 - \langle x,\mathbf{1}\rangle^2
+    &amp; = n^2\left(\frac{1}{n}\sum_{k=1}^n x_k^2 -
+\left(\frac{1}{n}\sum_{k=1}^nx_k\right)^2\right) \\
+    &amp; = \mathop{\mathrm{Var}}(x) \\
+    \frac{1}{n^2}\left(n \langle x,y\rangle -\langle y,\mathbf{1}\rangle
+\langle x,\mathbf{1}\rangle \right)\\
+    &amp; = \frac{1}{n}\sum_{k=1}^n x_k y_k - \overline{x}\overline{y}
+\\
+    &amp; = \mathop{\mathrm{Cov}}(x,y) - \overline{x}\overline{y} \\
+    \beta &amp; = \frac{\mathop{\mathrm{Cov}}(x,y) -
+\overline{x}\overline{y}}{\mathop{\mathrm{Var}}(x)} \\
+    \alpha &amp; = \overline{y}-\beta \overline{x}
+\end{aligned}\]</span></p></li>
+<li><p>Ceci correspond à la droite de régression linéaire.</p></li>
+</ol></li>
+</ol>
+</details>
+</div>
+<div class="wexoc">
+<ol>
+<li><p>Soit <span class="math inline">\(E\)</span> un ev euclidien. Soit
+<span class="math inline">\(\ell \in E^\star\)</span>. Montrer qu’il
+existe <span class="math inline">\(v_0 \in E\)</span> unique tel que
+<span class="math inline">\(\forall v \in E, \ell(v) = (v_0\mid
+v)\)</span>.</p></li>
+<li><p>Soit <span class="math inline">\(E : \mathbb{R}[X]\)</span> et
+<span class="math inline">\(f:[0,1] \mapsto \mathbb{R}^+\)</span>
+continue, non nulle.</p>
+<ol>
+<li><p>Montrer que <span class="math inline">\(\begin{array}{ccccc}
+\varphi &amp; : &amp; E\times E &amp; \to &amp; \mathbb{R}\\
+&amp; &amp; (P,Q)  &amp; \mapsto &amp;\int_0^1 f(x)P(x)Q(x)dx \\
+\end{array}\)</span> est un produit scalaire.</p></li>
+<li><p>Soit <span class="math inline">\(\begin{array}{ccccc}
+\ell &amp; : &amp; E &amp; \to &amp; \mathbb{R}\\
+&amp; &amp; (P)  &amp; \mapsto &amp; P(0) \\
+\end{array}\)</span>. Existe-t-il <span
+class="math inline">\(P_0\)</span> in <span
+class="math inline">\(E\)</span> tel que <span
+class="math inline">\(\forall P\in E, \ell(P) = \varphi(P_0,P)\)</span>
+?</p></li>
+</ol></li>
+</ol>
+<details><summary>Corrigé</summary>
+<ol>
+<li><p><strong>Unicité :</strong> Si <span class="math inline">\(v_0,
+v_1\)</span> conviennent alors pour tout <span
+class="math inline">\(v\in E\)</span>, <span
+class="math inline">\(\langle v_0-v_1,v\rangle = 0\)</span>.</p>
+<p>En particulier, <span class="math inline">\(\langle v_0-v_1,
+v_0-v_1\rangle = \| v_0-v_1\|^2 = 0\)</span> donc <span
+class="math inline">\(v_0 = v_1\)</span>.</p>
+<p><strong>Existence :</strong> Soit <span
+class="math inline">\(e_1,\ldots,e_n\)</span> une base orthonormée de
+<span class="math inline">\(E\)</span> alors pour tout <span
+class="math inline">\(v \in E, \ell(v) = \sum_{i=1}^n \langle
+v,e_i\rangle \varphi(e_i)\)</span>.</p>
+<p>Donc <span class="math inline">\(v_0 = \sum_{i=1}^n \varphi(e_i)
+e_i\)</span> convient.</p></li>
+<li><ol>
+<li><p>Soit <span class="math inline">\(P,Q,R\in E, \lambda \in
+\mathbb{R}\)</span>,</p>
+<ul>
+<li><p><span class="math inline">\(\varphi(P,Q) =
+\varphi(Q,P)\)</span></p></li>
+<li><p><span class="math inline">\(\varphi(P+R,Q) =
+\varphi(P,Q)+\varphi(R,Q)\)</span></p></li>
+<li><p><span class="math inline">\(\varphi(\lambda P,Q) = \lambda
+\varphi(P,Q)\)</span></p></li>
+<li><p><span class="math inline">\(\varphi(P,P)  \geq
+0\)</span></p></li>
+<li><p>Si <span class="math inline">\(\varphi(P,P)  = 0\)</span>, <span
+class="math inline">\(\int_0^1 f(x) P^2(x)dx = 0\)</span> donc <span
+class="math inline">\(fP^2\)</span> est nulle.</p>
+<p>Or <span class="math inline">\(f\)</span> non nulle est continue donc
+il existe <span class="math inline">\(\eta &gt;0, x_0 \in [0,1]\)</span>
+tel que <span class="math inline">\(f(x) &gt; 0\)</span> sur <span
+class="math inline">\([x_0-\eta,x_0+\eta]\)</span>.</p>
+<p>Donc <span class="math inline">\(P = 0\)</span> sur <span
+class="math inline">\([x_0-\eta,x_0+\eta]\)</span> donc <span
+class="math inline">\(P = 0\)</span>.</p></li>
+</ul></li>
+<li><p>Supposons l’existence de <span
+class="math inline">\(P_0\)</span>, on a donc pour tout <span
+class="math inline">\(P \in \mathbb{R}[X]\)</span>,</p>
+<p><span class="math display">\[P(0) = \int_0^1 f(x) P_0(x) P(x)
+dx\]</span></p>
+<p>Notons <span class="math inline">\(n\)</span> le degré de <span
+class="math inline">\(P_0\)</span>. Alors <span
+class="math display">\[P_0 = \prod_{k=1}^r(X-x_k)^{\alpha_k}
+\prod_{k=1}^s (a_kX^2 + b_kX + c_k)^{\beta_k}\]</span></p>
+<p>Alors, en posant <span class="math inline">\(Q = X^2P_0\)</span>,</p>
+<p><span class="math display">\[\begin{aligned}
+                P_0Q &amp; = X^2 P_0^2 \\
+                \ell(Q) &amp; = 0 \\
+            \end{aligned}\]</span></p>
+<p>Donc <span class="math inline">\(\int_0^1 x^2 P_0^2(x) f(x) dx =
+0\)</span></p>
+<p>Donc <span class="math inline">\(P_0 = 0\)</span>, ce qui est
+absurde.</p></li>
+</ol></li>
+</ol>
+</details>
+</div>
+<div class="wexoc">
+<p>Soit <span class="math inline">\(E\)</span> un espace vectoriel
+euclidien et <span class="math inline">\(\mathscr{B}\)</span> une base
+orthonormée de <span class="math inline">\(E\)</span>.</p>
+<ol>
+<li><p>Soit <span class="math inline">\(v_0 \in E\)</span>, normé, <span
+class="math inline">\(D = \mathop{\mathrm{Vect}}(v_0)\)</span> et <span
+class="math inline">\(p\)</span> projection orthogonale sur <span
+class="math inline">\(D\)</span>. On note <span
+class="math inline">\(A\)</span> la matrice colonne associée à <span
+class="math inline">\(v_0\)</span> dans <span
+class="math inline">\(\mathscr{B}\)</span>.</p>
+<p>Montrer <span class="math inline">\(\mathscr{M}_\mathscr{B}(p) =
+AA^T\)</span></p></li>
+<li><ol>
+<li><p>Soit <span class="math inline">\(v_1 \in E, \neq 0_E\)</span> et
+<span class="math inline">\(H =
+\mathop{\mathrm{Vect}}(v_1)^\perp\)</span>. Soit <span
+class="math inline">\(s\)</span> la réflexion d’hyperplan <span
+class="math inline">\(H\)</span>. Comment obtenir la matrice de <span
+class="math inline">\(s\)</span> dans <span
+class="math inline">\(\mathscr{B}\)</span> ? (en utilisant 1))</p></li>
+<li><p><strong>Exemple :</strong> <span class="math inline">\(\dim E =
+3\)</span> et <span class="math inline">\(P\)</span> le plan d’équation
+cartésienne dans <span class="math inline">\(\mathscr{B}\)</span> :
+<span class="math inline">\(2x-3y+5z = 0\)</span></p>
+<p>Déterminer la matrice de <span class="math inline">\(s\)</span>,
+réflexion de plan <span class="math inline">\(P\)</span>, dans <span
+class="math inline">\(\mathscr{B}\)</span>.</p></li>
+</ol></li>
+</ol>
+<details><summary>Corrigé</summary>
+<ol>
+<li><p>Pour <span class="math inline">\(v \in E\)</span>, en notant
+<span class="math inline">\(V\)</span> la colonne de ses coordonnées
+dans <span class="math inline">\(\mathscr{B}\)</span>, <span
+class="math inline">\(\langle v,v_0 \rangle = A^T V\)</span>.</p>
+<p>Donc les coordonnées dans <span
+class="math inline">\(\mathscr{B}\)</span> de la projection orthogonale
+de <span class="math inline">\(v\)</span> sur <span
+class="math inline">\(D\)</span> sont <span
+class="math display">\[\underbrace{(A^T V)}_{\in \mathbb{R}} A = AA^T
+V\]</span></p></li>
+<li><ol>
+<li><p><span class="math inline">\(s\)</span> est la symétrie par
+rapport à <span class="math inline">\(D\)</span> parallèlement à <span
+class="math inline">\(H\)</span>.</p>
+<p><span class="math inline">\(s = Id - 2p_D\)</span></p>
+<p>Donc la matrice associée est <span class="math inline">\(I_n -2A^T
+A\)</span>.</p></li>
+<li><p><span class="math inline">\(P =
+\mathop{\mathrm{Vect}}(v)^\perp\)</span> avec <span
+class="math inline">\(v = \begin{pmatrix}
+            2 \\ -3 \\ 5
+        \end{pmatrix}\)</span>.</p>
+<p>De plus,</p>
+<p><span class="math display">\[vv^T = \begin{pmatrix}
+            4 &amp; -6 &amp; 10 \\
+            -6 &amp; 9 &amp; -15 \\
+            10 &amp; -15 &amp; 25
+        \end{pmatrix}\]</span></p>
+<p>Donc la matrice de cette réflexion est : <span
+class="math display">\[\begin{pmatrix}
+            7 &amp; 12 &amp; -20 \\
+            12 &amp; -17 &amp; 30 \\
+            -20 &amp; 30 &amp; -49
+        \end{pmatrix}\]</span></p></li>
+</ol></li>
+</ol>
+</details>
+</div>
 </body>
 </html>
 

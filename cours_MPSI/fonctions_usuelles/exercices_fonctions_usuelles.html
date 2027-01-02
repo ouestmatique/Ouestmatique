@@ -524,6 +524,359 @@ s’écrivent <span class="math inline">\(x&gt; 0 \mapsto \frac{3}{4}
 \text{Cste}\)</span>.</p>
 </details>
 </div>
+<div class="wexoc">
+<p>Soit <span class="math inline">\(f\)</span> fonction de <span
+class="math inline">\(I\)</span> dans <span
+class="math inline">\(\mathbb{R}\)</span>, continue la notation <span
+class="math inline">\(\int f(x)dx\)</span> représente une primitive
+quelconque de <span class="math inline">\(f\)</span> sur <span
+class="math inline">\(I\)</span>. Par exemple, <span
+class="math inline">\(\int x^2dx = \frac{x^3}{3} +C\)</span>, <span
+class="math inline">\(C\in\mathbb{R}\)</span>.</p>
+<ol>
+<li><p>Déterminer <span class="math inline">\(\int
+\cos(2x)\cos(3x)dx\)</span></p></li>
+<li><p>Déterminer <span class="math inline">\(\int
+\cos^5(x)dx\)</span></p></li>
+<li><p>Exprimer <span class="math inline">\(\cos^6(x)\)</span> en
+fonction des nombres <span class="math inline">\(\cos(kx)\)</span> pour
+<span class="math inline">\(k\in [0,6]\)</span> et en déduire <span
+class="math inline">\(\int \cos^6(x)dx\)</span>.</p></li>
+</ol>
+<details><summary>Corrigé</summary>
+<ol>
+<li><p><span class="math inline">\(\cos(2x)\cos(3x) =
+\frac{1}{2}\left(\cos(2x+3x) +
+\cos(3x-2x)\right)=\frac{1}{2}\left(\cos(5x) +
+\cos(x)\right)\)</span></p>
+<p>Donc <span class="math inline">\(\int \cos(2x)\cos(3x)dx =
+\frac{1}{10}\sin(5x) + \frac{1}{2}\sin(x) +C, C\in
+\mathbb{R}\)</span>.</p></li>
+<li><p><span class="math display">\[\begin{aligned}
+    \cos^5(x)
+    &amp; = \cos(x)\cos^4(x) \\
+    &amp; = \cos(x)(1-\sin^2(x))^2 \\
+    &amp; = \cos(x) + \cos(x)\sin^4(x) -2\cos(x)\sin^2(x) \\
+    &amp; = \cos(x) + \frac{1}{5}\times(5\times\cos(x)\times\sin^4(x)) -
+\frac{2}{3}\times(3\times\cos(x)\times\sin^2(x))
+    \end{aligned}\]</span></p>
+<p>Donc <span class="math inline">\(\int\cos^5(x) dx = \sin(x) +
+\frac{1}{5}\sin^5(x) - \frac{2}{3}\sin^3(x)\)</span></p></li>
+<li><p><span class="math display">\[\begin{aligned}
+        \cos^6(x)
+        &amp; = \left(\frac{e^{ix}+e^{-ix}}{2}\right)^6 \\
+        &amp; =
+\frac{1}{2^6}\left(e^{6ix}+6e^{4ix}+15e^{2ix}+20+15e^{-2ix}+6e^{-4ix}+e^{-6ix}\right)
+\\
+&amp; = \frac{1}{2^5}\left(\cos(6x)+6\cos(4x)+15\cos(2x)+10\right)
+    \end{aligned}\]</span></p>
+<p>Donc <span class="math inline">\(\int\cos^6(x)dx =
+\frac{1}{2^5}\left(\frac{\sin(6x)}{6}+\frac{3}{2}\sin(4x)+\frac{15}{2}\sin(2x)+10x\right)
++C, c\in \mathbb{R}\)</span></p></li>
+</ol>
+</details>
+</div>
+<div class="wexoc">
+<p>Soient <span class="math inline">\(n\)</span> réels <span
+class="math inline">\(x_1,\ldots,x_n\)</span> et <span
+class="math inline">\(|x_k|\)</span> le maximum des nombres <span
+class="math inline">\(x_i\)</span> pour <span class="math inline">\(1
+\leq i \leq n\)</span>. Soient <span class="math inline">\(n\)</span>
+réels <span class="math inline">\(a_1,\ldots,a_n\)</span> tels que <span
+class="math inline">\(|a_k| &gt; \sum_{\substack{i=1\\ i\neq k}}^n
+|a_i|\)</span>. Montrer : <span class="math display">\[\sum_{i=1}^n
+a_ix_i = 0 \Rightarrow \forall 1 \leq i \leq n, a_i = 0.\]</span></p>
+<details><summary>Corrigé</summary>
+<p>Par l’absurde, si <span class="math inline">\(x_k \neq 0\)</span>,
+<span class="math display">\[\begin{aligned}
+\sum_{i=1}^n a_ix_i = 0
+&amp; \Rightarrow \sum_{\substack{i=1\\i \neq k}}^n a_ix_i = -a_k x_k \\
+&amp; \Rightarrow |a_k x_k| \leq \left|\sum_{\substack{i=1\\i \neq k}}^n
+a_ix_i\right| \\
+&amp; \Rightarrow |a_k x_k| \leq \sum_{\substack{i=1\\i \neq k}}^n
+\left|a_ix_i\right| \\
+&amp; \Rightarrow |a_k| \leq \sum_{\substack{i=1\\i \neq k}}^n
+\left|a_i\right|\frac{\left|x_i\right|}{\left|x_i\right|} \\
+&amp; \Rightarrow |a_k| \leq \sum_{\substack{i=1\\i \neq k}}^n
+\left|a_i\right|
+\end{aligned}\]</span> Ce qui est absurde.</p>
+</details>
+</div>
+<div class="wexoc">
+<p>Soit <span class="math inline">\(f \in
+\mathscr{F}(D,\mathbb{R})\)</span> et <span
+class="math inline">\((\mathscr{C})\)</span> la courbe de <span
+class="math inline">\(f\)</span> dans <span
+class="math inline">\((0,i,j)\)</span>, orthonormé. Soit <span
+class="math inline">\(a\in \mathbb{R}\)</span>,</p>
+<ol>
+<li><p>Soit <span class="math inline">\(g_a : x \mapsto f(x+a)\)</span>.
+Domaine de définition de <span class="math inline">\(g_a\)</span> ?
+Comment obtient-on la courbe de <span class="math inline">\(g_a\)</span>
+à partir de <span class="math inline">\((\mathscr{C})\)</span>
+?</p></li>
+<li><p>Mêmes questions pour <span class="math inline">\(h_a : x \mapsto
+f(a-x)\)</span>.</p></li>
+</ol>
+<details><summary>Corrigé</summary>
+<ol>
+<li><p><span class="math inline">\(D_{g_a} = \{ x : x+a \in D\} =
+D-a\)</span>. Puis dessin de translation.</p></li>
+<li><p><span class="math inline">\(D_{g_a} = \{ x : a-x \in D\} =
+a-D\)</span>. Puis dessin de translation.</p></li>
+</ol>
+</details>
+</div>
+<div class="wexoc">
+<p>Pour <span class="math inline">\(n \in \mathbb{N}\)</span>, on pose
+<span class="math inline">\(I_n =
+\int_0^{\frac{\pi}{2}}\sin^n(x)dx\)</span>.</p>
+<ol>
+<li><p>Pour <span class="math inline">\(n\in \mathbb{N}\)</span>,
+trouver une relation entre <span class="math inline">\(I_n\)</span> et
+<span class="math inline">\(I_{n+2}\)</span> (Intégrer par
+parties)</p></li>
+<li><p>Calculer <span class="math inline">\(I_n\)</span> (Exprimer <span
+class="math inline">\(I_{2p}\)</span> et <span
+class="math inline">\(I_{2p+1}\)</span> en fonction de <span
+class="math inline">\(\binom{2p}{p}\)</span>)</p></li>
+<li><p>En utilisant <span class="math inline">\(J_p = \int_0^1
+(1-t^2)^p\)</span>, Calculer <span class="math inline">\(S_p =
+\sum_{k=0}^p \binom{p}{k}\frac{(-1)^k}{2k+1}\)</span> (en fonction de
+<span class="math inline">\(\binom{2p}{p}\)</span>)</p></li>
+</ol>
+<details><summary>Corrigé</summary>
+<p>Pour <span class="math inline">\(n \in \mathbb{N}\)</span>, on pose
+<span class="math inline">\(I_n =
+\int_0^{\frac{\pi}{2}}\sin^n(x)dx\)</span>.</p>
+<ol>
+<li><p><span class="math display">\[\begin{aligned}
+            I_{n+2}
+            &amp; = \int_0^{\frac{\pi}{2}}\sin^{n+2}(x)dx \\
+            &amp; = \int_0^{\frac{\pi}{2}}\sin^{n}\sin^{2}(x)dx \\
+            &amp; = \int_0^{\frac{\pi}{2}}\sin^{n}(1-\cos^{2}(x))dx \\
+            &amp; = I_n - \int_0^{\frac{\pi}{2}}\sin^{n}\cos(x) \times
+cos(x) dx \\
+        \end{aligned}\]</span></p>
+<p>En posant, <span class="math display">\[\left\{
+    \begin{array}{ll}
+        u(x) &amp; = \cos(x) \\
+        v(x) &amp; = \frac{1}{n+1}\sin^{n+1}(x)
+    \end{array}
+\right. \Longrightarrow  \left\{
+    \begin{array}{ll}
+        u&#39;(x) &amp; =  -\sin(x) \\
+        v&#39;(x) &amp; = \sin^{n}\cos(x)
+    \end{array}
+\right.\]</span></p>
+<p><span class="math display">\[\int_0^{\frac{\pi}{2}}\sin^{n}\cos(x)
+\times cos(x) dx = [\frac{\cos(x)}{n+1} \sin^{n+1}(x)]_0^{\frac{\pi}{2}}
++ \frac{1}{n+1}I_{n+2}\]</span></p>
+<p>Donc <span class="math inline">\(I_{n+2} =
+\frac{n+1}{n+2}I_n\)</span></p></li>
+<li><p>Pour <span class="math inline">\(p \in \mathbb{N}^\star\)</span>,
+<span class="math display">\[\begin{aligned}
+            I_{2p}
+            &amp; =  \frac{2p-1}{2p}I_{2(p-1)} \\
+            &amp; =  \frac{2p-1}{2p}\frac{2p-2}{2(p-1)}I_{2(p-2)} \\
+            &amp; = \frac{(2p-1)(2p-2)\ldots \times 3 }{2p \times 2(p-1)
+\times \ldots 4 \times 2}I_0 \\
+            &amp; = \frac{(2p)!}{(2p \times 2(p-1) \times \ldots 4
+\times 2)^2} \frac{\pi}{2} \\
+            &amp; = \frac{(2p)!}{2^{2p}(p!)^2} \frac{\pi}{2} \\
+            &amp; = \frac{1}{2^{2p}}\frac{(2p-1)!}{(p!)(2p-p)!}
+\frac{\pi}{2} \\
+            &amp; = \frac{1}{4^{p}}\binom{2p}{p} \frac{\pi}{2} \\
+         \end{aligned}\]</span></p>
+<p><span class="math display">\[\begin{aligned}
+            I_{2p+1}
+            &amp; =  \frac{2p}{2p+1}I_{2(p-1)+1} \\
+            &amp; =  \frac{2p(2(p-1))}{(2p+1)(2(p-1)+1)}I_{2(p-2)+1} \\
+            &amp; =  \frac{2p(2(p-1))\ldots \times 4 \times 2
+}{(2p+1)(2(p-1)+1)\times 3}I_{1} \\
+            &amp; = \frac{(2p(2(p-1))\ldots \times 4 \times
+2)^2}{(2p+1)!} \left[-\cos(x)\right]_0^{\frac{\pi}{2}} \\
+            &amp; =  \frac{2^{2p}(p!)^2}{(2p+1)!} \\
+            &amp; = \frac{4^{p}}{(2p+1)\binom{2p}{p}} \\
+         \end{aligned}\]</span></p></li>
+<li><p>D’abord, par le changement de variable <span
+class="math inline">\(t = \cos(x)\)</span>, <span
+class="math inline">\(dt = -\sin(x)dx\)</span>,</p>
+<p><span class="math display">\[J_p = -\int_{\pi/2}^{0}
+(1-\cos^2(x))^p\sin(x)dx =\int_{0}^{\pi/2} \sin^{2p+1}(x)dx =
+I_{2p+1}\]</span></p>
+<p>Ensuite,</p>
+<p><span class="math display">\[J_p = \sum_{k=0}^{p}
+\binom{p}{k}\int_0^1 (-1)^k t^{2k} dt =  \sum_{k=0}^{p}
+\binom{p}{k}\frac{(-1)^k}{2k+1} = S_p\]</span></p>
+<p>Donc</p>
+<p><span class="math display">\[S_p =
+\frac{4^{p}}{(2p+1)\binom{2p}{p}}\]</span></p></li>
+</ol>
+</details>
+</div>
+<div class="wexoc">
+<p>Calculer pour <span class="math inline">\(a &gt;1, I(a) =
+\int_{1/a}^a \frac{x\ln(x)}{(x^2+1)^2}dx\)</span> (On pourra utiliser le
+changement de variable défini par <span class="math inline">\(x =
+\frac{1}{t}\)</span>)</p>
+<details><summary>Corrigé</summary>
+<p>En suivant l’indication, <span class="math inline">\(x =
+\frac{1}{t}\)</span> et <span class="math inline">\(dx =
+-\frac{1}{t^2}dt\)</span> donc:</p>
+<p><span class="math display">\[\begin{aligned}
+       I(a)
+       &amp; = -\int_{a}^{1/a} \frac{\ln(1/t)}{t^3(\frac{1}{t^2}+1)^2}dt
+\\
+       &amp; = -\int_{1/a}^{a} \frac{ t \ln(t)}{(t^2+1)^2}dt \\
+       &amp; = -I(a)
+   \end{aligned}\]</span> Donc <span class="math inline">\(I(a) =
+0\)</span>.</p>
+</details>
+</div>
+<div class="wexoc">
+<ol>
+<li><p>Calculer pour <span class="math inline">\(x\in
+\mathbb{R}^\star\)</span>, <span
+class="math inline">\(\mathop{\mathrm{Arctan}}(x) +
+\mathop{\mathrm{Arctan}}\left(\frac{1}{x}\right)\)</span></p></li>
+<li><p>Soient <span class="math inline">\(a,b \in \mathbb{R}\)</span>
+tels que <span class="math inline">\(S =
+\mathop{\mathrm{Arctan}}(a)+\mathop{\mathrm{Arctan}}(b) \in
+]-\pi/2,\pi/2[\)</span>/ Exprimer <span class="math inline">\(S\)</span>
+à l’iade d’une seule valeur de <span
+class="math inline">\(\mathop{\mathrm{Arctan}}\)</span>. Traiter de même
+les cas <span class="math inline">\(S &gt; \pi/2\)</span> ou <span
+class="math inline">\(S &lt; -\pi/2\)</span></p></li>
+<li><p>Calculer <span class="math inline">\(\mathop{\mathrm{Arctan}}1/2
++ \mathop{\mathrm{Arctan}}1/3\)</span></p></li>
+</ol>
+<details><summary>Corrigé</summary>
+<ol>
+<li><p>Posons <span class="math inline">\(f : x\in \mathbb{R}^\star
+\mapsto \mathop{\mathrm{Arctan}}(x) +
+\mathop{\mathrm{Arctan}}\left(\frac{1}{x}\right)\)</span>.</p>
+<p><span class="math inline">\(f\)</span> est dérivable de dérivée :
+<span class="math inline">\(f&#39;(x) =
+\frac{1}{1+x^2}-\frac{1}{x^2}\frac{1}{1+\frac{1}{x^2}}=\frac{1}{1+x^2}-\frac{1}{x^2+1}
+= 0\)</span>.</p>
+<p>Donc <span class="math inline">\(f\)</span> est constante sur <span
+class="math inline">\(\mathbb{R}^{-\star}\)</span> et <span
+class="math inline">\(\mathbb{R}^{+\star}\)</span>.</p>
+<p>Pour <span class="math inline">\(x&gt; 0\)</span>, <span
+class="math inline">\(f(x) = f(1) = \pi/2\)</span>.</p>
+<p>Pour <span class="math inline">\(x&gt; 0\)</span>, <span
+class="math inline">\(f(x) = f(-1) = -\pi/2\)</span>.</p></li>
+<li><p>Pour rappel,</p>
+<p><span class="math display">\[\begin{aligned}
+            \tan(a+b)
+            &amp; = \frac{\sin(a+b)}{\cos(a+b)} \\
+            &amp; = \frac{\sin(a)\cos(b) +
+\sin(b)\cos(a)}{\cos(a)\cos(b)-\sin(a)\sin(b)} \\
+            &amp; = \frac{1}{\cos(a)\cos(b)}\frac{\sin(a)\cos(b) +
+\sin(b)\cos(a)}{1-\tan(a)\tan(b)} \\
+            &amp; = \frac{\tan(a) + \tan(b)}{1-\tan(a)\tan(b)} \\
+        \end{aligned}\]</span></p>
+<p>On en déduit, <span class="math display">\[\tan(
+\mathop{\mathrm{Arctan}}(a)+\mathop{\mathrm{Arctan}}(b)) =
+\frac{a+b}{1-ab}\]</span></p>
+<p>Donc si <span class="math inline">\(S \in ]-\pi/2,\pi/2[\)</span>,
+<span class="math inline">\(S =
+\mathop{\mathrm{Arctan}}\left(\frac{a+b}{1-ab}\right)\)</span>.</p>
+<p>Si <span class="math inline">\(S  &gt; \pi/2\)</span>, <span
+class="math inline">\(S &lt; \frac{\pi}{2} + \frac{\pi}{2} &lt;
+\pi\)</span> donc <span class="math inline">\(S =
+\pi+\mathop{\mathrm{Arctan}}\left(\frac{a+b}{1-ab}\right)\)</span></p>
+<p>De même, si <span class="math inline">\(S  &lt; -\pi/2\)</span>,
+<span class="math inline">\(S =
+\mathop{\mathrm{Arctan}}\left(\frac{a+b}{1-ab}\right)-\pi\)</span></p></li>
+<li><p><span class="math inline">\(0 &lt; \mathop{\mathrm{Arctan}}1/2 +
+\mathop{\mathrm{Arctan}}1/3 &lt; \mathop{\mathrm{Arctan}}1 +
+\mathop{\mathrm{Arctan}}1 = \pi/2\)</span>.</p>
+<p>Donc <span class="math display">\[\begin{aligned}
+            \mathop{\mathrm{Arctan}}1/2 + \mathop{\mathrm{Arctan}}1/3
+            &amp; =
+\mathop{\mathrm{Arctan}}\left(\frac{1/2+1/3}{1-1/6}\right) \\
+            &amp; = \mathop{\mathrm{Arctan}}\left(\frac{5/6}{5/6}\right)
+\\
+            &amp; = \mathop{\mathrm{Arctan}}\left(1\right) \\
+            &amp; = \frac{\pi}{4}
+        \end{aligned}\]</span></p></li>
+</ol>
+</details>
+</div>
+<div class="wexoc">
+<ol>
+<li><p>Calculer pour <span class="math inline">\(x \in \mathbb{R},
+\sin(\mathop{\mathrm{Arctan}}(x))\)</span></p></li>
+<li><p>Résoudre <span
+class="math inline">\(\mathop{\mathrm{Arcsin}}\left(\frac{2x}{1+x^2}\right)=\mathop{\mathrm{Arctan}}(x)\)</span></p></li>
+</ol>
+<details><summary>Corrigé</summary>
+<ol>
+<li><p>Pour rappel, pour <span class="math inline">\(x \in
+]-\pi/2,\pi/2[\)</span>, <span class="math inline">\(\tan&#39;(x) =
+1+\tan^2(x) = 1/\cos^2(x)\)</span> Donc ici,</p>
+<p><span class="math display">\[\begin{aligned}
+            \sin^2(\mathop{\mathrm{Arctan}}(x))
+            &amp; = 1-\cos^2(\mathop{\mathrm{Arctan}}(x)) \\
+            &amp; = 1-\frac{1}{1+\tan^2(\mathop{\mathrm{Arctan}}(x))} \\
+            &amp; = 1-\frac{1}{1+x^2} \\
+            &amp; = \frac{x^2}{1+x^2}
+        \end{aligned}\]</span></p>
+<p>Donc si <span class="math inline">\(\mathop{\mathrm{Arctan}}(x) &gt;
+0\)</span>, <span class="math inline">\(sin(\mathop{\mathrm{Arctan}}(x))
+= \frac{x}{\sqrt{1+x^2}}\)</span> et si <span
+class="math inline">\(\mathop{\mathrm{Arctan}}(x) &lt; 0\)</span>, <span
+class="math inline">\(sin(\mathop{\mathrm{Arctan}}(x)) =
+\frac{x}{\sqrt{1+x^2}}\)</span> donc <span
+class="math inline">\(sin(\mathop{\mathrm{Arctan}}(x)) =
+\frac{x}{\sqrt{1+x^2}}\)</span>.</p></li>
+<li><p><span class="math display">\[\begin{aligned}
+            \mathop{\mathrm{Arcsin}}\left(\frac{2x}{1+x^2}\right)=\mathop{\mathrm{Arctan}}(x)
+            &amp; \iff
+\sin(\mathop{\mathrm{Arcsin}}\left(\frac{2x}{1+x^2}\right)) =
+\sin(\mathop{\mathrm{Arctan}}(x)) \text{ car
+$\mathop{\mathrm{Arctan}}(x) \in ]-\pi/2,\pi/2[$} \\
+            &amp; \iff \frac{2x}{1+x^2} = \frac{x}{\sqrt{1+x^2}} \\
+            &amp; \iff 2x = x\sqrt{1+x^2} \\
+            &amp; \iff x(2-\sqrt{1+x^2}) = 0 \\
+            &amp; \iff x = 0 \text{ ou } x = \pm \sqrt{3}
+        \end{aligned}\]</span></p></li>
+</ol>
+</details>
+</div>
+<div class="wexoc">
+<p>Soient <span class="math inline">\(a \in \mathbb{R}, n \in
+\mathbb{N}\)</span>, calculer <span class="math inline">\(S_n(a) =
+\sum_{k=0}^n \mathop{\mathrm{ch}}(a+k)\)</span>. On donnera un réusltat
+sous forme factorisée.</p>
+<details><summary>Corrigé</summary>
+<p><span class="math display">\[\begin{aligned}
+S_n(a)
+&amp; = \sum_{k=0}^n \mathop{\mathrm{ch}}(a+k) \\
+&amp; = \sum_{k=0}^n \frac{e^{a+k}+e^{-a-k}}{2} \\
+&amp; = \frac{e^a}{2}\sum_{k=0}^n e^k + \frac{e^{-a}}{2}\sum_{k=0}^n
+e^{-k} \\
+&amp; = \frac{e^a}{2} \frac{e^{n+1}-1}{e-1} +
+\frac{e^{-a}}{2}\frac{e^{-n-1}-1}{e^{-1}-1} \\
+&amp; = \frac{e^a e^{\frac{n}{2}}}{2}
+\frac{e^{\frac{n+1}{2}}-e^{\frac{n+1}{2}}}{e^{1/2}-e^{-1/2}} +
+\frac{e^{-a}e^{-\frac{n}{2}}}{2}\frac{e^{-\frac{(n+1)}{2}}-e^{\frac{(n+1)}{2}}}{e^{-1/2}-e^{1/2}}
+\\
+&amp; = \frac{e^a e^{\frac{n}{2}}}{2}
+\frac{\mathop{\mathrm{sh}}\left(\frac{n+1}{2}\right)}{\mathop{\mathrm{sh}}\left(\frac{1}{2}\right)}
++
+\frac{e^{-a}e^{-\frac{n}{2}}}{2}\frac{\mathop{\mathrm{sh}}\left(\frac{n+1}{2}\right)}{\mathop{\mathrm{sh}}\left(\frac{1}{2}\right)}
+\\
+&amp; = \frac{e^a e^{\frac{n}{2}}+e^{-a}e^{-\frac{n}{2}}}{2}
+\frac{\mathop{\mathrm{sh}}\left(\frac{n+1}{2}\right)}{\mathop{\mathrm{sh}}\left(\frac{1}{2}\right)}
+\\
+&amp; = \mathop{\mathrm{ch}}\left(a+\frac{n}{2}\right)
+\frac{\mathop{\mathrm{sh}}\left(\frac{n+1}{2}\right)}{\mathop{\mathrm{sh}}\left(\frac{1}{2}\right)}
+\end{aligned}\]</span></p>
+</details>
+</div>
 </body>
 </html>
 

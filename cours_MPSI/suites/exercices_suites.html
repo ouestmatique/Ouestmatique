@@ -403,10 +403,7 @@ class="math inline">\((u_n)\)</span> est positive.</p></li>
 -\frac{(x-x_{-})(x-x_+)}{2+x}\)</span> avec <span
 class="math inline">\(x_{\pm} = \frac{-1\pm \sqrt{5}}{2}\)</span>.</p>
 <div class="center">
-<pre><code>\begin{tikzpicture}
-           \tkzTabInit{$x$ / 1 , $f(x)$ / 1}{$0$, $x_+$, $+\infty$}
-           \tkzTabLine{, +, z, -, }
-        \end{tikzpicture}</code></pre>
+<p><img src="tableau_signes_f.png" alt="image" /></p>
 </div>
 <p>Remarquons aussi que <span class="math inline">\(h : x \geq 0\mapsto
 \frac{1+x}{2+x}\)</span> est croissante car de dérivée <span
@@ -564,6 +561,285 @@ class="math display">\[n\mathop{\mathrm{Arctan}}\left(\frac{1}{n}\right)
 était prévisible en pensant à la limite de <span
 class="math inline">\(\left(1+\frac{x}{n}\right)^n\)</span> pour <span
 class="math inline">\(x\in \mathbb{R}\)</span>.</p></li>
+</ol>
+</details>
+</div>
+<div class="wexoc">
+<ol>
+<li><p>Soient <span class="math inline">\(a,b\in \mathbb{R}\)</span>,
+Calculer <span class="math inline">\(\mathop{\mathrm{ch}}(a+b)\)</span>
+et <span class="math inline">\(\mathop{\mathrm{sh}}(a+b)\)</span> en
+fonction de <span
+class="math inline">\(\mathop{\mathrm{ch}}(a),\mathop{\mathrm{ch}}(b),\mathop{\mathrm{sh}}(a),\mathop{\mathrm{sh}}(b)\)</span>.
+En déduire <span
+class="math inline">\(\mathop{\mathrm{th}}(a+b)\)</span>.</p></li>
+<li><ol>
+<li><p>Montrer : <span class="math inline">\(\forall x &gt; 0,
+\mathop{\mathrm{th}}(x) =
+\frac{2}{\mathop{\mathrm{th}}(2x)}-\frac{1}{\mathop{\mathrm{th}}(x)}\)</span></p></li>
+<li><p>Pour <span class="math inline">\(n\in \mathbb{N},
+x&gt;0\)</span>, on pose <span class="math inline">\(S_n(x) =
+\sum_{k=0}^n 2^k \mathop{\mathrm{th}}(2^k x)\)</span>. Calculer <span
+class="math inline">\(S_n(x)\)</span>. La suite <span
+class="math inline">\(\left(\frac{S_n(x)}{2^{n+1}}\right)\)</span>
+admet-elle une limite ? et la suite <span class="math inline">\((S_n(x)-
+2^{n+1})\)</span> ?</p></li>
+</ol></li>
+</ol>
+<details><summary>Corrigé</summary>
+<ol>
+<li><p><span class="math display">\[\begin{aligned}
+        \mathop{\mathrm{ch}}(a+b)
+        &amp; = \frac{e^{a+b}+e^{-a-b}}{2} \\
+        &amp; = \frac{e^{a}e^b+e^{-a}e^{-b}}{2}\\
+        &amp; =
+\frac{(\mathop{\mathrm{ch}}(a)+\mathop{\mathrm{sh}}(a))(\mathop{\mathrm{ch}}(b)+\mathop{\mathrm{sh}}(b))+(\mathop{\mathrm{ch}}(a)-\mathop{\mathrm{sh}}(a))(\mathop{\mathrm{ch}}(b)-\mathop{\mathrm{sh}}(b))}{2}\\
+        &amp; =
+\frac{{\color{blue}\mathop{\mathrm{ch}}(a)\mathop{\mathrm{ch}}(b)}+{\color{red}\mathop{\mathrm{ch}}(a)\mathop{\mathrm{sh}}(b)}+{\color{green}\mathop{\mathrm{sh}}(a)\mathop{\mathrm{ch}}(b)}+\mathop{\mathrm{sh}}(a)\mathop{\mathrm{sh}}(b)+{\color{blue}\mathop{\mathrm{ch}}(a)\mathop{\mathrm{ch}}(b)}}{2}\\
+        &amp;+ \frac{-{\color{red}\cos(a)\mathop{\mathrm{sh}}(b)}
+-{\color{green}\mathop{\mathrm{sh}}(a)\mathop{\mathrm{ch}}(b)}+\mathop{\mathrm{sh}}(a)\mathop{\mathrm{sh}}(b)}{2}\\
+        &amp; =
+\mathop{\mathrm{ch}}(a)\mathop{\mathrm{ch}}(b)+\mathop{\mathrm{sh}}(a)\mathop{\mathrm{sh}}(b)
+    \end{aligned}\]</span></p>
+<p><span class="math display">\[\begin{aligned}
+        \mathop{\mathrm{sh}}(a+b)
+        &amp; = \frac{e^{a+b}-e^{-a-b}}{2} \\
+        &amp; = \frac{e^{a}e^b-e^{-a}e^{-b}}{2}\\
+        &amp; =
+\frac{(\mathop{\mathrm{ch}}(a)+\mathop{\mathrm{sh}}(a))(\mathop{\mathrm{ch}}(b)+\mathop{\mathrm{sh}}(b))-(\mathop{\mathrm{ch}}(a)-\mathop{\mathrm{sh}}(a))(\mathop{\mathrm{ch}}(b)-\mathop{\mathrm{sh}}(b))}{2}\\
+        &amp; =
+\frac{{\color{blue}\mathop{\mathrm{ch}}(a)\mathop{\mathrm{ch}}(b)}+{\color{red}\mathop{\mathrm{ch}}(a)\mathop{\mathrm{sh}}(b)}+{\color{green}\mathop{\mathrm{sh}}(a)\mathop{\mathrm{ch}}(b)}+\mathop{\mathrm{sh}}(a)\mathop{\mathrm{sh}}(b)-{\color{blue}\mathop{\mathrm{ch}}(a)\mathop{\mathrm{ch}}(b)}}{2}\\
+        &amp;+ \frac{+{\color{red}\cos(a)\mathop{\mathrm{sh}}(b)}
++{\color{green}\mathop{\mathrm{sh}}(a)\mathop{\mathrm{ch}}(b)}-\mathop{\mathrm{sh}}(a)\mathop{\mathrm{sh}}(b)}{2}\\
+        &amp; =
+\mathop{\mathrm{ch}}(a)\mathop{\mathrm{sh}}(b)+\mathop{\mathrm{sh}}(a)\mathop{\mathrm{ch}}(b)
+    \end{aligned}\]</span></p>
+<p>donc <span class="math display">\[\begin{aligned}
+            \mathop{\mathrm{th}}(a+b)
+            &amp; =
+\frac{\mathop{\mathrm{sh}}(a+b)}{\mathop{\mathrm{ch}}(a+b)}\\
+            &amp; =
+\frac{\mathop{\mathrm{ch}}(a)\mathop{\mathrm{sh}}(b)+\mathop{\mathrm{sh}}(a)\mathop{\mathrm{ch}}(b)}{\mathop{\mathrm{ch}}(a)\mathop{\mathrm{ch}}(b)+\mathop{\mathrm{sh}}(a)\mathop{\mathrm{sh}}(b)}
+\\
+            &amp;
+=\frac{1}{\mathop{\mathrm{ch}}(a)\mathop{\mathrm{ch}}(b)}  \frac{\mathop{\mathrm{ch}}(a)\mathop{\mathrm{sh}}(b)+\mathop{\mathrm{sh}}(a)\mathop{\mathrm{ch}}(b)}{1+\mathop{\mathrm{th}}(a)\mathop{\mathrm{th}}(b)}
+\\
+            &amp;
+=\frac{\mathop{\mathrm{th}}(a)+\mathop{\mathrm{th}}(b)}{1+\mathop{\mathrm{th}}(a)\mathop{\mathrm{th}}(b)}
+        \end{aligned}\]</span></p></li>
+<li><ol>
+<li><p><span class="math display">\[\begin{aligned}  
+            \forall x &gt;
+0,  \frac{2}{\mathop{\mathrm{th}}(2x)}-\frac{1}{\mathop{\mathrm{th}}(x)}
+            &amp; =
+\frac{2(1+\mathop{\mathrm{th}}^2(x))}{2\mathop{\mathrm{th}}(x)}-\frac{1}{\mathop{\mathrm{th}}(x)}
+\\
+            &amp; =
+\frac{\mathop{\mathrm{th}}^2(x)}{\mathop{\mathrm{th}}(x)} \\
+            &amp; = \mathop{\mathrm{th}}(x)
+            \end{aligned}\]</span></p></li>
+<li><p>Pour <span class="math inline">\(x \neq 0\)</span>, <span
+class="math display">\[\begin{aligned}
+            S_n(x)
+            &amp; = \sum_{k=0}^n 2^k \mathop{\mathrm{th}}(2^k x) \\
+            &amp; = \sum_{k=0}^n 2^k
+\left(\frac{2}{\mathop{\mathrm{th}}(2^{k+1}x)}-\frac{1}{\mathop{\mathrm{th}}(2^k
+x)}\right) \\
+            &amp; = \sum_{k=0}^n
+\frac{2^{k+1}}{\mathop{\mathrm{th}}(2^{k+1}x)}-\frac{2^k
+}{\mathop{\mathrm{th}}(2^k x)} \\
+            &amp; =
+\frac{2^{n+1}}{\mathop{\mathrm{th}}(2^{n+1}x)}-\frac{2^0
+}{\mathop{\mathrm{th}}(2^0 x)}\\
+            &amp; =
+\frac{2^{n+1}}{\mathop{\mathrm{th}}(2^{n+1}x)}-\frac{1
+}{\mathop{\mathrm{th}}( x)}
+            \end{aligned}\]</span>.</p>
+<p>Pour <span class="math inline">\(x = 0\)</span>, <span
+class="math inline">\(S_n(0) = 0\)</span></p>
+<p><span class="math display">\[\left(\frac{S_n(x)}{2^{n+1}}\right)
+=\frac{1}{\mathop{\mathrm{th}}(2^{n+1}x)}-\frac{1
+}{2^{n+1}\mathop{\mathrm{th}}( x)}\]</span></p>
+<p>Donc elle admet une limite qui est <span
+class="math inline">\(1\)</span> si <span class="math inline">\(x&gt;
+0\)</span> et <span class="math inline">\(-1\)</span> si <span
+class="math inline">\(x &lt;0\)</span>.</p>
+<p><span class="math display">\[\begin{aligned}
+            S_n(x)- 2^{n+1}
+            &amp; =
+\frac{2^{n+1}}{\mathop{\mathrm{th}}(2^{n+1}x)}-\frac{1
+}{\mathop{\mathrm{th}}( x)}-2^{n+1} \\
+            &amp; =
+2^{n+1}\left(\frac{1}{\mathop{\mathrm{th}}(2^{n+1}x)}-1\right)-\frac{1
+}{\mathop{\mathrm{th}}( x)} \\
+            \end{aligned}\]</span></p>
+<p>Donc si <span class="math inline">\(x &lt; 0\)</span>, <span
+class="math inline">\(S_n(x)- 2^{n+1} \rightarrow -\infty\)</span>.</p>
+<p>Si <span class="math inline">\(x &gt; 0\)</span>, <span
+class="math display">\[\begin{aligned}
+2^{n+1}\left(\frac{1}{\mathop{\mathrm{th}}(2^{n+1}x)}-1\right)
+&amp; =
+2^{n+1}\left(\frac{e^{2^{n+1}x}+e^{-2^{n+1}x}}{e^{2^{n+1}x}-e^{-2^{n+1}x}}-1\right)\\
+&amp;
+=2^{n+1}\left(\frac{2e^{-2^{n+1}x}}{e^{2^{n+1}x}-e^{-2^{n+1}x}}\right)
+\\
+&amp; \sim 2^{n+1}\frac{2}{e^{2^{n+1}x}} \rightarrow 0
+\end{aligned}\]</span></p></li>
+</ol></li>
+</ol>
+</details>
+</div>
+<div class="wexoc">
+<p><strong>(Equivalent de Stirling)</strong></p>
+<ol>
+<li><p>Pour <span class="math inline">\(n &gt; 0\)</span>, on pose <span
+class="math inline">\(r_n = \frac{n!}{n^n}\)</span>.</p>
+<p>Montrer que la suite <span
+class="math inline">\(\left(\frac{r_{n+1}}{r_n}\right)\)</span> converge
+vers une limite <span class="math inline">\(&lt;1\)</span>. En déduire
+<span class="math inline">\(n! = \underset{n\rightarrow +\infty}{o}
+\left(n^n\right)\)</span>.</p></li>
+<li><p>Pour <span class="math inline">\(n \in \mathbb{N}^\star\)</span>,
+on pose <span class="math inline">\(s_n = \frac{n^n n!}{n^n}\)</span> où
+<span class="math inline">\(q\)</span> est un réel <span
+class="math inline">\(&gt; 0\)</span>.</p>
+<ol>
+<li><p>Déterminer <span class="math inline">\(q\)</span> tel que <span
+class="math inline">\(\frac{s_{n+1}}{s_n} \underset{n\rightarrow
++\infty}{\rightarrow} 1\)</span>.</p>
+<p>On fixe pour toute la suite <span class="math inline">\(q\)</span>
+égal à la valeur trouvée.</p></li>
+<li><p>Montrer : <span class="math inline">\(\ln
+\left(\frac{s_{n+1}}{s_n}\right) \underset{n\rightarrow +\infty}{\sim}
+\frac{1}{2n}\)</span></p></li>
+<li><p>Montrer que la suite <span class="math inline">\((\ln
+s_n)\)</span> tend vers <span class="math inline">\(+infty\)</span> en
+l’infini. En déduire que <span
+class="math inline">\(\left(s_n\right)\)</span> tend vers <span
+class="math inline">\(+\infty\)</span>.</p></li>
+</ol></li>
+<li><p>Pour <span class="math inline">\(n \in \mathbb{N}^\star\)</span>,
+on pose <span class="math inline">\(t_n = \frac{n!}{n^nq^n
+\sqrt{n}}\)</span></p>
+<ol>
+<li><p>Montrer : <span class="math inline">\(\ln
+\left(\frac{t_{n+1}}{t_n}\right) \underset{n\rightarrow +\infty}{\sim}
+-\frac{\alpha}{n^2}\)</span>, avec <span class="math inline">\(\alpha
+&gt; 0\)</span>.</p></li>
+<li><p>Montrer que la suite <span class="math inline">\(\left(\ln
+t_n\right)\)</span> est convergente.</p></li>
+<li><p>En déduire que <span
+class="math inline">\(\left(t_n\right)\)</span> converge vers une limite
+<span class="math inline">\(L\)</span> avec <span
+class="math inline">\(L&gt; 0\)</span>. Qu’obtient-on alors comme
+équivalent de <span class="math inline">\(n!\)</span> en fonction de
+<span class="math inline">\(L\)</span> ?</p></li>
+</ol></li>
+<li><p>Le but de cette question est de déterminer <span
+class="math inline">\(L\)</span>.</p>
+<ol>
+<li><p><strong>Rappel :</strong> Si <span class="math inline">\(I_n =
+\int_0^{\pi/2} \sin^n x dx\)</span>, on a <span
+class="math inline">\(nI_n = (n-1)I_{n-2}\)</span> pour tout <span
+class="math inline">\(n \geq 2\)</span>.</p>
+<p>Montrer <span class="math inline">\(I_{n+1} \underset{n\rightarrow
++\infty}{\sim} I_n\)</span> puis en considérant <span
+class="math inline">\(u_n = nI_n I_{n-1}\)</span>, montrer : <span
+class="math inline">\(I_n \underset{n\rightarrow +\infty}{\sim}
+\sqrt{\frac{\pi}{2n}}\)</span>.</p></li>
+<li><p>En calculant <span class="math inline">\(I_{2p}\)</span>, montrer
+: <span class="math inline">\(L = \sqrt{2\pi}\)</span>.</p></li>
+<li><p>En déduire <span class="math inline">\(n! \underset{n\rightarrow
++\infty}{\sim} \left(\frac{n}{e}\right)^n \sqrt{2\pi
+n}\)</span>.</p></li>
+</ol></li>
+</ol>
+<details><summary>Corrigé</summary>
+<ol>
+<li><p><span class="math display">\[\frac{r_{n+1}}{r_n} =
+\frac{(n+1)!}{n!} \frac{n^n}{(n+1)^{n+1}} =
+\frac{1}{\left(1+\frac{1}{n}\right)^{n}}\underset{n\rightarrow
++\infty}{\rightarrow} \frac{1}{e} &lt; 1\]</span></p></li>
+<li><ol>
+<li><p><span class="math display">\[\frac{s_{n+1}}{s_n} =
+\frac{r_{n+1}}{r_n} q =
+\frac{1}{q\left(1+\frac{1}{n}\right)^{n}}\underset{n\rightarrow
++\infty}{\rightarrow} \frac{1}{qe}\]</span></p>
+<p>Donc <span class="math inline">\(q = \frac{1}{e}\)</span>.</p></li>
+<li><p><span class="math display">\[\ln \left(\frac{s_{n+1}}{s_n}\right)
+= -\ln(q) -n \ln(1+\frac{1}{n}) = 1 -n\left(\frac{1}{n} -\frac{1}{2n^2}
++ \underset{n\rightarrow +\infty}{o}\left(\frac{1}{n^2}\right)\right) =
+\frac{1}{2n} + \underset{n\rightarrow
++\infty}{o}\left(\frac{1}{n}\right) \underset{n\rightarrow +\infty}{\sim
+} \frac{1}{2n}\]</span></p>
+<p>Donc <span class="math inline">\(\sum \ln(s_{n+1}) -
+\ln(s_n)\)</span> diverge vers <span
+class="math inline">\(+\infty\)</span> donc <span
+class="math inline">\(\ln(s_n)\)</span> diverge vers <span
+class="math inline">\(+\infty\)</span>.</p>
+<p>Donc <span class="math inline">\(s_n = e^{\ln(s_n)}\)</span> diverge
+vers <span class="math inline">\(+\infty\)</span>.</p></li>
+</ol></li>
+<li><ol>
+<li><p><span class="math display">\[\frac{t_{n+1}}{t_n} =
+\frac{s_{n+1}}{s_n} \sqrt{\frac{n}{n+1}} =
+\frac{1}{q\left(1+\frac{1}{n}\right)^{n+1/2}}\]</span></p>
+<p><span class="math display">\[\begin{aligned}
+            \ln \left(\frac{t_{n+1}}{t_n}\right)
+            &amp; = -\left(n+\frac{1}{2}\right) \ln(1+\frac{1}{n}) \\
+            &amp; = 1 -\left(n+\frac{1}{2}\right)\left(\frac{1}{n}
+-\frac{1}{2n^2} +\frac{1}{3n^3} + \underset{n\rightarrow
++\infty}{o}\left(\frac{1}{n^3}\right)\right) \\
+            &amp; = 1 - 1 +\frac{1}{2n} -\frac{1}{3n^2} +
+\underset{n\rightarrow +\infty}{o}\left(\frac{1}{n^2}\right) \\
+            &amp; -\frac{1}{2n} +\frac{1}{4n^2}+ \underset{n\rightarrow
++\infty}{o}\left(\frac{1}{n^2}\right) \\
+            &amp; \underset{n\rightarrow +\infty}{\sim } - \frac{1}{12
+n^2}
+        \end{aligned}\]</span></p></li>
+<li><p>De la même façon que précédemment, on a donc la convergence de
+<span class="math inline">\(\ln(t_n)\)</span>.</p></li>
+<li><p>En notant <span class="math inline">\(\ell\)</span> la limite de
+<span class="math inline">\(\ln(t_n)\)</span>, <span
+class="math inline">\(t_n = e^{\ln(t_n)} \underset{n\rightarrow
++\infty}{\rightarrow } e^{\ell} = L &gt; 0\)</span>.</p>
+<p>On a donc <span class="math display">\[n! \underset{n\rightarrow
++\infty}{\sim } \left(\frac{n}{e}\right)^n \sqrt{n} L\]</span></p></li>
+</ol></li>
+<li><ol>
+<li><p>On a <span class="math inline">\(I_{n+2} \sim I_{n}\)</span>. De
+plus, <span class="math inline">\((I_n)\)</span> est décroissante donc
+:</p>
+<p><span class="math display">\[\frac{I_{n+2}}{I_{n}} \leq
+\frac{I_{n+1}}{I_{n}} \leq 1\]</span></p>
+<p>donc <span class="math inline">\(\frac{I_{n+1}}{I_{n}} \sim
+1\)</span> et <span class="math inline">\(I_{n+1} \sim I_n\)</span>.</p>
+<p>Ensuite, <span class="math inline">\(u_{n+1} = (n+1)I_{n+1}I_{n} =
+(n+1)\frac{n}{n+1}I_n = u_n\)</span> donc cette suite est constante
+égale à <span class="math inline">\(u_1 =
+\left[-\cos(x)\right]_0^{\pi/2}\frac{\pi}{2} =
+\frac{\pi}{2}\)</span>.</p>
+<p>On en déduit <span class="math inline">\(I_n \sim
+\sqrt{\frac{\pi}{2n}}\)</span>.</p></li>
+<li><p>Par ailleurs,</p>
+<p><span class="math display">\[\begin{aligned}
+        I_{2p}
+        &amp; = \frac{2p-1}{2p}I_{2(p-1)} \\
+        &amp; = \frac{(2p-1)\ldots 1 }{2p \ldots 2}I_{0} \\
+        &amp; = \frac{(2p)!}{4^p (p!)^2} \frac{\pi}{2}.
+        \end{aligned}\]</span></p>
+<p>Donc <span class="math inline">\(I_{2p} \sim
+\sqrt{\frac{\pi}{4p}}\)</span></p>
+<p>et <span class="math inline">\(I_{2p} \sim \frac{\pi}{2}
+\left(\frac{2p}{e}\right)^{2p} \sqrt{2p} L \frac{1}{4^p}
+\left(\frac{e}{p}\right)^{2p} \frac{1}{p L^2} =
+\frac{\pi}{\sqrt{2p}L}  =
+\sqrt{\frac{\pi}{4p}\frac{2\pi}{L^2}}\)</span></p>
+<p>Donc <span class="math inline">\(L = \sqrt{2\pi}\)</span></p></li>
+<li><p>Donc</p>
+<p><span class="math display">\[n! \underset{n\rightarrow +\infty}{\sim}
+\left(\frac{n}{e}\right)^n \sqrt{2\pi n}\]</span>.</p></li>
+</ol></li>
 </ol>
 </details>
 </div>

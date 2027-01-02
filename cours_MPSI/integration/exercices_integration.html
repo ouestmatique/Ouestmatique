@@ -125,6 +125,574 @@ et on a donc</p>
 \int_0^1 \frac{e^x}{1+x^2}dx.\)</span></p>
 </details>
 </div>
+<div class="wexoc">
+<p>Soit <span class="math inline">\(\alpha &gt; 0\)</span>. On note
+<span class="math inline">\(f_\alpha\)</span> la fonction de <span
+class="math inline">\(\mathbb{R}^{+\star}\)</span> dans <span
+class="math inline">\(\mathbb{R}\)</span> définie par <span
+class="math inline">\(f(x) = \frac{1}{x^\alpha}\)</span>. Pour <span
+class="math inline">\(n \in \mathbb{N}^\star\)</span>, on pose <span
+class="math inline">\(S_n(\alpha) = \sum_{k=1}^n
+\frac{1}{k^\alpha}\)</span>.</p>
+<ol>
+<li><ol>
+<li><p>Montrer : <span class="math inline">\(\forall k \in \mathbb{N},
+\frac{1}{(k+1)^\alpha} \leq \int_{k}^{k+1}f_\alpha(x)dx \leq
+\frac{1}{k^\alpha}\)</span>.</p></li>
+<li><p>En déduire que <span
+class="math inline">\(\left(S_n(\alpha)\right)\)</span> converge dans
+<span class="math inline">\(\mathbb{R}\)</span> ssi <span
+class="math inline">\(\alpha &gt; 1\)</span>.</p></li>
+</ol>
+<p>Le but de la suite est de déterminer la limite de <span
+class="math inline">\(S_n(2)\)</span>.</p></li>
+<li><ol>
+<li><p>Soit <span class="math inline">\(g : [\alpha,\beta] \mapsto
+\mathbb{R}\)</span>, de classe <span
+class="math inline">\(\mathscr{C}^1\)</span>.</p>
+<p>Montrer que la fonction <span class="math inline">\(t \mapsto
+\int_{\alpha}^{\beta}g(x)\sin(tx)dx\)</span> tend vers <span
+class="math inline">\(0\)</span> en <span
+class="math inline">\(+\infty\)</span>.</p></li>
+<li><p>Cette question n’est pas utilisée dans la suite.</p>
+<p>Existe-t-il <span class="math inline">\(h\)</span> de <span
+class="math inline">\([0,1]\)</span> dans <span
+class="math inline">\(\mathbb{R}\)</span>, de classe <span
+class="math inline">\(\mathscr{C}^1\)</span>, telle que : <span
+class="math display">\[\forall n \in \mathbb{N}^\star, \int_0^1 h(x)\sin
+nx dx = \frac{1}{\sqrt[n]{n^2+1}}\]</span></p></li>
+<li><p>Soient <span class="math inline">\(a,b \in \mathbb{R}\)</span> et
+<span class="math inline">\(f : ]0,\pi] \mapsto \mathbb{R}\)</span>
+déginie par <span class="math inline">\(f(x) =
+\frac{ax+bx^2}{\sin(x/2)}\)</span>. Montrer que <span
+class="math inline">\(f\)</span> est prolongeable à <span
+class="math inline">\([0,\pi]\)</span> en une fonction de classe <span
+class="math inline">\(\mathscr{C}^1\)</span> sur <span
+class="math inline">\([0,\pi]\)</span></p></li>
+</ol></li>
+<li><ol>
+<li><p>Soit <span class="math inline">\(n \in \mathbb{N}^\star\)</span>
+et <span class="math inline">\(x \in ]0,\pi]\)</span>. Montrer : <span
+class="math display">\[\sum_{k=1}^n \cos kx = \frac{\sin
+n\frac{x}{2}}{\sin \frac{x}{2}}\cos(n+1)\frac{x}{2} =
+\frac{1}{2}\left(\frac{\sin \left(n+\frac{1}{2}\right)x}{\sin
+\frac{x}{2}}-1\right)\]</span></p></li>
+<li><p>Déterminer deux réels <span class="math inline">\(a,b\)</span>
+tels que : <span class="math display">\[\forall k \in \mathbb{N}^\star,
+\int_0^\pi (ax+bx^2)\cos kxdx = \frac{1}{k^2}\]</span></p></li>
+<li><p>En déduire la limite de <span
+class="math inline">\((S_n(2))\)</span></p></li>
+</ol></li>
+</ol>
+<details><summary>Corrigé</summary>
+<ol>
+<li><ol>
+<li><p>Pour <span class="math inline">\(\alpha &gt; 0\)</span> <span
+class="math inline">\(f_\alpha\)</span> est décroissante donc pour <span
+class="math inline">\(x \in [k,k+1]\)</span>,</p>
+<p><span class="math display">\[f_\alpha(k+1) \leq f_\alpha(x) \leq
+f_\alpha(k)\]</span></p>
+<p>Donc en intégrant entre <span class="math inline">\(k\)</span>et
+<span class="math inline">\(k+1\)</span>,</p>
+<p><span class="math display">\[\frac{1}{(k+1)^\alpha} \leq
+\int_{k}^{k+1}f_\alpha(x)dx \leq \frac{1}{k^\alpha}\]</span></p></li>
+<li><ul>
+<li><p>Si <span class="math inline">\(0 &lt; \alpha &lt; 1\)</span>, en
+sommant de <span class="math inline">\(k =1\)</span> à <span
+class="math inline">\(n\)</span>,</p>
+<p><span class="math display">\[\int_{1}^{n+1} f_\alpha(x)dx \leq
+S_n(\alpha)\]</span></p>
+<p>Or, <span class="math display">\[\begin{aligned}
+                    \int_{1}^{n+1} f_\alpha(x)dx
+                    &amp; = \int_1^{n+1} x^{-\alpha}dx \\
+                     &amp; = \frac{1}{1-\alpha}[x^{-\alpha+1}]_{1}^{n+1}
+\\
+                     &amp; = \frac{1}{1-\alpha} \left((n+1)^{1-\alpha} -
+1\right)
+                     &amp; \rightarrow + \infty
+                \end{aligned}\]</span></p></li>
+<li><p>Si <span class="math inline">\(\alpha = 1\)</span>, en sommant de
+<span class="math inline">\(k =1\)</span> à <span
+class="math inline">\(n\)</span>,</p>
+<p><span class="math display">\[\int_{1}^{n+1} f_1(x)dx \leq
+S_n(1)\]</span></p>
+<p>Or, <span class="math display">\[\begin{aligned}
+                    \int_{1}^{n+1} f_1(x)dx
+                    &amp; = \int_1^{n+1} x^{-1}dx \\
+                     &amp; = \frac{1}{1-\alpha}[\ln(x)]_{1}^{n+1} \\
+                     &amp; = \ln(n+1)
+                     &amp; \rightarrow + \infty
+                \end{aligned}\]</span></p></li>
+<li><p>Si <span class="math inline">\(\alpha &gt; 1\)</span>, <span
+class="math inline">\(S_n(\alpha)\)</span> est croissante et</p>
+<p><span class="math display">\[\begin{aligned}
+                S_n(\alpha)
+                &amp; \leq 1 + \int_{1}^n f_\alpha(x)dx \\
+                &amp; = 1+ \frac{1}{1-\alpha}[x^{1-\alpha}]_1^n
+                &amp; = 1+
+\frac{1}{1-\alpha}\left(\frac{1}{n^{\alpha-1}}-1\right)
+                &amp; \leq 1 + \frac{1}{\alpha-1}
+                \end{aligned}\]</span></p>
+<p>Donc <span class="math inline">\((S_n(\alpha))\)</span>
+converge.</p></li>
+</ul></li>
+</ol></li>
+<li><ol>
+<li><p>En intégrant par parties avec <span class="math inline">\(\left\{
+    \begin{array}{ll}
+        u(x) &amp; = g(x) \\
+        v(x)  &amp; = - \frac{\cos(tx)}{t}
+    \end{array}
+\right. \Rightarrow \left\{
+    \begin{array}{ll}
+        u&#39;(x) &amp; = g&#39;(x) \\
+        v&#39;(x)  &amp; = \sin(tx)
+    \end{array}
+\right.\)</span></p>
+<p><span class="math display">\[\begin{aligned}
+    \int_{\alpha}^{\beta}g(x)\sin(tx)dx
+    &amp; = [-g(x)\frac{\cos(tx)}{t} ]_{\alpha}^\beta
++\frac{1}{t}\int_{\alpha}^{\beta}g&#39;(x)\cos(tx)dx \\
+    &amp; =
+g(\alpha)\frac{\cos(t\alpha)}{t}-g(\beta)\frac{\cos(t\beta)}{t}+
+\frac{1}{t}\int_{\alpha}^{\beta}g&#39;(x)\cos(tx)dx \\
+\end{aligned}\]</span></p>
+<p>Or, <span class="math display">\[\begin{aligned}
+    \left|g(\alpha)\frac{\cos(t\alpha)}{t}\right| &amp; \leq
+\frac{|g(\alpha)|}{t} \underset{t \rightarrow + \infty}{\rightarrow} 0
+\\
+    \left|g(\beta)\frac{\cos(t\beta)}{t}\right| &amp; \leq
+\frac{|g(\beta)|}{t} \underset{t \rightarrow + \infty}{\rightarrow} 0 \\
+    \left|\frac{1}{t}\int_{\alpha}^{\beta}g&#39;(x)\cos(tx)dx\right|
+    &amp; \leq \frac{1}{t}
+\int_{\alpha}^{\beta}\left|g&#39;(x)\cos(tx)\right|dx \\
+    &amp; \leq \frac{(\beta-\alpha)\|g&#39;\|_{\infty}}{t} \underset{t
+\rightarrow + \infty}{\rightarrow} 0
+\end{aligned}\]</span></p>
+<p>Donc <span class="math display">\[\int_{\alpha}^{\beta}g(x)\sin(tx)dx
+\underset{t \rightarrow + \infty}{\rightarrow} 0\]</span></p></li>
+<li><p>Supposons qu’un tel <span class="math inline">\(h\)</span>
+existe, on aurait donc <span
+class="math inline">\(\frac{1}{\sqrt[n]{n^2+1}}\underset{n \rightarrow +
+\infty}{\rightarrow} 0\)</span> par ce qui précède.</p>
+<p>Or, <span class="math display">\[\begin{aligned}
+    \frac{1}{\sqrt[n]{n^2+1}}
+    &amp; = e^{-\frac{1}{n}\ln(n^2+1)} \underset{n \rightarrow +
+\infty}{\rightarrow} e^0 = 1
+\end{aligned}\]</span></p>
+<p>Ce qui est absurde.</p></li>
+<li><ul>
+<li><p><span class="math inline">\(f\)</span> est prolongeable par
+continuité en <span class="math inline">\(0\)</span>. En effet, si <span
+class="math inline">\(a \neq 0\)</span>, <span
+class="math display">\[\begin{aligned}
+        f(x)
+        &amp; = \frac{ax+bx^2}{\sin(x/2)} \\
+        &amp; \sim \frac{ax}{x/2} \\
+        &amp; \sim \frac{a}{2}
+    \end{aligned}\]</span></p>
+<p>Si <span class="math inline">\(a = 0\)</span>,</p>
+<p><span class="math display">\[\begin{aligned}
+        f(x)
+        &amp; = \frac{ax+bx^2}{\sin(x/2)} \\
+        &amp; = \frac{bx^2}{x/2 +o(x)} \\
+        &amp; = \frac{bx}{1/2 +o(1)} \underset{x \rightarrow
+0}{\rightarrow} 0 \\
+    \end{aligned}\]</span></p>
+<p>Donc il suffit de poser <span class="math inline">\(f(0) =
+\frac{a}{2}\)</span>.</p></li>
+<li><p><span class="math inline">\(f\)</span> est prolongeable en une
+fonction <span class="math inline">\(\mathscr{C}^1\)</span> en <span
+class="math inline">\(0\)</span>.</p>
+<p>En effet, <span class="math inline">\(f\)</span> est <span
+class="math inline">\(\mathscr{C}^1\)</span> sur <span
+class="math inline">\(]0,\pi]\)</span> avec :</p>
+<p><span class="math display">\[\begin{aligned}
+    \forall x \in ]0,\pi], f&#39;(x)
+    &amp; = \frac{(a+2bx)\sin(x/2) -
+\frac{1}{2}(ax+bx^2)\cos(x/2)}{\sin^2(x/2)} \\
+     \end{aligned}\]</span></p>
+<p>Or,</p>
+<p><span class="math display">\[\begin{aligned}
+         \sin(x/2) &amp; = x/2 + o(x^2) \\
+         \sin^2(x/2) &amp; = x^2/4 + o(x^4) \\
+         \frac{1}{\sin^2(x/2)}
+         &amp; = \frac{1}{x^2/4 + o(x^4)} \\
+         &amp; = \frac{4}{x^2}\frac{1}{1+o(x^2)} \\
+         &amp; = \frac{4}{x^2}\frac{1}{1+o(x^2)} \\
+         &amp; = \frac{4}{x^2}(1-o(x^2)) \\
+         &amp; = \frac{4}{x^2} + o(1)
+     \end{aligned}\]</span></p>
+<p>Donc <span class="math display">\[\begin{aligned}
+          \frac{(a+2bx)\sin(x/2)}{\sin^2(x/2)}
+          &amp; = (a+2bx)(x/2+o(x^2))\left(\frac{4}{x^2} + o(1)\right)
+\\
+          &amp; = (a+2bx)\left(\frac{2}{x} + o(1)\right) \\
+          &amp; = \frac{2a}{x}+ 4b + o(1) \\
+          \frac{(ax+bx^2)\cos(x/2)}{\sin^2(x/2)}
+          &amp; = (ax+bx^2)\left(\frac{4}{x^2} + o(1)\right)\cos(x/2) \\
+          &amp; = \left(\frac{4a}{x}+4b\right)(1+o(x)) \\
+          &amp; = \frac{4a}{x}+4b + o(1) \\
+     \end{aligned}\]</span></p>
+<p>Finalement, <span class="math display">\[\begin{aligned}
+         f&#39;(x)
+         &amp; = \frac{2a}{x}+ 4b + o(1) - \frac{2a}{x}-2b + o(1) \\
+         &amp; = 2b +o(1)
+     \end{aligned}\]</span></p>
+<p>Donc comme conséquence des accroissements finis, <span
+class="math inline">\(f\)</span> est prolongeable sur <span
+class="math inline">\([0,\pi]\)</span> en une fonction <span
+class="math inline">\(\mathscr{C}^1\)</span> avec <span
+class="math inline">\(f&#39;(0) = 2b\)</span></p></li>
+</ul></li>
+</ol></li>
+<li><ol>
+<li><p><span class="math display">\[\begin{aligned}
+                \sum_{k=1}^n \cos(kx)
+                &amp; = \text{Re}\left(\sum_{k=1}^n e^{ikx}\right) \\
+                &amp; = \text{Re}\left(e^{ix}\sum_{k=0}^{n-1}
+e^{ikx}\right) \\
+                &amp; = \text{Re}\left(e^{ix}
+\frac{e^{inx}-1}{e^{ix}-1}\right) \\
+                &amp; = \text{Re}\left(e^{ix}
+\frac{e^{\frac{inx}{2}}}{e^{i\frac{x}{2}}}
+\frac{e^{\frac{inx}{2}}-e^{-\frac{inx}{2}}}{e^{i\frac{x}{2}}-e^{-i\frac{x}{2}}}\right)
+\\
+                &amp; = \text{Re}\left(e^{\frac{i(n+1)x}{2}}
+\frac{\sin\left(\frac{nx}{2}\right)}{\sin\left(\frac{x}{2}\right)}\right)
+\\
+                &amp; =
+\frac{\sin\left(\frac{nx}{2}\right)}{\sin\left(\frac{x}{2}\right)}\text{Re}\left(e^{\frac{i(n+1)x}{2}}\right)
+\\
+                &amp; =
+\frac{\sin\left(\frac{nx}{2}\right)}{\sin\left(\frac{x}{2}\right)}\cos\left(\frac{(n+1)x}{2}\right)
+\\
+            \end{aligned}\]</span></p>
+<p>Or,</p>
+<p><span class="math display">\[\begin{aligned}
+                \sin\left(\frac{nx}{2}\right)\cos\left(\frac{(n+1)x}{2}\right)
+                &amp; =
+\frac{1}{2}\left(\sin\left(\frac{(n+1)x}{2}+\frac{nx}{2}\right)-\sin\left(\frac{(n+1)x}{2}-\frac{nx}{2}\right)\right)
+\\
+                &amp; = \frac{1}{2}\left(\sin\left(n+\frac{1}{2}\right)x
+-\sin\left(\frac{x}{2}\right)\right) \\
+            \end{aligned}\]</span></p>
+<p>Donc <span class="math display">\[\sum_{k=1}^n \cos(kx)  =
+\frac{1}{2}\left(\frac{\sin\left(n+\frac{1}{2}\right)x}{\sin
+\frac{x}{2}} -1\right)\]</span></p></li>
+<li><p>Pour <span class="math inline">\(k \in \mathbb{N}^\star\)</span>,
+en intégrant par parties, en posant <span class="math inline">\(\left\{
+    \begin{array}{ll}
+        u(x) &amp; = ax \\
+        v(x)  &amp; = \frac{\sin(kx)}{k}
+    \end{array}
+\right. \Rightarrow \left\{
+    \begin{array}{ll}
+        u&#39;(x) &amp; = a \\
+        v&#39;(x)  &amp; = \cos(kx)
+    \end{array}
+\right.\)</span> <span class="math display">\[\begin{aligned}
+                \int_0^\pi ax \cos(kx)dx
+                &amp; = \left[ax \frac{\sin(kx)}{k}  \right]_0^\pi -
+\frac{a}{k}\int_0^\pi \sin(kx) dx \\
+                &amp; = 0 + \frac{a}{k^2}\left[\cos(kx)  \right]_0^\pi
+\\
+                &amp; = \frac{a}{k^2}\left((-1)^k-1\right)
+            \end{aligned}\]</span></p>
+<p>En intégrant par parties, en posant <span
+class="math inline">\(\left\{
+    \begin{array}{ll}
+        u(x) &amp; = bx^2 \\
+        v(x)  &amp; = \frac{\sin(kx)}{k}
+    \end{array}
+\right. \Rightarrow \left\{
+    \begin{array}{ll}
+        u&#39;(x) &amp; = 2bx \\
+        v&#39;(x)  &amp; = \cos(kx)
+    \end{array}
+\right.\)</span></p>
+<p><span class="math display">\[\begin{aligned}
+                \int_0^\pi bx^2 \cos(kx)dx
+                &amp; = \left[x^2 \frac{\sin(kx)}{k}  \right]_0^\pi -
+\frac{2b}{k}\int_0^\pi x\sin(kx) dx \\
+                &amp; = 0 - \frac{2b}{k}\int_0^\pi x\sin(kx) dx \\
+                &amp; =  \frac{2b}{k^2}\left[x\cos(kx)\right]_0^\pi +
+\frac{2b}{k^2}\int_0^\pi \cos(kx) dx  \text{ en intégrant par parties}
+\\
+                &amp; = \frac{2b\pi(-1)^k}{k^2} -
+\frac{2b}{k^3}\left[\sin(kx)\right]_0^\pi \\
+                &amp; = \frac{2b\pi(-1)^k}{k^2}
+            \end{aligned}\]</span></p>
+<p>Donc</p>
+<p><span class="math display">\[\int_0^\pi (ax+bx^2)\cos(kx)dx =
+\frac{-a + (a+2b\pi)(-1)^k}{k^2}\]</span></p>
+<p>Donc <span class="math inline">\(a = -1\)</span> et <span
+class="math inline">\(b = \frac{1}{2\pi}\)</span> conviennent.</p></li>
+<li><p><span class="math display">\[\begin{aligned}
+                S_n(2)
+                &amp; = \sum_{k=1}^n \int_0^\pi(ax+bx^2)\cos(kx)dx
+\text{ par la question 3)b)} \\
+                 &amp; =  \int_0^\pi(ax+bx^2)\sum_{k=1}^n \cos(kx)dx  \\
+                 &amp; = \frac{1}{2}
+\int_0^\pi(ax+bx^2)\left(\frac{\sin\left(n+\frac{1}{2}\right)x}{\sin
+\frac{x}{2}} -1\right) dx  \text{ par la question 3)a)} \\
+                 &amp; = \frac{1}{2} \int_0^\pi
+\frac{ax+bx^2}{\sin(x/2)}\sin\left(n+\frac{1}{2}\right)x dx -
+\frac{1}{2} \int_0^\pi(ax+bx^2)dx
+            \end{aligned}\]</span></p>
+<p>Or, par la question 2)c), <span class="math inline">\(x \mapsto
+\frac{ax+bx^2}{\sin(x/2)}\)</span> est <span
+class="math inline">\(\mathscr{C}^1\)</span> et <span
+class="math inline">\(\int_0^\pi f(x)\sin\left(n+\frac{1}{2}\right)x dx
+= \int_0^\pi f(x)\sin\left(\frac{2n+1}{2}\right)x dx = 2\int_0^{\pi/2}
+f\left(2u\right)\sin\left(2n+1\right)u du\)</span> donc par la question
+2)a) <span class="math inline">\(\int_0^\pi
+\frac{ax+bx^2}{\sin(x/2)}\sin\left(n+\frac{1}{2}\right)x dx\rightarrow
+0\)</span></p>
+<p>et <span class="math display">\[\begin{aligned}
+                \int_0^\pi(ax+bx^2)dx
+                &amp; = - \int_0^\pi xdx + \frac{1}{2\pi}\int_0^\pi
+x^2dx \\
+                &amp; = -\frac{1}{2}[x^2]_0^\pi +
+\frac{1}{6\pi}[x^3]_0^\pi \\
+                &amp; = -\frac{1}{2}\pi^2 + \frac{\pi^2}{6} \\
+                &amp; = -\frac{2\pi^2}{6}
+       \end{aligned}\]</span></p>
+<p>Donc <span class="math inline">\(S_n(2) \rightarrow
+\frac{\pi^2}{6}\)</span></p></li>
+</ol></li>
+</ol>
+</details>
+</div>
+<div class="wexoc">
+<ol>
+<li><p>Pour <span class="math inline">\(x &gt; 0, \neq 1\)</span>,
+justifier l’existence de <span class="math inline">\(\int_{x}^{x^2}
+\frac{1}{\ln t}dt\)</span>, notée <span
+class="math inline">\(F(x)\)</span>.</p></li>
+<li><p>Montrer que <span class="math inline">\(F\)</span> est dérivable
+sur <span class="math inline">\(\mathbb{R}^{+\star} \backslash
+\{1\}\)</span>. Que faut <span class="math inline">\(F&#39;\)</span>
+?</p></li>
+<li><p><span class="math inline">\(F\)</span>a-t-elle une limite en
+<span class="math inline">\(0\)</span> ? en <span
+class="math inline">\(+\infty\)</span> ? Une asymptote en <span
+class="math inline">\(+\infty\)</span> ?</p></li>
+<li><p>Existence de <span class="math inline">\(G(x) = \int_x^{x^2}
+\frac{1}{t\ln(t)}\)</span> ? Montrer que <span
+class="math inline">\(F\)</span> a une limite en <span
+class="math inline">\(1\)</span>.</p></li>
+</ol>
+<details><summary>Corrigé</summary>
+<ol>
+<li><p><span class="math inline">\(t \mapsto \ln t\)</span> est continue
+et non nulle sur cet ensemble.</p></li>
+<li><ul>
+<li><p>Pour <span class="math inline">\(0 &lt;x &lt;1\)</span>, en
+notant <span class="math inline">\(F_1(x) = \int_{1/2}^x \frac{1}{\ln t
+}dt\)</span>,</p>
+<p><span class="math display">\[F(x) = -F_1(x)+F_1(x^2)\]</span></p>
+<p>Donc <span class="math display">\[F&#39;(x) =
+-F&#39;_1(x)+2xF&#39;_1(x^2) = -\frac{1}{\ln x} + \frac{2x}{\ln(x^2)} =
+-\frac{1}{\ln x} + \frac{x}{\ln(x)} = \frac{x-1}{\ln
+x}\]</span></p></li>
+<li><p>Pour <span class="math inline">\(x &gt; 1\)</span>, en notant
+<span class="math inline">\(F_2(x) = \int_{2}^x \frac{1}{\ln t
+}dt\)</span>,</p>
+<p><span class="math display">\[F(x) = -F_2(x)+F_2(x^2)\]</span></p>
+<p>Donc <span class="math display">\[F&#39;(x) =
+-F&#39;_2(x)+2xF&#39;_2(x^2) = -\frac{1}{\ln x} + \frac{2x}{\ln(x^2)} =
+-\frac{1}{\ln x} + \frac{x}{\ln(x)} = \frac{x-1}{\ln
+x}\]</span></p></li>
+</ul></li>
+<li><ul>
+<li><p><span class="math inline">\(\frac{1}{\ln(t)} \rightarrow
+0\)</span> quand <span class="math inline">\(t \rightarrow 0\)</span>
+donc <span class="math inline">\(t \mapsto\)</span> est prolongeable en
+une fonction continue en <span class="math inline">\(0\)</span> et <span
+class="math inline">\(F_1\)</span> aussi.</p>
+<p>On a donc <span class="math inline">\(F(x) \rightarrow -F_1(0)
++F_1(0^2) = 0\)</span></p></li>
+<li><p>Pour <span class="math inline">\(x &gt; 1\)</span>,</p>
+<p><span class="math display">\[\begin{aligned}
+            F(x)
+            &amp; = \int_{x}^{x^2} \frac{1}{\ln(t)}dt \\
+            &amp; \geq int_{x}^{x^2} \frac{1}{\ln(x^2)}dt \\
+            &amp; \geq \frac{x^2-x}{2\ln(x)} \rightarrow + \infty
+        \end{aligned}\]</span></p></li>
+<li><p>De même,</p>
+<p><span class="math display">\[\frac{F(x)}{x} \geq  \frac{x-1}{2\ln(x)}
+\rightarrow + \infty\]</span></p></li>
+</ul></li>
+<li><p>Remarquons que <span class="math inline">\(G(x) = \int^{x^2}_x
+\frac{u&#39;(t)}{u(t)}dt\)</span> avec <span class="math inline">\(u(t)
+= \ln(t)\)</span></p>
+<p>Donc <span class="math inline">\(G(x) = [\ln(|\ln(t)|)]_x^{x^2} =
+\ln(2|\ln(x)|) - \ln(|\ln(x)|) = \ln(2)\)</span>.</p>
+<p>Pour <span class="math inline">\(x \neq 1\)</span>,</p>
+<p><span class="math display">\[\begin{aligned}
+            \left|F(x)-\ln(2)\right|
+            &amp; = \left|F(x)-G(x)\right| \\
+            &amp; = \left|\int_{x}^{x^2} \frac{1}{\ln t} - \frac{1}{t\ln
+t}dt\right| \\
+            &amp; \leq \int_{\min(x,x^2)}^{\max(x,x^2)}
+\left|\frac{1}{\ln t} - \frac{1}{t\ln t}\right|dt \\
+        \end{aligned}\]</span></p>
+<p>Or, <span class="math inline">\(\frac{1}{\ln t}\underset{t
+\rightarrow 1}{\sim }\frac{1}{\ln t}\)</span></p>
+<p>Donc pour <span class="math inline">\(\varepsilon &gt; 0\)</span>, il
+existe <span class="math inline">\(\eta &gt; 0\)</span> tel que :</p>
+<p><span class="math display">\[|t-1| &lt; 1 \Rightarrow
+\left|\frac{1}{\ln t} - \frac{1}{t\ln t}\right| \leq
+\varepsilon\]</span></p>
+<ul>
+<li><p>Pour <span class="math inline">\(x &gt; 1\)</span>, en
+considérant <span class="math inline">\(x \neq 1\)</span> tel que <span
+class="math inline">\(|x-1| &lt; \eta\)</span> et <span
+class="math inline">\(|x^2-1| \eta\)</span>, on a :</p>
+<p><span class="math display">\[\begin{aligned}
+            \left|F(x)-\ln(2)\right|
+            &amp; \leq \int_{x}^{x^2} \left|\frac{1}{\ln t} -
+\frac{1}{t\ln t}\right|dt \\
+            &amp; \leq \varepsilon \int_{x}^{x^2}  \frac{1}{t\ln t} dt
+\\
+            &amp; \leq \varepsilon \ln(2)
+        \end{aligned}\]</span></p></li>
+<li><p>Pour <span class="math inline">\(x &lt; 1\)</span>, en
+considérant <span class="math inline">\(x \neq 1\)</span> tel que <span
+class="math inline">\(|x-1| &lt; \eta\)</span> et <span
+class="math inline">\(|x^2-1| \eta\)</span>, on a :</p>
+<p><span class="math display">\[\begin{aligned}
+            \left|F(x)-\ln(2)\right|
+            &amp; \leq \int_{x^2}^{x} \left|\frac{1}{\ln t} -
+\frac{1}{t\ln t}\right|dt \\
+            &amp; \leq \varepsilon \int_{x^2}^{x} - \frac{1}{t\ln t} dt
+\\
+            &amp; \leq \varepsilon \int_{x}^{x^2}\frac{1}{t\ln t} dt \\
+            &amp; \leq \varepsilon \ln(2)
+        \end{aligned}\]</span></p></li>
+</ul>
+<p>Donc <span class="math inline">\(F(x)\)</span> tend vers <span
+class="math inline">\(\ln(2)\)</span> en 1.</p></li>
+</ol>
+</details>
+</div>
+<div class="wexoc">
+<p>Soit <span class="math inline">\(f :\mathbb{R}^+ \mapsto
+\mathbb{R}\)</span> continue sur <span
+class="math inline">\(\mathbb{R}^+\)</span>. Pour <span
+class="math inline">\(x &gt; 0\)</span>, on pose <span
+class="math inline">\(T_f(x) = \frac{1}{x}\int_0^x f(t)dt\)</span>.</p>
+<ol>
+<li><p><span class="math inline">\(T_f\)</span> est-elle prolongeable en
+une fonction continue <span
+class="math inline">\(\overline{T}_f\)</span> continue de <span
+class="math inline">\(\mathbb{R}^+\)</span> dans <span
+class="math inline">\(\mathbb{R}\)</span> ? Si <span
+class="math inline">\(f\)</span> est dérivable en <span
+class="math inline">\(0\)</span>, <span
+class="math inline">\(\overline{T}_f\)</span> est-elle dérivable en
+<span class="math inline">\(0\)</span> ?</p></li>
+<li><p>Montrer :</p>
+<p><span class="math inline">\(f\)</span> dérivable en <span
+class="math inline">\(0\)</span> <span
+class="math inline">\(\iff\)</span> <span
+class="math inline">\(\overline{T}_f\)</span> dérivable en <span
+class="math inline">\(0\)</span> et <span
+class="math inline">\(\overline{T}_f&#39;\)</span> continue en <span
+class="math inline">\(0\)</span>.</p></li>
+</ol>
+<details><summary>Corrigé</summary>
+<ol>
+<li><ul>
+<li><p><span class="math inline">\(f\)</span> est continue en <span
+class="math inline">\(0\)</span> donc soit <span
+class="math inline">\(\varepsilon &gt; 0\)</span>, il existe <span
+class="math inline">\(\eta &gt; 0\)</span> tel que</p>
+<p><span class="math display">\[x &lt; \eta \Rightarrow
+\left|f(x)-f(0)\right| \leq \varepsilon\]</span></p>
+<p>Donc pour <span class="math inline">\(0 &lt; x &lt;
+\eta\)</span>,</p>
+<p><span class="math display">\[\begin{aligned}
+                \left|T_f(x) - f(0)\right|
+                &amp; = \left|\frac{1}{x}\int_0^xf(t)-f(0)dt\right| \\
+                &amp; \leq \frac{1}{x}\int_0^x\left|f(t)-f(0)\right|dt
+\\
+                &amp; \leq \varepsilon
+            \end{aligned}\]</span></p>
+<p>On en déduit que <span class="math inline">\(T_f\)</span> est
+prolongeable en une fonction continue en <span
+class="math inline">\(0\)</span>, en posant <span
+class="math inline">\(T_f(0) = f(0)\)</span>.</p></li>
+<li><p>Or si <span class="math inline">\(f\)</span> est dérivable en
+<span class="math inline">\(0\)</span>, soit <span
+class="math inline">\(\varepsilon &gt; 0\)</span>, il existe <span
+class="math inline">\(\eta &gt; 0\)</span> tel que:</p>
+<p><span class="math display">\[x &lt; \eta \Rightarrow
+\left|\frac{f(x)-f(0)}{x}-f&#39;(0)\right| \leq \varepsilon\]</span></p>
+<p>ou</p>
+<p><span class="math display">\[x &lt; \eta \Rightarrow
+\left|f(x)-f(0)-xf&#39;(0)\right| \leq x \varepsilon\]</span></p>
+<p>Donc pour <span class="math inline">\(x &lt; \eta\)</span>;</p>
+<p><span class="math display">\[\begin{aligned}
+                \forall x &gt; 0,
+\left|\frac{T_f(x)-f(0)}{x}-\frac{f&#39;(0)}{2}\right|
+                &amp; =
+\left|\frac{1}{x}(\overline{T}_f(x)-\overline{T}_f(0))
+-\frac{1}{x^2}\int_0^x t f&#39;(0) t dt\right| \\
+                 &amp; = \left|\frac{1}{x^2}\int_0^x f(t)-f(0)dt
+-\frac{1}{x^2}\int_0^x t f&#39;(0) dt\right| \\
+                 &amp; \leq  \frac{1}{x^2}\int_0^x
+\left|f(t)-f(0)-tf&#39;(0)\right|dt \\
+                 &amp; \leq  \frac{1}{x^2}\int_0^x \varepsilon t dt \\
+                 &amp; \leq  \frac{\varepsilon}{2}
+            \end{aligned}\]</span></p>
+<p>Donc <span class="math inline">\(T_f\)</span> est dérivable en <span
+class="math inline">\(0\)</span> de dérivée <span
+class="math inline">\(\frac{f&#39;(0)}{2}\)</span></p></li>
+</ul></li>
+<li><ul>
+<li><p>On a, par ce qui précède, <span
+class="math inline">\(\overline{T}_f\)</span> dérivable en <span
+class="math inline">\(0\)</span>, de dérivée <span
+class="math inline">\(\frac{f&#39;(0)}{2}\)</span>.</p>
+<p>De plus, <span class="math inline">\(\overline{T}_f\)</span> est
+dérivable sur <span class="math inline">\(\mathbb{R}^{+\star}\)</span>
+avec :</p>
+<p><span class="math display">\[\begin{aligned}
+                \forall x &gt; 0, \overline{T}_f&#39;(x)
+                &amp; = -\frac{1}{x^2}\int_{0}^{x}f(t)dt +
+\frac{f(x)}{x} \\
+                &amp; = -\frac{1}{x^2}\int_{0}^{x} f(t) - f(0)dt -
+\frac{f(0)}{x}+ \frac{f(x)}{x} \\
+                &amp; =
+-\frac{1}{x}(\overline{T}_f(x)-\overline{T}_f(0)) +\frac{f(x)-f(0)}{x}
+            \end{aligned}\]</span></p>
+<p>Donc <span class="math inline">\(\overline{T}_f&#39;(x) \underset{x
+\rightarrow 0}{\rightarrow} -\frac{f&#39;(0)}{2} + \frac{f&#39;(0)}{2} =
+\frac{f&#39;(0)}{2}\)</span></p>
+<p>Donc <span class="math inline">\(\overline{T}_f&#39;\)</span> est
+dérivable en <span class="math inline">\(0\)</span>.</p></li>
+</ul></li>
+<li><p>Pour <span class="math inline">\(x \neq 0\)</span>,</p>
+<p><span class="math display">\[\begin{aligned}
+            f(x)
+            &amp; = x\overline{T}_f&#39;(x) +
+\frac{1}{x}\int_{0}^{x}f(t)dt \\
+            &amp; = x\overline{T}_f&#39;(x) + \overline{T}_f(x) \\
+        \end{aligned}\]</span></p>
+<p>Donc</p>
+<p><span class="math display">\[\begin{aligned}
+            \frac{f(x)-f(0)}{x}
+            &amp; = \overline{T}_f&#39;(x) +
+\frac{1}{x}(\overline{T}_f(x) - \overline{T}_f(0)) \\
+            &amp; \underset{x \rightarrow 0}{\rightarrow}
+\overline{T}_f&#39;(0) + \overline{T}_f&#39;(0) =
+2\overline{T}_f&#39;(0).
+        \end{aligned}\]</span></p></li>
+</ol>
+</details>
+</div>
 </body>
 </html>
 

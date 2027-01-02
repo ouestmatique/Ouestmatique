@@ -261,6 +261,291 @@ C_2-(\beta+\gamma)C_1\\C_3 \leftarrow C_3-\gamma C_1}}{=}
         \end{aligned}\]</span></p>
 </details>
 </div>
+<div class="wexoc">
+<p>Soit <span class="math inline">\(a,b \in \mathbb{R}\)</span> et <span
+class="math inline">\((x_1,\ldots,x_n) \in \mathbb{R}^n\)</span>. On
+note <span class="math inline">\(A(a,b)\)</span> la matrice de <span
+class="math inline">\(\mathscr{M}_n(\mathbb{R})\)</span> égale à <span
+class="math inline">\(\begin{pmatrix}
+    x_1 &amp; b &amp; \ldots  &amp; b \\
+    a &amp; x_2 &amp; \ddots &amp; b \\
+    a &amp; \ddots &amp; \ddots &amp; b \\
+    a &amp;\ldots &amp;a &amp; x_n
+\end{pmatrix}\)</span> et pour <span class="math inline">\(x \in
+\mathbb{R}\)</span>, on pose <span class="math inline">\(D(x) =
+\det(A+xM)\)</span> avec <span class="math inline">\(M\)</span> la
+matrice de <span
+class="math inline">\(\mathscr{M}_n(\mathbb{R})\)</span> égale à <span
+class="math inline">\(\begin{pmatrix}
+    1 &amp; \ldots &amp; 1 \\
+    \vdots &amp; \vdots &amp; \vdots \\
+    1 &amp; \ldots &amp; 1
+\end{pmatrix}\)</span></p>
+<ol>
+<li><p>Montrer que <span class="math inline">\(D\)</span> est une
+fonction polynôme de degré <span class="math inline">\(\geq 1\)</span>.
+On écrit <span class="math inline">\(D(x) = \alpha x +
+\beta\)</span>.</p></li>
+<li><p>Calculer <span class="math inline">\(D(-a), D(-b)\)</span> en
+utilisant <span class="math inline">\(P = \sum_{i=1}^n (x_i -
+X)\)</span>. En déduire, si <span class="math inline">\(a \neq
+b\)</span>, <span class="math inline">\(\det A(a,b)\)</span>.</p></li>
+<li><p>On suppose <span class="math inline">\(b= a\)</span>. en
+utilisant <span class="math inline">\(A(a,a+\varepsilon)\)</span> pour
+<span class="math inline">\(\varepsilon &gt; 0\)</span>, calculer <span
+class="math inline">\(\det A(a,a)\)</span>.</p></li>
+</ol>
+<details><summary>Corrigé</summary>
+<ol>
+<li><p>Soit <span class="math inline">\(x \in \mathbb{R}\)</span>, <span
+class="math display">\[\begin{aligned}
+            D(x)
+            &amp; = \begin{vmatrix}
+    x_1+x &amp; b+x &amp; \ldots  &amp; b+x \\
+    a+x &amp; x_2+x &amp; \ddots &amp; b+x \\
+    a+x &amp; \ddots &amp; \ddots &amp; b+x \\
+    a+x &amp;\ldots &amp;a+x &amp; x_n+x
+\end{vmatrix} \\
+&amp; = \begin{vmatrix}
+    x_1+x &amp; b-x_1 &amp; \ldots  &amp;  b-x_1 \\
+    a+x &amp; x_2-a &amp; \ddots &amp; b-a\\
+    a+x &amp; \ddots &amp; \ddots &amp; b-a \\
+    a+x &amp;\ldots &amp; 0 &amp; x_n-a
+\end{vmatrix}\text{en soustrayant la première colonne à toutes les
+suivantes} \\
+&amp; = (x_1+x)\det(A_1) + (a+x) \sum_{i=2}^n \det(A_i)\text{en
+développant par rapport à la première colonne}
+        \end{aligned}\]</span></p></li>
+<li><p><span class="math display">\[\begin{aligned}
+    D(-a)
+    &amp; = \begin{vmatrix}
+    x_1-a &amp; b+x &amp; \ldots  &amp; b+x \\
+    0 &amp; x_2-a &amp; \ddots &amp; b+x \\
+    0 &amp; \ddots &amp; \ddots &amp; b+x \\
+    0 &amp;\ldots &amp;0 &amp; x_n-a
+    \end{vmatrix} \\
+    &amp; = P(a)
+    \end{aligned}\]</span></p>
+<p>De même, <span class="math inline">\(D(-b) = P(b)\)</span>.</p>
+<p><span class="math display">\[\begin{aligned}
+        P(a) &amp; = -\alpha a + \beta \\
+        P(b) &amp; = -\alpha b + \beta \\
+    \end{aligned}\]</span></p>
+<p>Donc pour <span class="math inline">\(a \neq b\)</span>,</p>
+<p><span class="math display">\[\begin{aligned}
+        \alpha &amp; =  \frac{P(b)-P(a)}{a-b}\\
+        \beta &amp; =   \frac{aP(b)-bP(a)}{a-b}\\
+    \end{aligned}\]</span></p>
+<p>Donc :</p>
+<p><span class="math display">\[A(a,b) = D(0) = \beta =
+\frac{aP(b)-bP(a)}{a-b}\]</span>.</p></li>
+<li><p><span class="math display">\[\begin{aligned}
+    A(a+\varepsilon,a)
+    &amp; = \frac{-aP(a+\varepsilon)+(a+\varepsilon)P(a)}{\varepsilon}
+\\
+    &amp; = a\frac{P(a) - P(a+\varepsilon)}{\varepsilon} + P(a) \\
+    &amp; \rightarrow P(a) -aP&#39;(a)
+    \end{aligned}\]</span></p></li>
+</ol>
+</details>
+</div>
+<div class="wexoc">
+<p>On prend <span class="math inline">\(M = \begin{pmatrix}
+    1 &amp; \ldots &amp; 1 \\
+    \vdots &amp; \vdots &amp; \vdots \\
+    1 &amp; \ldots &amp; 1
+\end{pmatrix}\)</span>.</p>
+<ol>
+<li><p>Soit <span class="math inline">\(C \in
+\mathscr{M}_n(\mathbb{R})\)</span>. Calculer <span
+class="math inline">\(\det\left(CM+I_n\right)\)</span></p></li>
+<li><p>Soit <span class="math inline">\(A \in
+\mathscr{M}_n(\mathbb{R})\)</span>, de déterminant <span
+class="math inline">\(1\)</span>, <span class="math inline">\(A =
+(a_{ij})\)</span>. Soit <span class="math inline">\(B =
+(a_{ij}+1)\)</span>. Calculer <span class="math inline">\(\det
+B\)</span> ( en fonction des coefficients de <span
+class="math inline">\(A^{-1}\)</span> )</p></li>
+</ol>
+<details><summary>Corrigé</summary>
+<ol>
+<li><p><span class="math display">\[CM = \begin{pmatrix}
+            1+ b_1 &amp; b_1 &amp; \ldots &amp; b_1 \\
+            b_2 &amp; 1+ b_2 &amp; \ldots &amp; b_2 \\
+            \vdots &amp; \vdots &amp; \ddots &amp; \vdots \\
+            b_n &amp; b_n &amp; \ldots &amp; b_n +1\\
+        \end{pmatrix}, \text{ avec $b_i = \sum_{j=1}^n
+c_{ij}$}\]</span></p>
+<p><span class="math display">\[\begin{aligned}
+        \det(CM+I_n)
+        &amp; = \begin{vmatrix}
+            1+ b_1 &amp; b_1 &amp; \ldots &amp; b_1 \\
+            b_2 &amp; 1+ b_2 &amp; \ldots &amp; b_2 \\
+            \vdots &amp; \vdots &amp; \ddots &amp; \vdots \\
+            b_n &amp; b_n &amp; \ldots &amp; b_n +1\\
+        \end{vmatrix} \\
+        &amp; = \begin{vmatrix}
+            1 &amp; 0 &amp; \ldots &amp; b_1 \\
+            0 &amp; 1 &amp; \ldots &amp; b_2 \\
+            \vdots &amp; \vdots &amp; \ddots &amp; \vdots \\
+            -1 &amp; -1 &amp; \ldots &amp; b_n +1\\
+        \end{vmatrix} \text{ en soustrayant la dernière colonne à toutes
+les précédentes } \\
+        &amp; = \begin{vmatrix}
+            1 &amp; 0 &amp; \ldots &amp; b_1 \\
+            0 &amp; 1 &amp; \ldots &amp; b_2 \\
+            \vdots &amp; \vdots &amp; \ddots &amp; \vdots \\
+            0 &amp; 0 &amp; \ldots &amp; b_1+\ldots +b_n +1\\
+        \end{vmatrix} \text{ en sommant la première ligne aux autres }
+\\
+        &amp; = \sum_{i=1}^n b_i +1 \\
+        &amp; = \sum_{1 \leq i,j \leq n} c_{ij} +1 \\
+        \end{aligned}\]</span></p></li>
+<li><p><span class="math inline">\(B = A+M = A(I_n +
+A^{-1}M)\)</span></p>
+<p>Donc <span class="math inline">\(\det(B) = \det A \left(\sum_{1 \leq
+i,j \leq n} a^{-1}_{ij} +1\right)\)</span>.</p></li>
+</ol>
+</details>
+</div>
+<div class="wexoc">
+<p>Soit <span class="math inline">\(f : \mathbb{R}\mapsto
+\mathbb{R}\)</span> de classe <span
+class="math inline">\(\mathscr{C}^n\)</span> (<span
+class="math inline">\(n \in \mathbb{N}, \geq 2\)</span>) avec <span
+class="math inline">\(f\)</span> et <span
+class="math inline">\(f^{(n)}\)</span> bornées sur <span
+class="math inline">\(\mathbb{R}\)</span>.</p>
+<ol>
+<li><p>Pour <span class="math inline">\(h \in \mathbb{R}\)</span>, on
+pose <span class="math inline">\(g(x,h) = f(x+h) -
+\displaystyle\sum_{j=0}^{n-1} \frac{f^{(j)}(x)}{j!}h^j\)</span>. Montrer
+qu’il existe <span class="math inline">\(M \geq 0\)</span>, indépendant
+de <span class="math inline">\(x\)</span>, tel que <span
+class="math inline">\(\forall h \in \mathbb{R}, |g(x,h)| \leq
+M|h|^n\)</span>.</p></li>
+<li><p>Pour <span class="math inline">\(j \in [\![ 1,n-1 ]\!]\)</span>,
+on pose <span class="math inline">\(t_j(x) = f^{(j)}(x)\)</span>.
+Montrer que <span
+class="math inline">\((t_1(x),\ldots,t_{n-1}(x))\)</span> est solution
+d’un système linéaire <span class="math inline">\((S)\)</span> de la
+forme :</p>
+<p><span class="math display">\[\forall i \in [\![ 1,n-1]\!],
+\frac{t_1(x)}{1!} i+\frac{t_2(x)}{2!} i^2 + \ldots +
+\frac{t_{n-1}(x)}{(n-1)!} i^{n-1} = b_i(x)\]</span> avec <span
+class="math inline">\(|b_i(x)| \leq C\)</span>, <span
+class="math inline">\(C\)</span> indépendant de <span
+class="math inline">\(i\)</span> et <span
+class="math inline">\(x\)</span>.</p></li>
+<li><p>En déduire que pout tout <span class="math inline">\(j \in
+[\![1,n-1 ]\!]\)</span>, <span class="math inline">\(f^{(j)}\)</span>
+est bornée sur <span class="math inline">\(\mathbb{R}\)</span>.</p></li>
+</ol>
+<details><summary>Corrigé</summary>
+<ol>
+<li><p>Par inégalité des accroissements finis, <span
+class="math inline">\(M = \frac{1}{n!}\sup_{\mathbb{R}}
+f^{(n)(x)}\)</span> convient.</p></li>
+<li><p>Remarquons que pour <span class="math inline">\(1 \leq i \leq
+n-1\)</span>,</p>
+<p><span class="math display">\[g(x,i) = f(x+i)- \sum_{j=0}^{n-1}
+\frac{t_j(x)}{j!} i^j = f(x+i)- f(x) - \sum_{j=1}^{n-1}
+\frac{t_j(x)}{j!} i^j\]</span></p>
+<p>donc pour <span class="math inline">\(1 \leq i \leq n-1\)</span>,</p>
+<p><span class="math display">\[\sum_{j=1}^{n-1} \frac{t_j(x)}{j!} i^j =
+b_i(x), \text{ avec $b_i(x) = f(x+i)- f(x)-g(x,i)$}\]</span></p>
+<p>et de plus,</p>
+<p><span class="math display">\[\begin{aligned}
+            \left|f(x+i)- f(x)-g(x,i)\right|
+            &amp; \leq 2\sup_\mathbb{R}f + Mi^n
+            &amp; \leq 2\sup_\mathbb{R}f + M(n-1)^n
+        \end{aligned}\]</span></p></li>
+<li><p>Pour <span class="math inline">\(1 \leq i \leq j\)</span>, en
+posant <span class="math inline">\(B(x) = \left(b_i(x)\right)_{1 \leq i
+\leq n-1} \in \mathbb{R}^{n-1}\)</span> et <span class="math inline">\(A
+\in \mathscr{M}_{n-1}(\mathbb{R})\)</span> tel que <span
+class="math inline">\(A_{ij} = i^j\)</span>. Si on arrive à montrer que
+<span class="math inline">\(A\)</span> est inversible, on a :</p>
+<p><span class="math display">\[\begin{aligned}
+            \left|f^{(j)}(x)\right|
+            &amp; = j!\left|\frac{t_j(x)}{j!}\right| \\
+            &amp; = j!\left|(A^{(-1)}B(x))_j\right| \\
+            &amp; \leq \sum_{i=1}^{n-1} \left|A^{(-1)}_{i,j}
+b_i(x)\right|
+            &amp; \leq C j!\sum_{i=1}^{n-1} \left|A^{(-1)}_{i,j} \right|
+        \end{aligned}\]</span></p>
+<p>Donc les <span class="math inline">\(f^{(j)}\)</span> sont
+bornées.</p>
+<p>Montrons que <span class="math inline">\(A\)</span> est
+inversible</p>
+<p>Or <span class="math inline">\(A =
+(n-1)!\text{Vandermonde}(1,\ldots,n-1)\)</span></p>
+<p>donc <span class="math inline">\(A\)</span> est effectivement
+inversible.</p></li>
+</ol>
+</details>
+</div>
+<div class="wexoc">
+<p>Soit <span class="math inline">\(a,b,c \in \mathbb{R}\)</span> et
+<span class="math inline">\(A = \begin{pmatrix}
+    0 &amp; 0 &amp; a \\
+    1 &amp; 0 &amp; b \\
+    0 &amp; 1 &amp; c
+    \end{pmatrix}\)</span> et <span class="math inline">\(f \in
+\mathscr{L}(\mathbb{R}^3)\)</span>, canoniquement associée à <span
+class="math inline">\(A\)</span>.</p>
+<ol>
+<li><p>Soit <span class="math inline">\(\lambda \in \mathbb{R}\)</span>.
+CNS pour que <span class="math inline">\(\mathop{\mathrm{Ker}}(f-\lambda
+Id) \neq \{0\}\)</span> ?</p></li>
+<li><p>Si <span class="math inline">\(\mathop{\mathrm{Ker}}(f-\lambda
+Id) \neq \{0\}\)</span>, quel est le rang de <span
+class="math inline">\(f-\lambda Id\)</span> ?</p></li>
+</ol>
+<details><summary>Corrigé</summary>
+<ol>
+<li><p>Soit <span class="math inline">\(\lambda \in \mathbb{R}\)</span>,
+<span class="math display">\[\begin{aligned}
+        \mathop{\mathrm{Ker}}(f-\lambda Id) \neq \{0\}
+        &amp; \iff \det(A-\lambda I_3) = 0 \\
+        &amp; \iff \begin{vmatrix}
+            -\lambda &amp; 0 &amp; a \\
+            1 &amp; -\lambda &amp; b \\
+            0 &amp; 1 &amp; c-\lambda \\
+        \end{vmatrix} = 0 \\
+        &amp; \iff -\lambda \begin{vmatrix}
+             -\lambda &amp; b \\
+             1 &amp; c-\lambda \\
+        \end{vmatrix} -\begin{vmatrix}
+            0 &amp; a \\
+            1 &amp; c-\lambda \\
+        \end{vmatrix} = 0  \\
+        &amp; \iff -\lambda(-\lambda(c-\lambda)-b) +a=0 \\
+        &amp; \iff \lambda^2 (c-\lambda) + \lambda b +a=0 \\
+        &amp; \iff -\lambda^3 +c\lambda^2 + \lambda b +a=0
+    \end{aligned}\]</span></p></li>
+<li><p>Soit <span class="math inline">\(\lambda \in \mathbb{R}\)</span>,
+<span class="math inline">\(A- \lambda I_3 = \begin{pmatrix}
+            -\lambda &amp; 0 &amp; a \\
+            1 &amp; -\lambda &amp; b \\
+            0 &amp; 1 &amp; c-\lambda \\
+        \end{pmatrix}\)</span> est de rang <span
+class="math inline">\(\geq 2\)</span> car <span
+class="math inline">\(\left\{\begin{pmatrix}
+            -\lambda \\
+            1 \\
+            0
+        \end{pmatrix},\begin{pmatrix}
+            0 \\
+            -\lambda \\
+            1
+        \end{pmatrix}\right\}\)</span> est libre. Donc si <span
+class="math inline">\(\mathop{\mathrm{Ker}}(f-\lambda Id) \neq
+\{0\}\)</span>, cette matrice est de rang <span
+class="math inline">\(2\)</span>.</p></li>
+</ol>
+</details>
+</div>
 </body>
 </html>
 

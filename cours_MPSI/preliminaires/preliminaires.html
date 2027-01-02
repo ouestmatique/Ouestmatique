@@ -837,6 +837,146 @@ class="math inline">\(u_n \geq 2^n\)</span>.</p></li>
 </ul>
 </details>
 </div>
+<div class="wexoc">
+<p>Parmi les cinq nombres donnés, il y en a un qui ne peut pas être égal
+à la somme de 4 entiers consécutifs, lequel ? <span
+class="math inline">\(2002;22,202,222,220\)</span></p>
+<details><summary>Corrigé</summary>
+<p>Soit <span class="math inline">\(n \in \mathbb{N}\)</span> alors
+<span class="math inline">\(n + (n+1) + (n+2) + (n+3) = 4n +
+6\)</span>.</p>
+<p>Or,</p>
+<ul>
+<li><p><span class="math inline">\(2002 - 6 = 1996\)</span> : divisible
+par <span class="math inline">\(4\)</span>.</p></li>
+<li><p><span class="math inline">\(22 - 6 = 16\)</span> : divisible par
+<span class="math inline">\(4\)</span>.</p></li>
+<li><p><span class="math inline">\(202 - 6 = 196\)</span> : divisible
+par <span class="math inline">\(4\)</span>.</p></li>
+<li><p><span class="math inline">\(222 - 6 = 216\)</span> : divisible
+par <span class="math inline">\(4\)</span>.</p></li>
+<li><p><span class="math inline">\(220 - 6 = 214\)</span>: pas divisible
+par <span class="math inline">\(4\)</span>.</p></li>
+</ul>
+</details>
+</div>
+<div class="wexoc">
+<p>On considère un ensemble <span class="math inline">\(E\)</span> et
+trois propriétés <span class="math inline">\(P,Q,R\)</span> portant sur
+les éléments de <span class="math inline">\(E\)</span>.</p>
+<ol>
+<li><p>Soit <span class="math inline">\(a\)</span> élément de <span
+class="math inline">\(E\)</span>. On suppose que si <span
+class="math inline">\(a\)</span> possède <span
+class="math inline">\(P\)</span>, <span class="math inline">\(a\)</span>
+possède <span class="math inline">\(Q\)</span> ou <span
+class="math inline">\(R\)</span> et si <span
+class="math inline">\(a\)</span> possède <span
+class="math inline">\(Q\)</span>, <span class="math inline">\(a\)</span>
+possède les deux propriétés <span class="math inline">\(P\)</span> et
+<span class="math inline">\(R\)</span>.</p>
+<ol>
+<li><p>Est-il vrai que si <span class="math inline">\(a\)</span> possède
+<span class="math inline">\(P\)</span>, <span
+class="math inline">\(a\)</span> possède <span
+class="math inline">\(R\)</span> ?</p></li>
+<li><p>Est-il vrai que si <span class="math inline">\(a\)</span> ne
+possède pas <span class="math inline">\(R\)</span>, <span
+class="math inline">\(a\)</span> possède <span
+class="math inline">\(Q\)</span> ?</p></li>
+<li><p>Que dire si <span class="math inline">\(a\)</span> ne possède pas
+<span class="math inline">\(R\)</span> ?</p></li>
+</ol></li>
+<li><p>Soient <span class="math inline">\(a,b,c\)</span> éléments de
+<span class="math inline">\(E\)</span>. on suppose que :</p>
+<ul>
+<li><p>l’un des trois éléments possède <span
+class="math inline">\(P\)</span>.</p></li>
+<li><p>si <span class="math inline">\(a\)</span> possède <span
+class="math inline">\(P\)</span>, <span class="math inline">\(b\)</span>
+ou <span class="math inline">\(c\)</span> possède <span
+class="math inline">\(P\)</span> aussi.</p></li>
+<li><p>si <span class="math inline">\(c\)</span> ne possède pas <span
+class="math inline">\(P\)</span>, <span class="math inline">\(b\)</span>
+ne possède pas <span class="math inline">\(P\)</span>.</p></li>
+</ul>
+<p>Que dire de l’élément <span class="math inline">\(c\)</span>
+?</p></li>
+</ol>
+<details><summary>Corrigé</summary>
+<ol>
+<li><ol>
+<li><p>Si <span class="math inline">\(a\)</span> possède <span
+class="math inline">\(P\)</span>,</p>
+<p><span class="math inline">\(a\)</span> possède <span
+class="math inline">\(Q\)</span> donc <span
+class="math inline">\(a\)</span> possède <span
+class="math inline">\(R\)</span>.</p>
+<p><span class="math inline">\(a\)</span> possède <span
+class="math inline">\(R\)</span>.</p></li>
+<li><p>On peut avoir <span class="math inline">\(a\)</span> ne possède
+ni R, ni P, ni Q.</p></li>
+<li><p>Si <span class="math inline">\(a\)</span> ne possède pas <span
+class="math inline">\(R\)</span>, <span class="math inline">\(a\)</span>
+ne possède ni <span class="math inline">\(P\)</span> ni <span
+class="math inline">\(Q\)</span>.</p></li>
+</ol></li>
+<li><p><span class="math inline">\(c\)</span> possède <span
+class="math inline">\(P\)</span>.</p>
+<div class="wproof">
+<p>Par l’absurde, si <span class="math inline">\(c\)</span> ne possède
+pas <span class="math inline">\(P\)</span> alors <span
+class="math inline">\(P\)</span> ne possède pas <span
+class="math inline">\(P\)</span>. Donc <span
+class="math inline">\(a\)</span> possède <span
+class="math inline">\(P\)</span>, ce qui est absurde.</p>
+</div></li>
+</ol>
+</details>
+</div>
+<div class="wexoc">
+<p>Soient <span class="math inline">\(a_1,\ldots,a_n\)</span>, <span
+class="math inline">\(n\)</span> réels <span class="math inline">\(\geq
+1\)</span>. Montrer : <span
+class="math display">\[(a_1+1)(a_2+1)\ldots(a_n+1) \leq 2^{n-1}(a_1 a_2
+\ldots a_n+1)\]</span></p>
+<details><summary>Corrigé</summary>
+<p>Procédons par récurrence sur <span class="math inline">\(n\geq
+1\)</span> pour montrer</p>
+<p><span class="math inline">\(\mathscr{P}(n): &quot;\text{Pour tous
+réels $a_1,\ldots,a_n \geq 1, (a_1+1)(a_2+1)\ldots(a_n+1) \leq
+2^{n-1}(a_1 a_2 \ldots a_n+1)$}&quot;\)</span>.</p>
+<ul>
+<li><p>Pour <span class="math inline">\(n = 2\)</span>, <span
+class="math display">\[(a_1+1)(a_2+1)-2(a_1a_2+1) = a_1a_2+a_1+a_2+1 -
+2a_1a_2 - 2 = a_1+a_2 - a_1a_2 - 1\]</span></p>
+<p>En considérant la fonction <span class="math inline">\(f : x\mapsto
+a_1+x - a_1x - 1\)</span> qui est dérivable de dérivée <span
+class="math inline">\(f&#39; : x\mapsto - a_1\)</span>, on remarque que
+cette fonction est décroissante. On en déduit,</p>
+<p><span class="math display">\[\forall a_2 \geq 1, f(a_2) \leq f(1) =
+0\]</span></p>
+<p>donc <span class="math inline">\((a_1+1)(a_2+1) \geq
+2(a_1a_2+1)\)</span>.</p></li>
+<li><p>Soit <span class="math inline">\(n \in \mathbb{N}\)</span>,
+supposons <span class="math inline">\(\mathscr{P}(n)\)</span>. Alors,
+soit <span class="math inline">\(a_1,\ldots,a_{n+1}\)</span>, <span
+class="math inline">\(n+1\)</span> réels <span
+class="math inline">\(\geq 1\)</span>,</p>
+<p><span class="math display">\[\begin{aligned}
+            (a_1+1)\ldots(a_n+1)(a_{n+1}+1)
+            &amp; \leq 2^{n-1}(a_1 a_2 \ldots a_n+1)(a_{n+1}+1)\text{
+par $\mathscr{P}(n)$}\\
+             &amp; \leq 2^{n-1}\times 2(a_1 a_2 \ldots
+a_na_{n+1}+1)\text{ par $\mathscr{P}(2)$} \\
+             &amp; \leq 2^{n}(a_1 a_2 \ldots a_na_{n+1}+1)\\
+        \end{aligned}\]</span></p></li>
+<li><p>En conclusion, <span
+class="math inline">\(\mathscr{P}(n)\)</span> est vraie pour tout <span
+class="math inline">\(n\geq 2\)</span>.</p></li>
+</ul>
+</details>
+</div>
 </body>
 </html>
 

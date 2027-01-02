@@ -282,6 +282,615 @@ X+1
 \end{aligned}\]</span></p>
 </details>
 </div>
+<div class="wexoc">
+<ol>
+<li><p>Montrer qu’il existe un unique polynôme <span
+class="math inline">\(P\)</span> de <span
+class="math inline">\(\mathbb{R}_2[X]\)</span> tel que <span
+class="math display">\[P(\pi) = \sqrt[3]{2}, P(\pi^2) = e, P(\pi+1) =
+\sqrt{e}\]</span></p></li>
+<li><p>Montrer qu’il existe un unique polynôme <span
+class="math inline">\(Q\)</span> de <span
+class="math inline">\(\mathbb{R}_3[X]\)</span> tel que <span
+class="math display">\[Q(\pi) = \sqrt[3]{2},Q&#39;(\pi) = \sqrt{e},
+P(\pi+1) = 1, P(\pi+2) = 2\]</span></p></li>
+</ol>
+<details><summary>Corrigé</summary>
+<ol>
+<li><p>Considérons <span class="math inline">\(\varphi : P \in
+\mathbb{R}_2[X] \mapsto (P(\pi),P(\pi^2),P(\pi+1))\)</span>.</p>
+<p>Notons que</p>
+<ul>
+<li><p><span class="math inline">\(\varphi\)</span> est
+linéaire</p></li>
+<li><p><span class="math inline">\(\dim\mathbb{R}_2[X] = \dim
+\mathbb{R}^3 = 3\)</span></p></li>
+<li><p><span class="math inline">\(\varphi\)</span> est injective car si
+<span class="math inline">\(P \in \mathop{\mathrm{Ker}}\varphi\)</span>,
+il existe <span class="math inline">\(\alpha \in \mathbb{R}\)</span> tel
+que <span class="math inline">\(P =
+\alpha(X-\pi)(X-\pi-1)(X-\pi^2)\)</span> et <span
+class="math inline">\(\deg P \leq 2\)</span> donc <span
+class="math inline">\(P = 0\)</span>.</p></li>
+</ul>
+<p>On en déduit que <span class="math inline">\(\varphi\)</span> est
+bijective donc un tel <span class="math inline">\(P\)</span> est
+unique.</p></li>
+<li><p>Considérons <span class="math inline">\(\varphi : P \in
+\mathbb{R}_3[X] \mapsto
+(P(\pi),P&#39;\pi),P(\pi+1),P(\pi+2))\)</span>.</p>
+<p>Notons que</p>
+<ul>
+<li><p><span class="math inline">\(\varphi\)</span> est
+linéaire</p></li>
+<li><p><span class="math inline">\(\dim\mathbb{R}_3[X] = \dim
+\mathbb{R}^4 = 4\)</span></p></li>
+<li><p><span class="math inline">\(\varphi\)</span> est injective car si
+<span class="math inline">\(P \in \mathop{\mathrm{Ker}}\varphi\)</span>,
+il existe <span class="math inline">\(\alpha \in \mathbb{R}\)</span> tel
+que <span class="math inline">\(P =
+\alpha(X-\pi)^2(X-\pi-1)(X-\pi-2)\)</span> et <span
+class="math inline">\(\deg P \leq 3\)</span> donc <span
+class="math inline">\(P = 0\)</span>.</p></li>
+</ul>
+<p>On en déduit que <span class="math inline">\(\varphi\)</span> est
+bijective donc un tel <span class="math inline">\(P\)</span> est
+unique.</p></li>
+</ol>
+</details>
+</div>
+<div class="wexoc">
+<p>Soit <span class="math inline">\(n \in \mathbb{N}^\star\)</span> et
+<span class="math inline">\(a \in \mathbb{R}\)</span>,</p>
+<ol>
+<li><p>Racines de <span class="math inline">\(P_n = (X-1)^n -
+e^{2ina}\)</span> dans <span class="math inline">\(\mathbb{C}\)</span>
+?</p></li>
+<li><p>En déduire <span
+class="math inline">\(\displaystyle\prod_{k=0}^{n-1}
+\left|\cos\left(a+\frac{k\pi}{n}\right)\right|\)</span></p></li>
+<li><p>Calculer <span
+class="math inline">\(\displaystyle\prod_{k=0}^{n-1}
+\cos\left(\frac{k\pi}{n}\right)\)</span></p></li>
+</ol>
+<details><summary>Corrigé</summary>
+<ol>
+<li><p>Soit <span class="math inline">\(z\in \mathbb{C}\)</span>, <span
+class="math display">\[\begin{aligned}
+            z \text{ racine de $P_n$}
+            &amp; \iff P_n(z)= (z-1)^n - e^{2ina} = 0 \\
+            &amp; \iff \left(\frac{z-1}{e^{2ia}}\right)^n = 0 \\
+            &amp; \iff \text{Il existe $k\in [\![ 0,n-1]\!]$ tel que
+}  \frac{z-1}{e^{2ia}} = e^{\frac{2ik\pi}{n}} \\
+            &amp; \iff \text{Il existe $k\in [\![ 0,n-1]\!]$ tel que  $z
+= 1+e^{2i\left(\frac{k\pi}{n}+a\right)}$}
+        \end{aligned}\]</span></p></li>
+<li><p><span class="math inline">\(P_n\)</span> possède <span
+class="math inline">\(n\)</span> racines distinctes donc <span
+class="math display">\[P_n =
+\prod_{k=0}^{n-1}(X-1-e^{2i\left(\frac{k\pi}{n}+a\right)})\]</span></p>
+<p>En particulier, <span class="math display">\[\begin{aligned}
+            P_n(0)
+            &amp; =
+\prod_{k=0}^{n-1}\left(-1-e^{2i\left(\frac{k\pi}{n}+a\right)}\right) \\
+            &amp; =
+(-1)^n\prod_{k=0}^{n-1}\left(1+e^{2i\left(\frac{k\pi}{n}+a\right)}\right)
+\\
+            &amp; =
+(-1)^n\prod_{k=0}^{n-1}e^{i\left(\frac{k\pi}{n}+a\right)}\left(e^{-i\left(\frac{k\pi}{n}+a\right)}+e^{i\left(\frac{k\pi}{n}+a\right)}\right)
+\\
+            &amp; = (-1)^n
+e^{ia}\prod_{k=0}^{n-1}e^{i\frac{k\pi}{n}}\prod_{k=0}^{n-1}2\cos\left(\frac{k\pi}{n}+a\right)
+\\
+            &amp; = (-1)^n e^{ia}
+e^{i\frac{(n-1)\pi}{2}}\prod_{k=0}^{n-1}2\cos\left(\frac{k\pi}{n}+a\right)
+\\
+            &amp; = 2^n (-1)^n e^{ia}
+(-1)^{n-1}\prod_{k=0}^{n-1}\cos\left(\frac{k\pi}{n}+a\right) \\
+        \end{aligned}\]</span></p>
+<p>On en déduit que:</p>
+<p><span class="math display">\[|P(0)| = 2^n
+\prod_{k=0}^{n-1}\left|\cos\left(\frac{k\pi}{n}+a\right)\right|\]</span></p>
+<p>Or, d’autre part,</p>
+<p><span class="math display">\[\begin{aligned}
+            |P(0)|
+            &amp; = |(-1)^n - e^{2ina}| \\
+            &amp; = |e^{in\pi} - e^{2ina}| \\
+             &amp; = |e^{in(\pi/2+a)}\left(e^{in(\pi/2-a)} -
+e^{in(a-\pi/2)}\right)| \\
+             &amp; = 2\left|\sin\left(n(\pi/2-a)\right)\right| \\
+             &amp; = 2\left|\sin\left(n\pi/2-na\right)\right|
+        \end{aligned}\]</span></p>
+<p>Si <span class="math inline">\(n\)</span> est pair tel que <span
+class="math inline">\(n = 2k\)</span>,</p>
+<p><span class="math display">\[\begin{aligned}
+        \left|\sin\left(n\pi/2-na\right)\right|
+        &amp; = \left|\sin\left(k\pi-na\right)\right| \\
+        &amp; = \left|(-1)^{k+1} \sin(na)\right| \\
+        &amp; = |\sin(na)|
+        \end{aligned}\]</span></p>
+<p>Si <span class="math inline">\(n\)</span> est impair tel que <span
+class="math inline">\(n = 2k+1\)</span>,</p>
+<p><span class="math display">\[\begin{aligned}
+        \left|\sin\left(n\pi/2-na\right)\right|
+        &amp; = \left|\sin\left(k\pi+\pi/2-na\right)\right| \\
+        &amp; = \left|(-1)^{k+1} \sin(-na+\pi/2)\right| \\
+        &amp; = |\cos(na)|
+        \end{aligned}\]</span></p>
+<p>Donc on en déduit,</p>
+<p><span class="math display">\[\prod_{k=0}^{n-1}
+\left|\cos\left(a+\frac{k\pi}{n}\right)\right| = \frac{|P(0)|}{2^{n}} =
+\left\{
+    \begin{array}{ll}
+        \frac{|\sin(na)|}{2^{n-1}} &amp; \mbox{si } \text{ $n$ pair} \\
+        \frac{|\cos(na)|}{2^{n-1}}&amp;  \mbox{si } \text{ $n$ impair}
+    \end{array}
+\right.\]</span></p></li>
+<li><p>Si <span class="math inline">\(a = 0\)</span>,</p>
+<p><span class="math display">\[\prod_{k=0}^{n-1}
+\left|\cos\left(\frac{k\pi}{n}\right)\right|  = \left\{
+    \begin{array}{ll}
+        0 &amp; \mbox{si } \text{ $n$ pair} \\
+        \frac{1}{2^{n-1}}&amp;  \mbox{si } \text{ $n$ impair}
+    \end{array}
+\right.\]</span></p>
+<p>Donc si <span class="math inline">\(n\)</span> est pair, <span
+class="math inline">\(\displaystyle\prod_{k=0}^{n-1}
+\cos\left(\frac{k\pi}{n}\right) = 0\)</span> et si <span
+class="math inline">\(n\)</span> est impair, <span
+class="math inline">\(\displaystyle\prod_{k=0}^{n-1}
+\cos\left(\frac{k\pi}{n}\right) = \pm \frac{1}{2^{n-1}}\)</span>.
+Vérifions donc le signe de ce produit. Pour <span
+class="math inline">\(k \in [\![0,n-1]\!]\)</span>,</p>
+<ul>
+<li><p><span class="math inline">\(k\pi/n \leq k\)</span></p></li>
+<li><p><span class="math inline">\(\cos(k\pi/n) \geq 0 \iff k\pi/n \leq
+\pi/2 \iff k \leq n/2\)</span></p></li>
+</ul>
+<p>On a donc un produit de <span class="math inline">\((n-1)/2\)</span>
+termes positifs puis <span class="math inline">\(n-(n-1)/2 = (n+1)/2 =
+(2\ell+1+1)/2 = \ell+1\)</span> termes négatifs.</p>
+<p>Donc <span class="math inline">\(\displaystyle\prod_{k=0}^{n-1}
+\cos\left(\frac{k\pi}{n}\right) =
+\frac{(-1)^{(n+1)/2}}{2^{n-1}}\)</span></p></li>
+</ol>
+</details>
+</div>
+<div class="wexoc">
+<p><strong>(Polynômes de Tchebichev)</strong></p>
+<ol>
+<li><p>Montrer l’existence et l’unicité d’une suite <span
+class="math inline">\(\left(T_n\right)_{n \in \mathbb{N}}\)</span> de
+polynômes de <span class="math inline">\(\mathbb{R}[X]\)</span> telle
+que <span class="math display">\[\forall n \geq 0, T_n(\cos x) =
+\cos(nx)\]</span> Vérifier <span class="math inline">\(T_0 = 1, T_1 =
+X\)</span> et montrer <span class="math inline">\(\forall n \in
+\mathbb{N}, T_{n+2} = 2XT_{n+1}-T_n\)</span>.</p></li>
+<li><p>Pour <span class="math inline">\(n\in \mathbb{N}\)</span>, quel
+est le degré de <span class="math inline">\(T_n\)</span> ? Quel est le
+coefficient dominant pour <span class="math inline">\(n \in
+\mathbb{N}^\star\)</span> ? Vérifier que tous les coefficients sont dans
+<span class="math inline">\(\mathbb{Z}\)</span>.</p></li>
+<li><p>Pour <span class="math inline">\(n\in \mathbb{N}^\star\)</span>,
+quelles sont les racines de <span class="math inline">\(T_n\)</span>
+dans <span class="math inline">\(\mathbb{C}\)</span> ? (on recherchera
+d’abord les racines réelles de <span class="math inline">\(T_n\)</span>
+dans <span class="math inline">\([-1,1]\)</span>)</p>
+<p>Factoriser <span class="math inline">\(T_n\)</span>. En déduire <span
+class="math inline">\(\displaystyle\prod_{k=0}^{n-1}\cos\frac{(2k+1)\pi}{2n}\)</span></p></li>
+<li><p>Calculer <span
+class="math inline">\(\displaystyle\prod_{k=0}^{n-1}\sin\frac{(2k+1)\pi}{4n}\)</span>
+pour <span class="math inline">\(n \in
+\mathbb{N}^\star\)</span>.</p></li>
+</ol>
+<details><summary>Corrigé</summary>
+<ol>
+<li><p><strong>Unicité :</strong> Soit <span class="math inline">\(n \in
+\mathbb{N}\)</span> et <span class="math inline">\(T_n,U_n\)</span> des
+polynômes qui conviennent.</p>
+<p>Alors <span class="math inline">\(\forall x \in \mathbb{R}\)</span>,
+<span class="math inline">\(T_n(\cos(x)) = U_n(\cos(x))\)</span></p>
+<p>En particulier, <span class="math inline">\(\forall u \in [-1,1],
+(T_n-U_n)(u) = 0\)</span></p>
+<p>Donc <span class="math inline">\(T_n - U_n\)</span> possède une
+infinité de racine donc <span class="math inline">\(U_n =
+T_n\)</span></p>
+<p><strong>Existence :</strong> Montrons l’existence d’une telle suite
+par récurrence (double) sur <span class="math inline">\(n \in
+\mathbb{N}\)</span>.</p>
+<ul>
+<li><p>Pour <span class="math inline">\(n = 0\)</span>, <span
+class="math inline">\(T_0 = 1\)</span> convient car alors pour tout
+<span class="math inline">\(x\in \mathbb{R}\)</span>, <span
+class="math inline">\(T_0(\cos(x)) = 1 = \cos(0x)\)</span></p>
+<p>Pour <span class="math inline">\(n = 1\)</span>, <span
+class="math inline">\(T_1 = X\)</span> convient car alors pour tout
+<span class="math inline">\(x\in \mathbb{R}\)</span>, <span
+class="math inline">\(T_1(\cos(x)) = \cos(x) =
+\cos(1x)\)</span></p></li>
+<li><p>Soit <span class="math inline">\(n \in \mathbb{N}\)</span>,
+supposons que <span class="math inline">\(T_n,T_{n+1}\)</span> existent
+tels que : <span class="math display">\[\begin{aligned}
+                \forall x \in \mathbb{R}, T_n(\cos(x)) &amp; = \cos(nx)
+\\
+                \forall x \in \mathbb{R}, T_{n+1}(\cos(x)) &amp; =
+\cos((n+1)x)
+            \end{aligned}\]</span></p>
+<p>On a: <span class="math display">\[\begin{aligned}
+            \cos((n+2)x) &amp; = \cos((n+1)x + x) &amp; = \cos(n+1)x
+\cos x - \sin(n+1)x \sin x \\
+            \cos(nx) &amp; = \cos((n+1)x - x) &amp; = \cos(n+1)x \cos x
++\sin(n+1)x \sin x   
+            \end{aligned}\]</span></p>
+<p>Donc <span class="math display">\[\cos(n+2)x +\cos(n)x= \cos(n+1)x
+\cos x + \cos(n+1)x \cos x\]</span></p>
+<p>Puis <span class="math display">\[\cos(n+2)x = 2\cos(n+1)x\cos x -
+\cos(nx)\]</span></p>
+<p>Donc <span class="math inline">\(T_{n+2} = 2XT_{n+1}-T_n\)</span>
+convient car alors:</p>
+<p><span class="math display">\[\forall x \in \mathbb{R},
+T_{n+2}(\cos(x)) = 2\cos(x)T_{n+1}(\cos(x)) - T_n(\cos(x))
+=  2\cos(n+1)x\cos x - \cos(nx) = \cos(n+2)x\]</span></p></li>
+</ul></li>
+<li><p>On peut montrer tout cela par récurrence sur <span
+class="math inline">\(n\)</span> et obtenir en particulier :</p>
+<ul>
+<li><p><span class="math inline">\(\deg(T_n) = n\)</span></p></li>
+<li><p>Le coefficient dominant de <span
+class="math inline">\(T_n\)</span> est <span
+class="math inline">\(2^{n-1}\)</span>.</p></li>
+</ul></li>
+<li><p>Suivons l’indication du sujet. Soit <span class="math inline">\(x
+\in \mathbb{R}\)</span>, <span class="math display">\[\begin{aligned}
+            T_n(\cos x) = 0
+            &amp; \iff \cos(nx) = 0 \\
+            &amp; \iff nx = \frac{\pi}{2} + k\pi, k \in \mathbb{Z}\\
+            &amp; \iff x = \frac{\pi}{2n} + \frac{k}{n}\pi, k \in
+\mathbb{Z}\\
+            &amp; \iff x = \frac{\pi(2k+1)}{2n}, k \in \mathbb{Z}
+        \end{aligned}\]</span></p>
+<p>Donc <span class="math inline">\(T_n\)</span> admet pour racine <span
+class="math inline">\(\cos\left(\frac{\pi(2k+1)}{2n}\right)\)</span>
+pour <span class="math inline">\(k \in \mathbb{Z}\)</span>.</p>
+<p>De plus, pour <span class="math inline">\(0 \leq k \leq n-1\)</span>,
+<span class="math inline">\(0 \leq
+\frac{\pi}{2n}\leq\frac{\pi(2k+1)}{2n} \leq \frac{\pi(2n-2+1)}{2n} =
+\frac{\pi(2n-1))}{2n} \leq \pi\)</span></p>
+<p>Donc les <span
+class="math inline">\(\cos\left(\frac{\pi(2k+1)}{2n}\right)\)</span>
+sont <span class="math inline">\(n\)</span> valeurs distinctes. On en
+déduit que ce sont les <span class="math inline">\(n\)</span> racines de
+<span class="math inline">\(T_N\)</span>.</p>
+<p>Cela donne :</p>
+<p><span class="math display">\[\begin{aligned}
+        \prod_{k =0}^{n-1} \cos\left(\frac{\pi(2k+1)}{2n}\right)
+        &amp; = (-1)^n \prod_{k =0}^{n-1}\left( 0-
+\cos\left(\frac{\pi(2k+1)}{2n}\right)\right) \\
+        &amp; = \frac{(-1)^n}{2^{n-1}}2^{n-1}\prod_{k =0}^{n-1}\left( 0-
+\cos\left(\frac{\pi(2k+1)}{2n}\right)\right) \\
+        &amp; = \frac{(-1)^n}{2^{n-1}}T_n(0) \\
+        &amp; =
+\frac{(-1)^n}{2^{n-1}}T_n(\cos\left(\frac{\pi}{2}\right)) \\
+        &amp; = \frac{(-1)^n}{2^{n-1}}\cos\left(n\frac{\pi}{2}\right) \\
+        &amp; = \left\{
+    \begin{array}{ll}
+        \frac{(-1)^{n/2}}{2^{n-1}} &amp; \mbox{si $n$ pair} \\
+        0 &amp; \mbox{si $n$ impair} \\
+    \end{array}
+\right.
+        \end{aligned}\]</span></p></li>
+<li><p>Pour <span class="math inline">\(x\in \mathbb{R}, \cos(2x) =
+1-2\sin^2(x)\)</span> donc <span class="math inline">\(\sin^2(x) =
+\frac{1-\cos(2x)}{2}\)</span>.</p>
+<p>Donc pour <span class="math inline">\(0 \leq k \leq n-1\)</span>,</p>
+<p><span class="math display">\[\sin^2\left(\frac{(2k+1)\pi}{4n}\right)
+= \frac{1-\cos\left(\frac{(2k+1)\pi}{2n}\right)}{2}\]</span></p>
+<p>Donc</p>
+<p><span class="math display">\[\begin{aligned}
+            \prod_{k=0}^{n-1} \sin^2\left(\frac{(2k+1)\pi}{4n}\right)
+            &amp; = \prod_{k=0}^{n-1}
+\left(\frac{1-\cos\left(\frac{(2k+1)\pi}{2n}\right)}{2}\right) \\
+            &amp; = \frac{1}{2^{2n-1}} 2^{n-1}\prod_{k=0}^{n-1}
+\left(1-\cos\left(\frac{(2k+1)\pi}{2n}\right) \right) \\
+            &amp; = \frac{1}{2^{2n-1}}T_n(1) \\
+            &amp; = \frac{1}{2^{2n-1}}T_n(\cos(0)) \\
+            &amp; = \frac{1}{2^{2n-1}}\cos(0) \\
+            &amp; = \frac{1}{2^{2n-1}}
+        \end{aligned}\]</span></p>
+<p>Donc <span class="math inline">\(\displaystyle\prod_{k=0}^{n-1}
+\sin^2\left(\frac{(2k+1)\pi}{4n}\right) = \pm
+\frac{\sqrt{2}}{2^{n}}\)</span></p>
+<p>Or, pour <span class="math inline">\(0 \leq k \leq n-1\)</span>,
+<span class="math inline">\(0 \leq \frac{\pi}{4n} \leq
+\frac{(2k+1)\pi}{4n} \leq \frac{(2n-1)\pi}{4n} \leq
+\frac{\pi}{2}\)</span></p>
+<p>Donc chaque terme est positif et <span
+class="math inline">\(\displaystyle\prod_{k=0}^{n-1}
+\sin^2\left(\frac{(2k+1)\pi}{4n}\right) =
+\frac{\sqrt{2}}{2^{n}}\)</span></p></li>
+</ol>
+</details>
+</div>
+<div class="wexoc">
+<p>Pour <span class="math inline">\(n \in \mathbb{N}, \geq 2\)</span>.
+soit <span class="math inline">\(P_n = (X-1)^n-X^n+1\)</span></p>
+<ol>
+<li><p>Montrer :</p>
+<p><span class="math inline">\(P_n\)</span> possède une unique racine
+d’ordre <span class="math inline">\(\geq 2\)</span> <span
+class="math inline">\(\iff\)</span> il existe <span
+class="math inline">\(\alpha \in \mathbb{C}\)</span> tel que <span
+class="math inline">\((\alpha-1)^{n-1} = 1\)</span> et <span
+class="math inline">\(\alpha^{n-1} = 1\)</span></p></li>
+<li><p>En déduire les <span class="math inline">\(n\)</span> pour
+lesquels <span class="math inline">\(P_n\)</span> possède une racine
+d’ordre <span class="math inline">\(\geq 2\)</span>. Que vaut alors
+cette racine et quel est son ordre ?</p></li>
+</ol>
+<details><summary>Corrigé</summary>
+<ol>
+<li><p>Si une telle racine <span class="math inline">\(\alpha\)</span>
+existe alors <span class="math inline">\(P_n(\alpha) = 0\)</span> et
+<span class="math inline">\(P_n&#39;(\alpha) = 0\)</span>.</p>
+<p>Donc <span class="math inline">\((\alpha-1)^n = \alpha^n-1\)</span>
+et <span class="math inline">\((\alpha-1)^{n-1} =
+\alpha^{n-1}\)</span></p>
+<p>De plus, <span class="math inline">\(\alpha \neq 0\)</span> car <span
+class="math inline">\(P_n(0) \neq 0\)</span> et <span
+class="math inline">\(\alpha \neq 1\)</span> car <span
+class="math inline">\(P&#39;_n(1) \neq 0\)</span></p>
+<p>On en déduit que:</p>
+<p><span class="math display">\[\begin{aligned}
+            (\alpha-1)^n
+            &amp; = (\alpha-1)^{n-1}(\alpha-1) \\
+            &amp; = \alpha^{n-1}(\alpha-1) \text{ car $(\alpha-1)^{n-1}
+= \alpha^{n-1}$} \\
+            &amp; = \alpha^n - \alpha^{n-1} \\
+            &amp; = \alpha^n-1 \text{ car $(\alpha-1)^n = \alpha^n-1$}
+        \end{aligned}\]</span></p>
+<p>Donc <span class="math inline">\(\alpha^{n-1} = 1\)</span> donc <span
+class="math inline">\((\alpha-1)^n = \alpha^n-1 = 1\)</span>.</p>
+<p>Réciproquement si un tel <span class="math inline">\(\alpha\)</span>
+existe alors <span class="math inline">\((\alpha-1)^n =
+\alpha-1\)</span> et <span class="math inline">\(\alpha^n =
+\alpha\)</span> donc <span class="math inline">\((\alpha-1)^n = \alpha-1
+= \alpha^n-1\)</span> donc <span class="math inline">\(P_n(\alpha) =
+0\)</span>.</p>
+<p>et <span class="math inline">\((\alpha-1)^{n-1} =
+\alpha^{n-1}\)</span>donc <span class="math inline">\(P&#39;_n(\alpha) =
+0\)</span>.</p></li>
+<li><p>Si un tel <span class="math inline">\(\alpha\)</span> existe
+alors:</p>
+<p><span class="math inline">\(\alpha^{n-1}=1\)</span> donc il existe
+<span class="math inline">\(k \in [\![0,n-2]\!]\)</span> tel que <span
+class="math inline">\(\alpha = e^{\frac{2ik\pi}{n-1}}\)</span></p>
+<p><span class="math inline">\((\alpha-1)^{n-1}=1\)</span> donc il
+existe <span class="math inline">\(\ell \in [\![0,n-2]\!]\)</span> tel
+que <span class="math inline">\(\alpha =
+1+e^{\frac{2i\ell\pi}{n-1}}\)</span></p>
+<p>Donc <span
+class="math display">\[e^{\frac{2ik\pi}{n-1}}-e^{\frac{2i\ell\pi}{n-1}}
+= 1\]</span></p>
+<p>Or,</p>
+<p><span class="math display">\[\begin{aligned}
+            cos\left(\frac{2k\pi}{n-1}\right)-\cos\left(\frac{2\ell\pi}{n-1}\right)
+&amp; = 1 \\
+            \sin\left(\frac{2k\pi}{n-1}\right)=
+\sin\left(\frac{2\ell\pi}{n-1}\right)
+        \end{aligned}\]</span></p>
+<p>De la deuxième question, on en tire deux cas.</p>
+<p><strong>Cas 1 :</strong> <span
+class="math inline">\(\frac{2k\pi}{n-1} = \frac{2\ell\pi}{n-1} +
+2r\pi\)</span> donc <span class="math inline">\(k = \ell\)</span> (comme
+<span class="math inline">\(0 \leq
+\frac{2k\pi}{n-1},\frac{2\ell\pi}{n-1} \leq 2\pi\)</span>) , ce qui
+contredit la première.</p>
+<p><strong>Cas 2 :</strong> <span
+class="math inline">\(\frac{2k\pi}{n-1} = \pi-\frac{2\ell\pi}{n-1}
++2r\pi\)</span> donc <span class="math inline">\(k =
+\frac{(n-1)}{2}-\ell+r(n-1)\)</span>. Cela restreint à <span
+class="math inline">\(n\)</span> pair.</p>
+<p>Cela donne <span
+class="math inline">\(cos\left(\frac{2k\pi}{n-1}\right) = \cos(\pi
+-\frac{2\ell\pi}{n-1}) = -\cos(\frac{2\ell\pi}{n-1})\)</span> donc <span
+class="math inline">\(cos\left(\frac{2k\pi}{n-1}\right) =
+\frac{1}{2}\)</span> par la première équation.</p>
+<p>Ceci implique <span class="math inline">\(\frac{2k\pi}{n-1} =
+\frac{\pi}{3}\)</span> ou <span class="math inline">\(\frac{2k\pi}{n-1}
+= \frac{5\pi}{3}\)</span></p>
+<p>Donc <span class="math inline">\(k = \frac{n-1}{6}\)</span> ou <span
+class="math inline">\(k = \frac{5(n-1)}{6}\)</span>. Cela restreint à
+<span class="math inline">\(n-1\)</span> multiple de <span
+class="math inline">\(6\)</span>.</p>
+<p>Don pour <span class="math inline">\(n = 6p+1\)</span>, <span
+class="math inline">\(k = p\)</span> ou <span class="math inline">\(k =
+5p\)</span>.</p>
+<p>Si <span class="math inline">\(k = p\)</span>, <span
+class="math inline">\(\ell = 3p-k+12rp = 6rp +2p\)</span> et comme <span
+class="math inline">\(0 \leq k \leq 6p+1\)</span>, <span
+class="math inline">\(r = 0\)</span>.</p>
+<p>Si <span class="math inline">\(k = 5p\)</span>, <span
+class="math inline">\(\ell = 3p-k+12rp = 6rp -2p\)</span> et comme <span
+class="math inline">\(0 \leq k \leq 6p+1\)</span>, <span
+class="math inline">\(r = 1\)</span>. donc <span
+class="math inline">\(\ell = 4p\)</span>.</p>
+<p>Les seuls <span class="math inline">\(n\)</span> possibles sont sous
+la forme <span class="math inline">\(6p+1\)</span> et dans ce cas, <span
+class="math inline">\(P_n\)</span> admet deux racines doubles qui sont
+<span class="math inline">\(\alpha = e^{\frac{2ip\pi}{6p}} =
+e^{\frac{i\pi}{3}}\)</span> et <span class="math inline">\(\alpha =
+e^{\frac{2i(5p)\pi}{6p}} = e^{\frac{5\pi}{3}} =
+e^{-\frac{i\pi}{3}}\)</span>.</p></li>
+</ol>
+</details>
+</div>
+<div class="wexoc">
+<p>Soit <span class="math inline">\(P \in \mathbb{R}[X]\)</span> de
+degré <span class="math inline">\(n \geq 2\)</span>, scindé dans <span
+class="math inline">\(\mathbb{R}[X]\)</span> et à racines simples.</p>
+<ol>
+<li><p>Montrer que <span class="math inline">\(P&#39;\)</span> est
+scindé à racines simples dans <span
+class="math inline">\(\mathbb{R}[X]\)</span>, à racines
+simples.</p></li>
+<li><p>Si <span class="math inline">\(P = \displaystyle \sum_{k=0}^n a_k
+X^k\)</span>, montrer qu’il n’existe pas <span class="math inline">\(k
+\in [\![0,n-1]\!]\)</span> tel que <span class="math inline">\(a_k =
+a_{k+1} = 0\)</span></p></li>
+</ol>
+<details><summary>Corrigé</summary>
+<ol>
+<li><p>Notons <span class="math inline">\((x_k)_{0\leq k \leq
+n}\)</span> les racines de <span class="math inline">\(P\)</span>.</p>
+<p>On a <span class="math inline">\(P(x_0) = P(x_1) = \ldots = P(x_n) =
+0\)</span></p>
+<p>Donc par théorème de Rolle, il existe <span class="math inline">\(y_i
+\in ]x_i,x_{i+1}[\)</span> donc distincts, pour <span
+class="math inline">\(1 \leq i \leq n-1\)</span> tels que <span
+class="math inline">\(P&#39;(y_i) = 0\)</span>.</p>
+<p>Donc <span class="math inline">\(P&#39;\)</span> est scindé simple à
+racines simples.</p></li>
+<li><p>On a d’après la question précédente, pour tout <span
+class="math inline">\(0 \leq k \leq n-1\)</span>, <span
+class="math inline">\(P^{(k+1)}\)</span> scindé simple à racines
+simples.</p>
+<p>Par l’absurde, si <span class="math inline">\(a_k = a_{k+1} =
+0\)</span>,</p>
+<p><span class="math display">\[\begin{aligned}
+        P^{(k)}
+        &amp; = \sum_{\ell=k}^n \ell(\ell-1)\times(\ell-k+1) a_\ell
+X^{\ell-k} \\
+        &amp; =\sum_{\ell=k+2}^n \ell(\ell-1)\times(\ell-k+1)a_\ell
+X^{\ell-k}\\
+        &amp; =X^2 \sum_{\ell=k+2}^n \ell(\ell-1)\times(\ell-k+1)a_\ell
+X^{\ell-k-2}
+        \end{aligned}\]</span></p>
+<p>Donc <span class="math inline">\(0\)</span> est racine double de
+<span class="math inline">\(P^{(k)}\)</span>, ce qui est
+contradictoire.</p></li>
+</ol>
+</details>
+</div>
+<div class="wexoc">
+<p>Soit <span class="math inline">\(\alpha = 1+\sqrt[2]{6}\)</span>,</p>
+<ol>
+<li><p>Déterminer <span class="math inline">\(P_0 \in
+\mathbb{Q}[X]\)</span> de degré <span class="math inline">\(3\)</span>,
+unitaire, à coefficients entiers tel que <span
+class="math inline">\(P_0(\alpha) = 0\)</span></p></li>
+<li><p>Soit <span class="math inline">\(K = \{a + b\alpha + c\alpha^2
+\in \mathbb{R}/ a,b,c \in \mathbb{Q}\}\)</span>,</p>
+<p>Montrer que c’est un sous-anneau de <span
+class="math inline">\(\mathbb{R}\)</span>.</p></li>
+<li><ol>
+<li><p>Montrer que <span class="math inline">\(P_0\)</span> est
+irréductible dans <span
+class="math inline">\(\mathbb{Q}[X]\)</span></p></li>
+<li><p>Soit <span class="math inline">\(x \in K, \neq 0\)</span>.
+Justifier l’existence de <span class="math inline">\(P \in
+\mathbb{Q}[X]\)</span> tel que <span class="math inline">\(x =
+P(\alpha)\)</span> et <span class="math inline">\(P_0 \wedge P =
+1\)</span>. En déduire <span class="math inline">\(1/x \in
+K\)</span>.</p></li>
+<li><p>Déterminer <span class="math inline">\(a&#39;,b&#39;,c&#39; \in
+\mathbb{Q}\)</span> tels que <span
+class="math inline">\(\frac{1}{\alpha^2+\alpha+1} = a&#39; +
+b&#39;\alpha+c&#39;\alpha^2\)</span>.</p></li>
+</ol></li>
+</ol>
+<details><summary>Corrigé</summary>
+<ol>
+<li><p><span class="math inline">\(P_0 = (X-1)^3 - 6\)</span>
+convient.</p>
+<p>Pour info, <span class="math inline">\(P_0 = X^3 + 3X^2 + 3X -
+5\)</span>.</p></li>
+<li><ul>
+<li><p><span class="math inline">\(1 = 1+ 0\times\alpha + 0\times
+\alpha^2 \in K\)</span></p></li>
+<li><p>Soient <span class="math inline">\(a,b,c,a&#39;,b&#39;,c&#39; \in
+\mathbb{Q}\)</span>,</p>
+<p><span
+class="math display">\[(a+b\alpha+c\alpha^2)+(a&#39;+b&#39;\alpha+c&#39;\alpha^2)
+= (a+a&#39;)+(b+b&#39;)\alpha + (c+c&#39;)\alpha^2 \in
+K\]</span></p></li>
+<li><p>Soient <span class="math inline">\(a,b,c,a&#39;,b&#39;,c&#39; \in
+\mathbb{Q}\)</span>,</p>
+<p><span class="math display">\[\begin{aligned}
+                (a+b\alpha+c\alpha^2)(a&#39;+b&#39;\alpha+c&#39;\alpha^2)
+                &amp; = aa&#39; + (ab&#39;+ba&#39;)\alpha +
+(ac&#39;+bb&#39;+ca&#39;)\alpha^2 + (bc&#39;+cb&#39;)\alpha^3
++cc&#39;\alpha^4
+            \end{aligned}\]</span></p>
+<p>Or, <span class="math display">\[\begin{aligned}
+                \alpha^3
+                &amp; =  - 3\alpha^2 - 3\alpha + 5 \in K\\
+                \alpha^4
+                &amp; =  - 3\alpha^3 + 3\alpha^2 - 5\alpha \\
+                &amp; = -3(- 3\alpha^2 - 3\alpha + 5)+ 3\alpha^2 -
+5\alpha \\
+                &amp; = 9\alpha^2 +9\alpha -15 + 3\alpha^2-5\alpha \\
+                &amp; = 12\alpha^2 +4\alpha -15 \in K
+            \end{aligned}\]</span></p>
+<p>donc <span
+class="math inline">\((a+b\alpha+c\alpha^2)(a&#39;+b&#39;\alpha+c&#39;\alpha^2)
+\in K\)</span>.</p></li>
+</ul></li>
+<li><ol>
+<li><p>Supposons que <span class="math inline">\(P_0\)</span> soit
+réductible dans <span class="math inline">\(\mathbb{Q}[X]\)</span>. Dans
+ce cas, <span class="math inline">\(Q_0 = P_0(X+1) = X^3-6\)</span>
+l’est aussi. On a donc l’existence de <span
+class="math inline">\(Q,R\)</span> tel que <span
+class="math inline">\(Q_0 = QR\)</span> avec <span
+class="math inline">\(\deg Q = 1\)</span>, <span
+class="math inline">\(\deg R = 2\)</span>.</p>
+<p><strong>Cas 1 :</strong> <span class="math inline">\(Q(\sqrt[3]{6}) =
+0\)</span>, ce qui est absurde car <span class="math inline">\(\deg Q =
+1\)</span> et <span class="math inline">\(\sqrt[3]{6} \notin
+\mathbb{Q}\)</span>.</p>
+<p><strong>Cas 2 :</strong> <span class="math inline">\(R(\alpha) =
+0\)</span>. Ceci est absurde car <span
+class="math inline">\(Q_0\)</span> possède deux racines complexes.
+(<span class="math inline">\(R\)</span> en possèderait une sans posséder
+l’autre).</p></li>
+<li><p>Il existe <span class="math inline">\(a,b,c \in
+\mathbb{Q}\)</span> tels que <span class="math inline">\(x =
+a\alpha^2+b\alpha+c = P(\alpha)\)</span>.</p>
+<p>Si <span class="math inline">\(P \wedge P_0 \neq 1\)</span>, <span
+class="math inline">\(P = P_0\)</span>, ce qui est absurde.</p>
+<p>Par Bézout, il existe <span class="math inline">\(U,V \in
+\mathbb{Q}[X]\)</span> tels que <span class="math inline">\(UP_0 +VP =
+1\)</span> d’où <span class="math inline">\(1/x =
+V(x)\)</span>.</p></li>
+<li><p>On cherche à expliciter la relation de Bézout pour <span
+class="math inline">\(X^2+X+1\)</span> et <span
+class="math inline">\((X-1)^3-6\)</span>.</p>
+<p>Déroulons l’algorithme d’Eudlide.</p>
+<p><span class="math display">\[\begin{aligned}
+      &amp; \begin{array}{rrrr|rrr}
+     x^3&amp;3x^2 &amp; +3x   &amp;-5 &amp;x^2 &amp;+x &amp; +1 \\
+    \text{CLINEX5X7X}
+    -x^3&amp;-x^2 &amp;-x   &amp;  &amp;x&amp; +2&amp;\\
+    \text{CLINEX1X3X}
+    &amp;2x^2 &amp;+2x   &amp;-5  &amp;&amp; &amp;\\
+    &amp; -2x^2&amp;-2x &amp;-2   &amp;  &amp;&amp;\\
+    \text{CLINEX2X4X}
+    &amp; &amp; &amp;-7   &amp;  &amp;&amp;\\
+      \end{array} \\
+            \end{aligned}\]</span></p>
+<p>Donc <span class="math display">\[P_0 = (x+2)(x^2+x+1)
+-7\]</span></p>
+<p>En considérant cette relation en <span
+class="math inline">\(\alpha\)</span>,</p>
+<p><span class="math display">\[(\alpha+2)(\alpha^2+\alpha+1) =
+7\]</span></p>
+<p>Donc</p>
+<p><span class="math display">\[\frac{1}{\alpha^2+\alpha+1} =
+\frac{1}{7}\alpha + \frac{2}{7}\alpha\]</span></p></li>
+</ol></li>
+</ol>
+</details>
+</div>
 </body>
 </html>
 

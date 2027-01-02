@@ -333,6 +333,282 @@ c’est-à-dire que la série <span class="math inline">\(\sum
 </ol>
 </details>
 </div>
+<div class="wexoc">
+<ol>
+<li><p>Montrer que pour <span class="math inline">\(x \in
+[0,1]\)</span>, la série <span class="math inline">\(\sum
+\frac{(-1)^n}{2n+1}x^n\)</span> est convergente. Que dire si <span
+class="math inline">\(x &gt; 1\)</span> ?</p></li>
+<li><p>En considérant <span class="math inline">\(t \in [0,1]\)</span>
+et <span class="math inline">\(\displaystyle\sum_{k=0}^n (-1)^k
+t^{2k}\)</span>, calculer pour <span class="math inline">\(x \in [0,1],
+\sum_{k=0}^{+\infty} \frac{(-1)^k}{2k+1}x^{2k+1}\)</span>. Qu’obtient-on
+pour <span class="math inline">\(x =1\)</span> ?</p></li>
+<li><p>Justifier l’égalité <span
+class="math inline">\(\mathop{\mathrm{Arctan}}1/2 +
+\mathop{\mathrm{Arctan}}1/3 = \frac{\pi}{4}\)</span>.</p>
+<p>Déterminer une suite de rationnels convergeant vers <span
+class="math inline">\(\pi/4\)</span>, plus intéressante que <span
+class="math inline">\(\left(\sum_{k=0}^n
+\frac{(-1)^k}{2k+1}\right)\)</span></p></li>
+</ol>
+<details><summary>Corrigé</summary>
+<ol>
+<li><p>Pour <span class="math inline">\(0 \leq x &lt; 1\)</span>,</p>
+<ul>
+<li><p><span class="math inline">\(\frac{1}{2n+1}x^n \rightarrow
+0\)</span></p></li>
+<li><p><span
+class="math inline">\(\left(\frac{1}{2n+1}x^n\right)\)</span> est
+décroissante.</p></li>
+<li><p><span
+class="math inline">\(\left(\frac{(-1)^n}{2n+1}x^n\right)\)</span> est
+alternée.</p></li>
+</ul>
+<p>Donc par théorème spécial des séries alternées, on a convergence.</p>
+<p>Pour <span class="math inline">\(x &gt;1\)</span>, la série diverge
+grossièrement.</p></li>
+<li><p><span class="math display">\[\sum_{k=0}^n (-1)^kt^{2k} =
+\frac{1+(-1)^nt^{2(n+1)}}{1+t^2}\]</span></p>
+<p>Pour <span class="math inline">\(N \in \mathbb{N}\)</span>, <span
+class="math inline">\(x \in \mathbb{R}\)</span>,</p>
+<p><span class="math display">\[\begin{aligned}
+        \left|\sum_{k=1}^N \frac{(-1)^k}{2k+1}x^{2k+1} -
+\mathop{\mathrm{Arctan}}(x)\right|
+        &amp; = \left|\sum_{k=1}^N \int_0^x (-1)^kt^{2k}dt - \int_0^x
+\frac{1}{1+t^2}dt\right| \\
+        &amp; =  \left|\int_0^x\frac{1+(-1)^nt^{2(n+1)}}{1+t^2}dt -
+\int_0^x \frac{1}{1+t^2}dt\right| \\
+        &amp; \leq \int_0^x \frac{t^{2N+1}}{1+t^2}dt \\
+        &amp; \leq \int_0^x t^{2N-1}dt \\
+        &amp; = \frac{x^{2N}}{2N} \rightarrow 0
+    \end{aligned}\]</span></p>
+<p>Donc <span class="math display">\[\sum_{k=1}^{+\infty}
+\frac{(-1)^k}{2k+1}x^{2k+1} = \mathop{\mathrm{Arctan}}(x)\]</span></p>
+<p>En particulier,</p>
+<p><span class="math display">\[\sum_{k=1}^{+\infty} \frac{(-1)^k}{2k+1}
+= \mathop{\mathrm{Arctan}}(1) = \frac{\pi}{4}\]</span></p></li>
+<li><p>Pour rappel, <span class="math inline">\(tan(a+b)= \frac{\tan(a)
++ \tan(b)}{1-\tan(a)\tan(b)}\)</span></p>
+<p>Ce qui donne <span class="math inline">\(\tan(
+\mathop{\mathrm{Arctan}}(a)+\mathop{\mathrm{Arctan}}(b)) =
+\frac{a+b}{1-ab}\)</span></p>
+<p>Comme <span class="math inline">\(0 &lt; \mathop{\mathrm{Arctan}}1/2
++ \mathop{\mathrm{Arctan}}1/3 &lt; \mathop{\mathrm{Arctan}}1 +
+\mathop{\mathrm{Arctan}}1 = \pi/2\)</span>, on a <span
+class="math inline">\(\mathop{\mathrm{Arctan}}1/2 +
+\mathop{\mathrm{Arctan}}1/3 =
+\mathop{\mathrm{Arctan}}\left(\frac{1/2+1/3}{1-1/6}\right) =
+\mathop{\mathrm{Arctan}}(1)\)</span></p>
+<p>On a donc la suite suivante :</p>
+<p><span class="math display">\[\sum_{k=0}^{n} \frac{(-1)^k}{2k+1}
+\left(\frac{1}{2^k}+\frac{1}{3^k}\right) = \sum_{k=0}^{n}
+\frac{(-1)^k}{2k+1}\frac{3^k + 2^k}{6^k}\]</span></p>
+<p>Cette suite est meilleure car :</p>
+<p><span class="math display">\[\begin{aligned}
+\frac{\frac{(-1)^k}{2k+1}\frac{3^k + 2^k}{6^k}}{ \frac{(-1)^k}{2k+1}}
+&amp; = \frac{3^k + 2^k}{6^k} \rightarrow 0
+\end{aligned}\]</span></p>
+<p>Autrement dit, la suite associé à <span
+class="math inline">\(\mathop{\mathrm{Arctan}}1/2 +
+\mathop{\mathrm{Arctan}}1/3\)</span> converge plus vite vers <span
+class="math inline">\(0\)</span>.</p></li>
+</ol>
+</details>
+</div>
+<div class="wexoc">
+<p>Soit <span class="math inline">\(f : \mathbb{R}^+ \mapsto
+\mathbb{R}^+\)</span> continue avec <span class="math inline">\(f(0) =
+1\)</span> et <span class="math inline">\(\forall x &gt; 0, f(x) &lt;
+1\)</span>. Soit <span class="math inline">\((u_n)\)</span> définie par
+<span class="math inline">\(u_0 &gt; 0\)</span> et <span
+class="math inline">\(\forall n \in \mathbb{N}, u_{n+1} =
+u_nf(u_n)\)</span>.</p>
+<ol>
+<li><p>Montrer que <span class="math inline">\((u_n)\)</span> converge
+vers <span class="math inline">\(0\)</span>.</p></li>
+<li><p>Convergence de <span class="math inline">\(\sum
+u_n(1-f(u_n))\)</span> ?</p></li>
+<li><p>On suppose <span class="math inline">\(f\)</span> dérivable avec
+<span class="math inline">\(f&#39;(0) \neq 0\)</span>.</p>
+<ol>
+<li><p>Convergence de <span class="math inline">\(\sum u_n^2\)</span>
+?</p></li>
+<li><p>On suppose <span class="math inline">\(\forall n \in
+\mathbb{N}\)</span>, <span class="math inline">\(u_n &gt; 0\)</span>.
+Vérifier : <span class="math inline">\(\forall n \in \mathbb{N}, f(u_n)
+&gt; 0\)</span>. Etudier <span class="math inline">\(\sum \ln
+f(u_n)\)</span>. En déduire que <span class="math inline">\(\sum
+u_n\)</span> diverge.</p></li>
+</ol></li>
+</ol>
+<details><summary>Corrigé</summary>
+<ol>
+<li><p><span class="math inline">\(u_n\)</span> est décroissante car
+<span class="math inline">\(u_{n+1} = u_n f(u_n) \leq u_n\)</span> car
+<span class="math inline">\(u_n\)</span> est positive et <span
+class="math inline">\(f\)</span> inférieure à <span
+class="math inline">\(1\)</span>. De plus, <span
+class="math inline">\(u_n\)</span> est minorée donc <span
+class="math inline">\(u_n\)</span> converge. En notant <span
+class="math inline">\(\ell\)</span> sa limite, <span
+class="math inline">\(\ell\)</span> vérifie <span
+class="math inline">\(\ell = \ell f(\ell)\)</span> donc <span
+class="math inline">\(f(\ell) = 1\)</span> donc <span
+class="math inline">\(\ell = 0\)</span>.</p></li>
+<li><p><span class="math inline">\(u_n(1-f(u_n)) = u_n -
+u_{n+1}\)</span> donc cette série converge, au même titre que <span
+class="math inline">\(u_n\)</span>, vers <span class="math inline">\(u_0
+- \ell = u_0\)</span>.</p></li>
+<li><ol>
+<li><p><span class="math inline">\(f(u_n) = f(0) + f&#39;(0)u_n +
+\underset{n \rightarrow + \infty}{o}\left(u_n\right) = 1 + f&#39;(0)u_n
++ \underset{n \rightarrow + \infty}{o}\left(u_n\right)\)</span></p>
+<p>Donc <span class="math inline">\(u_n(1-f(u_n)) = u_n(-f&#39;(0)u_n +
+\underset{n \rightarrow + \infty}{o}\left(u_n\right)) \sim
+-f&#39;(0)u_n^2\)</span></p>
+<p>Donc <span class="math inline">\(\sum u_n^2\)</span>
+converge.</p></li>
+<li><p><span class="math inline">\(f(u_n) &gt; 0\)</span> sinon on
+aurait <span class="math inline">\(u_{n+1} = 0\)</span>.</p>
+<p><span class="math display">\[\ln(f(u_n)) =
+\ln\left(\frac{u_{n+1}}{u_n}\right) = \ln(u_{n+1})-\ln(u_n)\]</span></p>
+<p>Or, <span class="math inline">\(\ln(u_n) \rightarrow -\infty\)</span>
+donc <span class="math inline">\(\sum \ln(f(u_n))\)</span> diverge.</p>
+<p><span class="math display">\[\begin{aligned}
+                \ln(f(u_n))
+                &amp; = \ln(1+(f(u_n)-1)) \\
+                &amp; = f(u_n)-1 + o(f(u_n)-1) \\
+                &amp; = f(0) + f&#39;(0)u_n + o(u_n)-1 + o(u_n) \\
+                &amp; = f&#39;(0)u_n
+            \end{aligned}\]</span></p>
+<p>Donc <span class="math inline">\(\ln(f(u_n)) \sim f&#39;(0)
+u_n\)</span> et <span class="math inline">\(\sum u_n\)</span>
+diverge.</p></li>
+</ol></li>
+</ol>
+</details>
+</div>
+<div class="wexoc">
+<p>Soit <span class="math inline">\((a_n)\)</span> une suite de réels
+<span class="math inline">\(&gt; 0\)</span> et <span
+class="math inline">\((u_n)\)</span> définie par <span
+class="math inline">\(\forall n \in \mathbb{N}, u_{n+1} = u_n +
+\frac{a_n}{u_n}\)</span>.</p>
+<p>Montrer <span class="math inline">\((u_n)\)</span> converge <span
+class="math inline">\(\iff\)</span> <span class="math inline">\(\sum
+a_n\)</span> converge.</p>
+<details><summary>Corrigé</summary>
+<ul>
+<li><p>Si <span class="math inline">\(u_n\)</span> converge vers une
+limite <span class="math inline">\(\ell\)</span>, <span
+class="math inline">\(\sum(u_{n+1}-u_n)\)</span> converge.</p>
+<p>De plus, <span class="math inline">\(u_{n+1}-u_n \sim
+\frac{a_n}{u_n}\)</span>.</p>
+<p>Donc si <span class="math inline">\(\ell \neq 0\)</span>, <span
+class="math inline">\(a_n \sim \ell(u_{n+1}-u_n)\)</span> et si <span
+class="math inline">\(\ell = 0\)</span>, <span class="math inline">\(a_n
+= o(u_{n+1}-u_n)\)</span>.</p>
+<p>donc <span class="math inline">\(a_n\)</span> est le terme d’une
+série convergente.</p></li>
+<li><p>On <span class="math inline">\(u_n &gt; 0\)</span> et <span
+class="math inline">\((u_{n+1}-u_n)u_n = a_n &gt; 0\)</span> donc <span
+class="math inline">\((u_n)\)</span> est croissante.</p>
+<p>On a donc <span class="math inline">\((u_n)\)</span> qui tend vers
+une limite finie ou <span class="math inline">\(+\infty\)</span>.</p>
+<p>Par l’absurde, si <span class="math inline">\(u_n \rightarrow +
+\infty\)</span>, <span class="math inline">\(u_{n+1}-u_n =
+o(a_n)\)</span> donc cette série converge, ce qui contredit la
+divergence de <span class="math inline">\((u_n)\)</span>.</p></li>
+</ul>
+</details>
+</div>
+<div class="wexoc">
+<p>Soit <span class="math inline">\(f : [0,1]\mapsto \mathbb{R}\)</span>
+continue.</p>
+<ol>
+<li><p>Pour <span class="math inline">\(a \in ]0,1]\)</span>, on pose
+<span class="math inline">\(u_n = \int_a^1 f(x)e^{-nx}dx\)</span>.
+Etudier <span class="math inline">\(\sum u_n\)</span>. En cas de
+convergence, calculer sa somme.</p></li>
+<li><p>On suppose <span class="math inline">\(f(0) \neq 0\)</span> et on
+pose <span class="math inline">\(v_n = \int_0^1 f(x)e^{-nx}dx\)</span>.
+Etudier <span class="math inline">\(\sum v_n\)</span>.</p></li>
+</ol>
+<details><summary>Corrigé</summary>
+<ol>
+<li><p>Soit <span class="math inline">\(N \in \mathbb{N}\)</span>, <span
+class="math display">\[\begin{aligned}
+    \sum_{n=0}^N u_n
+        &amp; = \int_a^1 f(x) \sum_{n=0}^N e^{-nx}dx \\
+        &amp; = \int_a^1 f(x) \frac{e^{-(N+1)x}-1}{e^{-x}-1}dx
+\end{aligned}\]</span> Donc</p>
+<p><span class="math display">\[\begin{aligned}
+    \left|\sum_{n=0}^N u_n - \int_a^1 f(x) \frac{1}{1-e^{-x}}dx\right|
+        &amp; =\left| \int_a^1 f(x)
+\frac{-e^{-(N+1)x}}{1-e^{-x}}dx\right| \\
+        &amp; \leq \int_a^1 |f(x)|\frac{e^{-(N+1)x}}{1-e^{-x}}dx \\
+        &amp; \leq e^{-(N+1)a}\int_a^1 \frac{|f(x)|}{1-e^{-x}}dx
+\rightarrow 0
+\end{aligned}\]</span></p>
+<p>Donc la série converge vers la limite <span
+class="math inline">\(\int_a^1 f(x)
+\frac{1}{1-e^{-x}}dx\)</span>.</p></li>
+<li><p>De ce qui précède, on tire qu’il existe <span
+class="math inline">\(N&#39; \in \mathbb{N}\)</span> tel que pour <span
+class="math inline">\(N \geq N&#39;\)</span>,</p>
+<p><span class="math display">\[\sum_{n=0}^N u_n \geq \int_a^1
+\frac{f(x)}{1-e^{-x}}dx - 1\]</span></p>
+<p>Or, en supposant <span class="math inline">\(f(0) &gt; 0\)</span>,
+par continuité de <span class="math inline">\(f\)</span>, il existe
+<span class="math inline">\(\alpha &gt; 0\)</span>, <span
+class="math inline">\(\eta &gt; 0\)</span> tel que :</p>
+<p><span class="math display">\[x &lt; \eta \Rightarrow f(x) &gt; \alpha
+&gt; 0\]</span></p>
+<p>Donc pour <span class="math inline">\(a &lt; \eta\)</span>, <span
+class="math inline">\(N \geq N&#39;\)</span>,</p>
+<p><span class="math display">\[\begin{aligned}
+            \sum_{n=0}^N v_n
+            &amp; \geq \sum_{n=0}^N u_n \\
+            &amp; \geq \int_a^1 \frac{f(x)}{1-e^{-x}}dx - 1 \\
+             &amp; \geq \alpha \int_a^\eta \frac{1}{1-e^{-x}}dx +
+\int_\eta^1 \frac{f(x)}{1-e^{-x}}dx  - 1 \\
+        \end{aligned}\]</span></p>
+<p>De plus, pour <span class="math inline">\(x \in
+\mathbb{R}^+\)</span>, <span class="math display">\[|e^{-x}-1| \leq
+|x|\sup_{t \in [0,x]}e^{-t} \leq |x|\]</span></p>
+<p>Donc pour <span class="math inline">\(x &gt; 0\)</span>, <span
+class="math display">\[\frac{1}{1-e^{-x}} \geq \frac{1}{x}\]</span></p>
+<p>Donc pour <span class="math inline">\(N \geq N&#39;\)</span>,</p>
+<p><span class="math display">\[\begin{aligned}
+            \sum_{n=0}^N v_n
+             &amp; \geq \alpha \int_a^\eta \frac{1}{1-e^{-x}}dx +
+\int_\eta^1 \frac{f(x)}{1-e^{-x}}dx  - 1 \\
+             &amp; \geq \alpha \int_a^\eta \frac{1}{x}dx + \int_\eta^1
+\frac{f(x)}{1-e^{-x}}dx  - 1 \\
+             &amp;  \geq \alpha \left[\ln(\eta)-\ln(a)\right] +
+\int_\eta^1 \frac{f(x)}{1-e^{-x}}dx  - 1 \\
+        \end{aligned}\]</span></p>
+<p>De plus, <span class="math inline">\(-\ln(a) \underset{a \rightarrow
+0}{\rightarrow} + \infty\)</span></p>
+<p>Donc soit <span class="math inline">\(A \in \mathbb{R}^+\)</span>, il
+existe <span class="math inline">\(a&#39; &lt; \eta\)</span> tel que
+pour <span class="math inline">\(a &lt; a&#39;\)</span>, <span
+class="math inline">\(-\ln (a) \geq \frac{A}{\alpha- \int_\eta^1
+\frac{f(x)}{1-e^{-x}}dx  + 1}- \ln(\eta)\)</span>.</p>
+<p>Donc pour <span class="math inline">\(N \geq N&#39;\)</span>, <span
+class="math inline">\(a &lt; a&#39;\)</span>,</p>
+<p><span class="math display">\[\begin{aligned}
+            \sum_{n=0}^N v_n
+             &amp; \geq A \\
+        \end{aligned}\]</span></p>
+<p>Donc <span class="math inline">\(\sum v_n\)</span> diverge.</p>
+<p>Et si <span class="math inline">\(f(0) &lt; 0\)</span>, on rentre
+dans le cas précédent avec <span
+class="math inline">\(-v_n\)</span>.</p></li>
+</ol>
+</details>
+</div>
 </body>
 </html>
 

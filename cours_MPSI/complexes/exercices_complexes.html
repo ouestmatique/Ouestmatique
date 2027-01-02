@@ -322,6 +322,197 @@ class="math inline">\(2\)</span>.</p>
 </div>
 </details>
 </div>
+<div class="wexoc">
+<p>Soit <span class="math inline">\(n\in \mathbb{N}^\star\)</span>. On
+pose <span class="math inline">\(R_n =
+\displaystyle\sum_{k=0}^{E(n/2)}(-1)^k\binom{n}{2k}\)</span> et <span
+class="math inline">\(I_n =
+\displaystyle\sum_{k=0}^{E((n-1)/2)}(-1)^k\binom{n}{2k+1}\)</span>.
+Calculer <span class="math inline">\(R_n^2+I_n^2\)</span>.</p>
+<details><summary>Corrigé</summary>
+<p><span class="math display">\[\begin{aligned}
+        R_n+iI_n
+        &amp; =
+\displaystyle\sum_{k=0}^{E(n/2)}(-1)^k\binom{n}{2k}+i\displaystyle\sum_{k=0}^{E((n-1)/2)}(-1)^k\binom{n}{2k+1}
+\\
+        &amp; =
+\displaystyle\sum_{k=0}^{E(n/2)}i^{2k}\binom{n}{2k}+\displaystyle\sum_{k=0}^{E((n-1)/2)}i^{2k+1}\binom{n}{2k+1}\\
+        &amp; = \displaystyle\sum_{k=0}^{n}i^{k}\binom{n}{k}\\
+        &amp; = (1+i)^n
+    \end{aligned}\]</span></p>
+<p>Donc <span class="math inline">\(R_n^2+I_n^2=|R_n+iI_n|^2 =
+|1+i|^{2n} = 2^n\)</span>.</p>
+</details>
+</div>
+<div class="wexoc">
+<p>Déterminer les complexes <span class="math inline">\(z \neq
+2i\)</span> tels que <span
+class="math inline">\(Z=\frac{\overline{z}-i}{iz+2}\)</span> soit
+imaginaire pur.</p>
+<details><summary>Corrigé</summary>
+<p><span class="math display">\[\begin{aligned}
+        Z
+        &amp; = \frac{\overline{z}-i}{iz+2} \\
+        &amp; = \frac{(\overline{z}-i)(-i\overline{z}+2)}{|iz+2|^2} \\
+        &amp; = \frac{-i\overline{z}^2+2\overline{z}-\overline{z}
+-2i}{|iz+2|^2} \\
+        &amp; = \frac{-i\overline{z}^2+\overline{z} -2i}{|iz+2|^2} \\
+   \end{aligned}\]</span> De plus, <span
+class="math display">\[\begin{aligned}
+        Z \text{ imaginaire pur }
+        &amp; \iff Z = -\overline{Z} \\
+        &amp; \iff-i\overline{z}^2+\overline{z} -2i = -iz^2-z -2i\\
+         &amp; \iff-i\overline{z}^2+\overline{z} = -iz^2-z \\
+         &amp; \iff i(\overline{z}^2-z^2) = \overline{z}+z \\
+         &amp; \iff i(\overline{z}-z)(\overline{z}+z) = \overline{z}+z
+\\
+         &amp; \iff (i\overline{z}-iz-1)(\overline{z}+z) = 0 \\
+    \end{aligned}\]</span></p>
+<p>Donc soit <span class="math inline">\(\overline{z} = -z\)</span> ie
+<span class="math inline">\(z \in i\mathbb{R}\)</span>,</p>
+<p>soit <span class="math inline">\(i\overline{z}-iz-1 = 0\)</span> ie
+<span class="math inline">\(\left\{
+    \begin{array}{ll}
+        \text{Im}(z)+\text{Im}(z) &amp; =1 \\
+        \text{Re}(z)-\text{Re}(z) &amp; =0 \\
+    \end{array}
+\right. \Rightarrow \text{Im}(z) = \frac{1}{2}\)</span></p>
+<p>donc <span class="math inline">\(Z\)</span> imaginaire pur <span
+class="math inline">\(\iff\)</span> <span
+class="math inline">\(z\)</span> imaginaire pur ou <span
+class="math inline">\(\text{Im}(z) = \frac{1}{2}\)</span>.</p>
+</details>
+</div>
+<div class="wexoc">
+<p><strong>(Calcul de <span
+class="math inline">\(\cos\left(\frac{2\pi}{5}\right)\)</span> et <span
+class="math inline">\(\cos\left(\frac{2\pi}{5}\right)\)</span>)</strong>
+On pose <span class="math inline">\(\omega =
+e^{i\frac{2\pi}{5}}\)</span></p>
+<ol>
+<li><p>Que vaut <span class="math inline">\(\sum_{k=1}^4
+\omega^k\)</span> ? En déduire <span
+class="math inline">\(\cos\left(\frac{2\pi}{5}\right)
++\cos\left(\frac{4\pi}{5}\right)\)</span>.</p></li>
+<li><p>Calculer <span
+class="math inline">\(\cos\left(\frac{2\pi}{5}\right)\times
+\cos\left(\frac{4\pi}{5}\right)\)</span></p></li>
+<li><p>Endéduire les valeurs de <span
+class="math inline">\(\cos\left(\frac{2\pi}{5}\right)\)</span> et <span
+class="math inline">\(\cos\left(\frac{4\pi}{5}\right)\)</span></p></li>
+<li><p>Calculer <span
+class="math inline">\(\cos\left(\frac{2\pi}{15}\right)\)</span> (On
+pourra exprimer <span class="math inline">\(2/15\)</span> en fonction de
+<span class="math inline">\(4/5\)</span> et <span
+class="math inline">\(1/3\)</span>)</p></li>
+</ol>
+<details><summary>Corrigé</summary>
+<ol>
+<li><p><span class="math display">\[\sum_{k=1}^4 \omega^k =
+\omega\sum_{k=0}^3 \omega^k =\omega \frac{1-\omega^4}{1-\omega} =
+\frac{\omega-\omega^5}{1-\omega}
+\frac{\omega-1}{1-\omega}=-1\]</span></p>
+<p><span class="math display">\[\begin{aligned}
+            \text{Re}\left(\sum_{k=1}^4 \omega^k\right)
+            &amp; = \sum_{k=1}^4 \cos\left(\frac{2k\pi}{5}\right) \\
+            &amp; =
+\cos\left(\frac{2\pi}{5}\right)+\cos\left(\frac{4\pi}{5}\right)+\cos\left(\frac{6\pi}{5}\right)+\cos\left(\frac{8\pi}{5}\right)
+\\
+             &amp; =
+\cos\left(\frac{2\pi}{5}\right)+\cos\left(\frac{4\pi}{5}\right)+\cos\left(2\pi-\frac{4\pi}{5}\right)+\cos\left(2\pi
+-\frac{2\pi}{5}\right) \\
+             &amp; =
+2\left(\cos\left(\frac{2\pi}{5}\right)+\cos\left(\frac{4\pi}{5}\right)\right)
+\\
+             &amp; = -1
+        \end{aligned}\]</span> Donc <span
+class="math inline">\(\cos\left(\frac{2\pi}{5}\right)+\cos\left(\frac{4\pi}{5}\right)
+= -\frac{1}{2}\)</span>.</p></li>
+<li><p>Calculer <span
+class="math inline">\(\cos\left(\frac{2\pi}{5}\right)\times
+\cos\left(\frac{4\pi}{5}\right)\)</span></p>
+<p><span class="math display">\[\begin{aligned}
+            \cos\left(\frac{4\pi}{5}+\frac{2\pi}{5}\right)
+            &amp; = \cos\left(\frac{6\pi}{5}\right) \\
+            &amp; = \cos\left(2\pi-\frac{4\pi}{5}\right) \\
+             &amp; = \cos\left(\frac{4\pi}{5}\right) \\
+             &amp; = \cos\left(\frac{2\pi}{5}\right)\times
+\cos\left(\frac{4\pi}{5}\right)-\sin\left(\frac{2\pi}{5}\right)\times
+\sin\left(\frac{4\pi}{5}\right) \\
+             \cos\left(\frac{4\pi}{5}-\frac{2\pi}{5}\right)
+             &amp; = \cos\left(\frac{2\pi}{5}\right) \\
+             &amp; = \cos\left(\frac{2\pi}{5}\right)\times
+\cos\left(\frac{4\pi}{5}\right)+\sin\left(\frac{2\pi}{5}\right)\times
+\sin\left(\frac{4\pi}{5}\right) \\
+        \end{aligned}\]</span></p>
+<p>Donc <span
+class="math inline">\(2\cos\left(\frac{2\pi}{5}\right)\times
+\cos\left(\frac{4\pi}{5}\right) =
+\cos\left(\frac{2\pi}{5}\right)+\cos\left(\frac{6\pi}{5}\right) =
+-\frac{1}{2}\)</span> et <span
+class="math inline">\(\cos\left(\frac{2\pi}{5}\right)\times
+\cos\left(\frac{4\pi}{5}\right) = -\frac{1}{4}\)</span>.</p></li>
+<li><p>On en déduit que <span class="math inline">\(x_1 =
+\cos\left(\frac{2\pi}{5}\right)\)</span>,<span class="math inline">\(x_2
+= \cos\left(\frac{4\pi}{5}\right)\)</span> sont racines de <span
+class="math inline">\(x^2 - (x_1+x_2)x+x_1x_2 = x^2
++\frac{1}{2}x-\frac{1}{4}\)</span>.</p>
+<p>Le discriminant associé à cette équation est <span
+class="math inline">\(\Delta = \frac{1}{2^2}+1 = \frac{5}{4}\)</span>
+donc ses deux racines sont <span class="math inline">\(x_+ = \frac{-1+
+\sqrt{5}}{4}\)</span> et <span class="math inline">\(x_{-} = \frac{-1-
+\sqrt{5}}{4}\)</span>.</p>
+<p>En remarquant <span class="math inline">\(\cos(2\pi/5) &gt;
+0\)</span>, on a: <span class="math display">\[\begin{aligned}
+         \cos(2\pi/5) &amp; = \frac{\sqrt{5}-1}{4} \\
+         \cos(4\pi/5) &amp; = -\frac{\sqrt{5}+1}{4} \\
+     \end{aligned}\]</span></p></li>
+<li><p><span class="math inline">\(\frac{4}{5} - \frac{2}{3} =
+\frac{12-10}{15} = \frac{2}{15}\)</span>.</p>
+<p>Remarquons que <span class="math inline">\(\sin(4\pi/5) &gt;
+0\)</span> et <span class="math inline">\(\sin^2(4\pi/5) = 1 -
+\left(\frac{\sqrt{5}+1}{4}\right)^2 =
+1-\frac{1+5+2\sqrt{5}}{16}=\frac{10-2\sqrt{5}}{16}\)</span> donc <span
+class="math inline">\(\sin(4\pi/5) =
+\frac{\sqrt{10-2\sqrt{5}}}{4}\)</span> Donc <span
+class="math display">\[\begin{aligned}
+            \cos\left(\frac{2\pi}{15}\right)
+            &amp; =  \cos\left(\frac{4\pi}{5} - \frac{2\pi}{3}\right) \\
+            &amp;
+=  \cos\left(\frac{4\pi}{5}\right)\cos\left(\frac{2\pi}{3}\right) +
+\sin\left(\frac{4\pi}{5}\right)\sin\left(\frac{2\pi}{3}\right) \\
+            &amp; =  \frac{\sqrt{5}+1}{8} +
+\frac{\sqrt{10-2\sqrt{5}}}{4}\frac{\sqrt{3}}{2} \\
+&amp; =  \frac{\sqrt{5}+1+\sqrt{3}\sqrt{10-2\sqrt{5}}}{8}
+        \end{aligned}\]</span></p></li>
+</ol>
+</details>
+</div>
+<div class="wexoc">
+<p>Résoudre l’équation <span
+class="math inline">\(z^7+\binom{7}{2}z^5++\binom{7}{4}z^3+\binom{7}{6}z=0\)</span></p>
+<details><summary>Corrigé</summary>
+<p><span class="math display">\[\begin{aligned}
+         z^7+\binom{7}{2}z^5++\binom{7}{4}z^3+\binom{7}{6}z
+         &amp; = \binom{7}{7}z^7
++\binom{7}{5}z^5+\binom{7}{3}z^3+\binom{7}{1}z \\
+         &amp; = \frac{1}{2}\left((z+1)^7 + (z-1)^7\right)
+    \end{aligned}\]</span></p>
+<p>donc <span class="math inline">\(z\)</span> solution est <span
+class="math inline">\(\neq -1\)</span> et vérifie: <span
+class="math display">\[\left(\frac{z+1}{-z+1}\right)^7  = 1\]</span></p>
+<p>donc <span class="math inline">\(\frac{z+1}{z-1} =
+e^{i\frac{2k\pi}{7}}\)</span> avec <span class="math inline">\(0 \leq k
+\leq 6\)</span>.</p>
+<p><span class="math display">\[\begin{aligned}
+    \frac{z+1}{-z+1} = e^{i\frac{2k\pi}{7}}
+    &amp; \iff z+1 = (-z+1)e^{i\frac{2k\pi}{7}} \\
+    &amp; \iff z(e^{i\frac{2k\pi}{7}} +1) = e^{i\frac{2k\pi}{7}}-1 \\
+    &amp; \iff z = \frac{e^{i\frac{2k\pi}{7}}-1}{e^{i\frac{2k\pi}{7}}
++1} \\
+\end{aligned}\]</span></p>
+</details>
+</div>
 </body>
 </html>
 

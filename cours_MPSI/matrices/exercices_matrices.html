@@ -555,6 +555,464 @@ class="math display">\[\begin{aligned}
         \end{aligned}\]</span></p>
 </details>
 </div>
+<div class="wexoc">
+<p>Soit <span class="math inline">\(n \in \mathbb{N}^\star\)</span>. On
+note <span class="math inline">\(\mathscr{T}_n(\mathbb{K})\)</span>
+l’ensemble des matrices triangulaires supérieures de <span
+class="math inline">\(\mathscr{M}_n(\mathbb{K})\)</span></p>
+<ol>
+<li><p>Vérifier que <span
+class="math inline">\(\mathscr{T}_n(\mathbb{K})\)</span> est un sev de
+<span class="math inline">\(\mathscr{M}_n(\mathbb{K})\)</span>. Quelle
+est sa dimension ?</p></li>
+<li><p>Montrer : <span class="math inline">\(\forall A,B \in
+\mathscr{T}_n(\mathbb{K}), AB \in \mathscr{T}_n(\mathbb{K})\)</span>.
+Quels sont les coefficients diagonaux de <span
+class="math inline">\(AB\)</span> ?</p></li>
+<li><p>Soit <span class="math inline">\(A \in
+\mathscr{T}_n(\mathbb{K})\)</span> avec <span class="math inline">\(A =
+(a_{ij})_{1\leq i,j\leq n}\)</span> avec <span
+class="math inline">\(a_{ii} \neq 0\)</span> pour <span
+class="math inline">\(1\leq i\leq n\)</span>. Montrer <span
+class="math inline">\(A \in GL_n(\mathbb{K})\)</span> et <span
+class="math inline">\(A^{-1} \in
+\mathscr{T}_n(\mathbb{K})\)</span>.</p></li>
+<li><p>Soit <span class="math inline">\(A \in
+\mathscr{T}_n(\mathbb{K}),A = (a_{ij})\)</span> inversible. Montrer
+<span class="math inline">\(\forall 1 \leq i \leq n, a_{ii} \neq
+0\)</span>.</p></li>
+</ol>
+<details><summary>Corrigé</summary>
+<ol>
+<li><p><span class="math inline">\(\mathscr{T}_n(\mathbb{K})\)</span>
+est engendré par les <span class="math inline">\(E_{ij}\)</span> avec
+<span class="math inline">\(1 \leq i \leq j \leq n\)</span>. Sa
+dimension est <span class="math inline">\(\sum_{j=1}^n\sum_{i=1}^j 1 =
+\sum_{j=1}^n j = \frac{n(n+1)}{2}\)</span>.</p></li>
+<li><p>On a <span class="math inline">\(a_{ij},b_{ij} = 0\)</span> pour
+<span class="math inline">\(i &gt; j\)</span>. <span
+class="math inline">\(AB = (c_{ij})\)</span> avec <span
+class="math inline">\(c_{ij} = \sum_{k=1}^n a_{ik}b_{kj}\)</span>.</p>
+<p>Donc pour <span class="math inline">\(i &gt; j\)</span>,</p>
+<p><span class="math display">\[\begin{aligned}
+        c_{ij}
+        &amp; = \sum_{k=1}^n a_{ik}b_{kj} \\
+        &amp; = \sum_{k=1}^{i-1} \underbrace{a_{ik}}_{=0 \text{ car $i
+&gt; k$}}b_{kj}+\sum_{k=i}^n a_{ik}\underbrace{b_{kj}}_{ = 0 \text{ car
+$k \geq i &gt; j$}} \\
+        &amp; = 0
+        \end{aligned}\]</span></p>
+<p>De plus, <span class="math inline">\(c_{ii} =
+a_{ii}b_{ii}\)</span>.</p></li>
+<li><p>Soit <span class="math inline">\(E\)</span> de dimension <span
+class="math inline">\(n\)</span>et <span
+class="math inline">\(\mathscr{B}=(e_i)_{1 \leq i \leq n}\)</span> tel
+que <span class="math inline">\(A =
+\mathscr{M}_{\mathscr{B}}(f)\)</span>. Montrons par récurrence <span
+class="math inline">\(\mathop{\mathrm{Vect}}(f(e_j))_{j \leq i} =
+\mathop{\mathrm{Vect}}(e_j)_{j \leq i}\)</span></p>
+<p>Pour <span class="math inline">\(i = 1\)</span>, <span
+class="math inline">\(\mathop{\mathrm{Vect}}(f(e_1))=
+\mathop{\mathrm{Vect}}(a_{11}e_1) = \mathop{\mathrm{Vect}}(e_1)\)</span>
+car <span class="math inline">\(a_{11} \neq 0\)</span>.</p>
+<p>Supposons leur résultat au rang <span
+class="math inline">\(i\)</span>. Alors, <span
+class="math inline">\(\mathop{\mathrm{Vect}}(f(e_j))_{j \leq i+1} =
+\mathop{\mathrm{Vect}}((e_i)_{j \leq i},a_{i+1,i+1}e_{i+1}) =
+\mathop{\mathrm{Vect}}(e_j)_{j \leq i+1}\)</span> car <span
+class="math inline">\(a_{i+1,i+1}\neq 0\)</span>.</p>
+<p>Donc <span class="math inline">\(f\)</span> est inversible car
+surjective.</p>
+<p>De plus, <span class="math inline">\(\mathop{\mathrm{Vect}}(e_j)_{j
+\leq i} = \mathop{\mathrm{Vect}}(f^{-1}(e_j))_{j \leq i}\)</span> donc
+<span class="math inline">\(A^{-1} \in
+\mathscr{T}_n(\mathbb{K})\)</span>.</p></li>
+<li><p>Pour <span class="math inline">\(1 \leq i \leq n\)</span>, il
+existe <span class="math inline">\((b_{ij})\)</span> tel que</p>
+<p><span class="math inline">\(\sum_{k=1}^na_{ik}b_{ki} = a_{ii}b_{ii} =
+1\)</span>.</p></li>
+</ol>
+</details>
+</div>
+<div class="wexoc">
+<p>Soit <span class="math inline">\(f \in \mathscr{L}(E)\)</span> de
+matrice dans la base canonique <span class="math inline">\(A =
+\begin{pmatrix}
+        4 &amp; -3 &amp; 3 \\
+        0 &amp; 1 &amp; 0 \\
+        -3 &amp; 3 &amp; -2
+    \end{pmatrix}\)</span></p>
+<ol>
+<li><p>Déterminer <span
+class="math inline">\(\mathop{\mathrm{Ker}}(f-Id_{\mathbb{R}^3}),\mathop{\mathrm{Im}}(f-Id_{\mathbb{R}^3})\)</span>.</p></li>
+<li><p>Montrer qu’il existe une base <span
+class="math inline">\(\mathscr{B}&#39;\)</span> de <span
+class="math inline">\(\mathbb{R}^3\)</span> telle que <span
+class="math inline">\(\mathscr{M}_{\mathscr{B}&#39;}(f) =
+\begin{pmatrix}
+        1 &amp; 0 &amp; 1 \\
+        0 &amp; 1 &amp; 0 \\
+        0 &amp; 0 &amp; 1
+    \end{pmatrix}\)</span></p></li>
+</ol>
+<details><summary>Corrigé</summary>
+<ol>
+<li><p><span class="math display">\[\begin{aligned}
+            \begin{pmatrix}
+                x \\
+                y \\
+                z
+            \end{pmatrix} \in \mathop{\mathrm{Ker}}(A-Id_{\mathbb{R}^3})
+= \mathop{\mathrm{Ker}}\begin{pmatrix}
+        3 &amp; -3 &amp; 3 \\
+        0 &amp; 0 &amp; 0 \\
+        -3 &amp; 3 &amp; -3
+    \end{pmatrix}
+            &amp; \iff \begin{pmatrix}
+        3 &amp; -3 &amp; 3 \\
+        0 &amp; 0 &amp; 0 \\
+        -3 &amp; 3 &amp; -3
+    \end{pmatrix}\begin{pmatrix}
+                x \\
+                y \\
+                z
+            \end{pmatrix} = \begin{pmatrix}
+                0 \\
+                0 \\
+                0
+            \end{pmatrix} \\
+            &amp; \iff 3x-3y+3z = 0 \\
+            &amp; \iff x-y+z = 0 \\
+            &amp; \iff \begin{pmatrix}
+                x \\
+                y \\
+                z
+            \end{pmatrix} \in
+\mathop{\mathrm{Vect}}\left\{\begin{pmatrix}
+                1 \\
+                1 \\
+                0
+            \end{pmatrix},\begin{pmatrix}
+                -1 \\
+                0\\
+                1
+            \end{pmatrix}\right\}
+        \end{aligned}\]</span></p>
+<p><span class="math display">\[\begin{aligned}
+            \mathop{\mathrm{Im}}(A-Id_{\mathbb{R}^3})
+            &amp; = \mathop{\mathrm{Vect}}\left\{\begin{pmatrix}
+                3 \\
+                0 \\
+                -3
+            \end{pmatrix},\begin{pmatrix}
+                -3 \\
+                0\\
+                3
+            \end{pmatrix},\begin{pmatrix}
+                3 \\
+                0 \\
+                -3
+            \end{pmatrix}\right\} \\
+            &amp; = \mathop{\mathrm{Vect}}\left\{\begin{pmatrix}
+                -1 \\
+                0 \\
+                1
+            \end{pmatrix}\right\}
+        \end{aligned}\]</span></p></li>
+<li><p>Considérons la base <span class="math inline">\(\mathscr{B}&#39;
+= \left\{\begin{pmatrix}
+                -1 \\
+                0\\
+                1
+            \end{pmatrix},\begin{pmatrix}
+                1 \\
+                1\\
+                0
+            \end{pmatrix},\begin{pmatrix}
+                0 \\
+                1/3 \\
+                0
+            \end{pmatrix}\right\}\)</span>,</p>
+<p>Alors <span class="math inline">\(Ae_1 = e_1, Ae_2 = e_2\)</span> et
+<span class="math inline">\(Ae_3 = (A-Id_{\mathbb{R}^3})e_3 + e_3 =
+e_1+e_3\)</span>.</p>
+<p>Donc <span class="math inline">\(\mathscr{B}&#39;\)</span>
+convient.</p></li>
+</ol>
+</details>
+</div>
+<div class="wexoc">
+<p>Soit <span class="math inline">\((f_1,f_2,f_3,f_4)\)</span> la
+famille de vecteurs de <span
+class="math inline">\(\mathscr{F}(\mathbb{R},\mathbb{R})\)</span>
+définie par : <span class="math inline">\(\forall t \in
+\mathbb{R}\)</span>, <span class="math display">\[\begin{aligned}
+        f_1(t) &amp; = \cos t \mathop{\mathrm{ch}}t \\
+        f_2(t) &amp; = \sin t \mathop{\mathrm{ch}}t \\
+        f_3(t) &amp; = \cos t \mathop{\mathrm{sh}}t \\
+        f_4(t) &amp; = \sin t \mathop{\mathrm{sh}}t
+    \end{aligned}\]</span></p>
+<p>et <span class="math inline">\(F =
+\mathop{\mathrm{Vect}}(f_1,f_2,f_3,f_4)\)</span></p>
+<ol>
+<li><p>Quelle est la dimension de <span class="math inline">\(F\)</span>
+?</p></li>
+<li><p>Vérifier que : <span class="math inline">\(\forall f \in F,
+f&#39; \in F\)</span>. On note <span class="math inline">\(d\)</span>
+l’endomorphisme de <span class="math inline">\(F\)</span> défini par
+<span class="math inline">\(d(f) = f&#39;\)</span>. Déterminer <span
+class="math inline">\(A = \mathscr{M}_{\mathscr{B}}(f)\)</span> où <span
+class="math inline">\(\mathscr{B} = (f_1,f_2,f_3,f_4)\)</span>.</p></li>
+<li><p><span class="math inline">\(A\)</span> est-elle inversible ? Si
+oui, que vaut <span class="math inline">\(A^{-1}\)</span> ?</p></li>
+<li><p>Soit <span class="math inline">\(g : t \mapsto \cos
+t(\mathop{\mathrm{ch}}t + e^t) + 4\sin t \mathop{\mathrm{sh}}t\)</span>.
+Trouver une primitive de <span
+class="math inline">\(g\)</span>.</p></li>
+</ol>
+<details><summary>Corrigé</summary>
+<ol>
+<li><p>Montrons que cette famille est libre. Soient <span
+class="math inline">\(\alpha_1,\alpha_2,\alpha_3,\alpha_4 \in
+\mathbb{R}\)</span> tels que <span class="math inline">\(\alpha_1 f_1 +
+\alpha_2 f_2 + \alpha_3 f_3+\alpha_4 f_4 = 0\)</span>.</p>
+<p>Alors, en considérant en <span class="math inline">\(t = 0\)</span>,
+<span class="math inline">\(\alpha_1 = 0\)</span></p>
+<p>en considérant en <span class="math inline">\(t = \pi\)</span>, <span
+class="math inline">\(-\alpha_3 \mathop{\mathrm{sh}}(\pi) = 0\)</span>
+donc <span class="math inline">\(\alpha_3 = 0\)</span></p>
+<p>En dérivant, en considérant en <span class="math inline">\(t =
+\pi/2\)</span>, <span class="math inline">\(\alpha_2
+\mathop{\mathrm{ch}}(\pi/2) + \alpha_4 \mathop{\mathrm{sh}}(\pi/2)=
+0\)</span> puis en <span class="math inline">\(t = -\pi/2\)</span>,
+<span class="math inline">\(-\alpha_2 \mathop{\mathrm{ch}}(\pi/2) +
+\alpha_4 \mathop{\mathrm{sh}}(\pi/2)= 0\)</span> donc <span
+class="math inline">\(\alpha_2 = \alpha_4 = 0\)</span>. Donc <span
+class="math inline">\(\dim F = 4\)</span>.</p></li>
+<li><p><span class="math inline">\(\forall t \in
+\mathbb{R}\)</span>,</p>
+<p><span class="math display">\[\begin{aligned}
+        f_1&#39;(t) &amp; = -\sin t \mathop{\mathrm{ch}}t + \cos t
+\mathop{\mathrm{sh}}t &amp;= -f_2(t) + f_3(t) \\
+        f_2&#39;(t) &amp; = \cos t \mathop{\mathrm{ch}}t + \sin t
+\mathop{\mathrm{sh}}t &amp;= f_1(t) + f_4(t)\\
+        f_3&#39;(t) &amp; = -\sin t \mathop{\mathrm{sh}}t + \cos t
+\mathop{\mathrm{ch}}t&amp; = -f_4(t) + f_1(t)\\
+        f_4&#39;(t) &amp; = \cos t \mathop{\mathrm{sh}}t + \sin t
+\mathop{\mathrm{ch}}t&amp; = f_3(t) + f_2(t)
+    \end{aligned}\]</span></p>
+<p>Donc <span class="math display">\[\mathscr{M}_{\mathscr{B}}(d) =
+\begin{pmatrix}
+        0 &amp; 1 &amp; 1 &amp; 0 \\
+        -1 &amp; 0 &amp; 0 &amp; 1 \\
+        1 &amp; 0 &amp; 0 &amp; 1 \\
+        0 &amp; 1 &amp; -1 &amp; 0 \\
+    \end{pmatrix}\]</span></p></li>
+<li><p><span class="math inline">\(A\)</span> est inversible
+d’inverse</p>
+<p><span class="math display">\[A^{-1} = \begin{pmatrix}
+        0   &amp; -1/2 &amp; 1/2 &amp; 0 \\
+        1/2 &amp; 0    &amp; 0   &amp; 1/2 \\
+        1/2 &amp; 0    &amp; 0   &amp; -1/2 \\
+        0   &amp; 1/2  &amp; 1/2 &amp; 0 \\
+    \end{pmatrix}\]</span></p></li>
+<li><p><span class="math inline">\(\forall t \in \mathbb{R}\)</span>,
+<span class="math display">\[\begin{aligned}
+        g(t)
+        &amp; = \cos t (\mathop{\mathrm{ch}}t + e^t) + 4 \sin t
+\mathop{\mathrm{sh}}t \\
+        &amp; = \cos t (\mathop{\mathrm{ch}}t + \mathop{\mathrm{ch}}t +
+\mathop{\mathrm{sh}}t) + 4 \sin t \mathop{\mathrm{sh}}t \\
+        &amp; = \cos t (2\mathop{\mathrm{ch}}t + \mathop{\mathrm{sh}}t)
++ 4 \sin t \mathop{\mathrm{sh}}t \\
+        &amp; = 2\cos t\mathop{\mathrm{ch}}t  + \cos t
+\mathop{\mathrm{sh}}t + 4 \sin t \mathop{\mathrm{sh}}t \\
+        &amp; = 2 f_1(t) + f_3(t) +4f_4(t)
+    \end{aligned}\]</span></p>
+<p>Une primitive est donc déterminée par</p>
+<p><span class="math display">\[\begin{aligned}
+        A^{-1}\begin{pmatrix}
+            2 \\
+            0 \\
+            1 \\
+            4
+        \end{pmatrix}
+        &amp; =\frac{1}{2}\begin{pmatrix}
+        0   &amp; -1 &amp; 1 &amp; 0 \\
+        1 &amp; 0    &amp; 0   &amp; 1 \\
+        1 &amp; 0    &amp; 0   &amp; -1 \\
+        0   &amp; 1  &amp; 1 &amp; 0 \\
+    \end{pmatrix} \begin{pmatrix}
+            2 \\
+            0 \\
+            1 \\
+            4
+        \end{pmatrix} \\
+        &amp; = \frac{1}{2}\begin{pmatrix}
+            1 \\
+            6 \\
+            -2 \\
+            1
+        \end{pmatrix}
+    \end{aligned}\]</span></p>
+<p>Donc <span class="math inline">\(G(t) = 1/2f_1(t) + 3f_2(t) -f_3(t) +
+1/2f_4(t)\)</span> convient.</p></li>
+</ol>
+</details>
+</div>
+<div class="wexoc">
+<ol>
+<li><p>Soit <span class="math inline">\(D \in
+\mathscr{M}_n(\mathbb{K})\)</span>, diagonale, de coefficients diagonaux
+tous distincts. Déterminer <span class="math inline">\(\{M \in
+\mathscr{M}_n(\mathbb{K}) / MD = DM\}\)</span></p></li>
+<li><p>Soit <span class="math inline">\(A \in
+\mathscr{M}_n(\mathbb{C})\)</span> semblable à une matrice <span
+class="math inline">\(D\)</span>, diagonale de coefficients diagonaux
+tous distincts.</p>
+<p>Soit <span class="math inline">\(X \in
+\mathscr{M}_n(\mathbb{C})\)</span> telle que <span
+class="math inline">\(X^2 = A\)</span>. Déterminer en fonction de <span
+class="math inline">\(X\)</span> une matrice de carré égal à <span
+class="math inline">\(D\)</span>. Nombre de solutions de l’équation
+<span class="math inline">\(X^2 = A\)</span> ?</p></li>
+</ol>
+<details><summary>Corrigé</summary>
+<ol>
+<li><p>Soit <span class="math inline">\(M = (m_{ij})\)</span> telle que
+<span class="math inline">\(MD= DM\)</span> alors pour tout <span
+class="math inline">\(1 \leq i,j \leq n\)</span>,</p>
+<p><span class="math display">\[\sum_{k=1}^n m_{ik} d_{kj} =
+m_{ij}d_{jj} = \sum_{k=1}^n d_{ik}m_{kj} = d_{ii}m_{ij}\]</span></p>
+<p>Cela donnne que <span class="math inline">\(M\)</span> est
+diagonale.</p></li>
+<li><p>Il existe <span class="math inline">\(P \in
+GL_n(\mathbb{C})\)</span> tel que <span class="math inline">\(A =
+P^{-1}D P\)</span> d’où <span
+class="math inline">\(\left(PXP^{-1}\right)^2 = PX^2P^{-1} = PAP^{-1} =
+D\)</span></p>
+<p>Si <span class="math inline">\(X\)</span> est solution de <span
+class="math inline">\(X^2 = A\)</span> alors <span
+class="math inline">\(\left(PXP^{-1}\right)^2 = D\)</span>.</p>
+<p>Donc <span class="math inline">\(PXP^{-1}\)</span> commute avec <span
+class="math inline">\(D\)</span> et est donc diagonale avec des
+coefficients diagonaux racines carrées des coefficients de <span
+class="math inline">\(D\)</span>.</p>
+<p>Réciproquement, un tel <span class="math inline">\(X\)</span>
+convient.</p>
+<p>Il y a donc <span class="math inline">\(2n\)</span> ou <span
+class="math inline">\(2n-1\)</span> solutions en fonction de
+l’inversibilité de <span class="math inline">\(A\)</span>.</p></li>
+</ol>
+</details>
+</div>
+<div class="wexoc">
+<p><strong>(Trace d’une matrice)</strong> Pour <span
+class="math inline">\(A \in \mathscr{M}_n(\mathbb{K}), =
+(a_{ij})\)</span>. La trace de <span class="math inline">\(A\)</span>
+est le scalaire <span class="math inline">\(\sum_{i=1}^n
+a_{ii}\)</span>, noté <span
+class="math inline">\(\mathop{\mathrm{Tr}}A\)</span></p>
+<ol>
+<li><p>Dimension du sev de <span
+class="math inline">\(\mathscr{M}_n(\mathbb{K})\)</span> des matrices de
+trace nulle ?</p></li>
+<li><p>Pour <span class="math inline">\(A,B \in
+\mathscr{M}_n(\mathbb{K})\)</span>, montrer <span
+class="math inline">\(\mathop{\mathrm{Tr}}(AB) =
+\mathop{\mathrm{Tr}}(BA)\)</span>. En déduire que pour <span
+class="math inline">\(A,B\)</span> semblables, <span
+class="math inline">\(\mathop{\mathrm{Tr}}(B) =
+\mathop{\mathrm{Tr}}(A)\)</span>.</p></li>
+<li><p>Soit <span class="math inline">\(A \in
+\mathscr{M}_n(\mathbb{K})\)</span> tel que <span
+class="math inline">\(A^2=A\)</span>, montrer <span
+class="math inline">\(\mathop{\mathrm{Tr}}(A) =
+\mathop{\mathrm{rg}}(A)\)</span>.</p></li>
+<li><p>Les matrices <span class="math inline">\(A = \begin{pmatrix}
+        1 &amp; 2 &amp; 4 \\
+        0 &amp; 1 &amp; 1 \\
+        -1 &amp; 3 &amp; 1
+    \end{pmatrix}\)</span> et <span class="math inline">\(B =
+\begin{pmatrix}
+        -1 &amp; 0 &amp; -1 \\
+        4 &amp; 1 &amp; 3 \\
+        6 &amp; 2 &amp; 4
+    \end{pmatrix}\)</span> sont-elles semblables ? équivalentes
+?</p></li>
+</ol>
+<details><summary>Corrigé</summary>
+<ol>
+<li><p>Ce sev est le noyau d’une forme linéaire et est donc de dimension
+<span class="math inline">\(n-1\)</span> par théorème du rang.</p></li>
+<li><p><span class="math inline">\(AB = \left(\sum_{k=1}^n
+a_{ik}b_{kj}\right)\)</span> donc <span
+class="math display">\[\begin{aligned}
+            \mathop{\mathrm{Tr}}(AB)
+            &amp; = \sum_{i=1}^n \sum_{k=1}^n a_{ik}b_{ki} \\
+            &amp; =  \sum_{k=1}^n \sum_{i=1}^n a_{ik}b_{ki} \\
+             &amp; =  \sum_{k=1}^n  (BA)_{kk} \\
+             &amp; = \mathop{\mathrm{Tr}}(BA)
+        \end{aligned}\]</span></p>
+<p>Si <span class="math inline">\(A = P^{-1}BP\)</span>, <span
+class="math inline">\(\mathop{\mathrm{Tr}}(A) =
+\mathop{\mathrm{Tr}}(P^{-1}BP) = \mathop{\mathrm{Tr}}(PP^{-1}B) =
+\mathop{\mathrm{Tr}}(B)\)</span>.</p></li>
+<li><p>Une telle matrice est une matrice de projection donc en
+l’écrivant semblable à une matrice diagonale, on a le résultat.</p></li>
+<li><p><span class="math inline">\(\mathop{\mathrm{Tr}}(A) = 3 \neq 4 =
+\mathop{\mathrm{Tr}}(B)\)</span> donc elles ne sont pas semblables. En
+revanche, elles sont toutes les eux de rang <span
+class="math inline">\(3\)</span> donc elles sont équivalentes.</p></li>
+</ol>
+</details>
+</div>
+<div class="wexoc">
+<p>Soient <span class="math inline">\(n,p,r \in
+\mathbb{N}^\star\)</span>,</p>
+<ol>
+<li><p>Soit <span class="math inline">\(B \in
+\mathscr{M}_{n,r}(\mathbb{K}),C \in
+\mathscr{M}_{r,p}(\mathbb{K})\)</span>. Montrer <span
+class="math inline">\(\mathop{\mathrm{rg}}(BC) \leq r\)</span>. Que dire
+si <span class="math inline">\(\mathop{\mathrm{rg}}(BC) = r\)</span>
+?</p></li>
+<li><p>Soit <span class="math inline">\(A \in
+\mathscr{M}_n(\mathbb{K})\)</span> de rang <span
+class="math inline">\(r\)</span>. Existence de <span
+class="math inline">\(B \in \mathscr{M}_{n,r}(\mathbb{K}),C \in
+\mathscr{M}_{r,p}\)</span> telles que <span class="math inline">\(A =
+BC\)</span> ?</p></li>
+</ol>
+<details><summary>Corrigé</summary>
+<ol>
+<li><p>En termes d’endomorphismes, si <span class="math inline">\(B =
+\mathscr{M}_{\mathscr{B},\mathscr{C}}(f)\)</span> et <span
+class="math inline">\(C =
+\mathscr{M}_{\mathscr{D},\mathscr{B}}(g)\)</span> où <span
+class="math inline">\(\mathscr{B} = (u_i)_{1 \leq i \leq r}, \mathscr{C}
+= (v_i)_{1 \leq i \leq n}, \mathscr{D} = (w_i)_{1 \leq i \leq
+p}\)</span> alors <span class="math inline">\(BC =
+\mathscr{M}_{\mathscr{C},\mathscr{D}}(f\circ g)\)</span>.</p>
+<p>De plus,</p>
+<p><span class="math display">\[\begin{aligned}
+            \mathop{\mathrm{Im}}(f\circ g)
+            &amp; = f(\mathop{\mathrm{Im}}g) \\
+            &amp; = f \left(\mathop{\mathrm{Vect}}(g(u_i))\right)
+        \end{aligned}\]</span></p>
+<p>Donc <span class="math inline">\(\dim \mathop{\mathrm{Im}}(f\circ g)
+\leq r\)</span>.</p>
+<p>Si on a égalité, <span class="math inline">\(\mathop{\mathrm{rg}}B =
+\mathop{\mathrm{rg}}C = r\)</span></p></li>
+<li><p>Il existe <span class="math inline">\(Q \in GL_n(\mathbb{K}), P
+\in GL_p(\mathbb{K})\)</span> telles que <span class="math inline">\(A =
+Q^{-1}J_r P\)</span>.</p>
+<p>Donc <span class="math inline">\(A = Q^{-1}J_r J_r P\)</span> avec
+<span class="math inline">\(B = Q^{-1}J_r, C = J_r P\)</span> de rang
+<span class="math inline">\(r\)</span>.</p></li>
+</ol>
+</details>
+</div>
 </body>
 </html>
 

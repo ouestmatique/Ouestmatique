@@ -131,6 +131,268 @@ class="math inline">\(\frac{n^5-n}{5} \in \mathbb{Z}\)</span>.</p>
 \frac{23n}{35} \in \mathbb{Z}\)</span>.</p>
 </details>
 </div>
+<div class="wexoc">
+<p>Soient <span class="math inline">\(a,b,m,n \in
+\mathbb{N}^\star\)</span> tels que <span class="math inline">\(m \wedge
+n = 1\)</span> et <span class="math inline">\(a^m = b^n\)</span>.
+Montrer qu’il existe <span class="math inline">\(c \in
+\mathbb{N}^\star\)</span> tel que <span class="math inline">\(a =
+c^n\)</span> et <span class="math inline">\(b = c^m\)</span>.</p>
+<details><summary>Corrigé</summary>
+<p>Décomposons <span class="math inline">\(a\)</span> et <span
+class="math inline">\(b\)</span> en nombres premiers. <span
+class="math display">\[\begin{aligned}
+        a &amp; = p_1^{\alpha_1}\ldots  p_r^{\alpha_r} \\
+        b &amp; = q_1^{\beta_1}\ldots  q_s^{\beta_s}
+    \end{aligned}\]</span></p>
+<p>Alors <span class="math inline">\(a^m = b^n\)</span> implique <span
+class="math inline">\(r=s\)</span> et <span class="math inline">\(p_i =
+q_i\)</span>.</p>
+<p>On en déduit donc <span class="math inline">\(m\alpha_i =
+n\beta_i\)</span>.</p>
+<p>Or <span class="math inline">\(n,m\)</span> sont premiers entre eux
+donc <span class="math inline">\(m | beta_i\)</span> et <span
+class="math inline">\(n| alpha_i\)</span> par Gauss.</p>
+<p>Donc <span class="math inline">\(\alpha_i = n k_i\)</span> et <span
+class="math inline">\(\beta_i = m \ell_i\)</span>.</p>
+<p>De plus, <span class="math inline">\(m\alpha_i = n\beta_i\)</span>
+implique <span class="math inline">\(nm k_i = nm \ell_i\)</span> donc
+<span class="math inline">\(k_i = \ell_i\)</span>.</p>
+<p>Donc : <span class="math display">\[\begin{aligned}
+    a &amp; =\prod_{i=1}^r p_i^{\alpha_i} = \prod_{i=1}^r p_i^{n k_i} =
+\left(\prod_{i=1}^r p_i^{k_i}\right)^n = c^n \\
+b &amp; =\prod_{i=1}^r p_i^{\beta_i} = \prod_{i=1}^r p_i^{m k_i} =
+\left(\prod_{i=1}^r p_i^{k_i}\right)^m = c^m \\
+c &amp;  = \prod_{i=1}^r p_i^{k_i}
+\end{aligned}\]</span></p>
+</details>
+</div>
+<div class="wexoc">
+<ol>
+<li><p>Soient <span class="math inline">\(a,b \in
+\mathbb{N}^\star\)</span> tels que <span
+class="math inline">\(a^2|b^2\)</span>. Montrer <span
+class="math inline">\(a|b\)</span></p></li>
+<li><p>Soit <span class="math inline">\(n\in \mathbb{N}^\star\)</span>
+tel que <span class="math inline">\(\sqrt{n}\in \mathbb{Q}\)</span>.
+Montrer que <span class="math inline">\(\sqrt{n} \in
+\mathbb{N}^\star\)</span></p></li>
+<li><p>Soient <span class="math inline">\(a,b \in
+\mathbb{N}^\star\)</span> tels que <span
+class="math inline">\(a^3|b^2\)</span>. Montrer <span
+class="math inline">\(a|b\)</span>. Que dire si <span
+class="math inline">\(a^2|b^3\)</span></p></li>
+</ol>
+<details><summary>Corrigé</summary>
+<ol>
+<li><p>Décomposons <span class="math inline">\(a\)</span> et <span
+class="math inline">\(p\)</span> en nombres premiers. <span
+class="math display">\[\begin{aligned}
+        a &amp; = p_1^{\alpha_1}\ldots  p_r^{\alpha_r} \\
+        b &amp; = q_1^{\beta_1}\ldots  q_s^{\beta_s}
+    \end{aligned}\]</span></p>
+<p>Alors</p>
+<p><span class="math display">\[\begin{aligned}
+        a^2 &amp; = p_1^{2\alpha_1}\ldots  p_r^{2\alpha_r} \\
+        b^2 &amp; = q_1^{^2\beta_1}\ldots  q_s^{^2\beta_s}
+    \end{aligned}\]</span></p>
+<p><span class="math inline">\(a^2|b^2\)</span> donne <span
+class="math inline">\(p_i = q_i\)</span> et <span
+class="math inline">\(2\alpha_i \leq 2 \beta_i\)</span> donc <span
+class="math inline">\(a|b\)</span>.</p></li>
+<li><p>Soit <span class="math inline">\(n\in \mathbb{N}^\star\)</span>
+tel que <span class="math inline">\(\sqrt{n}\in \mathbb{Q}\)</span>.
+Soient <span class="math inline">\(p,q \in \mathbb{N}^\star\)</span>,
+premiers entre eux, tels que <span class="math inline">\(\sqrt{n} =
+\frac{p}{q}\)</span>.</p>
+<p>Donc <span class="math inline">\(n =  \frac{p^2}{q^2}\)</span> et
+<span class="math inline">\(n q^2 = p^2\)</span>.</p>
+<p>Donc les facteurs premiers de <span
+class="math inline">\(q^2\)</span> apparaissent dans <span
+class="math inline">\(p^2\)</span>, ce qui est absurde si <span
+class="math inline">\(q \neq 1\)</span>.</p></li>
+<li><p>Décomposons <span class="math inline">\(a\)</span> et <span
+class="math inline">\(p\)</span> en nombres premiers. <span
+class="math display">\[\begin{aligned}
+        a &amp; = p_1^{\alpha_1}\ldots  p_r^{\alpha_r} \\
+        b &amp; = q_1^{\beta_1}\ldots  q_s^{\beta_s}
+    \end{aligned}\]</span></p>
+<p>Alors</p>
+<p><span class="math display">\[\begin{aligned}
+        a^3 &amp; = p_1^{3\alpha_1}\ldots  p_r^{3\alpha_r} \\
+        b^2 &amp; = q_1^{^2\beta_1}\ldots  q_s^{^2\beta_s}
+    \end{aligned}\]</span></p>
+<p><span class="math inline">\(a^2|b^2\)</span> donne <span
+class="math inline">\(p_i = q_i\)</span> et <span
+class="math inline">\(3\alpha_i \leq 2 \beta_i\)</span> donc <span
+class="math inline">\(\alpha_i \leq \frac{2}{3} \beta_i \leq
+\beta_i\)</span>. donc <span class="math inline">\(a | b\)</span>.</p>
+<p>Si <span class="math inline">\(a^2 | b^3\)</span>, <span
+class="math inline">\(2\alpha_i \leq 3\beta_i\)</span> donc <span
+class="math inline">\(\alpha_i \leq \frac{3}{2} \beta_i\)</span>,</p>
+<p>en prenant <span class="math inline">\(a = 2^3 = 8\)</span> et <span
+class="math inline">\(b = 2^2 = 4\)</span>, <span
+class="math inline">\(a^2 = 64\)</span> et <span
+class="math inline">\(b^3 = 64\)</span>. donc <span
+class="math inline">\(a^2 | b^3\)</span> mais <span
+class="math inline">\(a &gt; b\)</span>.</p></li>
+</ol>
+</details>
+</div>
+<div class="wexoc">
+<p><strong>(Nombres de Mersenne)</strong></p>
+<ol>
+<li><p>Soit <span class="math inline">\(x \in \mathbb{N}^\star\)</span>
+et <span class="math inline">\(n \in \mathbb{N}, \geq 2\)</span>.
+Montrer que si <span class="math inline">\(x^n-1\)</span> est premier
+alors <span class="math inline">\(x = 2\)</span>.</p></li>
+<li><p>Montrer que si <span class="math inline">\(2^n-1\)</span> est
+premier, <span class="math inline">\(n\)</span> aussi.</p></li>
+<li><p>Pour <span class="math inline">\(p \in \mathscr{P}\)</span>, le
+nombre <span class="math inline">\(2^p-1\)</span> est le nombre de
+Mersenne <span class="math inline">\(M_p\)</span>. Que dire de <span
+class="math inline">\(M_2,M_3,M_5,M_7\)</span> ? Vérifier que <span
+class="math inline">\(23|M_{11}\)</span>.</p></li>
+</ol>
+<details><summary>Corrigé</summary>
+<ol>
+<li><p>Si <span class="math inline">\(x &gt; 2\)</span>, <span
+class="math inline">\(x-1 &gt; 1\)</span> et <span
+class="math display">\[x^n-1 = (x-1)\sum_{k=0}^{n-1}
+x^k\]</span></p></li>
+<li><p>Si <span class="math inline">\(n = ab\)</span> avec <span
+class="math inline">\(a,b &gt;1\)</span> alors <span
+class="math display">\[2^n-1 = 2^{ab}-1 =
+\left(2^{a}-1\right)\sum_{k=0}^{b-1}2^{ak}\]</span></p>
+<p>avec <span class="math inline">\(2^{a}-1 &gt; 2^1-1 = 1\)</span> donc
+<span class="math inline">\(2^n-1\)</span> n’est pas premier.</p></li>
+<li><ul>
+<li><p><span class="math inline">\(M_2 = 2^2-1 = 3\)</span>, qui est
+premier.</p></li>
+<li><p><span class="math inline">\(M_3 = 2^3-1 = 7\)</span>, qui est
+premier.</p></li>
+<li><p><span class="math inline">\(M_5 = 2^5-1 = 31\)</span>, qui est
+premier.</p></li>
+<li><p><span class="math inline">\(M_7 = 2^5-1 = 127\)</span>, qui est
+premier.</p></li>
+<li><p><span class="math inline">\(M_11 = 2^{11}-1 = 2047 = 23\times
+89\)</span>.</p></li>
+</ul></li>
+</ol>
+</details>
+</div>
+<div class="wexoc">
+<p>Pour <span class="math inline">\(n \in \mathbb{N}^\star\)</span>, on
+note <span class="math inline">\(\sigma(n)\)</span> la somme de tous les
+diviseurs de <span class="math inline">\(n\)</span> dans <span
+class="math inline">\(\mathbb{N}\)</span>.</p>
+<ol>
+<li><p>Soit <span class="math inline">\(a \in \mathbb{N}, \geq
+2\)</span>. On décompose <span class="math inline">\(a\)</span> en
+produit de facteurs premiers en écrivant <span class="math inline">\(a =
+p_1^{k_1}\ldots p_r^{k_r}\)</span>.</p>
+<ol>
+<li><p>Quels sont les diviseurs de <span
+class="math inline">\(a\)</span> dans <span
+class="math inline">\(\mathbb{N}\)</span> ? Quel est leur nombre
+?</p></li>
+<li><ol>
+<li><p>Si <span class="math inline">\(r = 1\)</span>, que vaut <span
+class="math inline">\(\sigma(a)\)</span> ? (On demande de donner le
+résultat sous forme d’un rapport de deux entiers)</p></li>
+<li><p>Dans le cas <span class="math inline">\(r=2\)</span> montrer :
+<span class="math inline">\(\sigma(a) =
+\sigma(p_1^{k_1})\sigma(p_2^{k_2})\)</span>. Que vaut <span
+class="math inline">\(\sigma(a)\)</span> dans le cas général ?</p></li>
+<li><p>Soit <span class="math inline">\(a,b \in \mathbb{N}, \geq
+2\)</span>, premiers entre eux. Montrer : <span
+class="math inline">\(\sigma(ab) = \sigma(a)\sigma(b)\)</span>.</p></li>
+</ol></li>
+</ol></li>
+<li><ol>
+<li><p>Soit <span class="math inline">\(N\)</span> un entier de la forme
+<span class="math inline">\(2^{n-1}(2^n-1)\)</span> avec <span
+class="math inline">\(n\in \mathbb{N}^\star\)</span> et <span
+class="math inline">\(2^n-1\)</span> premier. Montrer <span
+class="math inline">\(\sigma(N) = 2N\)</span>.</p></li>
+<li><p>Soit <span class="math inline">\(N\)</span> un entier <span
+class="math inline">\(\geq 2\)</span>, pair, tel que <span
+class="math inline">\(\sigma(N) = 2N\)</span>. On écrit <span
+class="math inline">\(N\)</span> sous la forme <span
+class="math inline">\(2^{n-1}m\)</span> avec <span
+class="math inline">\(n \geq 2\)</span> et <span
+class="math inline">\(m\)</span> impair.</p>
+<ol>
+<li><p>Montrer : <span class="math inline">\(\sigma(m) = m
++\frac{m}{2^n-1}\)</span> (Donc <span
+class="math inline">\(\frac{m}{2^n-1}\)</span> est un entier)</p></li>
+<li><p>En déduire que le seuls diviseurs de <span
+class="math inline">\(m\)</span> dans <span
+class="math inline">\(\mathbb{N}\)</span> sont <span
+class="math inline">\(m\)</span> et <span
+class="math inline">\(m/(2^n-1)\)</span>. Montrer que <span
+class="math inline">\(N\)</span> est de la forme <span
+class="math inline">\(2^{n-1}(2^n-1)\)</span> avec <span
+class="math inline">\(2^n-1\)</span> premier.</p></li>
+</ol></li>
+</ol></li>
+</ol>
+<details><summary>Corrigé</summary>
+<ol>
+<li><ol>
+<li><p>Les diviseurs <span class="math inline">\(b\)</span> de <span
+class="math inline">\(a\)</span> s’écrivent sous la forme <span
+class="math inline">\(b = \displaystyle\prod_{i=1}^r
+p_i^{\ell_i}\)</span> avec <span class="math inline">\(0\leq \ell_i \leq
+k_i\)</span>.</p>
+<p>Ils sont donc au nombre de <span
+class="math inline">\(\displaystyle\prod_{i=1}^r
+\left(k_i+1\right)\)</span></p></li>
+<li><ol>
+<li><p>Si <span class="math inline">\(r = 1\)</span>,</p>
+<p><span class="math display">\[\sigma(a) = \sum_{\ell = 0}^{k_1}
+p_1^\ell = \frac{p_1^{k_1+1}-1}{p_1-1}\]</span></p></li>
+<li><p><span class="math display">\[\sigma(a) = \sum_{\ell_1 =
+0}^{k_1}\sum_{\ell_2 = 0}^{k_2} p_1^{\ell_1}p_2^{\ell_2} =
+\left(\sum_{\ell_1 = 0}^{k_1} p_1^{\ell_1}\right)\left(\sum_{\ell_2 =
+0}^{k_2} p_2^{\ell_2}\right) =
+\sigma(p_1^{k_1})\sigma(p_2^{k_2})\]</span></p>
+<p>Dans le cas général,</p>
+<p><span class="math display">\[\sigma(a) =
+\prod_{i=1}^{r}\sigma(p_i^{k_i}) =\prod_{i=1}^{r}
+\left(\frac{p_1^{k_i+1}-1}{p_i-1}\right)\]</span></p></li>
+<li><p>Si <span class="math inline">\(a,b\)</span> premiers entre eux,
+avec <span class="math inline">\(b = \displaystyle\prod_{j=1}^s
+q_j^{\ell_j}\)</span>,</p>
+<p><span class="math display">\[\begin{aligned}
+            \sigma(ab)
+            &amp; = \displaystyle\prod_{i=1}^r
+\sigma(p_i^{k_i})\displaystyle\prod_{j=1}^s \sigma(q_j^{\ell_j}) \\
+            &amp; = \sigma(a)\sigma(b)
+        \end{aligned}\]</span></p></li>
+</ol></li>
+</ol></li>
+<li><ol>
+<li><p><span class="math display">\[\sigma(N) =
+\sigma(2^{n-1})\sigma(2^n-1) = \frac{2^n-1}{2-1}\times 2^n =
+2N\]</span></p></li>
+<li><ol>
+<li><p><span class="math inline">\(\sigma(N) = (2^n-1)\sigma(m) = 2^n
+m\)</span> donc <span class="math inline">\(\sigma(m) =
+\frac{2^n}{2^n-1}m = \frac{2^n-1+1}{2^n-1}m =
+m+\frac{m}{2^n-1}\)</span></p></li>
+<li><p>La somme serait strictement supérieure s’il existait d’autres
+diviseurs.</p>
+<p>Donc <span class="math inline">\(m/(2^n-1) = 1\)</span> donc <span
+class="math inline">\(m =(2^n-1)\)</span> et <span
+class="math inline">\(m\)</span> premier.</p>
+<p>D’où <span class="math inline">\(N = 2^{n-1}(2^n-1)\)</span> avec
+<span class="math inline">\(2^n-1\)</span> premier.</p></li>
+</ol></li>
+</ol></li>
+</ol>
+</details>
+</div>
 </body>
 </html>
 

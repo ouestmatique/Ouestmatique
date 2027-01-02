@@ -239,6 +239,626 @@ libre.</p></li>
 </ul>
 </details>
 </div>
+<div class="wexoc">
+<p>Soit <span class="math inline">\(\alpha \in \mathbb{R}\)</span> et
+<span class="math inline">\(\begin{array}{ccccc}
+f_\alpha &amp; : &amp; \mathbb{R}^2 &amp; \to &amp; \mathbb{R}^3 \\
+&amp; &amp; (x,y) \in \mathbb{R}^2 &amp; \mapsto &amp; (x+\alpha^2 y,
+2x+4y, \alpha(x+2y)) \\
+\end{array}\)</span>.</p>
+<p>Il est clair que <span class="math inline">\(f\)</span> est
+linéaire.</p>
+<ol>
+<li><p>Déterminer <span class="math inline">\(\text{ Im }
+f_\alpha\)</span> et <span class="math inline">\(\text{ Ker }
+f_\alpha\)</span>.</p></li>
+<li><p>Soit <span class="math inline">\(\begin{array}{ccccc}
+g &amp; : &amp; \mathbb{R}^3 &amp; \to &amp; \mathbb{R}^2 \\
+&amp; &amp; (X,Y,Z) \in \mathbb{R}^2 &amp; \mapsto &amp; (Y-X,Z) \\
+\end{array}\)</span></p>
+<p>Quels sont les <span class="math inline">\(\alpha\)</span> tel que
+<span class="math inline">\(g \circ f_\alpha\)</span> injective ? Pour
+ces <span class="math inline">\(\alpha\)</span>, que dire de plus de
+<span class="math inline">\(g \circ f_\alpha\)</span> ?</p></li>
+</ol>
+<details><summary>Corrigé</summary>
+<ol>
+<li><p>Soient <span class="math inline">\(x,y \in \mathbb{R}^2\)</span>
+tels que:</p>
+<p><span class="math display">\[\begin{aligned}
+            f_\alpha(x,y)
+            &amp; = x(1,2,\alpha) + y(\alpha^2,4,2\alpha)
+        \end{aligned}\]</span></p>
+<p>Donc <span class="math inline">\(\text{ Im } f_\alpha = \text{ Vect}
+\left\{ \begin{pmatrix}
+            1 \\ 2 \\ \alpha
+        \end{pmatrix},\begin{pmatrix}
+            \alpha^2 \\ 4 \\ 2\alpha
+        \end{pmatrix} \right\}\)</span></p>
+<p>Etudions quand cet espace est réduit à une droite. Cela implique
+l’existence de <span class="math inline">\(\lambda \in
+\mathbb{R}\)</span> tel que : <span
+class="math display">\[\begin{aligned}
+            \begin{pmatrix}
+            1 \\ 2 \\ \alpha
+        \end{pmatrix} = \lambda \begin{pmatrix}
+            \alpha^2 \\ 4 \\ 2\alpha
+        \end{pmatrix}
+        &amp; \iff \left\{
+    \begin{array}{ll}
+        1 &amp; = \lambda \alpha^2 \\
+        2  &amp; = 4 \lambda \\
+        \alpha &amp; = 2 \alpha \lambda
+    \end{array}
+\right. \\
+&amp; \iff \left\{
+    \begin{array}{ll}
+        \alpha^2 &amp; = 2 \\
+        \lambda  &amp; = \frac{1}{2} \\
+        \alpha &amp; = \alpha
+    \end{array}
+\right. \\
+&amp; \iff \alpha = \pm \sqrt{2}
+        \end{aligned}\]</span></p>
+<p>Ensuite, <span class="math display">\[\begin{aligned}
+        (x,y) \in \text{ Ker }f_\alpha
+        &amp; \iff \left\{
+    \begin{array}{ll}
+        x+\alpha^2 y &amp; = 0 \\
+        2x +4y  &amp; = 0 \\
+        \alpha(x+2y) &amp; = 0  
+    \end{array}
+\right.
+&amp; \iff \left\{
+    \begin{array}{ll}
+        x &amp; = -\alpha^2 y = \frac{\alpha^2}{2}x \\
+        x   &amp; = -2y \\
+        0 &amp; = 0  
+    \end{array}\right. \\
+    &amp; \iff \left\{
+    \begin{array}{ll}
+        \frac{2-\alpha^2}{2}x &amp; = 0 \\
+        x   &amp; = -2y \\
+    \end{array}\right.
+    &amp; \iff \left\{
+    \begin{array}{lll}
+        x &amp; = y = 0 &amp;\text{ si $\alpha \neq \pm \sqrt{2}$}\\
+        x   &amp; = -2y  &amp;\text{ si $\alpha = \pm \sqrt{2}$}\\
+    \end{array}\right.
+    \end{aligned}\]</span></p>
+<p>Donc si <span class="math inline">\(\alpha\neq \pm \sqrt{2}\)</span>,
+<span class="math inline">\(\text{Ker } f_\alpha = \{0\}\)</span> et
+<span class="math inline">\(\text{Ker } f_{\pm \sqrt{2}} = \text{ Vect }
+\begin{pmatrix}
+        -2 \\
+        1
+    \end{pmatrix}\)</span>.</p></li>
+<li><p>Pour <span class="math inline">\(x,y \in \mathbb{R}\)</span>,
+<span class="math display">\[\begin{aligned}
+    (g\circ f_\alpha) (x,y)
+    &amp; = g(x+\alpha^2 y, 2x+4y, \alpha(x+2y)) \\
+    &amp; = (2x+4y-x-\alpha^2y,\alpha(x+2y)) \\
+     &amp; = (x+(4-\alpha^2)y,\alpha(x+2y)) \\
+    \end{aligned}\]</span></p>
+<p>On en déduit <span class="math display">\[\begin{aligned}
+        (x,y) \in \text{ Ker }(g\circ f_\alpha)
+        &amp; \iff \left\{
+    \begin{array}{ll}
+        x+(4-\alpha^2)y &amp;= 0 \\
+        \alpha(x+2y)  &amp; = 0 \\
+    \end{array}\right.
+    \end{aligned}\]</span></p>
+<p>Si <span class="math inline">\(\alpha = 0\)</span>,</p>
+<p><span class="math display">\[\begin{aligned}
+        \left\{
+    \begin{array}{ll}
+        x+(4-\alpha^2)y &amp;= 0 \\
+        \alpha(x+2y)  &amp; = 0 \\
+    \end{array}\right.
+    &amp; \iff \left\{\begin{array}{ll}
+        x &amp;= -4y \\
+    \end{array}\right.
+    \end{aligned}\]</span></p>
+<p>Donc <span class="math inline">\(\text{ Ker }(g\circ f_\alpha) \neq
+\{0\}\)</span></p>
+<p>Si <span class="math inline">\(\alpha = \pm \sqrt{2}\)</span>,</p>
+<p><span class="math display">\[\begin{aligned}
+        \left\{
+    \begin{array}{ll}
+        x+(4-\alpha^2)y &amp;= 0 \\
+        \alpha(x+2y)  &amp; = 0 \\
+    \end{array}\right.
+    &amp; \iff \left\{\begin{array}{ll}
+        x &amp;= -2y \\
+    \end{array}\right.
+    \end{aligned}\]</span></p>
+<p>Donc <span class="math inline">\(\text{ Ker }(g\circ f_\alpha) \neq
+\{0\}\)</span></p>
+<p>Si <span class="math inline">\(\alpha \neq \pm \sqrt{2}, \neq
+0\)</span>, et <span class="math inline">\(x\neq 0, y \neq
+0\)</span></p>
+<p><span class="math display">\[\begin{aligned}
+       &amp; \left\{
+    \begin{array}{ll}
+        x+(4-\alpha^2)y &amp;= 0 \\
+        \alpha(x+2y)  &amp; = 0 \\
+    \end{array}\right.
+     \iff \left\{\begin{array}{ll}
+        x &amp;=  (\alpha^2-4)y\\
+        x &amp; = -2y
+    \end{array}\right. \\
+     \iff &amp;\left\{\begin{array}{ll}
+        x &amp;=  (\alpha^2-4)y\\
+        (\alpha^2-4) &amp; = -2
+    \end{array}\right.
+    \iff \left\{\begin{array}{ll}
+        x &amp;=  (\alpha^2-4)y\\
+        \alpha^2 &amp; = 2
+    \end{array}\right.
+    \end{aligned}\]</span></p>
+<p>Donc <span class="math inline">\(\text{ Ker }(g\circ f_\alpha) =
+\{0\}\)</span>.</p>
+<p>On en déduit que <span class="math inline">\(g\circ f_\alpha\)</span>
+est injective pour <span class="math inline">\(\alpha \neq 0,\neq \pm
+\sqrt{2}\)</span>. Pour <span class="math inline">\(\alpha \neq 0,\neq
+\pm \sqrt{2}\)</span>,</p>
+<p><span class="math display">\[\begin{aligned}
+    \text{Im } g\circ f_\alpha &amp; = \text{Vect
+}\left\{\begin{pmatrix}
+        1 \\
+        \alpha
+    \end{pmatrix},\begin{pmatrix}
+        4-\alpha^2 \\
+        2\alpha
+    \end{pmatrix}\right\}
+    \end{aligned}\]</span></p>
+<p>Or, si <span class="math inline">\(\alpha \neq \pm
+\sqrt{2},0\)</span> <span class="math inline">\(\begin{pmatrix}
+        1 \\
+        0
+    \end{pmatrix} = \frac{1}{-2+\alpha^2}\left(2\begin{pmatrix}
+        1 \\
+        \alpha
+    \end{pmatrix}-\begin{pmatrix}
+        4-\alpha^2 \\
+        2\alpha
+    \end{pmatrix}\right)\)</span> et <span
+class="math inline">\(\begin{pmatrix}
+        0 \\
+        1
+    \end{pmatrix} =
+\frac{1}{2\alpha-\alpha^3}\left((4-\alpha^2)\begin{pmatrix}
+        1 \\
+        \alpha
+    \end{pmatrix}-\begin{pmatrix}
+        4-\alpha^2 \\
+        2\alpha
+    \end{pmatrix}\right)\)</span></p>
+<p>Donc elle est surjective et donc bijective.</p></li>
+</ol>
+</details>
+</div>
+<div class="wexoc">
+<p>Soit <span class="math inline">\(E =
+\mathscr{C}(\mathbb{R},\mathbb{R})\)</span> et <span
+class="math inline">\(\begin{array}{ccccc}
+\varphi &amp; : &amp; E &amp; \to &amp; E \\
+&amp; &amp; f  &amp; \mapsto &amp; \varphi(f) \\
+\end{array}\)</span> avec <span
+class="math inline">\(\begin{array}{ccccc}
+\varphi &amp; : &amp; \mathbb{R}&amp; \to &amp; \mathbb{R}\\
+&amp; &amp; x &amp; \mapsto &amp; xf(x) \\
+\end{array}\)</span></p>
+<ol>
+<li><p>Vérifier que <span class="math inline">\(f\)</span> est
+linéaire.</p></li>
+<li><p>Déterminer <span
+class="math inline">\(\mathop{\mathrm{Ker}}\varphi\)</span> et <span
+class="math inline">\(\mathop{\mathrm{Im}}\varphi\)</span>.</p></li>
+</ol>
+<details><summary>Corrigé</summary>
+<ol>
+<li><p>Soient <span class="math inline">\(f_1,f_2 \in E\)</span>, <span
+class="math display">\[\begin{aligned}
+        \forall x \in \mathbb{R}, \varphi(f_1+f_2)(x)
+        &amp; = x(f_1+f_2)(x) \\
+        &amp; = xf_1(x)+xf_2(x) \\
+        &amp; = \varphi(f_1)(x) + \varphi(f_2)(x)
+        \end{aligned}\]</span></p></li>
+<li><p>Soit <span class="math inline">\(f \in
+\mathop{\mathrm{Ker}}\varphi\)</span>, <span
+class="math inline">\(\forall x \in \mathbb{R}, xf(x) = 0\)</span></p>
+<p>Donc <span class="math inline">\(f\)</span> est nulle sur <span
+class="math inline">\(\mathbb{R}^\star\)</span>.</p>
+<p>Or <span class="math inline">\(f\)</span> est continue</p>
+<p>Donc <span class="math inline">\(f\)</span> est nulle sur <span
+class="math inline">\(\mathbb{R}\)</span> et <span
+class="math inline">\(\mathop{\mathrm{Ker}}\varphi = \{0\}\)</span></p>
+<p>Soit <span class="math inline">\(g \in
+\mathop{\mathrm{Im}}\varphi\)</span>, il existe <span
+class="math inline">\(f \in E\)</span> telle que <span
+class="math inline">\(g = \varphi(f)\)</span>.</p>
+<p>On en déduit:</p>
+<ul>
+<li><p><span class="math inline">\(g(0) = 0\times f(0) =
+0\)</span></p></li>
+<li><p><span class="math inline">\(\frac{g(x)}{x} = \frac{g(x) -
+g(0)}{x} = f(x) \underset{x \rightarrow 0}{\rightarrow}
+f(0)\)</span></p>
+<p>Donc <span class="math inline">\(g\)</span> est dérivable en <span
+class="math inline">\(0\)</span> et <span
+class="math inline">\(g&#39;(0) = f(0)\)</span>.</p></li>
+</ul>
+<p>Donc <span class="math inline">\(\mathop{\mathrm{Im}}\varphi \subset
+\left\{g \in E/ g(0) = 0 \text{ et } g \text{ dérivable en } 0
+\right\}\)</span>.</p>
+<p>Réciproquement, si <span class="math inline">\(g \in \left\{g \in E/
+g(0) = 0 \text{ et } g \text{ dérivable en } 0 \right\}\)</span>, alors
+<span class="math inline">\(f : x \mapsto \frac{g(x)}{x}\)</span> est
+prolongeable en une fonction continue et <span class="math inline">\(g =
+\varphi(f)\)</span>.</p>
+<p>Donc <span class="math inline">\(\mathop{\mathrm{Im}}\varphi =
+\left\{g \in E/ g(0) = 0 \text{ et } g \text{ dérivable en } 0
+\right\}\)</span>.</p></li>
+</ol>
+</details>
+</div>
+<div class="wexoc">
+<p>Soient <span class="math inline">\(E,F,G\)</span> trois espaces
+vectoriels.</p>
+<ol>
+<li><p>Soient <span class="math inline">\(f,g \in \mathscr{L}(E,F), h
+\in \mathscr{L}(F,G)\)</span>.</p>
+<p>Montrer : <span class="math inline">\(\mathop{\mathrm{Im}}(h \circ f)
+\subset \mathop{\mathrm{Im}}(h\circ g) \iff \mathop{\mathrm{Im}}f +
+\mathop{\mathrm{Ker}}h \subset \mathop{\mathrm{Im}}g +
+\mathop{\mathrm{Ker}}h\)</span>.</p></li>
+<li><p>Soient <span class="math inline">\(f \in \mathscr{L}(E,F), g,h
+\in \mathscr{L}(F,G)\)</span>.</p>
+<p>Montrer : <span class="math inline">\(\mathop{\mathrm{Ker}}(g \circ
+f) \subset \mathop{\mathrm{Ker}}(h\circ f) \iff \mathop{\mathrm{Ker}}g
+\cap \mathop{\mathrm{Im}}f \subset \mathop{\mathrm{Ker}}h \cap
+\mathop{\mathrm{Im}}f\)</span>.</p></li>
+</ol>
+<details><summary>Corrigé</summary>
+<ol>
+<li><p>Soit <span class="math inline">\(z \in
+\mathop{\mathrm{Im}}(h\circ f)\)</span>, il existe <span
+class="math inline">\(x \in E\)</span> tel que <span
+class="math inline">\(z = h(f(x))\)</span>.</p>
+<p>Or, <span class="math inline">\(f(x) \in Ima f +
+\mathop{\mathrm{Ker}}h\)</span> donc il existe <span
+class="math inline">\(x&#39; \in E, y&#39;\in
+\mathop{\mathrm{Ker}}h\)</span> tels que <span
+class="math inline">\(f(x) = g(x&#39;) + y&#39;\)</span>.</p>
+<p>Enfin, <span class="math inline">\(z = h(g(x&#39;) + y&#39;) =
+h(g(x&#39;)) + h(y&#39;) = h(g(x&#39;)) \in \mathop{\mathrm{Im}}(h\circ
+g)\)</span></p>
+<p>Soit <span class="math inline">\(y\in Ima f +
+\mathop{\mathrm{Ker}}h\)</span>, il existe <span class="math inline">\(x
+\in E, y&#39; \in \mathop{\mathrm{Ker}}h\)</span> tel que <span
+class="math inline">\(y = f(x) + y&#39;\)</span></p>
+<p>Donc <span class="math inline">\(h(y) = h(f(x))\)</span></p>
+<p>Or comme <span class="math inline">\(\mathop{\mathrm{Im}}(h \circ f)
+\subset \mathop{\mathrm{Im}}(h \circ g)\)</span>, il existe <span
+class="math inline">\(x&#39; \in E\)</span> tel que <span
+class="math inline">\(h(y) = h(f(x)) = h(g(x&#39;))\)</span>.</p>
+<p>Donc <span class="math inline">\(y = g(x&#39;) +
+f(x)-g(x&#39;)+y&#39;\)</span> avec <span
+class="math inline">\(f(x)-g(x&#39;)+y&#39; \in
+\mathop{\mathrm{Ker}}h\)</span>.</p></li>
+<li><p>Soit <span class="math inline">\(x \in
+\mathop{\mathrm{Ker}}(g\circ f)\)</span>, <span
+class="math inline">\(g(f(x)) = 0_G\)</span>. Donc <span
+class="math inline">\(f(x) \in \mathop{\mathrm{Ker}}g \cap
+\mathop{\mathrm{Im}}f \subset \mathop{\mathrm{Ker}}h \cap
+\mathop{\mathrm{Im}}f\)</span>. Donc <span class="math inline">\(f(x)
+\in \mathop{\mathrm{Ker}}h\)</span> et <span
+class="math inline">\(h(f(x)) = 0_G\)</span> donc <span
+class="math inline">\(x \in \mathop{\mathrm{Ker}}(h\circ
+f)\)</span>.</p>
+<p>Soit <span class="math inline">\(y \in \mathop{\mathrm{Ker}}g \subset
+\mathop{\mathrm{Im}}f\)</span>, il existe <span class="math inline">\(x
+\in E\)</span> tel que <span class="math inline">\(y = f(x)\)</span>. De
+plus, <span class="math inline">\(g(f(x)) = 0_G\)</span> et <span
+class="math inline">\(h(f(x)) = 0_E\)</span>. donc <span
+class="math inline">\(y = f(x) \in \mathop{\mathrm{Ker}}h \subset
+\mathop{\mathrm{Im}}f\)</span></p></li>
+</ol>
+</details>
+</div>
+<div class="wexoc">
+<p>Soit <span class="math inline">\(E\)</span> un ev, <span
+class="math inline">\(f,g \in \mathscr{L}(E)\)</span>.</p>
+<p>Montrer : <span class="math inline">\(f \circ g\)</span> bijective
+<span class="math inline">\(\iff\)</span> <span
+class="math inline">\(f\)</span> surjective, <span
+class="math inline">\(g\)</span> injective et <span
+class="math inline">\(E = \mathop{\mathrm{Ker}}f \oplus
+\mathop{\mathrm{Im}}g\)</span></p>
+<details><summary>Corrigé</summary>
+<ul>
+<li><p><span class="math inline">\(g\)</span> injective : Soient <span
+class="math inline">\(x,y \in E\)</span> tels que <span
+class="math inline">\(g(x) = g(y)\)</span> alors <span
+class="math inline">\(f\circ g (x) = f\circ g (y)\)</span> donc <span
+class="math inline">\(x=y\)</span> car <span class="math inline">\(f
+\circ g\)</span> bijective.</p></li>
+<li><p><span class="math inline">\(g\)</span> surjective : Soit <span
+class="math inline">\(z \in E\)</span>, il existe <span
+class="math inline">\(x \in E\)</span> tel que <span
+class="math inline">\(f(g(x)) = z\)</span>.</p></li>
+<li><p><span class="math inline">\(E = \mathop{\mathrm{Ker}}f \oplus
+\mathop{\mathrm{Im}}g\)</span></p>
+<p>Soit <span class="math inline">\(y \in \mathop{\mathrm{Ker}}f \cap
+\mathop{\mathrm{Im}}g\)</span>, il existe <span class="math inline">\(x
+\in E\)</span> tel que <span class="math inline">\(y = g(x)\)</span> et
+<span class="math inline">\(f(y) = f(g(x)) = 0_E\)</span> donc <span
+class="math inline">\(y = 0_E\)</span>.</p>
+<p>Soit <span class="math inline">\(z\in E\)</span>,</p>
+<p><strong>Analyse :</strong> Supposons qu’il existe <span
+class="math inline">\(x\in E\)</span> et <span
+class="math inline">\(y\in \mathop{\mathrm{Ker}}f\)</span> tel que <span
+class="math inline">\(z = y + g(x)\)</span>.</p>
+<p>Alors <span class="math inline">\(f(z) = (f\circ g)(x)\)</span> et
+<span class="math inline">\(x = \left(f \circ
+g\right)^{-1}(f(z))\)</span> puis <span class="math inline">\(y =\left(f
+\circ g\right)^{-1}(f(z)) - g(x)\)</span>.</p>
+<p><strong>Synthèse :</strong> Si <span class="math inline">\(x =
+g(\left(f \circ g\right)^{-1})(f(z))\)</span>, <span
+class="math inline">\(y =z - \left(f \circ
+g\right)^{-1}(f(z))\)</span>.</p>
+<p>Alors</p>
+<ul>
+<li><p><span class="math inline">\(f(y) = f\left(z - g(\left(f \circ
+g\right)^{-1}(f(z)))\right) = f(z)-f(z) = 0_E\)</span></p></li>
+<li><p><span class="math inline">\(x \in
+\mathop{\mathrm{Im}}g\)</span></p></li>
+<li><p><span class="math display">\[x+y = z\]</span></p></li>
+</ul></li>
+</ul>
+<ul>
+<li><p>Soit <span class="math inline">\(x \in \mathop{\mathrm{Ker}}(f
+\circ g)\)</span>, <span class="math inline">\(f(g(x)) = 0_E\)</span>
+donc <span class="math inline">\(g(x) \in \mathop{\mathrm{Ker}}f \cap
+\mathop{\mathrm{Im}}g = \{0_E\}\)</span> donc <span
+class="math inline">\(g(x) = 0_E\)</span> donc <span
+class="math inline">\(x = 0_E\)</span> car <span
+class="math inline">\(g\)</span> injective.</p></li>
+<li><p>Soit <span class="math inline">\(z&#39; \in E\)</span>, il existe
+<span class="math inline">\(z \in E\)</span> tel que <span
+class="math inline">\(f(z) = z&#39;\)</span></p>
+<p>Or, il existe <span class="math inline">\(x \in E, y \in
+\mathop{\mathrm{Ker}}f\)</span> tel que <span class="math inline">\(z =
+g(x) + y\)</span></p>
+<p>Donc <span class="math inline">\(z&#39; = (f\circ
+g)(x)\)</span></p></li>
+</ul>
+</details>
+</div>
+<div class="wexoc">
+<p>Soit <span class="math inline">\(E\)</span>, ev, <span
+class="math inline">\(f\)</span> dans <span
+class="math inline">\(\mathscr{L}(E)\)</span>.</p>
+<p>Montrer :</p>
+<ol>
+<li><p><span class="math inline">\(\mathop{\mathrm{Ker}}f \cap
+\mathop{\mathrm{Im}}f = \{0_E\} \iff
+\mathop{\mathrm{Ker}}\left(f^2\right) =
+\mathop{\mathrm{Ker}}(f)\)</span></p></li>
+<li><p><span class="math inline">\(E = \mathop{\mathrm{Ker}}f +
+\mathop{\mathrm{Im}}f \iff \mathop{\mathrm{Im}}\left(f^2\right) =
+\mathop{\mathrm{Im}}(f)\)</span></p></li>
+</ol>
+<details><summary>Corrigé</summary>
+<ol>
+<li><p>On a toujours <span class="math inline">\(\mathop{\mathrm{Ker}}f
+\subset \mathop{\mathrm{Ker}}f^2\)</span>.</p>
+<p>D’autre part, si <span class="math inline">\(x \in
+\mathop{\mathrm{Ker}}f^2\)</span>, <span class="math inline">\(f^2(x) =
+0_E\)</span> donc <span class="math inline">\(f(x) \in
+\mathop{\mathrm{Ker}}f \cap \mathop{\mathrm{Im}}f\)</span> donc <span
+class="math inline">\(f(x) = 0_E\)</span> et <span
+class="math inline">\(x \in \mathop{\mathrm{Ker}}f\)</span>.</p>
+<p>Soit <span class="math inline">\(y \in \mathop{\mathrm{Ker}}f \cap
+\mathop{\mathrm{Im}}f\)</span> alors il existe <span
+class="math inline">\(x\in E\)</span> tel que <span
+class="math inline">\(y= f(x)\)</span> et <span
+class="math inline">\(f(y) = f^2(x) = 0_E\)</span> donc <span
+class="math inline">\(x \in \mathop{\mathrm{Ker}}f^2 =
+\mathop{\mathrm{Ker}}f\)</span> et <span class="math inline">\(y = f(x)
+= 0_E\)</span>.</p></li>
+<li><p>On a toujours <span class="math inline">\(\mathop{\mathrm{Im}}f^2
+\subset \mathop{\mathrm{Im}}f\)</span>.</p>
+<p>Soit <span class="math inline">\(y \in
+\mathop{\mathrm{Im}}f\)</span>, il existe <span class="math inline">\(x
+\in E\)</span> tel que <span class="math inline">\(y =
+f(x)\)</span>.</p>
+<p>De plus, il existe <span class="math inline">\(x_1\in
+\mathop{\mathrm{Ker}}f,x_2 \in E\)</span> tel que <span
+class="math inline">\(x = x_1 + x_2\)</span>.</p>
+<p>Donc <span class="math inline">\(y = f(x) = f^2(x_1) \in
+\mathop{\mathrm{Im}}f^2\)</span></p>
+<p><strong>Analyse :</strong> Soit <span class="math inline">\(z \in
+E\)</span>, si <span class="math inline">\(x \in
+\mathop{\mathrm{Ker}}f\)</span> et <span class="math inline">\(y \in
+E\)</span> tels que <span class="math inline">\(z = x +
+f(y)\)</span>.</p>
+<p>Alors <span class="math inline">\(f(z) = f^2(y)\)</span>, <span
+class="math inline">\(x = y-z\)</span></p>
+<p><strong>Synthèse :</strong> <span class="math inline">\(f(z) \in
+\mathop{\mathrm{Im}}f = \mathop{\mathrm{Im}}f^2\)</span> donc soit <span
+class="math inline">\(y&#39;\)</span> tel que <span
+class="math inline">\(f^2(y&#39;) = f(z)\)</span>, <span
+class="math inline">\(y = f(y&#39;)\)</span> et <span
+class="math inline">\(x = z-y\)</span>,</p>
+<ul>
+<li><p><span class="math inline">\(z = x+y\)</span></p></li>
+<li><p><span class="math inline">\(f(x) = f(z) - f(f(y&#39;)) = 0_E \in
+\mathop{\mathrm{Ker}}f\)</span></p></li>
+<li><p><span class="math inline">\(y = f(y&#39;) \in
+\mathop{\mathrm{Im}}f\)</span></p></li>
+</ul></li>
+</ol>
+</details>
+</div>
+<div class="wexoc">
+<p>Soit <span class="math inline">\(E\)</span> ev, <span
+class="math inline">\(f \in \mathscr{L}(E,F)\)</span>. Pour <span
+class="math inline">\(\lambda \in \mathbb{K}\)</span>, on pose <span
+class="math inline">\(F_\lambda = \mathop{\mathrm{Ker}}(f-\lambda
+Id_E)\)</span>.</p>
+<ol>
+<li><p>Soit <span class="math inline">\(g \in \mathscr{L}(E)\)</span>
+tel que <span class="math inline">\(g\circ f = f \circ g\)</span>.
+Montrer que <span class="math inline">\(F_\lambda\)</span> est stable
+par <span class="math inline">\(g\)</span>.</p></li>
+<li><p>On suppose que l’on a <span class="math inline">\(\lambda,\mu \in
+\mathbb{K}\)</span> tels que <span class="math inline">\(E = F_\lambda
+\oplus F_\mu\)</span>. Soient <span class="math inline">\(g_1 \in
+\mathscr{L}(F_\lambda),g_2 \in \mathscr{L}(F_\mu)\)</span>. Montrer
+qu’il existe <span class="math inline">\(g \in \mathscr{L}(E)\)</span>
+unique tel que <span class="math inline">\(g_{|F_\lambda} = g_1\)</span>
+et <span class="math inline">\(g_{|F_\mu} = g_2\)</span>. Comparer <span
+class="math inline">\(f\circ g\)</span> et <span class="math inline">\(g
+\circ f\)</span>.</p></li>
+</ol>
+<details><summary>Corrigé</summary>
+<ol>
+<li><p>Soit <span class="math inline">\(x \in F_\lambda\)</span>, <span
+class="math inline">\(f(x) - \lambda x=0_E\)</span>.</p>
+<p>et <span class="math inline">\(f(g(x)) - \lambda g(x) = g\circ f(x) -
+\lambda g(x) = g(f(x)-\lambda x) = g(0_E) = 0_E\)</span></p></li>
+<li><p><strong>Analyse :</strong> Si <span
+class="math inline">\(g\)</span> existe, <span
+class="math inline">\(\begin{array}{ccccc}
+g &amp; : &amp; E &amp; \to &amp; E \\
+&amp; &amp; x \in F_\lambda  &amp; \mapsto &amp; g_1(x) \\
+  &amp; &amp; x \in F_mu &amp; \mapsto &amp; g_2(x) \\
+\end{array}\)</span></p>
+<p><strong>Synthèse :</strong> Un tel <span
+class="math inline">\(g\)</span> convient.</p>
+<p>Soit <span class="math inline">\(x = x_\lambda + x_\mu \in
+E\)</span>,</p>
+<p><span class="math display">\[\begin{aligned}
+    f(g(x))
+    &amp; = f(g_1(x_\lambda)) + f(g_2(x_\mu)) = \lambda g_1(x_\lambda) +
+\mu g_2(x_\mu) \\
+    &amp; = g_1(\lambda x_\lambda) + g_2(\mu x_\mu) = g_1(f(x_\lambda))
++ g_2(f(x_\mu)) \\
+    &amp; = g(f(x_\lambda)) + g(f(x_\mu)) \\
+    &amp; = g(f(x))
+\end{aligned}\]</span></p></li>
+</ol>
+</details>
+</div>
+<div class="wexoc">
+<p>Soit <span class="math inline">\(E\)</span> un espace vectoriel et
+<span class="math inline">\(f \in \mathscr{L}(E)\)</span>. <span
+class="math inline">\(f\)</span> est dit nilpotent s’il existe <span
+class="math inline">\(n \in \mathbb{N}^\star\)</span> tel que <span
+class="math inline">\(f^n = 0\)</span>.</p>
+<ol>
+<li><p>Soit <span class="math inline">\(f \in \mathscr{L}(E)\)</span>
+nilpotent. Montrer que <span class="math inline">\(Id_E - f \in
+GL(E)\)</span> en explicitant son inverse.</p></li>
+<li><p>Soit <span class="math inline">\(f,g \in \mathscr{L}(E)\)</span>
+nilpotents, permutables pour <span class="math inline">\(\circ\)</span>.
+<span class="math inline">\(f+g\)</span> et <span
+class="math inline">\(fg\)</span> sont-ils nilpotents ?</p></li>
+</ol>
+<details><summary>Corrigé</summary>
+<ol>
+<li><p>Soit <span class="math inline">\(n\)</span> tel que <span
+class="math inline">\(f^n = 0\)</span>. <span
+class="math display">\[\begin{aligned}
+            (Id_E - f)\circ\left(\sum_{k=0}^{n-1} f^k\right)
+            &amp; = \left(\sum_{k=0}^{n-1} f^k\right)\circ (Id_E - f) \\
+             &amp; = \sum_{k=0}^{n-1} f^k -f^{k+1} \\
+             &amp; = f^0 - f^n \\
+             &amp; = Id_E
+        \end{aligned}\]</span></p></li>
+<li><p>Soit <span class="math inline">\(n\)</span> tel que <span
+class="math inline">\(f^n = g^n = 0\)</span>. Comme <span
+class="math inline">\(fg = gf\)</span>, on peut appliquer le binôme de
+Newton et: <span class="math display">\[\begin{aligned}
+        (f+g)^{2n}
+        &amp; = \sum_{k=0}^{2n} \binom{2n}{k} f^k g^{2n-k} \\
+        &amp; = \sum_{k=0}^{n} \binom{2n}{k} f^k
+g^{\underbrace{2n-k}_{\geq n}} + \sum_{k=n+1}^{2n} \binom{2n}{k}
+f^{\underbrace{k}_{\geq n}} g^{2n-k} \\
+        &amp; = 0
+        \end{aligned}\]</span></p>
+<p><span class="math display">\[(fg)^n = f^n g^n = 0.\]</span></p></li>
+</ol>
+</details>
+</div>
+<div class="wexoc">
+<ol>
+<li><p>Soit <span class="math inline">\(E\)</span> un ev sur <span
+class="math inline">\(\mathbb{K}\)</span> et <span
+class="math inline">\(f\in \mathscr{L}(E)\)</span>. Soit <span
+class="math inline">\((v_1,\ldots,v_n)\in E^n\)</span> tel que : <span
+class="math inline">\(\forall 1 \leq k \leq n, f(v_k) = \lambda_k
+v_k\)</span> avec les <span class="math inline">\(\lambda_k\)</span>
+tous distincts et <span class="math inline">\(v_k \neq 0\)</span>.
+Montrer que <span class="math inline">\((v_1,\ldots,v_n)\)</span> est
+libre.</p></li>
+<li><p>Soient <span
+class="math inline">\(\alpha_1,\ldots,\alpha_n\)</span> <span
+class="math inline">\(n\)</span> réels <span class="math inline">\(&gt;
+0\)</span> distincts. Pour <span class="math inline">\(k \in
+[1,n]\)</span>, on note <span class="math inline">\(f_k\)</span> la
+fonction <span class="math inline">\(x \mapsto \sin(\alpha_k
+x)\)</span>. Montrer que <span
+class="math inline">\((f_1,\ldots,f_n)\)</span> est libre. (On pourra
+utiliser <span class="math inline">\(E =
+\mathscr{C}^\infty(\mathbb{R},\mathbb{R})\)</span> et <span
+class="math inline">\(\begin{array}{ccccc}
+d &amp; : &amp; E &amp; \to &amp; E \\
+&amp; &amp; f  &amp; \mapsto &amp; f&#39;&#39; \\
+\end{array}\)</span>)</p></li>
+</ol>
+<details><summary>Corrigé</summary>
+<ol>
+<li><p>Montrons ce résultat par récurrence sur <span
+class="math inline">\(n\)</span>.</p>
+<ul>
+<li><p>Pour <span class="math inline">\(n=2\)</span>, soient <span
+class="math inline">\(\alpha_1,\alpha_2 \in \mathbb{R}\)</span> tels que
+<span class="math inline">\(\alpha_1 v_1 + \alpha_2 v_2 =
+0_E\)</span>.</p>
+<p>Alors, en composant par <span class="math inline">\(f\)</span>, <span
+class="math inline">\(\alpha_1 \lambda_1 v_1 + \alpha_2 \lambda_2 v_2 =
+0_E\)</span>.</p>
+<p>Donc <span class="math inline">\(\alpha_1(\lambda_1 - \lambda_2) v_1
+= 0_E\)</span></p>
+<p>et comme <span class="math inline">\(v_1 \neq 0_E\)</span> et <span
+class="math inline">\(\lambda_1 \neq \lambda_2\)</span>, on en déduit
+<span class="math inline">\(\alpha_1 = 0\)</span> puis <span
+class="math inline">\(\alpha_2 = 0\)</span>.</p></li>
+<li><p>Supposons le résultat établi au rang <span
+class="math inline">\(n\)</span>. Soient <span
+class="math inline">\(\alpha_1,\ldots,\alpha_{n+1} \in
+\mathbb{R}\)</span> tels que <span
+class="math inline">\(\sum_{k=1}^{n+1} \alpha_k v_k = 0_E\)</span></p>
+<p>En composant par <span class="math inline">\(f\)</span>, <span
+class="math inline">\(\sum_{k=1}^{n+1} \alpha_k \lambda_k v_k =
+0_E\)</span></p>
+<p>et donc <span class="math inline">\(\sum_{k=1}^{n} \alpha_k
+(\lambda_k -\lambda_{n+1})v_k = 0_E\)</span></p>
+<p>Ce qui donne, par hypothèse de récurrence, <span
+class="math inline">\(\forall 1 \leq k \leq n, \alpha_k (\lambda_k
+-\lambda_{n+1}) = 0\)</span> et comme les <span
+class="math inline">\(\lambda_k\)</span> sont distincts, <span
+class="math inline">\(\alpha_k = 0\)</span>. Ce qui donne ensuite, <span
+class="math inline">\(\alpha_{n+1} = 0\)</span></p></li>
+</ul></li>
+<li><p>La famille rentre dans le cadre de la question précédente car
+<span class="math inline">\(d(f_k) = -\alpha_k f_k\)</span>.</p></li>
+</ol>
+</details>
+</div>
 </body>
 </html>
 

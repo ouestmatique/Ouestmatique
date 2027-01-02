@@ -309,6 +309,225 @@ qui est absurde). En multipliant par la quantité conjuguée, on obtient :
 sous-corps de <span class="math inline">\(\mathbb{R}\)</span>.</p>
 </details>
 </div>
+<div class="wexoc">
+<p>On définit <span class="math inline">\(\star\)</span> la loi de
+composition interne dans <span class="math inline">\(\mathbb{R}\)</span>
+en posant <span class="math display">\[x \star y =
+\frac{x+y+|x-y|}{2}\]</span></p>
+<ol>
+<li><p>Existence d’un élément neutre dans <span
+class="math inline">\(\mathbb{R}\)</span> pour <span
+class="math inline">\(\star\)</span> ?</p></li>
+<li><p><span class="math inline">\(\mathbb{R}^+\)</span> est-elle stable
+pour <span class="math inline">\(\star\)</span> ? Si oui, existence d’un
+élément neutre dans <span class="math inline">\(\mathbb{R}^+\)</span>
+pour la loi induite par <span class="math inline">\(\star\)</span>
+?</p></li>
+<li><p>Exprimer autrement <span class="math inline">\(x\star y\)</span>.
+<span class="math inline">\(\star\)</span> est-elle associative
+?</p></li>
+</ol>
+<details><summary>Corrigé</summary>
+<ol>
+<li><p>On chercher <span class="math inline">\(e\in\mathbb{R}\)</span>
+tel que pour tout <span class="math inline">\(x \in \mathbb{R}\)</span>,
+<span class="math inline">\(x\star e = e\star x\)</span> (car <span
+class="math inline">\(\star\)</span> est commutative)</p>
+<p>ie <span class="math inline">\(\frac{x+e+|x-e|}{2} = x \iff x+e+|x-e|
+= 2x \iff |x-e| = x-e \iff x \geq e\)</span>.</p>
+<p>Un tel <span class="math inline">\(e\)</span> n’existe pas.</p></li>
+<li><p>Soit <span class="math inline">\(x,y \in \mathbb{R}^+, x\star y
+\in \mathbb{R}^+\)</span>.</p>
+<p>En reprenant le raisonnement précédent, <span class="math inline">\(e
+= 0\)</span> convient.</p></li>
+<li><p>Si <span class="math inline">\(x \geq y\)</span>, <span
+class="math inline">\(x\star y = \frac{x+y+|x-y|}{2} = \frac{x+y+x-y}{2}
+= x\)</span>.</p>
+<p>Si <span class="math inline">\(x \leq y\)</span>, <span
+class="math inline">\(x\star y = \frac{x+y-x+y}{2} = y\)</span>.</p>
+<p>Donc <span class="math inline">\(x\star y = \max(x,y)\)</span>.</p>
+<p>Concernant l’associativité, soient <span class="math inline">\(x,y,z
+\in \mathbb{R}\)</span>,</p>
+<p><span class="math display">\[\begin{aligned}
+            (x \star y) \star z
+            &amp; = \max(\max(x,y),z) \\
+            &amp; = \max(x,y,z) \\
+            &amp; = \max(x,\max(y,z)) \\
+            &amp; = x \star (y \star z)
+        \end{aligned}\]</span></p></li>
+</ol>
+</details>
+</div>
+<div class="wexoc">
+<p>Soit <span class="math inline">\(E\)</span> avec <span
+class="math inline">\(\star\)</span> loi de composition interne et <span
+class="math inline">\(E&#39;\)</span> avec la loi de composition interne
+<span class="math inline">\(\tau\)</span>.</p>
+<p>Soit <span class="math inline">\(f : E \mapsto E&#39;\)</span> tel
+que <span class="math inline">\(\forall (x,y) \in E^2, f(x\star y) = x
+\tau y\)</span>.</p>
+<p>Soit <span class="math inline">\(C = \{x \in E / \forall y \in E, x
+\star y = y \star x\}\)</span></p>
+<p>et <span class="math inline">\(C&#39; = \{x&#39; \in E / \forall
+y&#39; \in E&#39;, x&#39; \tau y&#39; = y&#39; \tau
+x&#39;\}\)</span></p>
+<ol>
+<li><p>Montrer : <span class="math inline">\(f\)</span> injective <span
+class="math inline">\(\Rightarrow\)</span> <span
+class="math inline">\(f^{-1}(C&#39;)\subset C\)</span></p></li>
+<li><p>Montrer : <span class="math inline">\(f\)</span> surjective <span
+class="math inline">\(\Rightarrow\)</span> <span
+class="math inline">\(f(C)\subset C&#39;\)</span></p></li>
+</ol>
+<details><summary>Corrigé</summary>
+<ol>
+<li><p>Soit <span class="math inline">\(x \in f^{-1}(C&#39;)\)</span>
+alors pour tout <span class="math inline">\(y&#39; \in E&#39;\)</span>,
+<span class="math inline">\(f(x) \tau y&#39; = y&#39; \tau
+f(x)\)</span>.</p>
+<p>Donc pour <span class="math inline">\(y \in E\)</span>,</p>
+<p><span class="math display">\[f(x \star y) = f(x) \tau f(y)  = f(y)
+\tau f(x) = f(y\star x)\]</span></p>
+<p>Donc par injectivité de <span class="math inline">\(f\)</span>, <span
+class="math inline">\(x \star y = y\star x\)</span> donc <span
+class="math inline">\(x \in C\)</span>.</p></li>
+<li><p>Soit <span class="math inline">\(x \in C\)</span>, soit <span
+class="math inline">\(y&#39; \in E&#39;\)</span>, il existe <span
+class="math inline">\(y\in E\)</span> tel que <span
+class="math inline">\(f(y) = y&#39;\)</span>, par injectivité.</p>
+<p>et <span class="math inline">\(y&#39; \tau f(x) = f(y) \tau f(x) =
+f(y\star x) = f(x\star y)=f(x)\star y&#39;\)</span></p>
+<p>Donc <span class="math inline">\(f(x) \in C&#39;\)</span>.</p></li>
+</ol>
+</details>
+</div>
+<div class="wexoc">
+<p>Soit <span class="math inline">\(G\)</span> l’ensemble des fonctions
+<span class="math inline">\(f\)</span> de <span
+class="math inline">\(\mathbb{R}^+\)</span> dans <span
+class="math inline">\(\mathbb{R}^+\)</span>, dérivables sur <span
+class="math inline">\(\mathbb{R}^+\)</span>, avec <span
+class="math inline">\(\forall x \geq 0, f&#39;(x) &gt; 0, f(0) =
+0\)</span> et <span class="math inline">\(f(x) \underset{x \rightarrow
++\infty}{\rightarrow} +\infty.\)</span></p>
+<ol>
+<li><p>Montrer <span class="math inline">\(G \subset
+\mathscr{B}(\mathbb{R}^+,\mathbb{R}^+)\)</span> et <span
+class="math inline">\(G\)</span> est un sous-groupe de <span
+class="math inline">\((\mathscr{B}(\mathbb{R}^+,\mathbb{R}^+),\circ)\)</span></p></li>
+<li><p>Soit <span class="math inline">\(H = \left\{f\in G /
+\frac{f(x)}{x} \underset{x \rightarrow +\infty}{\rightarrow}
+1\right\}\)</span>. Montrer que <span class="math inline">\(H\)</span>
+est un sous-groupe de <span class="math inline">\(G\)</span>.</p></li>
+</ol>
+<details><summary>Corrigé</summary>
+<ol>
+<li><p>Si <span class="math inline">\(f \in G\)</span>, <span
+class="math inline">\(f\)</span> est strictement croissante donc par
+théorème des valeurs intermédiaires, <span
+class="math inline">\(f\)</span> est bijective de <span
+class="math inline">\(\mathbb{R}^+\)</span> dans <span
+class="math inline">\(\mathbb{R}^+\)</span>.</p>
+<p>Montrons que <span class="math inline">\(G\)</span> est un
+sous-groupe de <span
+class="math inline">\(\mathscr{B}(\mathbb{R}^+,\mathbb{R}^+)\)</span>.</p>
+<ul>
+<li><p><span class="math inline">\(I_d \in G\)</span></p></li>
+<li><p>Si <span class="math inline">\(f,g \in G\)</span>.</p>
+<ul>
+<li><p><span class="math inline">\(f(g(0)) = f(0) = 0\)</span></p></li>
+<li><p><span class="math inline">\(\forall x \geq 0, (f\circ g)&#39;(x)
+= f&#39;(g(x))g&#39;(x) &gt; 0\)</span>.</p></li>
+<li><p><span class="math inline">\(\lim_{x \rightarrow \infty} f(g(x)) =
+\lim_{x \rightarrow \infty} f(x) = +\infty\)</span>.</p></li>
+</ul>
+<p>donc <span class="math inline">\(f\circ g\in G\)</span>.</p>
+<ul>
+<li><p><span class="math inline">\(f^{-1}(0) = 0\)</span></p></li>
+<li><p><span class="math inline">\(\forall x \geq 0, (f^{-1})&#39;(x) =
+\frac{1}{f&#39;(f^{-1}(x))} &gt; 0\)</span>.</p></li>
+<li><p><span class="math inline">\(f^{-1}\)</span> croissante non
+majorée donc <span class="math inline">\(\lim_{x \rightarrow \infty}
+f^{-1}(x) = +\infty\)</span>.</p></li>
+</ul>
+<p>donc <span class="math inline">\(f^{-1} \in G\)</span></p></li>
+</ul></li>
+<li><p>Montrons que <span class="math inline">\(H\)</span> est un
+sous-groupe de <span class="math inline">\(G\)</span>.</p>
+<ul>
+<li><p><span class="math inline">\(I_d \in G\)</span></p></li>
+<li><p>Si <span class="math inline">\(f,g \in G\)</span>. Pour <span
+class="math inline">\(x \geq 1\)</span>, <span
+class="math inline">\(g(x) \neq 0\)</span> et: <span
+class="math display">\[\frac{f(g(x))}{x}=\frac{f(g(x))}{g(x)}\frac{g(x)}{x}
+\rightarrow 1 \times 1 = 1\]</span> donc <span
+class="math inline">\(f\circ g\in H\)</span>.</p>
+<p><span class="math display">\[\frac{f^{-1}(x)}{x} =
+\frac{f^{-1}(x)}{f(f^{-1}(x))} \rightarrow \frac{1}{1} = 1\]</span></p>
+<p>donc <span class="math inline">\(f^{-1} \in H\)</span>.</p></li>
+</ul></li>
+</ol>
+</details>
+</div>
+<div class="wexoc">
+<ol>
+<li><p>Soit <span class="math inline">\((G,\star)\)</span> un groupe.
+Pour <span class="math inline">\(x \in G\)</span>, on note <span
+class="math inline">\(f_x : y \in G \mapsto x \star y\)</span>. Montrer
+que <span class="math inline">\(f_x\)</span> est une bijection de <span
+class="math inline">\(G\)</span> dans <span
+class="math inline">\(G\)</span>.</p></li>
+<li><p>On suppose <span class="math inline">\((G,\star)\)</span>
+commutatif et fini. Soit <span class="math inline">\(n = \text{ Card }
+G\)</span>. Montrer : <span class="math inline">\(\forall x \in G, x^n =
+e_G\)</span>.</p></li>
+<li><p>Déterminer tous les sous-groupes finis de <span
+class="math inline">\((\mathbb{C}^\star,\times)\)</span>.</p></li>
+</ol>
+<details><summary>Corrigé</summary>
+<ol>
+<li><p><strong>Injectivité :</strong></p>
+<p>Soient <span class="math inline">\(y,y&#39; \in G\)</span>, si <span
+class="math inline">\(f_x(y) = f_x(y&#39;)\)</span> alors <span
+class="math inline">\(x \star y = x \star y&#39;\)</span> donc <span
+class="math inline">\(x^{-1} \star x \star y = x^{-1}\star x \star
+y&#39;\)</span> et <span class="math inline">\(y=y&#39;\)</span>.</p>
+<p><strong>Surjectivité :</strong></p>
+<p>Soit <span class="math inline">\(y \in E\)</span>, <span
+class="math inline">\(y = f_x(x^{-1} \star y)\)</span>.</p></li>
+<li><p>Comme <span class="math inline">\(f_x\)</span> est une
+bijection,</p>
+<p><span class="math display">\[\prod_{y \in G} y = \prod_{y \in G}
+(x\star y) = x^n \star \prod_{y \in G}\]</span></p>
+<p>donc <span class="math inline">\(x^n = e\)</span>.</p></li>
+<li><p>Soit <span class="math inline">\(H\)</span> sous-groupe fini de
+<span class="math inline">\((\mathbb{C}^\star,\times)\)</span> alors
+<span class="math inline">\(H \subset U_n\)</span> avec <span
+class="math inline">\(n = \text{ Card } H\)</span> d’après la question
+précédente. Donc <span class="math inline">\(H = U_n\)</span>.</p></li>
+</ol>
+</details>
+</div>
+<div class="wexoc">
+<p>Soit <span class="math inline">\(p\)</span> premier et <span
+class="math inline">\(U_p\)</span> le groupe des racines <span
+class="math inline">\(p\)</span>-ième de <span
+class="math inline">\(1\)</span> dans <span
+class="math inline">\(\mathbb{C}\)</span>. Montrer que tout sous-groupe
+de <span class="math inline">\(U_p\)</span> est <span
+class="math inline">\(\{1\}\)</span> ou <span
+class="math inline">\(U_p\)</span>.</p>
+<details><summary>Corrigé</summary>
+<p>D’après l’exercice précédent, un tel sous-groupe est de la forme
+<span class="math inline">\(U_n\)</span> où <span
+class="math inline">\(1 \leq n \leq p\)</span>.</p>
+<p>Ceci implique l’existence de <span class="math inline">\(0 \leq k
+\leq p-1\)</span> tel que <span class="math inline">\(\frac{2\pi}{n} =
+\frac{2 k \pi }{p}\)</span> donc <span class="math inline">\(p =
+kn\)</span>. Donc <span class="math inline">\(n = p\)</span> ou <span
+class="math inline">\(n=1\)</span>.</p>
+</details>
+</div>
 </body>
 </html>
 

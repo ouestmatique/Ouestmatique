@@ -242,6 +242,256 @@ class="math inline">\(\left\{\begin{array}{ll}
 \frac{1}{\sqrt{5}}\left(\left(\frac{1+\sqrt{5}}{2}\right)^n-\left(\frac{1-\sqrt{5}}{2}\right)^n\right)\)</span>.</p>
 </details>
 </div>
+<div class="wexoc">
+<p><strong>(Endomorphismes permutables avec tous les autres)</strong>
+Soit <span class="math inline">\(E\)</span> un espace vectoriel de
+dimension finie sur <span class="math inline">\(\mathbb{K}\)</span>,
+<span class="math inline">\(\neq \{0_E\}\)</span> et <span
+class="math inline">\(C = \{f \in \mathscr{L}(E) / \forall g \in
+\mathscr{L}(E), g\circ f = f \circ g\}\)</span>.</p>
+<ol>
+<li><p>Vérifier que toute homothétie est dans <span
+class="math inline">\(C\)</span>.</p></li>
+<li><p>Soit <span class="math inline">\(f \in C\)</span>.</p>
+<ol>
+<li><p>Soit <span class="math inline">\(v \in E\)</span> et <span
+class="math inline">\(D = \mathop{\mathrm{Vect}}(v)\)</span>. Existence
+de <span class="math inline">\(g \in \mathscr{L}(E)\)</span> tel que
+<span class="math inline">\(\mathop{\mathrm{Ker}}(g - Id_E) = D\)</span>
+? En déduire que <span class="math inline">\(f(v)\)</span> est
+colinéaire à <span class="math inline">\(v\)</span>.</p></li>
+<li><p>Montrer que <span class="math inline">\(f\)</span> est une
+homothétie de <span class="math inline">\(E\)</span>.</p></li>
+</ol></li>
+<li><p>Déterminer <span class="math inline">\(C&#39; = \{f \in
+\mathscr{L}(E) / \forall g \in GL(E), g\circ f = f\circ g
+\}\)</span></p></li>
+</ol>
+<details><summary>Corrigé</summary>
+<ol>
+<li><p>Soit <span class="math inline">\(\lambda \in \mathbb{K}\)</span>
+et <span class="math inline">\(f_\lambda\)</span> l’homothétie de
+rapport <span class="math inline">\(\lambda\)</span>.</p>
+<p>Pour <span class="math inline">\(x \in E, g \in
+\mathscr{L}(E)\)</span>, <span class="math inline">\(f_\lambda(g(x)) =
+\lambda g(x) = g(\lambda x) = g(f_\lambda(x))\)</span>.</p>
+<ol>
+<li><p>Si <span class="math inline">\(v = 0_E\)</span>, on peut prendre
+<span class="math inline">\(g = 2\mathop{\mathrm{Id}}_E\)</span>.</p>
+<p>Si <span class="math inline">\(v \neq 0_E\)</span>, on peut compléter
+<span class="math inline">\((v)\)</span> en une base <span
+class="math inline">\((v,e_2,\ldots,e_n)\)</span> de <span
+class="math inline">\(E\)</span> et on peut considérer l’unique
+endomorphisme <span class="math inline">\(g\)</span> tel que : <span
+class="math display">\[\begin{aligned}
+                g(v) &amp; = v \\
+                g(e_i) &amp; = 0_E \text{ pour $i\geq 2$}.
+            \end{aligned}\]</span></p>
+<p>Alors, <span class="math inline">\(\mathop{\mathrm{Ker}}(g-Id_E) =
+D\)</span>.</p>
+<p>On a donc <span class="math inline">\(f(v) = f(g(v)) =
+g(f(v))\)</span> donc <span class="math inline">\(f(v) \in
+\mathop{\mathrm{Ker}}(g-Id_E) = D =
+\mathop{\mathrm{Vect}}(v)\)</span>.</p></li>
+<li><p>On a pour tout <span class="math inline">\(v \in E\)</span>,
+l’existence de <span class="math inline">\(\lambda_v \in
+\mathbb{K}\)</span> tel que <span class="math inline">\(f(v) = \lambda_v
+v\)</span>. Soit <span class="math inline">\((x,y)\)</span> famille
+libre de <span class="math inline">\(E\)</span>, <span
+class="math display">\[\lambda_{x+y}(x+y) = f(x+y) = f(x) + f(y) =
+\lambda_x x + \lambda_y y\]</span> Donc <span
+class="math display">\[(\lambda_{x+y}-\lambda_x)x +
+(\lambda_{x+y}-\lambda_y)y = 0_E\]</span></p>
+<p>Donc <span class="math inline">\(\lambda_x = \lambda_y\)</span>.</p>
+<p>En faisant cela sur une base, on conclut.</p></li>
+</ol></li>
+<li><p>On peut faire de même en considérant <span
+class="math inline">\(g\)</span> tel que : <span
+class="math display">\[\begin{aligned}
+                g(v) &amp; = v \\
+                g(e_i) &amp; = 2e_i \text{ pour $i\geq 2$}.
+            \end{aligned}\]</span></p></li>
+</ol>
+</details>
+</div>
+<div class="wexoc">
+<ol>
+<li><p>Soit <span class="math inline">\(E\)</span> un espace de
+dimension finie tel que <span class="math inline">\(f \circ g =
+Id_E\)</span> ou <span class="math inline">\(g \circ f = Id_E\)</span>.
+Que dire de <span class="math inline">\(f\)</span> ?</p></li>
+<li><p>On prend <span class="math inline">\(E =
+\mathscr{C}^\infty(\mathbb{R},\mathbb{R})\)</span>, <span
+class="math inline">\(\begin{array}{ccccc}
+\varphi &amp; : &amp; E &amp; \to &amp; E \\
+&amp; &amp; f  &amp; \mapsto &amp; f&#39; \\
+\end{array}\)</span> et <span class="math inline">\(\begin{array}{ccccc}
+\psi &amp; : &amp; E &amp; \to &amp; E \\
+&amp; &amp; f  &amp; \mapsto &amp; \left(x \in \mathbb{R}\mapsto
+\int_0^x f(t)dt\right) \\
+\end{array}\)</span></p>
+<p>Que dire de <span class="math inline">\(\varphi \circ \psi\)</span> ?
+et de <span class="math inline">\(\varphi\)</span> ? Commentaire
+?</p></li>
+</ol>
+<details><summary>Corrigé</summary>
+<ol>
+<li><p>Si <span class="math inline">\(f \circ g =
+\mathop{\mathrm{Id}}_E\)</span>, <span class="math inline">\(f \circ
+g\)</span> est bijective donc <span class="math inline">\(f\)</span> est
+surjective donc <span class="math inline">\(f\)</span> est bijective
+comme <span class="math inline">\(E\)</span> est de dimension finie
+(Conséquence du théorème du rang)</p>
+<p>Si <span class="math inline">\(g \circ f =
+\mathop{\mathrm{Id}}_E\)</span>, <span class="math inline">\(g \circ
+f\)</span> est bijective donc <span class="math inline">\(f\)</span> est
+injective donc <span class="math inline">\(f\)</span> est bijective
+comme <span class="math inline">\(E\)</span> est de dimension finie
+(Conséquence du théorème du rang)</p></li>
+<li><p><span class="math inline">\(\varphi \circ \psi = Id_E\)</span>
+mais <span class="math inline">\(\varphi\)</span> est non
+injective.</p></li>
+</ol>
+</details>
+</div>
+<div class="wexoc">
+<p>Soit <span class="math inline">\(E,F\)</span> deux espaces de
+dimension finie, <span class="math inline">\(f \in
+\mathscr{L}(E,F)\)</span>, <span class="math inline">\(E&#39;\)</span>
+un sev de <span class="math inline">\(E\)</span> et <span
+class="math inline">\(F&#39;\)</span> un sev de <span
+class="math inline">\(F\)</span>.</p>
+<ol>
+<li><p>Montrer <span class="math inline">\(\dim f(E&#39;) = \dim E&#39;
+- \dim E&#39; \cap \mathop{\mathrm{Ker}}f\)</span></p></li>
+<li><p>Montrer <span class="math inline">\(\dim f^{-1}(F&#39;) = \dim E
+- \mathop{\mathrm{rg}}f + \dim F&#39; \cap
+\mathop{\mathrm{Im}}f\)</span></p></li>
+<li><p><strong>Application :</strong> Pour <span class="math inline">\(f
+\in \mathscr{L}(E,F)\)</span> et <span class="math inline">\(g \in
+\mathscr{L}(F,G)\)</span>, montrer <span class="math display">\[\dim
+\mathop{\mathrm{Ker}}(g \circ f) \leq \dim \mathop{\mathrm{Ker}}f + \dim
+\mathop{\mathrm{Ker}}g\]</span></p></li>
+</ol>
+<details><summary>Corrigé</summary>
+<ol>
+<li><p>On considère <span class="math inline">\(g : x \in E&#39; \mapsto
+f(x) \in F\)</span>.</p>
+<p>Alors, <span class="math inline">\(\mathop{\mathrm{Ker}}g =
+\mathop{\mathrm{Ker}}f \cap E&#39;\)</span>, <span
+class="math inline">\(\mathop{\mathrm{Im}}g = f(E&#39;)\)</span> donc on
+a le résultat en appliquant le théorème du rang.</p></li>
+<li><p>On considère <span class="math inline">\(h : x\in f^{-1}(F&#39;)
+\mapsto f(x) \in F\)</span>.</p>
+<p>Alors, <span class="math inline">\(\mathop{\mathrm{Ker}}h =
+\mathop{\mathrm{Ker}}f\)</span>, <span
+class="math inline">\(\mathop{\mathrm{Im}}h =
+\mathop{\mathrm{Im}}f\)</span> donc on a le résultat en appliquant le
+théorème du rang.</p></li>
+<li><p><span class="math inline">\(\mathop{\mathrm{Ker}}(g\circ f) =
+f^{-1}(\mathop{\mathrm{Ker}}g)\)</span></p>
+<p>Donc <span class="math inline">\(\dim \mathop{\mathrm{Ker}}(g\circ f)
+=  \dim E - \mathop{\mathrm{rg}}f + \dim \mathop{\mathrm{Ker}}g \cap
+\mathop{\mathrm{Im}}f = \dim \mathop{\mathrm{Ker}}f + \dim
+\mathop{\mathrm{Ker}}g \cap \mathop{\mathrm{Im}}f \leq  \dim
+\mathop{\mathrm{Ker}}f+  \dim \mathop{\mathrm{Ker}}g\)</span></p></li>
+</ol>
+</details>
+</div>
+<div class="wexoc">
+<ol>
+<li><p>Soit <span class="math inline">\(E\)</span> un ev et <span
+class="math inline">\(f \in \mathscr{L}(E)\)</span>.</p>
+<p>Montrer que pour <span class="math inline">\(k \geq 0\)</span>, <span
+class="math inline">\(\mathop{\mathrm{Im}}(f^{k+1}) =
+\mathop{\mathrm{Im}}(f^{k}) \Rightarrow \forall \ell \geq 0,
+\mathop{\mathrm{Im}}(f^{k+\ell}) =
+\mathop{\mathrm{Im}}(f^{k})\)</span></p></li>
+<li><p>On suppose <span class="math inline">\(E\)</span> de dimension
+finie, égale à <span class="math inline">\(n\)</span>. Montrer que <span
+class="math inline">\(\mathop{\mathrm{rg}}\left(f^{n+1}\right)=\mathop{\mathrm{rg}}\left(f^{n}\right)\)</span></p></li>
+</ol>
+<details><summary>Corrigé</summary>
+<ol>
+<li><p>Il suffit de le montrer pour <span class="math inline">\(\ell =
+1\)</span> et il faudrait faire une récurrence. Supposons <span
+class="math inline">\(\mathop{\mathrm{Im}}f^{k+1}
+=\mathop{\mathrm{Im}}f^{k}\)</span>.</p>
+<p>Notons que l’on a toujours <span
+class="math inline">\(\mathop{\mathrm{Im}}(f^{k+2}) \subset
+\mathop{\mathrm{Im}}(f^{k+1})\)</span>. Maintenant, soit <span
+class="math inline">\(z \in \mathop{\mathrm{Im}}(f^{k+1})\)</span>, il
+existe <span class="math inline">\(y \in E\)</span> tel que <span
+class="math inline">\(z = f^{k+1}(y)\)</span>. Or, <span
+class="math inline">\(f^{k}(y) \in \mathop{\mathrm{Im}}f^{k}
+=\mathop{\mathrm{Im}}f^{k+1}\)</span> donc il existe <span
+class="math inline">\(x\)</span> tel que <span
+class="math inline">\(f^{k}(y) = f^{k+1}(x)\)</span> et <span
+class="math inline">\(z = f^{k+2}(x) \in
+\mathop{\mathrm{Im}}(f^{k+2})\)</span></p></li>
+<li><p>Supposons par l’absurde que l’on a <span
+class="math inline">\(\mathop{\mathrm{rg}}f^{n+1} \neq
+\mathop{\mathrm{rg}}f^n\)</span>.</p>
+<p>D’après ce qui précède, cela signifie que</p>
+<p><span class="math display">\[\mathop{\mathrm{Im}}f^0 \subsetneq
+\mathop{\mathrm{Im}}f^1 \subsetneq \mathop{\mathrm{Im}}f^2 \subsetneq
+\ldots \subsetneq \mathop{\mathrm{Im}}f^n \subsetneq
+\mathop{\mathrm{Im}}f^{n+1}\]</span></p>
+<p>Donc <span class="math display">\[\begin{aligned}
+        \dim \mathop{\mathrm{Im}}f^{n+1}
+        &amp; \geq \dim \mathop{\mathrm{Im}}f^{n} +1 \\
+        &amp; \geq \dim \mathop{\mathrm{Im}}f^{n-1} +2 \\
+        &amp; \ldots
+        &amp; \geq \dim \mathop{\mathrm{Im}}f^{0} +n+1 \\
+        &amp; = n+1
+         \end{aligned}\]</span></p>
+<p>Ce qui est absurde !</p></li>
+</ol>
+</details>
+</div>
+<div class="wexoc">
+<p>Soit <span class="math inline">\(E,F\)</span> deux espaces de
+dimension finie, <span class="math inline">\(f \in \mathscr{L}(E,F),g
+\in \mathscr{L}(F,G)\)</span>. Montrer : <span
+class="math display">\[\mathop{\mathrm{rg}}(f+g) =
+\mathop{\mathrm{rg}}(f) + \mathop{\mathrm{rg}}(g) \iff
+\mathop{\mathrm{Im}}f \cap \mathop{\mathrm{Im}}g = \{0_F\} \text{ et } E
+= \mathop{\mathrm{Ker}}f + \mathop{\mathrm{Ker}}g\]</span></p>
+<details><summary>Corrigé</summary>
+<ul>
+<li><p><span class="math display">\[\begin{aligned}
+            \mathop{\mathrm{rg}}(f+g)
+            &amp; = \dim
+\left(\mathop{\mathrm{Im}}f+\mathop{\mathrm{Im}}g\right) \text{par
+Grassmann} \\
+            &amp; = \mathop{\mathrm{rg}}f + \mathop{\mathrm{rg}}g - \dim
+\mathop{\mathrm{Im}}f\cap \mathop{\mathrm{Im}}g \\
+            &amp; = \mathop{\mathrm{rg}}f + \mathop{\mathrm{rg}}g
+        \end{aligned}\]</span></p></li>
+<li><p><span class="math display">\[\begin{aligned}
+            \dim \left(\mathop{\mathrm{Im}}f \cap
+\mathop{\mathrm{Im}}g\right)
+            &amp; = \dim
+\left(\mathop{\mathrm{Im}}f+\mathop{\mathrm{Im}}g\right)
+-\mathop{\mathrm{rg}}f -\mathop{\mathrm{rg}}g \text{par Grassmann} \\
+            &amp; = \mathop{\mathrm{rg}}(f+g)  -\mathop{\mathrm{rg}}f
+-\mathop{\mathrm{rg}}g\\
+            &amp; = 0
+        \end{aligned}\]</span></p>
+<p><span class="math display">\[\begin{aligned}
+            \dim \left(\mathop{\mathrm{Ker}}f \cap
+\mathop{\mathrm{Ker}}g\right)
+            &amp; = \dim \mathop{\mathrm{Ker}}f + \dim
+\mathop{\mathrm{Ker}}g - \dim (\mathop{\mathrm{Ker}}f \cap
+\mathop{\mathrm{Ker}}g)\text{par Grassmann} \\
+            &amp; = n -\mathop{\mathrm{rg}}f -\mathop{\mathrm{rg}}g
+-(n-\mathop{\mathrm{rg}}(f+g)) \text{ car $\mathop{\mathrm{Ker}}(f+g) =
+\mathop{\mathrm{Ker}}f \cap \mathop{\mathrm{Ker}}g$}\\
+            &amp; = 0
+        \end{aligned}\]</span></p></li>
+</ul>
+</details>
+</div>
 </body>
 </html>
 
